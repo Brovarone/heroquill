@@ -1,6 +1,8 @@
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import { MAX_LEVEL } from "../../engine/levelUp";
 import { subclassLevel } from "../../engine/subclass";
+import { PL_PER_LEVEL } from "../../data/customRules";
+import { getTotalLevel } from "../../engine/gv10/budget";
 import { ui } from "../../i18n/ui";
 import { Choices } from "../Choices";
 import { CardSelect, classFact } from "./CardSelect";
@@ -9,13 +11,23 @@ import { Select, entriesOfKind, parseWhole } from "./fields";
 
 /** The classes of the character: level and subclass of each, and a way to add another. */
 export function ClassStep() {
-  const classes = character.value.classes;
+  const ch = character.value;
+  const classes = ch.classes;
   const total = classes.reduce((sum, cl) => sum + cl.level, 0);
   const taken = new Set(classes.map((cl) => cl.classId));
   const available = entriesOfKind("class").filter((o) => !taken.has(o.id));
   const warnings = (sheet.value?.warnings ?? []).filter((w) => w.code === "multiclassPrerequisite");
   const index = content.value?.index;
   const subclassAt = (classId: string) => (index ? subclassLevel(classId, index) : undefined);
+  // gv10: mostra budget PL e PF fissi per classe quando system === "gv10"
+  const budget = ch.system === "gv10" ? getTotalLevel(classes) * PL_PER_LEVEL : undefined;
+  const hpPerClass = ch.system === "gv10"
+    ? classes.map((cl) => {
+        const entry = index?.get(cl.classId);
+        const hpPerLevel = entry?.data?.hpPerLevel ?? 0;
+        return { classId: cl.classId, level: cl.level, hpPerLevel };
+      })
+    : [];
 
   return (
     <>
@@ -78,7 +90,6 @@ export function ClassStep() {
                     e.currentTarget.value = String(cl.level);
                   }}
                   onInput={(e) => {
-                    // An emptied field stays empty while the person types the new level.
                     if (e.currentTarget.value === "") return;
                     const others = total - cl.level;
                     const level = Math.min(
@@ -92,7 +103,6 @@ export function ClassStep() {
                   }}
                 />
               </label>
-              {/* Before the level of the choice there is nothing to choose: say when it comes. */}
               {!cl.subclassId && cl.level < (subclassAt(cl.classId) ?? 0) && (
                 <p class="muted subclass-later">
                   {ui("class.subclassAt", { level: subclassAt(cl.classId) ?? 0 })}
@@ -135,7 +145,24 @@ export function ClassStep() {
 
       {classes.length > 0 && (
         <>
-          {/* What the classes ask to choose (skills, a fighting style, weapon masteries). */}
+          {ch.system === "gv10" && budget !== undefined && (
+            <div class="pb-summary">
+              <div class="pb-summary-row">
+                <span class="pb-summary-label">Livello Totale</span>
+                <span class="pb-summary-value">{total}</span>
+              </div>
+              <div class="pb-summary-row">
+                <span class="pb-summary-label">Budget PL</span>
+                <span class="pb-summary-value">{budget} PL</span>
+              </div>
+              <div class="pb-summary-row">
+                <span class="pb-summary-label">PF per Classe</span>
+                <span class="pb-summary-value">
+                  {hpPerClass.map((h) => `${content.value?.name(h.classId) ?? h.classId}: +${h.level * (h.hpPerLevel as number)} PF`).join(", ")}
+                </span>
+              </div>
+            </div>
+          )}
           <Choices only="class" />
           <p class="muted">{ui("class.total", { level: total })}</p>
           {available.length > 0 && total < MAX_LEVEL && (

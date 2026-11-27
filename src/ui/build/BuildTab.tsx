@@ -20,11 +20,14 @@ import { AbilityScores } from "../AbilityScores";
 import { Choices } from "../Choices";
 import { SpellPicker } from "../SpellPicker";
 import { Welcome } from "../Welcome";
+// import { PointBuyStep } from "./PointBuyStep"; // TODO: riattivare quando StepId include "pointbuy"
 import { type ChoiceOrigin, characterOrigins, choiceOrigin } from "../choiceOrigin";
 import { classColor } from "../classColor";
 import { ClassStep } from "./ClassStep";
 import { FeaturesStep } from "./FeaturesStep";
+import { PointBuyStep } from "./PointBuyStep";
 import { FreeEditStep } from "./FreeEditStep";
+import { calculatePLBudget, calculatePLSpent, type PurchaseCategory } from "../../data/customRules";
 import { LevelUpButton } from "./LevelUp";
 import { RulesStep, pickedRules } from "./RulesStep";
 import { StoryStep } from "./StoryStep";
@@ -125,6 +128,10 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   const backgroundLeft = pendingOf(["background"]);
   const classLeft = pendingOf(["class"]);
   const otherLeft = pendingOf(["other"]);
+  const totalLevel = ch.classes.reduce((sum, cl) => sum + cl.level, 0);
+  const pb = ch.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
+  const spent = calculatePLSpent(pb.purchases as readonly { category: PurchaseCategory }[], pb.spellSlots);
+  const budget = calculatePLBudget(totalLevel);
   const asiLeft = s ? s.asi.available - s.asi.used : 0;
   const spells = spellsLeft();
   const left = (n: number) => (n > 0 ? ui("build.left", { n }) : "");
@@ -165,6 +172,21 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
         </>
       ),
     },
+    // gv10: step per acquisti Point-Buy (solo per sistema gv10)
+    // gv10: step per acquisti Point-Buy (solo per sistema gv10)
+    ...(ch.system === "gv10"
+      ? [
+          {
+            id: "pointbuy" as StepId,
+            title: "build.class" as UiKey,
+            icon: "💎",
+            status: spent < budget ? `${budget - spent} PL left` : "",
+            done: spent === budget,
+            hint: "Acquista talenti, stili, discipline, domini, benefici, incantesimi e slot",
+            body: <PointBuyStep />,
+          },
+        ]
+      : []),
     {
       id: "abilities",
       title: "build.abilities",

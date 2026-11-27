@@ -6,6 +6,7 @@ export type StepId =
   | "origin"
   | "background"
   | "class"
+  | "pointbuy"
   | "abilities"
   | "choices"
   | "spells"

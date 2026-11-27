@@ -32,6 +32,18 @@ export interface ClassSpells {
   prepared: string[];
 }
 
+/** gv10: point-buy state (defense/attack allocations, catalog purchases, spell slots counter). */
+export interface PointBuy {
+  /** Allocated defense points: reflex, will, fortitude. */
+  defense: { reflex: number; will: number; fortitude: number };
+  /** Allocated attack points: physical, magical, divine. */
+  attack: { physical: number; magical: number; divine: number };
+  /** Purchases from catalog: [{ category, entryId }]. */
+  purchases: { category: string; entry: string }[];
+  /** Number of spell slots purchased (3 PL each). */
+  spellSlots: number;
+}
+
 /** Who the character is, in the player's own words. All free text; empty means not written yet. */
 export interface Story {
   /** Alignment entry id, e.g. `srd51:alignment/chaotic-good`. */
@@ -243,16 +255,7 @@ export interface Character {
    */
   featureSettings?: Record<string, FeatureSetting> | undefined;
   /** gv10: point-buy state (defense/attack allocations, catalog purchases, spell slots counter). */
-  pointBuy?: {
-    /** Allocated defense points: reflex, will, fortitude. */
-    defense: { reflex: number; will: number; fortitude: number };
-    /** Allocated attack points: physical, magical, divine. */
-    attack: { physical: number; magical: number; divine: number };
-    /** Purchases from catalog: [{ category, entryId }]. */
-    purchases: { category: string; entry: string }[];
-    /** Number of spell slots purchased (3 PL each). */
-    spellSlots: number;
-  };
+  pointBuy?: PointBuy;
   abilityBase: Record<Ability, number>;
   abilityMethod: AbilityMethod;
   /** The six rolled values, when `abilityMethod` is `roll`. */
