@@ -7,7 +7,7 @@ import type { BoardSlot } from "./slots";
 import type { FeatureSetting } from "./uses";
 import { uuid } from "./uuid";
 
-export const CHARACTER_SCHEMA_VERSION = 6;
+export const CHARACTER_SCHEMA_VERSION = 7;
 
 /** How ability scores were generated. Only `manual` has no constraints on the numbers. */
 export type AbilityMethod = "manual" | "standard" | "pointbuy" | "roll";
@@ -204,6 +204,8 @@ export interface Character {
   id: string;
   schemaVersion: typeof CHARACTER_SCHEMA_VERSION;
   ruleset: "srd51" | "srd52";
+  /** gv10: "5e" (default) or "gv10" for point-buy homebrew. Absent = "5e" for backward compat. */
+  system?: "5e" | "gv10";
   /**
    * True while the rules are still to be chosen (the first step of making a character), false once
    * chosen for good. Characters saved before the step was there have neither.
@@ -240,6 +242,17 @@ export interface Character {
    * how many uses they have (where the data does not say), and whether the sheet hides them.
    */
   featureSettings?: Record<string, FeatureSetting> | undefined;
+  /** gv10: point-buy state (defense/attack allocations, catalog purchases, spell slots counter). */
+  pointBuy?: {
+    /** Allocated defense points: reflex, will, fortitude. */
+    defense: { reflex: number; will: number; fortitude: number };
+    /** Allocated attack points: physical, magical, divine. */
+    attack: { physical: number; magical: number; divine: number };
+    /** Purchases from catalog: [{ category, entryId }]. */
+    purchases: { category: string; entry: string }[];
+    /** Number of spell slots purchased (3 PL each). */
+    spellSlots: number;
+  };
   abilityBase: Record<Ability, number>;
   abilityMethod: AbilityMethod;
   /** The six rolled values, when `abilityMethod` is `roll`. */

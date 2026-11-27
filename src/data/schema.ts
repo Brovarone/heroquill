@@ -45,6 +45,13 @@ export const MODIFIER_TARGETS = [
   "skill",
   "spellAttack",
   "spellDc",
+  // gv10 homebrew point-buy: difese e attacchi
+  "defReflex",
+  "defWill",
+  "defFortitude",
+  "attackPhysical",
+  "attackMagical",
+  "attackDivine",
 ] as const;
 export type ModifierTarget = (typeof MODIFIER_TARGETS)[number];
 

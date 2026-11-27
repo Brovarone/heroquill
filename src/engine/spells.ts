@@ -23,7 +23,7 @@ export interface SpellPick {
 export const FREE_SCHOOL_LEVELS = [3, 8, 14, 20];
 
 export interface SpellLists {
-  preparation: "known" | "prepared" | "spellbook";
+  preparation: "known" | "prepared" | "spellbook" | "purchased";
   /** Highest spell level the class has slots for at its current level. */
   maxSpellLevel: number;
   cantrips?: SpellPick;
@@ -198,6 +198,17 @@ export function deriveSpellLists(input: Input): SpellLists {
       ? (row?.spellsKnown ?? 0)
       : Math.max(1, abilityModifier + Math.floor(level / preparation.levelDivisor));
     lists.prepared = resolvePick(free(picks?.prepared), count, free(leveled), classId, warnings);
+  } else if (preparation.type === "purchased") {
+    // gv10: purchased preparation
+    if (preparation.mode === "book") {
+      // Mage: known = spells bought (1 PL each), prepared = up to spellSlots bought (3 PL each)
+      // spellSlots is stored in character.pointBuy.spellSlots
+      lists.known = resolvePick(picks?.known ?? [], leveled.length, leveled, classId, warnings);
+      lists.prepared = resolvePick(picks?.prepared ?? [], row?.spellsKnown ?? 0, free(lists.known.chosen), classId, warnings);
+    } else {
+      // Priest (domains): all domain powers granted via grantSpell effects, always prepared
+      lists.prepared = resolvePick([], 0, leveled, classId, warnings);
+    }
   } else {
     const bookSize = preparation.initial + preparation.perLevel * (level - 1);
     lists.known = resolvePick(picks?.known ?? [], bookSize, leveled, classId, warnings);

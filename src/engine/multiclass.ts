@@ -106,7 +106,9 @@ export function unmetPrerequisites(
   data: ClassData,
   score: (ability: Ability) => number,
 ): ScoreRequirement[] {
-  const { prerequisites, prerequisiteOptions } = data.multiclassing;
+  const mc = data.multiclassing;
+  if (!mc) return [];
+  const { prerequisites, prerequisiteOptions } = mc;
   const unmet = prerequisites.filter((r) => score(r.ability) < r.minimum);
   if (prerequisiteOptions) {
     const met = prerequisiteOptions.from.filter((r) => score(r.ability) >= r.minimum).length;

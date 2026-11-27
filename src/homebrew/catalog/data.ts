@@ -367,6 +367,10 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
   ],
   class: [
     field("hitDie", whole(4, 20), { required: true, level: g }),
+    // gv10: hpPerLevel replaces hitDie for point-buy classes (PF = 10 + Σ level × hpPerLevel)
+    field("hpPerLevel", whole(1, 20), { level: g }),
+    // gv10: classType discriminates warrior/rogue/mage/priest for prerequisites and pool calculation
+    field("classType", choice("warrior", "rogue", "mage", "priest", "custom"), { level: g }),
     field("primaryAbility", list(ability), { level: g }),
     field(
       "multiclassing",
@@ -382,7 +386,7 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
         field("proficiencies", list(text), { required: true }),
         field("proficiencyChoices", list(json)),
       ),
-      { required: true },
+      // gv10: optional for point-buy classes (no multiclass prereqs in gv10)
     ),
     field(
       "levels",
@@ -395,7 +399,7 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
           field("classSpecific", { type: "record", of: json }),
         ),
       ),
-      { required: true },
+      // gv10: optional for point-buy classes (features come from catalog purchases)
     ),
     field(
       "spellcasting",
@@ -430,6 +434,10 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
                 field("initial", number, { required: true }),
                 field("perLevel", number, { required: true }),
                 field("fromTable", bool),
+              ],
+              // gv10: purchased preparation - spells known from book (mage) or domains (priest)
+              purchased: [
+                field("mode", choice("book", "domains"), { required: true, level: g }),
               ],
             },
           },

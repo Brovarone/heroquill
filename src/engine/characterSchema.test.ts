@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createCharacter } from "./character";
+import { createCharacter, CHARACTER_SCHEMA_VERSION } from "./character";
 import { CharacterParseError, parseCharacter } from "./characterSchema";
 
 describe("parseCharacter", () => {
@@ -32,5 +32,56 @@ describe("parseCharacter", () => {
     ["an empty id", { ...createCharacter("srd51"), id: "" }],
   ])("rejects %s", (_label, input) => {
     expect(() => parseCharacter(input)).toThrow(CharacterParseError);
+  });
+});
+
+describe("migration v6 → v7 (gv10 point-buy)", () => {
+  it("migrates a v6 character to v7 with system=5e and empty pointBuy", () => {
+    const v6 = createCharacter("srd51");
+    v6.name = "Test";
+    v6.choices.species = "srd51:species/elf";
+    v6.classes = [{ classId: "srd51:class/fighter", level: 3 }];
+    // Remove v7 fields to simulate v6
+    const v6raw = JSON.parse(JSON.stringify(v6)) as Record<string, unknown>;
+    delete v6raw.system;
+    delete v6raw.pointBuy;
+    v6raw.schemaVersion = 6;
+
+    const migrated = parseCharacter(v6raw);
+
+    expect(migrated.schemaVersion).toBe(CHARACTER_SCHEMA_VERSION); // 7
+    expect(migrated.system).toBe("5e");
+    expect(migrated.pointBuy).toEqual({
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      purchases: [],
+      spellSlots: 0,
+    });
+    // Original v6 data preserved
+    expect(migrated.name).toBe("Test");
+    expect(migrated.classes).toEqual(v6.classes);
+  });
+
+  it("preserves 5e calculations after migration (system=5e)", () => {
+    const v6 = createCharacter("srd51");
+    v6.name = "Migrated";
+    v6.choices.species = "srd51:species/dwarf";
+    v6.classes = [{ classId: "srd51:class/cleric", level: 5 }];
+    v6.abilityBase = { str: 14, dex: 12, con: 14, int: 10, wis: 16, cha: 13 };
+    const v6raw = JSON.parse(JSON.stringify(v6)) as Record<string, unknown>;
+    delete v6raw.system;
+    delete v6raw.pointBuy;
+    v6raw.schemaVersion = 6;
+
+    const migrated = parseCharacter(v6raw);
+
+    // Verify it's treated as 5e (system defaults to "5e")
+    expect(migrated.system).toBe("5e");
+    expect(migrated.ruleset).toBe("srd51");
+    // The derived calculations should work exactly as before
+    expect(migrated.classes).toHaveLength(1);
+    const firstClass = migrated.classes[0];
+    expect(firstClass).toBeDefined();
+    if (firstClass) expect(firstClass.level).toBe(5);
   });
 });

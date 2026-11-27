@@ -121,7 +121,9 @@ describe("SRD 5.1 classes", () => {
   it("models the Fighter's multiclass requirement as a choice of STR or DEX 13", () => {
     const fighter = index.get("srd51:class/fighter");
     if (!fighter) throw new Error("fighter missing");
-    expect(classData(fighter).multiclassing.prerequisiteOptions).toEqual({
+    const mc = classData(fighter).multiclassing;
+    expect(mc).not.toBeUndefined();
+    expect(mc?.prerequisiteOptions).toEqual({
       choose: 1,
       from: [
         { ability: "str", minimum: 13 },

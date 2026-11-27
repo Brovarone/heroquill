@@ -38,6 +38,8 @@ const CharacterSchema = v.object({
   id: v.pipe(v.string(), v.minLength(1)),
   schemaVersion: v.literal(CHARACTER_SCHEMA_VERSION),
   ruleset: v.picklist(["srd51", "srd52"]),
+  /** gv10: "5e" (default) or "gv10" for point-buy homebrew. Absent = "5e" for backward compat. */
+  system: v.optional(v.picklist(["5e", "gv10"])),
   rulesPending: v.optional(v.boolean()),
   name: v.string(),
   portrait: v.optional(v.pipe(v.string(), v.startsWith("data:image/"), v.maxLength(200000))),
@@ -209,6 +211,32 @@ const CharacterSchema = v.object({
       }),
     ),
   ),
+  /** gv10: point-buy state (defense/attack allocations, catalog purchases, spell slots counter). */
+  pointBuy: v.optional(
+    v.object({
+      /** Allocated defense points: reflex, will, fortitude. */
+      defense: v.object({
+        reflex: v.pipe(v.number(), v.integer(), v.minValue(0)),
+        will: v.pipe(v.number(), v.integer(), v.minValue(0)),
+        fortitude: v.pipe(v.number(), v.integer(), v.minValue(0)),
+      }),
+      /** Allocated attack points: physical, magical, divine. */
+      attack: v.object({
+        physical: v.pipe(v.number(), v.integer(), v.minValue(0)),
+        magical: v.pipe(v.number(), v.integer(), v.minValue(0)),
+        divine: v.pipe(v.number(), v.integer(), v.minValue(0)),
+      }),
+      /** Purchases from catalog: [{ category, entryId }]. */
+      purchases: v.array(
+        v.object({
+          category: v.string(),
+          entry: v.string(),
+        }),
+      ),
+      /** Number of spell slots purchased (3 PL each). */
+      spellSlots: v.pipe(v.number(), v.integer(), v.minValue(0)),
+    }),
+  ),
 });
 
 /**
@@ -227,6 +255,13 @@ const migrations: Record<number, (doc: Record<string, unknown>) => Record<string
   4: (doc) => ({ ...doc, story: createStory() }),
   // 5 -> 6: feats, taken in place of ability score improvements.
   5: (doc) => ({ ...doc, feats: [] }),
+  // 6 -> 7: gv10 point-buy homebrew. Add system (default "5e") and empty pointBuy.
+  // Characters without system are treated as "5e" for backward compatibility.
+  6: (doc) => ({
+    ...doc,
+    system: doc.system ?? "5e",
+    pointBuy: doc.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 },
+  }),
 };
 
 export class CharacterParseError extends Error {}

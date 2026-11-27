@@ -324,9 +324,12 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
   ];
   for (const { entry } of others) {
     if (!entry) continue;
-    for (const key of classData(entry).multiclassing.proficiencies) {
-      const [category, target] = key.split(":") as [ProficiencyCategory, string];
-      effects.push({ type: "proficiency", category, target });
+    const mc = classData(entry).multiclassing;
+    if (mc) {
+      for (const key of mc.proficiencies) {
+        const [category, target] = key.split(":") as [ProficiencyCategory, string];
+        effects.push({ type: "proficiency", category, target });
+      }
     }
   }
 

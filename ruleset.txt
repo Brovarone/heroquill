@@ -1,0 +1,325 @@
+src/app/dmSettings.ts:5: * settings of the DM page (the ruleset, the groups of initiative), and are not in a transfer file.
+src/app/edition.test.ts:30:    expect(made.ruleset).toBe("srd51");
+src/app/edition.test.ts:43:    expect(c.ruleset).toBe("srd52");
+src/app/edition.test.ts:46:    expect(c.ruleset).toBe("srd52");
+src/app/edition.ts:3:export type Ruleset = Character["ruleset"];
+src/app/play.ts:166:      character.value.ruleset,
+src/app/play.ts:411:        character.value.ruleset === "srd52" ? RAGE_ROUNDS_2024 : RAGE_ROUNDS,
+src/app/playerTable.ts:107:    const skill = s.skills.find((k) => k.id === `${character.value.ruleset}:skill/${slug}`);
+src/app/quickEdit.ts:39:        ruleset: "custom",
+src/app/reimport.test.ts:73:            ruleset: "custom",
+src/app/search.ts:2:import { inRuleset } from "../engine/rulesets";
+src/app/search.ts:52: * What can be searched, for the rules of one edition when `ruleset` is given: its SRD and the packs the person added,
+src/app/search.ts:55:function namesOf(c: Searchable, ruleset?: string) {
+src/app/search.ts:61:  let list = byRuleset.get(ruleset ?? "");
+src/app/search.ts:64:      .filter((e) => kinds.has(e.kind) && (!ruleset || inRuleset(e.id, ruleset)))
+src/app/search.ts:69:    byRuleset.set(ruleset ?? "", list);
+src/app/search.ts:78:export function kindsOf(c: Searchable, ruleset?: string): SearchKind[] {
+src/app/search.ts:79:  const present = new Set(namesOf(c, ruleset).map((n) => n.kind));
+src/app/search.ts:84:export function browse(c: Searchable, kind: SearchKind, ruleset?: string): SearchHit[] {
+src/app/search.ts:85:  return namesOf(c, ruleset)
+src/app/search.ts:101:  ruleset?: string,
+src/app/search.ts:108:  for (const { id, kind: entryKind, name, folded } of namesOf(c, ruleset)) {
+src/app/store.ts:221:  editionsIn((content.value?.packs ?? []).map((p) => p.manifest.ruleset)),
+src/app/store.ts:230:export function setRules(ruleset: Character["ruleset"]) {
+src/app/store.ts:233:  updateCharacter((d) => chooseRules(d, ruleset));
+src/app/suggestions.ts:66:  const ruleset = character.value.ruleset;
+src/app/suggestions.ts:73:    const ability = c.index.get(`${ruleset}:skill/${slug}`)?.data.ability;
+src/app/transfer.test.ts:34:    manifest: { id, ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/app/userPacks.ts:320:          ruleset: "custom",
+src/content/overlaysLoad.test.ts:16:      ruleset: "srd51",
+src/content/spellTerms.test.ts:21:        ruleset: "custom",
+src/data/references.test.ts:5:  manifest: { id, ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/data/schema.test.ts:6:  ruleset: "custom",
+src/data/schema.ts:522:  ruleset: v.picklist(["srd51", "srd52", "custom"]),
+src/engine/armorTraining.test.ts:8:function worn(ruleset: "srd51" | "srd52", cls: string, items: string[]) {
+src/engine/armorTraining.test.ts:9:  const c = createCharacter(ruleset);
+src/engine/armorTraining.test.ts:10:  c.classes = [{ classId: `${ruleset}:class/${cls}`, level: 1 }];
+src/engine/armorTraining.test.ts:12:    itemId: `${ruleset}:item/${name}`,
+src/engine/armorTraining.test.ts:16:  return deriveSheet(c, ruleset === "srd52" ? bothIndex : srd51Index).armorClass.untrained;
+src/engine/armorTraining.test.ts:21:    for (const ruleset of ["srd51", "srd52"] as const) {
+src/engine/armorTraining.test.ts:22:      expect(worn(ruleset, "wizard", ["chain-mail"]), `${ruleset} wizard in chain mail`).toBe(true);
+src/engine/armorTraining.test.ts:23:      expect(worn(ruleset, "wizard", ["shield"]), `${ruleset} wizard with a shield`).toBe(true);
+src/engine/armorTraining.test.ts:24:      expect(worn(ruleset, "wizard", []), `${ruleset} wizard unarmored`).toBe(false);
+src/engine/armorTraining.test.ts:25:      expect(worn(ruleset, "fighter", ["chain-mail", "shield"]), `${ruleset} fighter`).toBe(false);
+src/engine/bookSubclass2024.test.ts:6:import { ownedBy } from "./rulesets";
+src/engine/casting.ts:211:  ruleset: string,
+src/engine/casting.ts:218:  if (ruleset === "srd52") return true;
+src/engine/casting.ts:232:  ruleset: string,
+src/engine/casting.ts:236:    ruleset !== "srd52" &&
+src/engine/character.ts:5:import { inRuleset } from "./rulesets";
+src/engine/character.ts:206:  ruleset: "srd51" | "srd52";
+src/engine/character.ts:318:export function chooseRules(c: Character, ruleset: Character["ruleset"]): void {
+src/engine/character.ts:321:  if (c.ruleset === ruleset) return;
+src/engine/character.ts:322:  const fresh = createCharacter(ruleset);
+src/engine/character.ts:323:  const stays = (id: string | undefined) => !id || inRuleset(id, ruleset);
+src/engine/character.ts:324:  c.ruleset = ruleset;
+src/engine/character.ts:351:export function createCharacter(ruleset: Character["ruleset"]): Character {
+src/engine/character.ts:355:    ruleset,
+src/engine/characterSchema.test.ts:26:    ["an unknown ruleset", { ...createCharacter("srd51"), ruleset: "dnd35" }],
+src/engine/characterSchema.ts:40:  ruleset: v.picklist(["srd51", "srd52"]),
+src/engine/checks.ts:40:  /** 10 + Perception bonus; 10 + Wisdom modifier if the ruleset has no Perception skill. */
+src/engine/checks.ts:46:  ruleset: string;
+src/engine/checks.ts:64:  ruleset,
+src/engine/checks.ts:87:    if (entry.kind !== "skill" || !entry.id.startsWith(`${ruleset}:`)) continue;
+src/engine/choices.ts:5:import { inRuleset, localizeSpells } from "./rulesets";
+src/engine/choices.ts:56:  ruleset?: string;
+src/engine/choices.ts:79:function optionsOf(index: PackIndex, choice: ChoiceEffect, ruleset?: string): string[] {
+src/engine/choices.ts:83:      .filter((e) => e.kind === "feat" && (!ruleset || inRuleset(e.id, ruleset)))
+src/engine/choices.ts:91:        if (e.kind !== "spell" || (ruleset && !inRuleset(e.id, ruleset))) return false;
+src/engine/choices.ts:165:  { index, selections, warnings, levelOf, ruleset }: Input,
+src/engine/choices.ts:195:    const options = optionsOf(index, choice, ruleset).filter((o) => !used?.has(o));
+src/engine/choices.ts:227:    const effect = ruleset === "srd52" ? localizeSpells(written, index) : written;
+src/engine/companions.ts:3:import { inRuleset } from "./rulesets";
+src/engine/companions.ts:26:export const monstersOf = (index: ReadonlyMap<string, Entry>, ruleset?: string): Entry[] =>
+src/engine/companions.ts:27:  [...index.values()].filter((e) => e.kind === "monster" && (!ruleset || inRuleset(e.id, ruleset)));
+src/engine/derive.test.ts:10:    ruleset: "custom",
+src/engine/derive.ts:34:import { ownedBy, subclassOf } from "./rulesets";
+src/engine/derive.ts:303:    { index, selections: character.selections, warnings, levelOf, ruleset: character.ruleset },
+src/engine/derive.ts:320:    ...exhaustionModifiers(character.ruleset, exhaustion).map((effect) => ({
+src/engine/derive.ts:322:      source: exhaustionId(character.ruleset),
+src/engine/derive.ts:449:      ruleset: character.ruleset,
+src/engine/derive.ts:584:    const isSkill = index.has(`${character.ruleset}:skill/${effect.skill}`);
+src/engine/derive.ts:587:        skill: `${character.ruleset}:skill/${effect.skill}`,
+src/engine/derive.ts:652:    ruleset: character.ruleset,
+src/engine/derive.ts:701:      : exhaustedSpeed(character.ruleset, exhaustion, plainSpeed);
+src/engine/derive.ts:788:        exhaustedHitPoints(character.ruleset, exhaustion, hp + hpBonus + total(hpFlat)),
+src/engine/derive.ts:801:          e.type === "conditionImmunity" ? [`${character.ruleset}:condition/${e.condition}`] : [],
+src/engine/equipment.ts:287:  if (ctx.character.ruleset === "srd52") {
+src/engine/equipment.ts:332:        (character.ruleset === "srd52" &&
+src/engine/exhaustion.test.ts:16:function sheetAt(ruleset: "srd51" | "srd52", level: number, cls = "fighter") {
+src/engine/exhaustion.test.ts:17:  const c = createCharacter(ruleset);
+src/engine/exhaustion.test.ts:18:  c.choices.species = `${ruleset}:species/${ruleset === "srd52" ? "human" : "dwarf"}`;
+src/engine/exhaustion.test.ts:19:  c.classes = [{ classId: `${ruleset}:class/${cls}`, level: 5 }];
+src/engine/exhaustion.test.ts:21:  const index = ruleset === "srd52" ? bothIndex : srd51Index;
+src/engine/exhaustion.test.ts:26:const skill = (s: ReturnType<typeof sheetAt>["plain"], slug: string, ruleset: string) =>
+src/engine/exhaustion.test.ts:27:  s.skills.find((x) => x.id === `${ruleset}:skill/${slug}`)?.bonus ?? Number.NaN;
+src/engine/exhaustion.ts:9:export const exhaustionId = (ruleset: string) => `${ruleset}:condition/exhaustion`;
+src/engine/exhaustion.ts:46:export function exhaustionModifiers(ruleset: string, level: number): Effect[] {
+src/engine/exhaustion.ts:47:  if (level <= 0 || ruleset !== "srd52") return [];
+src/engine/exhaustion.ts:57:export function exhaustedSpeed(ruleset: string, level: number, speed: number): number {
+src/engine/exhaustion.ts:58:  if (ruleset === "srd52") return Math.max(0, speed);
+src/engine/exhaustion.ts:64:export function exhaustedHitPoints(ruleset: string, level: number, max: number): number {
+src/engine/exhaustion.ts:65:  return ruleset !== "srd52" && level >= 4 ? Math.floor(max / 2) : max;
+src/engine/exhaustion.ts:89:  ruleset: string,
+src/engine/exhaustion.ts:94:  if (ruleset === "srd52" || kind === undefined) return mode;
+src/engine/explain.ts:122:        { kind: "skill", id: `${character.ruleset}:skill/perception` },
+src/engine/extraAttack.test.ts:8:function sheetOf(ruleset: "srd51" | "srd52", ...classes: Class[]) {
+src/engine/extraAttack.test.ts:9:  const c = createCharacter(ruleset);
+src/engine/guided.test.ts:181:      ruleset: "srd51",
+src/engine/itemDefenses.test.ts:7:function sheetWith(ruleset: "srd51" | "srd52", items: string[], equipped = true) {
+src/engine/itemDefenses.test.ts:8:  const c = createCharacter(ruleset);
+src/engine/itemDefenses.test.ts:9:  c.classes = [{ classId: `${ruleset}:class/fighter`, level: 5 }];
+src/engine/itemDefenses.test.ts:10:  c.inventory = items.map((name) => ({ itemId: `${ruleset}:item/${name}`, quantity: 1, equipped }));
+src/engine/itemDefenses.test.ts:11:  return deriveSheet(c, ruleset === "srd52" ? bothIndex : srd51Index);
+src/engine/levelUp.ts:6:import { inRuleset } from "./rulesets";
+src/engine/levelUp.ts:32:const classEntries = (index: PackIndex, ruleset: string): Entry[] =>
+src/engine/levelUp.ts:33:  [...index.values()].filter((e) => e.kind === "class" && inRuleset(e.id, ruleset));
+src/engine/levelUp.ts:62:  for (const entry of classEntries(index, character.ruleset)) {
+src/engine/requirements.test.ts:295:      manifest: { id: "test", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/engine/requirements.test.ts:301:        manifest: { id: "test", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/engine/resources.test.ts:237:      manifest: { id: "t", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/engine/resources.test.ts:279:      manifest: { id: "t", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/engine/resources.ts:68:  ruleset?: string;
+src/engine/resources.ts:106:        ...(input.ruleset === "srd52" && { shortRegain: 1 }),
+src/engine/resources.ts:124:      if (input.ruleset === "srd52")
+src/engine/resources.ts:136:      if (input.ruleset === "srd52")
+src/engine/resources.ts:175:      const edition2024 = input.ruleset === "srd52";
+src/engine/resources.ts:206:        input.ruleset === "srd52"
+src/engine/resources.ts:241:      if (input.ruleset === "srd52")
+src/engine/rulesets.test.ts:2:import { inRuleset, isBackgroundOf2024, subclassOf } from "./rulesets";
+src/engine/rulesets.test.ts:4:describe("rulesets", () => {
+src/engine/rulesets.ts:6:export const inRuleset = (entryId: string, ruleset: string): boolean =>
+src/engine/rulesets.ts:7:  entryId.startsWith(`${ruleset}:`) || !/^srd\d+:/.test(entryId);
+src/engine/spellEffects.test.ts:11:function sheetOf(active: string[], armor: string[] = [], ruleset: "srd51" | "srd52" = "srd51") {
+src/engine/spellEffects.test.ts:12:  const c = createCharacter(ruleset);
+src/engine/spellEffects.test.ts:13:  c.classes = [{ classId: `${ruleset}:class/wizard`, level: 5 }];
+src/engine/spellEffects.test.ts:14:  c.choices.species = `${ruleset}:species/human`;
+src/engine/spellEffects.test.ts:17:    itemId: `${ruleset}:item/${name}`,
+src/engine/spellEffects.test.ts:22:  return deriveSheet(c, ruleset === "srd52" ? bothIndex : srd51Index);
+src/engine/spellEffects.test.ts:77:    for (const [ruleset, id] of [
+src/engine/spellEffects.test.ts:81:      const base = sheetOf([], [], ruleset);
+src/engine/spellEffects.test.ts:82:      const hasted = sheetOf([id], [], ruleset);
+src/engine/spellEffects.test.ts:100:    for (const [ruleset, id] of [
+src/engine/spellEffects.test.ts:104:      const base = sheetOf([], [], ruleset).hitPoints.max;
+src/engine/spellEffects.test.ts:105:      expect(sheetOf([id], [], ruleset).hitPoints.max).toBe(base + 5);
+src/engine/spellTwins.test.ts:4:import { localizeSpells, spellFor2024 } from "./rulesets";
+src/engine/spells.ts:5:import { spellFor2024 } from "./rulesets";
+src/engine/srd52.pilot.test.ts:5:import { inRuleset } from "./rulesets";
+src/engine/startingGear.ts:55:  ruleset = "srd51",
+src/engine/startingGear.ts:59:    return category.split("+").flatMap((one) => categoryItems(one, index, ruleset));
+src/engine/startingGear.ts:61:  if (listed) return listed.map((slug) => `${ruleset}:item/${slug}`).filter((id) => index.has(id));
+src/engine/startingGear.ts:66:    if (!id.startsWith(`${ruleset}:item/`)) continue;
+src/engine/startingGear.ts:87:  ruleset = "srd51",
+src/engine/startingGear.ts:90:  return categoryItems(category, index, ruleset).filter((id) => {
+src/engine/startingGear.ts:130:  ruleset = "srd51",
+src/engine/startingGear.ts:138:      const only = proficientItems(part.category, index, tools, ruleset);
+src/engine/subclass.ts:5:import { subclassOf } from "./rulesets";
+src/homebrew/arrange.test.ts:24:    manifest: { id, ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/homebrew/entries.test.ts:20:    manifest: { id: "mine", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/homebrew/pack.ts:20:        ruleset: "custom",
+src/homebrew/tryon.test.ts:9:const options = { ruleset: "srd51" as const, classId: "srd51:class/fighter", level: 4 };
+src/homebrew/tryon.ts:12:  ruleset: "srd51" | "srd52";
+src/homebrew/tryon.ts:43:  const c = createCharacter(options.ruleset);
+src/homebrew/warnings.test.ts:12:    manifest: { id: "mine", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/homebrew/warnings.test.ts:83:        ruleset: "srd51" as const,
+src/homebrew/words.test.ts:78:      manifest: { id: "old", ruleset: "custom", version: "1", license: "Own", attribution: "Me" },
+src/import/aurora/aurora.test.ts:416:        ruleset: "custom",
+src/import/aurora/aurora.test.ts:600:      manifest: { id: "imp1", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/import/aurora/aurora.test.ts:1484:        ruleset: "custom",
+src/import/aurora/aurora.test.ts:2229:        ruleset: "custom",
+src/import/aurora/aurora.test.ts:2282:        ruleset: "custom",
+src/import/aurora/corpus.classes.test.ts:23:      manifest: { id: "imp1", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/import/aurora/corpus.editions.test.ts:14: * The 2024 SRD next to Aurora's content: the app loads both rulesets, and the importer looks up what the app
+src/import/aurora/corpus.editions.test.ts:33:describe.skipIf(!available)("Aurora's content with both SRD rulesets loaded", () => {
+src/import/aurora/corpus.editions.test.ts:54:      manifest: { id: "imp1", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/import/aurora/corpus.editions.test.ts:108:      manifest: { id: "imp1", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/import/aurora/corpusSuite.ts:74:          manifest: { id: "imp1", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/import/aurora/corpusSuite.ts:323:          manifest: { id, ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/import/aurora/optionalFeatures.test.ts:140:      ruleset: "custom",
+src/storage/bundle.test.ts:27:    manifest: { id: "p1", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/storage/carried.test.ts:18:    manifest: { id, ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/storage/carriedRestricted.test.ts:13:    manifest: { id: "mine", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+src/storage/packFormat.test.ts:30:      manifest: { id: "mine", ruleset: "custom", version: "1", license: "Own", attribution: "Me" },
+src/storage/packs.test.ts:28:        ruleset: "custom",
+src/storage/packs.test.ts:132:        ruleset: "custom",
+src/ui/AbilityScores.tsx:31:  const ruleset = c.ruleset;
+src/ui/AbilityScores.tsx:32:  const abbreviation = (a: Ability) => ct?.text(`${ruleset}:ability/${a}`, "abbreviation") ?? a;
+src/ui/AbilityScores.tsx:33:  const fullName = (a: Ability) => ct?.name(`${ruleset}:ability/${a}`) ?? a;
+src/ui/AbilityScores.tsx:209:      const asks = unmet ? needLabel(ct, c.ruleset, o.id, expression) : "";
+src/ui/AbilityScores.tsx:269:  const name = (a: Ability) => ct.name(`${c.ruleset}:ability/${a}`);
+src/ui/CharacterBar.tsx:41:  const yearOf = (classes: { classId: string }[], ruleset?: string) => {
+src/ui/CharacterBar.tsx:43:      ruleset ?? classes.map((cl) => cl.classId.split(":")[0] ?? "").find((p) => p in YEARS);
+src/ui/CharacterBar.tsx:46:  const label = (name: string, classes: { classId: string; level: number }[], ruleset?: string) => {
+src/ui/CharacterBar.tsx:48:    return [name || unnamed, what, yearOf(classes, ruleset)].filter(Boolean).join(" · ");
+src/ui/CharacterBar.tsx:76:                s.id === current.id && !rulesOpen.value ? current.ruleset : undefined,
+src/ui/Choices.tsx:12:function optionLabel(c: Content, ruleset: string, choice: PendingChoice, option: string): string {
+src/ui/Choices.tsx:17:        ? c.name(`${ruleset}:skill/${target}`)
+src/ui/Choices.tsx:18:        : c.name(`${ruleset}:proficiency/${target}`);
+src/ui/Choices.tsx:21:      return c.name(`${ruleset}:language/${option}`);
+src/ui/Choices.tsx:23:      return c.name(`${ruleset}:ability/${option}`);
+src/ui/Choices.tsx:34:      return c.index.has(`${ruleset}:skill/${option}`)
+src/ui/Choices.tsx:35:        ? c.name(`${ruleset}:skill/${option}`)
+src/ui/Choices.tsx:36:        : c.name(`${ruleset}:proficiency/${option}`);
+src/ui/Choices.tsx:43:  const ruleset = character.value.ruleset;
+src/ui/Choices.tsx:87:                  const asks = blocked ? needLabel(c, ruleset, id, need.expression) : "";
+src/ui/Choices.tsx:185:                const asks = need ? needLabel(c, ch.ruleset, option, need.expression) : "";
+src/ui/Choices.tsx:196:                        {optionLabel(c, ch.ruleset, choice, option)}
+src/ui/Credits.tsx:29:        .filter((p) => p.manifest.ruleset !== "custom")
+src/ui/Explain.tsx:15:  const ruleset = character.value.ruleset;
+src/ui/Explain.tsx:33:      return `${c.name(`${ruleset}:ability/${target.ability}`)} · ${ui("sheet.savingThrow")}`;
+src/ui/Explain.tsx:69:  const ruleset = character.value.ruleset;
+src/ui/Explain.tsx:70:  if (line.part === "ability" && line.ref) return c.name(`${ruleset}:ability/${line.ref}`);
+src/ui/PacksPage.tsx:68:    if (p.manifest.ruleset === "custom") continue;
+src/ui/SpellPicker.tsx:58:              .map((s) => c.name(`${character.value.ruleset}:school/${s}`))
+src/ui/SpellSheet.tsx:9:function SpellDetails({ c, ruleset, row }: { c: Content; ruleset: string; row: SpellRow }) {
+src/ui/SpellSheet.tsx:11:  const school = c.name(`${ruleset}:school/${data.school}`);
+src/ui/SpellSheet.tsx:65:  const ruleset = character.value.ruleset;
+src/ui/SpellSheet.tsx:79:              <SpellDetails key={row.id} c={c} ruleset={ruleset} row={row} />
+src/ui/build/BuildTab.tsx:79:  const names = order.slice(0, 2).map((a) => c.name(`${ch.ruleset}:ability/${a}`));
+src/ui/build/BuildTab.tsx:133:  const abilityName = (a: string) => (c ? c.name(`${ch.ruleset}:ability/${a}`) : a);
+src/ui/build/BuildTab.tsx:284:      status: rulesOpen.value ? "" : ui(`edition.${ch.ruleset}.name`),
+src/ui/build/BuildTab.tsx:356:              <span>{c.text(`${ch.ruleset}:ability/${a}`, "abbreviation")}</span>
+src/ui/build/ClassStep.tsx:172:                        `${character.value.ruleset}:ability/${w.params.ability}`,
+src/ui/build/EntryInfo.tsx:23:  const rs = character.value.ruleset;
+src/ui/build/EntryInfo.tsx:138:  const rs = ch.ruleset;
+src/ui/build/EntryInfo.tsx:244:  const rs = character.value.ruleset;
+src/ui/build/FreeEditStep.tsx:67:  const ruleset = ch.ruleset;
+src/ui/build/FreeEditStep.tsx:117:              label={c.name(`${ruleset}:ability/${a}`)}
+src/ui/build/FreeEditStep.tsx:131:              label={c.name(`${ruleset}:ability/${a}`)}
+src/ui/build/HandDefenses.tsx:23:    ...wordOptions("damage", undefined, character.value.ruleset),
+src/ui/build/RulesStep.tsx:7:const picked = signal<{ character: string; ruleset: Ruleset } | undefined>(undefined);
+src/ui/build/RulesStep.tsx:10:  picked.value?.character === character.value.id ? picked.value.ruleset : undefined;
+src/ui/build/RulesStep.tsx:15:  const chosen = open ? pickedRules() : character.value.ruleset;
+src/ui/build/RulesStep.tsx:26:              picked.value = { character: character.value.id, ruleset: e };
+src/ui/build/StartingEquipment.tsx:107:              const only = proficientItems(category, c.index, tools, character.value.ruleset);
+src/ui/build/StartingEquipment.tsx:133:                      character.value.ruleset,
+src/ui/build/StartingEquipment.tsx:190:    withLinkedPicks(s.starting.choices, all[s.entry.id] ?? noPicks(), c.index, tools, ch.ruleset);
+src/ui/build/fields.tsx:3:import { inRuleset, isBackgroundOf2024, subclassOf } from "../../engine/rulesets";
+src/ui/build/fields.tsx:6:/** Entries of one kind from the active ruleset, sorted by their display name. */
+src/ui/build/fields.tsx:12:      // The active ruleset's entries, plus packs the user added (any id that is not another SRD's).
+src/ui/build/fields.tsx:13:      .filter((e) => e.kind === kind && inRuleset(e.id, character.value.ruleset))
+src/ui/build/fields.tsx:18:          character.value.ruleset !== "srd51" ||
+src/ui/dm/AddDialog.tsx:63:  const ruleset = dmRuleset.value;
+src/ui/dm/AddDialog.tsx:70:        ? monstersOf(c.index, ruleset)
+src/ui/dm/AddDialog.tsx:74:    [c, ruleset],
+src/ui/dm/AddDialog.tsx:96:            value={ruleset}
+src/ui/dm/AddEffectDialog.tsx:6:import { inRuleset } from "../../engine/rulesets";
+src/ui/dm/AddEffectDialog.tsx:16:  const ruleset = dmRuleset.value;
+src/ui/dm/AddEffectDialog.tsx:23:            .filter((e) => e.kind === "spell" && inRuleset(e.id, ruleset))
+src/ui/dm/AddEffectDialog.tsx:27:    [c, ruleset],
+src/ui/dm/Editors.tsx:31:import { inRuleset } from "../../engine/rulesets";
+src/ui/dm/Editors.tsx:42:export function conditionOptions(ruleset: string): { id: string; name: string }[] {
+src/ui/dm/Editors.tsx:47:      (e) => e.kind === "condition" && inRuleset(e.id, ruleset) && !e.id.endsWith("/exhaustion"),
+src/ui/needLabel.ts:9:export function needLabel(c: Content, ruleset: string, option: string, expression: string): string {
+src/ui/needLabel.ts:18:            ability: c.name(`${ruleset}:ability/${w.ability}`),
+src/ui/play/Actions.tsx:86:          ability: c.name(`${character.value.ruleset}:ability/${breath.save}`),
+src/ui/play/ActiveEffects.tsx:17:import { inRuleset } from "../../engine/rulesets";
+src/ui/play/ActiveEffects.tsx:98:  const heroic = character.value.ruleset === "srd52";
+src/ui/play/ActiveEffects.tsx:239:      (e) => e.kind === "spell" && e.effects.length > 0 && inRuleset(e.id, character.value.ruleset),
+src/ui/play/ActiveEffects.tsx:306:              {ui(character.value.ruleset === "srd52" ? "play.heroic" : "play.inspiration")}
+src/ui/play/AttackCards.tsx:219:                      character.value.ruleset === "srd52" ? SACRED_WEAPON_ROUNDS_2024 : undefined,
+src/ui/play/Companions.tsx:119:  const monsters = monstersOf(c.index, character.value.ruleset)
+src/ui/play/Conditions.tsx:21:import { inRuleset } from "../../engine/rulesets";
+src/ui/play/Conditions.tsx:78:  const ruleset = character.value.ruleset;
+src/ui/play/Conditions.tsx:82:    ruleset === "srd52"
+src/ui/play/Conditions.tsx:145:    .filter((e) => e.kind === "condition" && inRuleset(e.id, character.value.ruleset))
+src/ui/play/Conditions.tsx:185:              character.value.ruleset === "srd52"
+src/ui/play/MoreStats.tsx:82:  const ruleset = character.value.ruleset;
+src/ui/play/MoreStats.tsx:86:    const skill = s?.skills.find((k) => k.id === `${ruleset}:skill/${slug}`);
+src/ui/play/Rage.tsx:35:            {ui(character.value.ruleset === "srd52" ? "play.rage.rules2024" : "play.rage.rules", {
+src/ui/play/RollToast.tsx:128:    !rolling && fresh.dice !== undefined && play.inspiration && character.value.ruleset === "srd52";
+src/ui/play/Rolls.tsx:83:  const ruleset = "srd51";
+src/ui/play/Rolls.tsx:99:                {c.text(`${ruleset}:ability/${a}`, "abbreviation") ?? a}
+src/ui/play/Rolls.tsx:117:                label={c.text(`${ruleset}:ability/${a}`, "abbreviation") ?? a}
+src/ui/play/Rolls.tsx:118:                name={`${c.name(`${ruleset}:ability/${a}`)} - ${ui("sheet.savingThrow")}`}
+src/ui/play/SpellList.tsx:189:  const school = data.school ? c.name(`${character.value.ruleset}:school/${data.school}`) : "";
+src/ui/play/SpellList.tsx:206:    !isRitualOnly(id, character.value.ruleset, s) &&
+src/ui/play/SpellList.tsx:209:    level > 0 && canCastAsRitual({ id, ritual: data.ritual === true }, character.value.ruleset, s);
+src/ui/play/SpellList.tsx:410:                ability: c.name(`${character.value.ruleset}:ability/${rolls.save}`),
+src/ui/play/WildShape.tsx:187:  const beasts = monstersOf(c.index, character.value.ruleset)
+src/ui/print/Cards.tsx:51:              const school = c.name(`${ch.ruleset}:school/${data.school}`);
+src/ui/print/Cards.tsx:75:                      <dd>{dc ? c.text(`${ch.ruleset}:ability/${dc}`, "abbreviation") : "—"}</dd>
+src/ui/print/FeatureText.tsx:63:  const ruleset = printedCharacter.value.ruleset;
+src/ui/print/FeatureText.tsx:81:              ability: c.name(`${ruleset}:ability/${breath.save}`),
+src/ui/print/PageFoot.tsx:7:  const version = printedCharacter.value.ruleset === "srd52" ? "5.2.1" : "5.1";
+src/ui/print/PrintView.tsx:193:            (printedCharacter.value.ruleset === "srd52" ? <FrontPage2024 /> : <FrontPage />)}
+src/ui/print/SpellPages.tsx:17:function spellBlock(c: Content, ruleset: string, row: SpellRow): FlowBlock {
+src/ui/print/SpellPages.tsx:19:  const school = c.name(`${ruleset}:school/${data.school}`);
+src/ui/print/SpellPages.tsx:28:  const facts = spellFacts(data, (index) => c.name(`${ruleset}:ability/${index}`));
+src/ui/print/SpellPages.tsx:107:function compactBlocks(c: Content, ruleset: string, rows: SpellRow[]): FlowBlock[] {
+src/ui/print/SpellPages.tsx:118:            c.name(`${ruleset}:school/${data.school}`),
+src/ui/print/SpellPages.tsx:256:                <dd>{c.name(`${ch.ruleset}:ability/${each.ability}`)}</dd>
+src/ui/print/SpellPages.tsx:282:    ? compactBlocks(c, ch.ruleset, rows)
+src/ui/print/SpellPages.tsx:289:        ...rows.filter((r) => r.level === level).map((row) => spellBlock(c, ch.ruleset, row)),
+src/ui/print/StoryPage.tsx:89:  const origin = ch.ruleset === "srd52" ? originFeat(ch, c) : undefined;
+src/ui/print/frontParts.tsx:38:export const is2024 = () => printedCharacter.value.ruleset === "srd52";
+src/ui/print/frontParts.tsx:121:    10 + (s.skills.find((sk) => sk.id === `${ch.ruleset}:skill/${skill}`)?.bonus ?? fallback);
+src/ui/print/frontParts.tsx:165:            <div class="p-ability-name">{name(`${ch.ruleset}:ability/${a}`)}</div>
+src/ui/print/frontParts.tsx:368:          <b>{c.name(`${ch.ruleset}:ability/${caster.ability}`).slice(0, 3)}</b>
+src/ui/print/frontParts.tsx:445:          ? c.name(`${ch.ruleset}:language/${t}`)
+src/ui/print/frontParts.tsx:446:          : c.name(`${ch.ruleset}:proficiency/${t}`),
+src/ui/print/printSource.ts:18:  const empty = createCharacter(character.value.ruleset);
+src/ui/rules/RulesPage.tsx:20:function listed(query: string, ruleset: string): { hits: SearchHit[]; searching: boolean } {
+src/ui/rules/RulesPage.tsx:25:    return { hits: search(c, query, kind, 300, ruleset), searching: true };
+src/ui/rules/RulesPage.tsx:26:  return { hits: kind ? browse(c, kind, ruleset) : [], searching: false };
+src/ui/rules/RulesPage.tsx:43:  const ruleset = rulesEdition.value ?? character.value.ruleset;
+src/ui/rules/RulesPage.tsx:45:  const present = kindsOf(c, ruleset);
+src/ui/rules/RulesPage.tsx:49:  const { hits, searching } = listed(query, ruleset);
+src/ui/rules/RulesPage.tsx:82:                class={ruleset === e ? "on" : ""}
+src/ui/rules/RulesPage.tsx:83:                aria-pressed={ruleset === e}
+src/ui/sheet/AbilityBlocks.tsx:14:  const ruleset = character.value.ruleset;
+src/ui/sheet/AbilityBlocks.tsx:19:          <span class="ability-name">{c.name(`${ruleset}:ability/${a}`)}</span>
+src/ui/sheet/AbilityBlocks.tsx:42:  const insight = s.skills.find((sk) => sk.id === `${ch.ruleset}:skill/insight`);
+src/ui/sheet/AbilityBlocks.tsx:54:                {c.text(`${ch.ruleset}:ability/${sk.ability}`, "abbreviation")}
+src/ui/sheet/Details.tsx:31:          ? c.name(`${ch.ruleset}:language/${target}`)
+src/ui/sheet/Details.tsx:32:          : c.name(`${ch.ruleset}:proficiency/${target}`),
+src/ui/sheet/Details.tsx:152:          return [key, c.text(`${ch.ruleset}:ability/${value}`, "abbreviation") ?? value];
+src/ui/sheet/SheetHeader.tsx:112:              <li title={ui("edition.label")}>{ui(`edition.${ch.ruleset}.name`)}</li>
+src/ui/sheet/SpellcastingPanel.tsx:50:              {ui("sheet.spellAbility")}: {c.name(`${ch.ruleset}:ability/${caster.ability}`)}
+src/ui/spells/SpellInfo.tsx:20:  const school = c.name(`${character.value.ruleset}:school/${data.school}`);
+src/ui/spells/SpellInfo.tsx:29:    ...spellFacts(data, (index) => c.name(`${character.value.ruleset}:ability/${index}`)),
+src/ui/studio/TryOn.tsx:26:  const [ruleset, setRuleset] = useState<"srd51" | "srd52">("srd51");
+src/ui/studio/TryOn.tsx:33:  const options = { ruleset, classId: `${ruleset}:class/${classId}`, level };
+src/ui/studio/TryOn.tsx:56:          value={ruleset}
+src/ui/studio/TryOn.tsx:68:            label: c.name(`${ruleset}:class/${slug}`),

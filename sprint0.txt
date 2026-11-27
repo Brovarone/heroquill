@@ -1,0 +1,623 @@
+src/data/schema.ts:87:  v.object({ text: v.string() }),
+src/data/schema.ts:88:  v.object({ of: v.picklist(["proficiency", "level"]) }),
+src/data/schema.ts:89:  v.object({ mod: AbilitySchema }),
+src/data/schema.ts:90:  v.object({ score: AbilitySchema }),
+src/data/schema.ts:92:  v.object({ classLevel: v.string() }),
+src/data/schema.ts:94:  v.object({ table: v.string() }),
+src/data/schema.ts:114:  v.object({ type: v.literal("flag"), id: v.string() }),
+src/data/schema.ts:115:  v.object({
+src/data/schema.ts:122:  v.object({
+src/data/schema.ts:127:  v.object({
+src/data/schema.ts:133:  v.object({
+src/data/schema.ts:176:  v.object({
+src/data/schema.ts:195:  v.object({
+src/data/schema.ts:205:  v.object({
+src/data/schema.ts:220:  v.object({
+src/data/schema.ts:230:  v.object({
+src/data/schema.ts:233:    steps: v.array(v.object({ minLevel: v.number(), dice: v.string() })),
+src/data/schema.ts:237:  v.object({
+src/data/schema.ts:255:  v.object({
+src/data/schema.ts:262:  v.object({
+src/data/schema.ts:269:  v.object({ type: v.literal("attunementMax"), value: v.pipe(v.number(), v.integer(), v.minValue(3)) }),
+src/data/schema.ts:271:  v.object({ type: v.literal("expertise"), skill: v.string() }),
+src/data/schema.ts:277:  v.object({ type: v.literal("size"), size: v.picklist(CREATURE_SIZES) }),
+src/data/schema.ts:279:  v.object({ type: v.literal("abilityFloor"), ability: AbilitySchema, value: v.number() }),
+src/data/schema.ts:284:  v.object({ type: v.literal("armorClassFloor"), value: v.pipe(v.number(), v.integer(), v.minValue(1)) }),
+src/data/schema.ts:290:  v.object({
+src/data/schema.ts:297:  v.object({
+src/data/schema.ts:307:  v.object({
+src/data/schema.ts:314:  v.object({
+src/data/schema.ts:326:  v.object({
+src/data/schema.ts:338:  v.object({
+src/data/schema.ts:347:  v.object({
+src/data/schema.ts:368:  v.object({ type: v.literal("weaponMastery"), item: EntryIdSchema }),
+src/data/schema.ts:369:  v.object({
+src/data/schema.ts:377:  v.object({ type: v.literal("conditionImmunity"), condition: v.string() }),
+src/data/schema.ts:383:  v.object({
+src/data/schema.ts:393:  v.object({
+src/data/schema.ts:409:  v.object({ type: v.literal("checkBoost"), dice: v.string(), spends: EntryIdSchema }),
+src/data/schema.ts:411:  v.object({
+src/data/schema.ts:419:  v.object({
+src/data/schema.ts:430:  v.object({
+src/data/schema.ts:450:  v.object({
+src/data/schema.ts:457:  v.object({
+src/data/schema.ts:466:  v.object({
+src/data/schema.ts:474:  v.object({
+src/data/schema.ts:482:  v.object({
+src/data/schema.ts:500:  v.object({
+src/data/schema.ts:540:export const EntrySchema = v.object({
+src/data/schema.ts:550:export const PackManifestSchema = v.object({
+src/data/schema.ts:559:  v.object({
+src/app/owner.ts
+src/app/playerTable.ts
+src/app/suggestions.ts
+src/content/news.ts
+src/content/overlays.test.ts
+src/data/items.ts
+src/data/schema.ts
+src/data/srd51.test.ts
+src/data/startingEquipment.ts
+src/engine/actions.test.ts
+src/engine/actions.ts
+src/engine/beastForm.test.ts
+src/engine/bonuses.test.ts
+src/engine/checks.test.ts
+src/engine/checks.ts
+src/engine/choices.ts
+src/engine/classCapstones.test.ts
+src/engine/classes.test.ts
+src/engine/damageReduction.test.ts
+src/engine/damageReduction.ts
+src/engine/derive.test.ts
+src/engine/derive.ts
+src/engine/equipment.test.ts
+src/engine/equipment.ts
+src/engine/explain.test.ts
+src/engine/explain.ts
+src/engine/explainQuick.test.ts
+src/engine/featureValues.test.ts
+src/engine/featureValues.ts
+src/engine/features.test.ts
+src/engine/golden.test.ts
+src/engine/guided.test.ts
+src/engine/heavy.test.ts
+src/engine/levelUp.test.ts
+src/engine/levelUp.ts
+src/engine/magicWeapons.test.ts
+src/engine/modifiers.ts
+src/engine/monsterRolls.ts
+src/engine/overrides.test.ts
+src/engine/overrides.ts
+src/engine/resources.ts
+src/engine/scaling.test.ts
+src/engine/scaling.ts
+src/engine/srd52.book.test.ts
+src/engine/srd52.casters.test.ts
+src/engine/srd52.equipment.test.ts
+src/engine/srd52.fighter.test.ts
+src/engine/srd52.martial.test.ts
+src/engine/srd52.monsters.test.ts
+src/engine/srd52.pilot.test.ts
+src/engine/srd52.species.all.test.ts
+src/engine/startingGear.ts
+src/engine/subclassEffects.test.ts
+src/engine/suggest.test.ts
+src/engine/suggest.ts
+src/engine/sweep.test.ts
+src/engine/unarmed.test.ts
+src/engine/weaponAbility.test.ts
+src/homebrew/blanks.ts
+src/homebrew/catalog/data.ts
+src/homebrew/catalog/effects.ts
+src/homebrew/catalog/kinds.ts
+src/homebrew/engine.test.ts
+src/homebrew/sync.test.ts
+src/homebrew/sync.ts
+src/homebrew/tryon.ts
+src/import/aurora/aurora.test.ts
+src/import/aurora/classes.ts
+src/import/aurora/companions.test.ts
+src/import/aurora/companions.ts
+src/import/aurora/corpus.overlays.test.ts
+src/import/aurora/corpusSuite.ts
+src/import/aurora/index.ts
+src/import/aurora/items.ts
+src/import/aurora/rules.ts
+src/import/aurora/srdPairs.json
+src/relay/playerCard.test.ts
+src/relay/playerCard.ts
+src/relay/protocol.ts
+src/test/classLevels.ts
+src/ui/Choices.tsx
+src/ui/ItemPicker.tsx
+src/ui/build/CardSelect.tsx
+src/ui/build/EntryInfo.tsx
+src/ui/build/FreeEditStep.tsx
+src/ui/build/LevelUp.tsx
+src/ui/build/StartingEquipment.tsx
+src/ui/choiceKinds.test.ts
+src/ui/dm/PlayerInfoDialog.tsx
+src/ui/play/MoreStats.tsx
+src/ui/play/QuickStats.tsx
+src/ui/print/frontParts.tsx
+src/ui/rules/ActionButtons.tsx
+src/ui/rules/MonsterBlock.tsx
+src/ui/sheet/AbilityBlocks.tsx
+src/ui/sheet/CoreStats.tsx
+src/ui/sheet/Details.tsx
+src/ui/sheet/parts.tsx
+src/ui/sheet/sheet.css
+src/ui/studio/Controls.tsx
+src/ui/studio/Effects.tsx
+src/ui/studio/EntryTabs.tsx
+src/ui/studio/MonsterTabs.tsx
+src/ui/studio/StartingGear.tsx
+src/ui/studio/Term.tsx
+src/ui/studio/layouts.ts
+src/ui/studio/names.ts
+src/ui/studio/newKinds.ts
+src/ui/studio/paper/words.ts
+src/app/play.ts:326:    ? { max: s.hitPoints.max, hitDice: s.hitPoints.hitDice, conMod: s.abilities.con.modifier }
+src/data/progression.ts:25:  hitDie: v.number(),
+src/data/srd51.test.ts:107:    expect(data.hitDie).toBe(6);
+src/engine/character.ts:87:  hitDiceUsed: Record<string, number>;
+src/engine/character.ts:162:    hitDiceUsed: {},
+src/engine/characterSchema.ts:148:    hitDiceUsed: v.record(v.string(), v.pipe(v.number(), v.integer(), v.minValue(0))),
+src/engine/classes.test.ts:22:    expect(sheet.hitPoints).toEqual({ max: 32, overridden: false, hitDice: { d6: 5 } });
+src/engine/classes.test.ts:54:    expect(sheet.hitPoints.hitDice).toEqual({ d10: 3 });
+src/engine/classes.test.ts:73:    expect(sheet.hitPoints.hitDice).toEqual({ d10: 2, d6: 1 });
+src/engine/derive.ts:101:  hitPoints: { max: number; overridden: boolean; hitDice: Record<string, number> };
+src/engine/derive.ts:425:  const hitDice: Record<string, number> = {};
+src/engine/derive.ts:435:    hitDice[`d${data.hitDie}`] = (hitDice[`d${data.hitDie}`] ?? 0) + cl.level;
+src/engine/derive.ts:438:      const roll = first ? data.hitDie : (cl.hpRolls?.[lvl - 1] ?? Math.floor(data.hitDie / 2) + 1);
+src/engine/derive.ts:790:      hitDice,
+src/engine/levelUp.ts:36:export const averageHp = (hitDie: number) => Math.floor(hitDie / 2) + 1;
+src/engine/levelUp.ts:92:  const average = averageHp(classData(entry).hitDie);
+src/engine/levelUp.ts:123:  hitDice: Record<string, number>;
+src/engine/levelUp.ts:157:    hitDice: after.hitPoints.hitDice,
+src/engine/play.test.ts:10:  hitDiceLeft,
+src/engine/play.test.ts:94:    expect(hitDiceLeft(rested, "d8", 3)).toBe(2);
+src/engine/play.test.ts:95:    expect(spendHitDie(createPlayState(), MAX, "d8", 1, -3).hitDiceUsed.d8).toBe(1);
+src/engine/play.test.ts:119:    const used = { ...createPlayState(), hitDiceUsed: { d6: 2, d10: 2 } };
+src/engine/play.test.ts:121:    expect(longRest(used, { d6: 2, d10: 2 }).hitDiceUsed).toEqual({ d6: 2 });
+src/engine/play.test.ts:124:      longRest({ ...createPlayState(), hitDiceUsed: { d8: 1 } }, { d8: 1 }).hitDiceUsed,
+src/engine/play.ts:163:export function hitDiceLeft(play: PlayState, die: string, total: number): number {
+src/engine/play.ts:164:  return Math.max(0, total - (play.hitDiceUsed[die] ?? 0));
+src/engine/play.ts:180:    hitDiceUsed: { ...play.hitDiceUsed, [die]: (play.hitDiceUsed[die] ?? 0) + 1 },
+src/engine/play.ts:360:  hitDice: Record<string, number>,
+src/engine/play.ts:364:  const totalDice = Object.values(hitDice).reduce((sum, n) => sum + n, 0);
+src/engine/play.ts:367:  const hitDiceUsed = { ...play.hitDiceUsed };
+src/engine/play.ts:368:  const bySize = Object.keys(hitDiceUsed).sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)));
+src/engine/play.ts:370:    const back = Math.min(regain, hitDiceUsed[die] ?? 0);
+src/engine/play.ts:371:    hitDiceUsed[die] = (hitDiceUsed[die] ?? 0) - back;
+src/engine/play.ts:385:    hitDiceUsed: Object.fromEntries(Object.entries(hitDiceUsed).filter(([, n]) => n > 0)),
+src/engine/srd52.pilot.test.ts:28:    expect(sheet.hitPoints.hitDice).toEqual({ d10: 3 });
+src/engine/sweep.test.ts:53:          const dice = Object.values(sheet.hitPoints.hitDice).reduce((a, b) => a + b, 0);
+src/homebrew/blanks.ts:104:      return { ...base, hitDie: 8, levels: classLevels() };
+src/homebrew/catalog/data.ts:319:  field("hitDice", text),
+src/homebrew/catalog/data.ts:369:    field("hitDie", whole(4, 20), { required: true, level: g }),
+src/homebrew/owned.test.ts:24:    hitDie: 8,
+src/import/aurora/aurora.test.ts:449:    expect(data.hitDie).toBe(8);
+src/import/aurora/aurora.test.ts:1499:    expect(sheet.hitPoints.hitDice).toEqual({ d8: 3 });
+src/import/aurora/classes.ts:272:  const hitDie = Number(set.get("hd")?.text.match(/d(\d+)/)?.[1] ?? 8);
+src/import/aurora/classes.ts:339:      hitDie,
+src/import/aurora/companions.test.ts:121:      data: { hitPoints: 11, hitDice: "2d8", hitPointsRoll: "2d8+2" },
+src/import/aurora/companions.ts:184:): Parsed<{ hitPoints: number; hitDice?: string; hitPointsRoll?: string }> {
+src/import/aurora/companions.ts:190:      ...(m[2] && { hitDice: m[2], hitPointsRoll: `${m[2]}${m[3] ? `${m[3]}${m[4]}` : ""}` }),
+src/ui/build/CardSelect.tsx:89:    return [`d${classData(entry).hitDie}`, saves.join(" ")].filter(Boolean).join(" · ");
+src/ui/build/EntryInfo.tsx:260:            [ui("hb.f.hitDie"), `d${data.hitDie}`],
+src/ui/build/LevelUp.tsx:170:  const hitDie = classData(entry).hitDie;
+src/ui/build/LevelUp.tsx:172:  const average = averageHp(hitDie);
+src/ui/build/LevelUp.tsx:247:          <span>{ui("levelUp.hpRoll", { die: hitDie })}</span>
+src/ui/build/LevelUp.tsx:251:            <button type="button" onClick={() => setRolled(1 + cryptoRandomInt(hitDie))}>
+src/ui/play/PlayTab.tsx:140:    hitDiceKinds: Object.keys(s.hitPoints.hitDice).length,
+src/ui/play/Rests.tsx:172:                  changePlay((p) => longRest(p, v.hitDice, { grantsInspiration: resourceful }));
+src/ui/play/Vitals.tsx:11:  hitDiceLeft,
+src/ui/play/Vitals.tsx:217:  const dice = Object.entries(v.hitDice);
+src/ui/play/Vitals.tsx:222:    <Panel title={ui("play.hitDice")} className="hitdice-panel">
+src/ui/play/Vitals.tsx:225:          const left = hitDiceLeft(play, die, total);
+src/ui/play/Vitals.tsx:233:                  {ui("play.hitDice")} {die}
+src/ui/play/Vitals.tsx:235:                <span class="card-meta">{ui("play.hitDiceLeft", { left, total })}</span>
+src/ui/play/Vitals.tsx:240:                aria-label={ui("play.hitDiceLeft", { left, total })}
+src/ui/play/Vitals.tsx:256:                      label: `${ui("play.hitDice")} ${die}`,
+src/ui/play/columns.test.ts:17:  hitDiceKinds: 1,
+src/ui/play/columns.ts:46:  hitDiceKinds: number;
+src/ui/play/columns.ts:77:    hitdice: 100 + 115 * f.hitDiceKinds,
+src/ui/print/frontParts.tsx:196:  const hitDice = Object.entries(s.hitPoints.hitDice)
+src/ui/print/frontParts.tsx:237:          <b>{shown(hitDice) || " "}</b>
+src/ui/print/frontParts.tsx:238:          <span>{ui("print.hitDiceTotal")}</span>
+src/ui/sheet/CoreStats.tsx:79:  const hitDice = Object.entries(s.hitPoints.hitDice)
+src/ui/sheet/CoreStats.tsx:106:      <Stat label={ui("sheet.hitDice")}>{hitDice || "—"}</Stat>
+src/ui/sheet/SheetTabs.tsx:29:  const hitDice = Object.entries(s.hitPoints.hitDice)
+src/ui/sheet/SheetTabs.tsx:38:    [ui("sheet.hitDice"), hitDice || "—"],
+src/ui/studio/EntryTabs.tsx:766:  const main = sub ? [] : ["hitDie", "primaryAbility"];
+src/ui/studio/MonsterTabs.tsx:163:    combat: ["armorClass", "hitPoints", "hitDice", "hitPointsRoll", "speed"],
+src/ui/studio/layouts.ts:41:    guided: () => ["hitDie", "primaryAbility"],
+src/ui/studio/paper/blocks.ts:197:    hitDie?: number;
+src/ui/studio/paper/blocks.ts:229:    ...(data.hitDie
+src/ui/studio/paper/blocks.ts:230:      ? [{ t: "facts", rows: [[ui("hb.f.hitDie"), `d${data.hitDie}`]] } as Block]
+src/ui/studio/paper/paper.test.ts:65:      hitDie: 8,
+src/ui/studio/problems.test.ts:8:    expect(explainProblem("hitDie: required")).toBe("Hit die is needed.");
+src/ui/studio/problems.test.ts:11:    expect(explainProblem("hitDie: must be at least 4")).toBe("Hit die must be at least 4.");
+src/engine/derive.ts:30:import { type CasterInput, casterKind, slotPools, unmetPrerequisites } from "./multiclass";
+src/engine/derive.ts:516:  const pools = slotPools(casterInputs);
+src/engine/multiclass.test.ts:5:import { MULTICLASS_SLOTS, casterLevel, slotPools } from "./multiclass";
+src/engine/multiclass.test.ts:86:    expect(MULTICLASS_SLOTS).toHaveLength(20);
+src/engine/multiclass.test.ts:92:      expect(MULTICLASS_SLOTS[level - 1]).toEqual(wizard);
+src/engine/multiclass.test.ts:98:      casterLevel([
+src/engine/multiclass.test.ts:103:    expect(slotPools([]).slots.every((n) => n === 0)).toBe(true);
+src/engine/multiclass.ts:22:export const MULTICLASS_SLOTS: number[][] = [
+src/engine/multiclass.ts:62:export function casterLevel(casters: CasterInput[]): number {
+src/engine/multiclass.ts:76:export function slotPools(casters: CasterInput[]): SlotPools {
+src/engine/multiclass.ts:82:    const level = Math.min(20, casterLevel(shared));
+src/engine/multiclass.ts:83:    slots = level >= 1 ? [...(MULTICLASS_SLOTS[level - 1] ?? NO_SLOTS)] : [...NO_SLOTS];
+src/homebrew/casting.ts:1:import { MULTICLASS_SLOTS } from "../engine/multiclass";
+src/homebrew/casting.ts:35:  if (kind === "full") return MULTICLASS_SLOTS[level - 1] ?? ZERO_SLOTS;
+src/homebrew/casting.ts:37:    return level < 2 ? ZERO_SLOTS : (MULTICLASS_SLOTS[Math.ceil(level / 2) - 1] ?? ZERO_SLOTS);
+src/engine/defenses.ts:10:export type DefenseKind = "resistance" | "immunity" | "vulnerability";
+src/engine/defenses.ts:30:  kind: DefenseKind;
+src/engine/defenses.ts:62:  applied: DefenseKind[];
+src/engine/defenses.ts:77:  const has = (kind: DefenseKind) => defenses.some((d) => d.kind === kind && d.damage === damage);
+src/engine/defenses.ts:80:  const applied: DefenseKind[] = [];
+src/data/progression.ts:33:       * A class that casts without spell slots: the spells it knows cost points of a reserve (`reserve`),
+src/data/progression.ts:39:      reserve: v.optional(v.string()),
+src/data/schema.ts:437:     * The name (a slug) of a reserve the pack declares ("psi", "mana"): the uses are points added to
+src/data/schema.ts:438:     * that reserve, which every source with the same name shares, instead of a counter of this entry.
+src/data/schema.ts:440:    reserve: v.optional(v.string()),
+src/data/schema.ts:453:    /** A reserve the pack declares (see `uses`), instead of one of the pools of a class. */
+src/data/schema.ts:454:    reserve: v.optional(v.string()),
+src/data/schema.ts:529:  "reserve",
+src/engine/abilityScores.ts:117: * set of values (standard array or rolls) is always preserved.
+src/engine/casting.test.ts:98:    const points = { id: "reserve:psi", max: 5, cost: 3, limit: 4 };
+src/engine/casting.test.ts:102:    expect(after.resourcesUsed?.["reserve:psi"]).toBe(3);
+src/engine/casting.ts:16: * slot (a feat or a trait gives it) or the points of a reserve. `left` is how many are there now.
+src/engine/casting.ts:38:  /** The reserve of a class that pays with points instead of slots. */
+src/engine/derive.ts:72:  /** A class that casts without slots: the reserve its spells take points from. */
+src/engine/derive.ts:73:  reserve?: string;
+src/engine/derive.ts:497:        ...(slotless && cast.spellcasting.reserve && { reserve: cast.spellcasting.reserve }),
+src/engine/derive.ts:520:  for (const caster of casters) if (caster.reserve === undefined) caster.spellSlots = slots;
+src/engine/derive.ts:759:  const reserveRecharge = (reserve: string) => {
+src/engine/derive.ts:760:    const recharge = wordEntry(index, "reserve", reserve)?.data.recharge;
+src/engine/derive.ts:764:    ...deriveUses(sourced, valueState, reserveRecharge),
+src/engine/reserve.test.ts:32:// The class adds points to the reserve from its table; a species adds two more to the same reserve.
+src/engine/reserve.test.ts:36:  effects: [{ type: "uses", term: { table: "Points" }, recharge: "long", reserve: "psi" }],
+src/engine/reserve.test.ts:39:// A feature that takes points from the reserve when it is used.
+src/engine/reserve.test.ts:43:  effects: [{ type: "spends", reserve: "psi", cost: 2 }],
+src/engine/reserve.test.ts:49:  effects: [{ type: "uses", term: 2, recharge: "long", reserve: "psi" }],
+src/engine/reserve.test.ts:71:describe("a reserve of points shared by name", () => {
+src/engine/reserve.test.ts:73:    const reserves = sheetAt(5).resources.filter((r) => r.reserve === "psi");
+src/engine/reserve.test.ts:74:    expect(reserves).toHaveLength(1);
+src/engine/reserve.test.ts:75:    expect(reserves[0]?.max).toBe(5 * 3 + 2);
+src/engine/reserve.test.ts:76:    expect(sheetAt(5, false).resources.find((r) => r.reserve === "psi")?.max).toBe(15);
+src/engine/reserve.test.ts:82:    expect(spend).toMatchObject({ reserve: "psi", cost: 2, resource: "reserve:psi" });
+src/engine/reserve.test.ts:83:    const play = { resourcesUsed: { "reserve:psi": 16 } };
+src/engine/reserve.test.ts:90:// A class that casts without slots: its spells cost points of the reserve, and it knows spells up to
+src/engine/reserve.test.ts:104:      reserve: "psi",
+src/engine/reserve.test.ts:148:  it("is a caster with no slots, paying from its reserve", () => {
+src/engine/reserve.test.ts:151:    expect(at4?.reserve).toBe("psi");
+src/engine/reserve.test.ts:171:describe("when the points of a reserve come back", () => {
+src/engine/reserve.test.ts:172:  const reserve = (recharge: unknown): Entry => ({
+src/engine/reserve.test.ts:173:    id: "test:reserve/psi" as Entry["id"],
+src/engine/reserve.test.ts:174:    kind: "reserve",
+src/engine/reserve.test.ts:183:    return deriveSheet(c, withReserve).resources.find((r) => r.reserve === "psi");
+src/engine/reserve.test.ts:186:  it("is read from the entry of the reserve", () => {
+src/engine/reserve.test.ts:187:    expect(sheetWith(reserve("short"))?.recovery).toBe("short");
+src/engine/reserve.test.ts:188:    expect(sheetWith(reserve("long"))?.recovery).toBe("long");
+src/engine/reserve.test.ts:193:    expect(sheetWith(reserve("never"))?.recovery).toBe("long");
+src/engine/resources.ts:25:  /** For a reserve the pack declares and several sources share: its name as a slug (the label is the pack's text for it). */
+src/engine/resources.ts:26:  reserve?: string;
+src/engine/spends.ts:12:  /** The reserve of the pack it takes from, when it is not a pool of a class. */
+src/engine/spends.ts:13:  reserve?: string;
+src/engine/spends.ts:36:    const ofKind = effect.reserve
+src/engine/spends.ts:37:      ? resources.filter((r) => r.reserve === effect.reserve)
+src/engine/spends.ts:45:      ...(effect.reserve && { reserve: effect.reserve }),
+src/engine/uses.ts:5:/** The most points a reserve can hold (a high-level psion has well over a hundred). */
+src/engine/uses.ts:58:  /** When the points of a reserve come back, as its own entry says (the effects of the sources otherwise). */
+src/engine/uses.ts:59:  reserveRecharge?: (reserve: string) => ResourceRecovery | undefined,
+src/engine/uses.ts:69:      /** A reserve shared by name: the entries that add to it. */
+src/engine/uses.ts:70:      reserve?: string;
+src/engine/uses.ts:73:  // Points added to a reserve by name are one resource, whoever gives them.
+src/engine/uses.ts:74:  const reserves = new Map<
+src/engine/uses.ts:87:    if (effect.reserve) {
+src/engine/uses.ts:88:      const r = reserves.get(effect.reserve) ?? {
+src/engine/uses.ts:94:      reserves.set(effect.reserve, r);
+src/engine/uses.ts:130:  for (const [reserve, r] of reserves) {
+src/engine/uses.ts:135:      id: `reserve:${reserve}`,
+src/engine/uses.ts:136:      kind: "reserve",
+src/engine/uses.ts:138:      reserve,
+src/engine/uses.ts:140:      recovery: reserveRecharge?.(reserve) ?? r.recovery,
+src/engine/words.ts:4: * The small vocabulary a pack can add to the rules: a reserve of points (psi points), a kind of damage
+src/engine/words.ts:8:export const WORD_KINDS = ["reserve", "damage", "component"] as const;
+src/app/inspiration.test.ts:5:import { createCharacter, createPlayState } from "../engine/character";
+src/app/inspiration.test.ts:24:    const held = setBardicDie(createPlayState(), 8);
+src/app/inspiration.test.ts:28:    expect(setInspiration(createPlayState(), true).inspiration).toBe(true);
+src/app/inspiration.test.ts:32:    const play = { ...setBardicDie(setInspiration(createPlayState(), true), 6) };
+src/app/play.ts:3:import type { PlayState } from "../engine/character";
+src/app/play.ts:45:export const hpUndo = signal<{ before: PlayState; change: number } | undefined>(undefined);
+src/app/play.ts:53:export function changePlay(edit: (play: PlayState) => PlayState, options: { undo?: boolean } = {}) {
+src/app/play.ts:54:  let remembered: { before: PlayState; change: number } | undefined;
+src/app/play.ts:389:  const hit = (p: PlayState) =>
+src/app/playStates.test.ts:2:import { createPlayState } from "../engine/character";
+src/app/playStates.test.ts:6:  const calm = createPlayState();
+src/app/playStates.ts:1:import type { PlayState } from "../engine/character";
+src/app/playStates.ts:10:export interface PlayStates {
+src/app/playStates.ts:25:export function playStates(play: PlayState, max: number): PlayStates {
+src/app/playStates.ts:61:  play: PlayState,
+src/app/playStates.ts:81:export function stateAttributes(states: PlayStates) {
+src/engine/casting.test.ts:13:import { createPlayState } from "./character";
+src/engine/casting.test.ts:18:const spent = (...n: number[]) => ({ ...createPlayState(), slotsUsed: slots(...n) });
+src/engine/casting.ts:1:import type { PlayState } from "./character";
+src/engine/casting.ts:47:  play: PlayState,
+src/engine/casting.ts:136:function move(play: PlayState, option: CastOption, by: 1 | -1): PlayState {
+src/engine/casting.ts:153:export const payCast = (play: PlayState, option: CastOption): PlayState =>
+src/engine/casting.ts:161:export function refundCast(play: PlayState, paid: CastOption): PlayState {
+src/engine/casting.ts:167:function leftNow(play: PlayState, option: CastOption): number {
+src/engine/casting.ts:180:export const slotMark = (play: PlayState): SlotMark => ({
+src/engine/casting.ts:187:export function slotsCameBack(play: PlayState, mark: SlotMark): boolean {
+src/engine/character.ts:82:export interface PlayState {
+src/engine/character.ts:159:export function createPlayState(): PlayState {
+src/engine/character.ts:256:  play: PlayState;
+src/engine/character.ts:364:    play: createPlayState(),
+src/engine/characterSchema.ts:6:  createPlayState,
+src/engine/characterSchema.ts:225:  3: (doc) => ({ ...doc, play: createPlayState() }),
+src/engine/exhaustion.test.ts:4:import { createCharacter, createPlayState } from "./character";
+src/engine/exhaustion.test.ts:31:    const play = createPlayState();
+src/engine/exhaustion.test.ts:41:      ...createPlayState(),
+src/engine/exhaustion.test.ts:53:    const rested = (play: ReturnType<typeof createPlayState>) => longRest(play, { d8: 5 });
+src/engine/exhaustion.test.ts:54:    expect(exhaustionLevel(rested(setExhaustion(createPlayState(), 3)))).toBe(2);
+src/engine/exhaustion.test.ts:55:    expect(exhaustionLevel(rested(setExhaustion(createPlayState(), 1)))).toBe(0);
+src/engine/exhaustion.test.ts:56:    const old = { ...createPlayState(), conditions: ["srd51:condition/exhaustion"] };
+src/engine/exhaustion.ts:2:import type { PlayState } from "./character";
+src/engine/exhaustion.ts:18:export function exhaustionLevel(play: Pick<PlayState, "exhaustion" | "conditions">): number {
+src/engine/exhaustion.ts:24:export function setExhaustion(play: PlayState, level: number): PlayState {
+src/engine/heroicInspiration.test.ts:3:import { createCharacter, createPlayState } from "./character";
+src/engine/heroicInspiration.test.ts:38:      createPlayState(),
+src/engine/heroicInspiration.test.ts:46:    expect(longRest({ ...createPlayState(), inspiration: true }, { d8: 3 }).inspiration).toBe(true);
+src/engine/magicWeapons.test.ts:5:import { createPlayState } from "./character";
+src/engine/magicWeapons.test.ts:126:    const play = { ...createPlayState(), shillelagh: staff };
+src/engine/magicWeapons.test.ts:129:    expect(setShillelagh(createPlayState(), staff).shillelagh).toBe(staff);
+src/engine/magicWeapons.test.ts:258:    const play = setMagicWeapon(createPlayState(), { itemId: sword, bonus: 2 });
+src/engine/magicWeapons.test.ts:263:    expect(setMagicWeapon(createPlayState(), { itemId: sword, bonus: 9 }).magicWeapon?.bonus).toBe(
+src/engine/play.test.ts:2:import { createPlayState } from "./character";
+src/engine/play.test.ts:25:    expect(currentHp(createPlayState(), MAX)).toBe(20);
+src/engine/play.test.ts:26:    expect(currentHp({ ...createPlayState(), hp: 99 }, MAX)).toBe(20);
+src/engine/play.test.ts:30:    const start = { ...createPlayState(), tempHp: 5 };
+src/engine/play.test.ts:37:    const down = applyDamage(createPlayState(), MAX, 25);
+src/engine/play.test.ts:44:    const down = applyDamage(createPlayState(), MAX, 20);
+src/engine/play.test.ts:50:    const start = { ...createPlayState(), hp: 5 };
+src/engine/play.test.ts:56:    const down = applyDamage(createPlayState(), MAX, 30);
+src/engine/play.test.ts:64:    const dead = setDeathSave(applyDamage(createPlayState(), MAX, 20), "failures", 3);
+src/engine/play.test.ts:69:    const some = gainTempHp(createPlayState(), 6);
+src/engine/play.test.ts:75:    const down = applyDamage(createPlayState(), MAX, 20);
+src/engine/play.test.ts:84:    const play = setSlotsUsed(createPlayState(), 2, 5, 3);
+src/engine/play.test.ts:91:    const hurt = applyDamage(createPlayState(), MAX, 12); // 8 hp
+src/engine/play.test.ts:95:    expect(spendHitDie(createPlayState(), MAX, "d8", 1, -3).hitDiceUsed.d8).toBe(1);
+src/engine/play.test.ts:99:    const spent = setSlotsUsed(createPlayState(), 1, 2, 2);
+src/engine/play.test.ts:108:    let play = applyDamage({ ...createPlayState(), tempHp: 4 }, MAX, 19);
+src/engine/play.test.ts:119:    const used = { ...createPlayState(), hitDiceUsed: { d6: 2, d10: 2 } };
+src/engine/play.test.ts:124:      longRest({ ...createPlayState(), hitDiceUsed: { d8: 1 } }, { d8: 1 }).hitDiceUsed,
+src/engine/play.test.ts:130:      { ...createPlayState(), inspiration: true },
+src/engine/play.test.ts:141:    const on = toggleCondition(createPlayState(), "x:condition/prone");
+src/engine/play.test.ts:148:  const dying = () => ({ ...createPlayState(), hp: 0 });
+src/engine/play.ts:2:import { type PlayState, createPlayState } from "./character";
+src/engine/play.ts:9:export function currentHp(play: PlayState, max: number): number {
+src/engine/play.ts:16:export function deathStatus(play: PlayState, max: number): DeathStatus {
+src/engine/play.ts:26:export function applyDamage(play: PlayState, max: number, amount: number): PlayState {
+src/engine/play.ts:34:  const next: PlayState = { ...play, hp, tempHp: play.tempHp - absorbed };
+src/engine/play.ts:48:export function applyHealing(play: PlayState, max: number, amount: number): PlayState {
+src/engine/play.ts:52:  const next: PlayState = { ...play, hp: Math.min(max, before + heal) };
+src/engine/play.ts:58:export function gainTempHp(play: PlayState, amount: number): PlayState {
+src/engine/play.ts:65:  play: PlayState,
+src/engine/play.ts:68:): PlayState {
+src/engine/play.ts:76:export function deathSaveRoll(play: PlayState, max: number, natural: number): PlayState {
+src/engine/play.ts:86:export function revive(play: PlayState): PlayState {
+src/engine/play.ts:91:export function slotsLeft(play: PlayState, level: number, total: number): number {
+src/engine/play.ts:97:  play: PlayState,
+src/engine/play.ts:101:): PlayState {
+src/engine/play.ts:117:export function canCreateSlot(play: PlayState, level: number, pool: PointPool): boolean {
+src/engine/play.ts:126:export function createSlot(play: PlayState, level: number, pool: PointPool): PlayState {
+src/engine/play.ts:141:export function pointsFromSlot(play: PlayState, level: number, pool: PointPool): number {
+src/engine/play.ts:151:  play: PlayState,
+src/engine/play.ts:155:): PlayState {
+src/engine/play.ts:163:export function hitDiceLeft(play: PlayState, die: string, total: number): number {
+src/engine/play.ts:172:  play: PlayState,
+src/engine/play.ts:177:): PlayState {
+src/engine/play.ts:178:  const spent: PlayState = {
+src/engine/play.ts:186:export function pactLeft(play: PlayState, total: number): number {
+src/engine/play.ts:191:export function setPactUsed(play: PlayState, used: number, total: number): PlayState {
+src/engine/play.ts:203:  play: PlayState,
+src/engine/play.ts:209:): PlayState {
+src/engine/play.ts:225:export function resourceLeft(play: PlayState, id: string, max: number): number {
+src/engine/play.ts:230:export function setResourceUsed(play: PlayState, id: string, used: number, max: number): PlayState {
+src/engine/play.ts:236:  play: PlayState,
+src/engine/play.ts:240:): PlayState {
+src/engine/play.ts:241:  const next: PlayState = { ...withoutRounds(play, ["concentration"]), concentration: spell };
+src/engine/play.ts:245:export function endConcentration(play: PlayState): PlayState {
+src/engine/play.ts:252:function customId(play: PlayState, name: string): string {
+src/engine/play.ts:267:export function addCustomEffect(play: PlayState, name: string, effects: Effect[]): PlayState {
+src/engine/play.ts:287:  play: PlayState,
+src/engine/play.ts:289:): PlayState {
+src/engine/play.ts:294:  const next: PlayState = {
+src/engine/play.ts:305:export function removeCustomEffect(play: PlayState, id: string): PlayState {
+src/engine/play.ts:314:export function setCustomEffectOn(play: PlayState, id: string, on: boolean): PlayState {
+src/engine/play.ts:327:export function setSpellActive(play: PlayState, id: string, on: boolean): PlayState {
+src/engine/play.ts:343:export const setInspiration = (play: PlayState, on: boolean): PlayState => ({
+src/engine/play.ts:349:export function setBardicDie(play: PlayState, die: number | undefined): PlayState {
+src/engine/play.ts:359:  play: PlayState,
+src/engine/play.ts:363:): PlayState {
+src/engine/play.ts:375:  const rested: PlayState = {
+src/engine/play.ts:376:    ...createPlayState(),
+src/engine/play.ts:395:function keptRounds(play: PlayState): { rounds?: Record<string, number> } {
+src/engine/play.ts:402:export function toggleCondition(play: PlayState, id: string): PlayState {
+src/engine/play.ts:408:function withoutRounds(play: PlayState, ids: string[]): PlayState {
+src/engine/play.ts:416:export const roundsLeft = (play: PlayState, id: string): number | undefined => play.rounds?.[id];
+src/engine/play.ts:419:export function setRounds(play: PlayState, id: string, rounds: number | undefined): PlayState {
+src/engine/play.ts:429:export function advanceRound(play: PlayState): { play: PlayState; ended: string[] } {
+src/engine/play.ts:439:  let next: PlayState = {
+src/engine/play.ts:458:  play: PlayState,
+src/engine/play.ts:461:): PlayState {
+src/engine/play.ts:469:export function endRage(play: PlayState): PlayState {
+src/engine/play.ts:476:export function setShillelagh(play: PlayState, itemId: string | undefined): PlayState {
+src/engine/play.ts:483:export function endShillelagh(play: PlayState): PlayState {
+src/engine/play.ts:491:  play: PlayState,
+src/engine/play.ts:494:): PlayState {
+src/engine/play.ts:501:export function endSacredWeapon(play: PlayState): PlayState {
+src/engine/play.ts:509:  play: PlayState,
+src/engine/play.ts:511:): PlayState {
+src/engine/play.ts:517:export function endMagicWeapon(play: PlayState): PlayState {
+src/engine/play.ts:524:export function endRageIfDown(play: PlayState, max: number): PlayState {
+src/engine/proposedEffect.test.ts:2:import { createPlayState } from "./character";
+src/engine/proposedEffect.test.ts:14:    const play = addProposedEffect(createPlayState(), {
+src/engine/proposedEffect.test.ts:32:    const empty = createPlayState();
+src/engine/proposedEffect.test.ts:42:    let play = addProposedEffect(createPlayState(), { name: "Slow", effects: [], rounds: 2 });
+src/engine/proposedEffect.test.ts:52:    let play = addProposedEffect(createPlayState(), { name: "Slow", effects: [], rounds: 5 });
+src/engine/rage.test.ts:2:import { createCharacter, createPlayState } from "./character";
+src/engine/rage.test.ts:18:  const start = createPlayState();
+src/engine/resources.test.ts:3:import { createCharacter, createPlayState } from "./character";
+src/engine/resources.test.ts:106:    let play = createPlayState();
+src/engine/resources.test.ts:119:    let play = setResourceUsed(createPlayState(), "ki:monk", 3, 5);
+src/engine/resources.test.ts:129:    let play = startConcentration(createPlayState(), "srd51:spell/bless");
+src/engine/rounds.test.ts:2:import { createCharacter, createPlayState } from "./character";
+src/engine/rounds.test.ts:22:  let play = toggleCondition(toggleCondition(createPlayState(), frightened), poisoned);
+src/engine/rounds.test.ts:29:    let play = toggleCondition(createPlayState(), frightened);
+src/engine/rounds.test.ts:57:    const play = toggleCondition(createPlayState(), frightened);
+src/engine/rounds.test.ts:109:    let play = startConcentration(createPlayState(), bless, 2);
+src/engine/rounds.test.ts:119:    const play = startConcentration(createPlayState(), bless);
+src/engine/rounds.test.ts:122:    const first = startConcentration(createPlayState(), bless, 5);
+src/engine/rounds.test.ts:127:    const play = startConcentration(createPlayState(), bless, 5);
+src/engine/rounds.test.ts:132:    const raging = enterRage(createPlayState());
+src/engine/rounds.test.ts:146:    let play = enterRage(startConcentration(createPlayState(), bless, 8));
+src/engine/rounds.test.ts:153:    let play = toggleCondition(startConcentration(createPlayState(), bless, 8), frightened);
+src/engine/spends.test.ts:3:import { createCharacter, createPlayState } from "./character";
+src/engine/spends.test.ts:31:    let play = createPlayState();
+src/engine/spends.ts:2:import type { PlayState } from "./character";
+src/engine/spends.ts:54:export function canSpend(play: PlayState, spend: Spend, resources: ClassResource[]): boolean {
+src/engine/spends.ts:60:export function spendPool(play: PlayState, spend: Spend, resources: ClassResource[]): PlayState {
+src/engine/wildShape.2024.test.ts:4:import { createCharacter, createPlayState } from "./character";
+src/engine/wildShape.2024.test.ts:62:    const play = createPlayState();
+src/engine/wildShape.2024.test.ts:72:    const shaped = assumeBeastKeepingHitPoints(createPlayState(), "srd52:monster/wolf", 6);
+src/engine/wildShape.2024.test.ts:79:    const shaped = assumeBeastKeepingHitPoints(createPlayState(), "srd52:monster/wolf", 6);
+src/engine/wildShape.2024.test.ts:86:    const shaped = assumeBeastKeepingHitPoints(createPlayState(), "srd52:monster/wolf", 6);
+src/engine/wildShape.test.ts:4:import { createCharacter, createPlayState } from "./character";
+src/engine/wildShape.test.ts:70:  const start = createPlayState();
+src/engine/wildShape.test.ts:113:  const shaped = assumeBeast(createPlayState(), "srd51:monster/wolf", 11);
+src/engine/wildShape.ts:3:import type { PlayState } from "./character";
+src/engine/wildShape.ts:48:  play: Pick<PlayState, "wildShape">,
+src/engine/wildShape.ts:59:  play: PlayState,
+src/engine/wildShape.ts:62:): PlayState {
+src/engine/wildShape.ts:71:export function endShapeIfDown(play: PlayState, max: number): PlayState {
+src/engine/wildShape.ts:93:export function assumeBeast(play: PlayState, monster: string, hitPoints: number): PlayState {
+src/engine/wildShape.ts:98:export function leaveBeast(play: PlayState): PlayState {
+src/engine/wildShape.ts:108:  play: PlayState,
+src/engine/wildShape.ts:110:): { play: PlayState; overflow: number } {
+src/engine/wildShape.ts:120:export function healBeast(play: PlayState, amount: number): PlayState {
+src/engine/wildShape.ts:132:  play: PlayState,
+src/engine/wildShape.ts:136:): PlayState {
+src/ui/play/beastArmorClass.ts:2:import type { PlayState } from "../../engine/character";
+src/ui/play/beastArmorClass.ts:7:  play: Pick<PlayState, "wildShape">,
+src/app/inspiration.test.ts:7:import { longRest, setBardicDie, setInspiration } from "../engine/play";
+src/app/inspiration.test.ts:34:    const rested = longRest(play, {});
+src/app/monsterView.ts:104:      return ui(types[0] === "short" ? "monster.usage.shortRest" : "monster.usage.longRest");
+src/engine/custom.test.ts:7:import { resourceLeft, setResourceUsed, shortRest } from "./play";
+src/engine/custom.test.ts:30:    const rested = shortRest(spent, "none", ["custom:a1"]);
+src/engine/customEffects.test.ts:6:import { addCustomEffect, longRest, removeCustomEffect, setCustomEffectOn } from "./play";
+src/engine/customEffects.test.ts:69:    const rested = longRest(play, {});
+src/engine/exhaustion.test.ts:14:import { longRest } from "./play";
+src/engine/exhaustion.test.ts:53:    const rested = (play: ReturnType<typeof createPlayState>) => longRest(play, { d8: 5 });
+src/engine/flexibleCasting.test.ts:9:  longRest,
+src/engine/flexibleCasting.test.ts:58:    const rested = longRest(c.play, {});
+src/engine/heroicInspiration.test.ts:6:import { longRest } from "./play";
+src/engine/heroicInspiration.test.ts:37:    longRest(
+src/engine/heroicInspiration.test.ts:46:    expect(longRest({ ...createPlayState(), inspiration: true }, { d8: 3 }).inspiration).toBe(true);
+src/engine/magicWeapons.test.ts:7:import { longRest, setMagicWeapon, setShillelagh, shortRest } from "./play";
+src/engine/magicWeapons.test.ts:127:    expect(shortRest(play, "none").shillelagh).toBeUndefined();
+src/engine/magicWeapons.test.ts:128:    expect(longRest(play, {}).shillelagh).toBeUndefined();
+src/engine/magicWeapons.test.ts:260:    expect(shortRest(play, "none").magicWeapon).toBeUndefined();
+src/engine/magicWeapons.test.ts:261:    expect(longRest(play, {}).magicWeapon).toBeUndefined();
+src/engine/play.test.ts:11:  longRest,
+src/engine/play.test.ts:15:  shortRest,
+src/engine/play.test.ts:100:    expect(shortRest(spent, "all").slotsUsed[0]).toBe(0);
+src/engine/play.test.ts:101:    expect(shortRest(spent, "none").slotsUsed[0]).toBe(2);
+src/engine/play.test.ts:102:    expect(shortRest(spent, "pact").slotsUsed[0]).toBe(2);
+src/engine/play.test.ts:111:    const rested = longRest(play, { d8: 4 });
+src/engine/play.test.ts:121:    expect(longRest(used, { d6: 2, d10: 2 }).hitDiceUsed).toEqual({ d6: 2 });
+src/engine/play.test.ts:124:      longRest({ ...createPlayState(), hitDiceUsed: { d8: 1 } }, { d8: 1 }).hitDiceUsed,
+src/engine/play.test.ts:133:    const rested = longRest(play, { d8: 1 });
+src/engine/play.ts:202:export function shortRest(
+src/engine/play.ts:358:export function longRest(
+src/engine/rage.test.ts:10:  longRest,
+src/engine/rage.test.ts:12:  shortRest,
+src/engine/rage.test.ts:44:    const short = shortRest(raging, "none");
+src/engine/rage.test.ts:47:    expect(longRest(raging, {}).raging).toBeUndefined();
+src/engine/resources.test.ts:11:  shortRest,
+src/engine/resources.test.ts:121:    const rested = shortRest(play, "none", ["ki:monk"]);
+src/engine/rounds.test.ts:10:  longRest,
+src/engine/rounds.test.ts:14:  shortRest,
+src/engine/rounds.test.ts:69:    const rested = longRest(withBoth(), {});
+src/engine/rounds.test.ts:148:    expect(shortRest(play, "none").rounds).toEqual({ concentration: 8 });
+src/engine/rounds.test.ts:149:    expect(longRest(play, {}).rounds).toBeUndefined();
+src/engine/rounds.test.ts:155:    expect(longRest(play, {}).rounds).toEqual({ [frightened]: 3 });
+src/engine/sacredWeapon.test.ts:6:import { advanceRound, endSacredWeapon, setSacredWeapon, shortRest } from "./play";
+src/engine/sacredWeapon.test.ts:61:    expect(shortRest(character.play, "none").sacredWeapon).toBeUndefined();
+src/engine/spellEffects.test.ts:6:import { endConcentration, longRest, setSpellActive, startConcentration } from "./play";
+src/engine/spellEffects.test.ts:131:    expect(longRest(on, {}).activeSpells).toBeUndefined();
+src/engine/srd52.martial.test.ts:6:import { enterRage, resourceLeft, shortRest } from "./play";
+src/engine/srd52.martial.test.ts:259:    const rested = shortRest(play, "none", [], [{ id: rage.id, count: rage.shortRegain ?? 0 }]);
+src/engine/wildShape.test.ts:6:import { longRest, shortRest } from "./play";
+src/engine/wildShape.test.ts:101:    expect(shortRest(shaped, "none").wildShape).toBeDefined();
+src/engine/wildShape.test.ts:102:    expect(longRest(shaped, { d8: 3 }).wildShape).toBeUndefined();
+src/ui/play/Rests.tsx:6:import { longRest, shortRest } from "../../engine/play";
+src/ui/play/Rests.tsx:13:const longRestAsked = signal(false);
+src/ui/play/Rests.tsx:42:      shortRest(
+src/ui/play/Rests.tsx:49:    addLog({ label: ui("play.shortRestLog"), detail: "" });
+src/ui/play/Rests.tsx:60:            <b class="feat-name">{ui("play.shortRest")}</b>
+src/ui/play/Rests.tsx:63:          <p class="rest-text">{ui("play.shortRestHint")}</p>
+src/ui/play/Rests.tsx:73:              {ui("play.shortRest")}
+src/ui/play/Rests.tsx:82:            <b class="feat-name">{ui("play.longRest")}</b>
+src/ui/play/Rests.tsx:95:                longRestAsked.value = true;
+src/ui/play/Rests.tsx:98:              {ui("play.longRest")}
+src/ui/play/Rests.tsx:111:  const asked = longRestAsked.value;
+src/ui/play/Rests.tsx:125:    longRestAsked.value = false;
+src/ui/play/Rests.tsx:132:    ui("play.longRestDeath"),
+src/ui/play/Rests.tsx:133:    ui("play.longRestEnds"),
+src/ui/play/Rests.tsx:134:    ...(prepares ? [ui("play.longRestPrepare")] : []),
+src/ui/play/Rests.tsx:135:    ...(resourceful ? [ui("play.longRestHeroic")] : []),
+src/ui/play/Rests.tsx:136:    ...(exhaustionLevel(character.value.play) > 0 ? [ui("play.longRestExhaustion")] : []),
+src/ui/play/Rests.tsx:156:            <h3 id="long-rest-title">{ui("play.longRestTitle")}</h3>
+src/ui/play/Rests.tsx:165:              {ui("play.longRestCancel")}
+src/ui/play/Rests.tsx:172:                  changePlay((p) => longRest(p, v.hitDice, { grantsInspiration: resourceful }));
+src/ui/play/Rests.tsx:173:                addLog({ label: ui("play.longRestLog"), detail: "" });
+src/ui/play/Rests.tsx:179:              {ui("play.longRestGo")}
+catalog.test.ts
+data.ts
+effects.ts
+fields.ts
+index.ts
+introspect.ts
+kinds.ts
+bundle.test.ts
+bundle.ts
+campaigns.ts
+carried.test.ts
+carried.ts
+carriedRestricted.test.ts
+characters.ts
+crypto.ts
+db.ts
+dmEffects.ts
+drive.test.ts
+drive.ts
+encounters.ts
+packFormat.test.ts
+packFormat.ts
+packs.test.ts
+packs.ts
+share.test.ts
+share.ts
+storage.test.ts
+transfer.ts
+de
+en
+es
+fr
+it

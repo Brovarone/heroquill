@@ -22,7 +22,12 @@ export type LevelRow = v.InferOutput<typeof LevelRowSchema>;
 
 /** The parts of a `class` entry's `data` that the engine reads. */
 export const ClassDataSchema = v.object({
+  // gv10: hpPerLevel replaces hitDie for point-buy classes (PF = 10 + Σ level × hpPerLevel)
+  // hitDie remains required for 5e compatibility (used in 10 engine/UI points)
   hitDie: v.number(),
+  hpPerLevel: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(20))),
+  // gv10: classType discriminates warrior/rogue/mage/priest for prerequisites and pool calculation
+  classType: v.optional(v.picklist(["warrior", "rogue", "mage", "priest", "custom"])),
   spellcasting: v.optional(
     v.object({
       ability: AbilitySchema,
@@ -54,20 +59,30 @@ export const ClassDataSchema = v.object({
           /** The number of prepared spells is the class table's, as in 2024. */
           fromTable: v.optional(v.boolean()),
         }),
+        // gv10: purchased preparation - spells known from book (mage) or domains (priest)
+        v.object({
+          type: v.literal("purchased"),
+          /** "book" = mage learns spells individually, prepares up to spellSlots; "domains" = priest gets all domain powers always prepared */
+          mode: v.picklist(["book", "domains"]),
+        }),
       ]),
     }),
   ),
-  multiclassing: v.object({
-    /** All of these must be met. */
-    prerequisites: v.array(ScoreRequirementSchema),
-    /** At least `choose` of these must be met. */
-    prerequisiteOptions: v.optional(
-      v.object({ choose: v.number(), from: v.array(ScoreRequirementSchema) }),
-    ),
-    /** `category:target` proficiencies gained when multiclassing into this class. */
-    proficiencies: v.array(v.string()),
-  }),
-  levels: v.array(LevelRowSchema),
+  // gv10: multiclassing fields optional for point-buy classes (no multiclass prereqs in gv10)
+  multiclassing: v.optional(
+    v.object({
+      /** All of these must be met. */
+      prerequisites: v.array(ScoreRequirementSchema),
+      /** At least `choose` of these must be met. */
+      prerequisiteOptions: v.optional(
+        v.object({ choose: v.number(), from: v.array(ScoreRequirementSchema) }),
+      ),
+      /** `category:target` proficiencies gained when multiclassing into this class. */
+      proficiencies: v.array(v.string()),
+    }),
+  ),
+  // gv10: levels optional for point-buy classes (features come from catalog purchases, not level table)
+  levels: v.optional(v.array(LevelRowSchema), []),
 });
 export type ClassData = v.InferOutput<typeof ClassDataSchema>;
 
