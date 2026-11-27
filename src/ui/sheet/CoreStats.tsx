@@ -108,6 +108,42 @@ export function KeyNumbers() {
   );
 }
 
+/** gv10: PL budget and defense/attack points in the key numbers band. */
+export function KeyNumbersGv10() {
+  const ch = character.value;
+  if (!ch || ch.system !== "gv10") return null;
+  const pb = ch.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
+  const totalLevel = ch.classes.reduce((sum, cl) => sum + cl.level, 0);
+  const budget = ch.classes.length * 20;
+  const spent = pb.purchases.length * 5 + pb.spellSlots * 3; // rough approximation
+  const defSum = pb.defense.reflex + pb.defense.will + pb.defense.fortitude;
+  const atkSum = pb.attack.physical + pb.attack.magical + pb.attack.divine;
+  return (
+    <div class="hero-numbers">
+      <div class="pb-summary-row">
+        <span class="pb-summary-label">PL Budget</span>
+        <span class="pb-summary-value">{spent} / {budget} PL</span>
+      </div>
+      <div class="pb-summary-row">
+        <span class="pb-summary-label">DR / DV / DT</span>
+        <span class="pb-summary-value">{pb.defense.reflex} / {pb.defense.will} / {pb.defense.fortitude}</span>
+      </div>
+      <div class="pb-summary-row">
+        <span class="pb-summary-label">Attacchi</span>
+        <span class="pb-summary-value">{pb.attack.physical} / {pb.attack.magical} / {pb.attack.divine}</span>
+      </div>
+      <div class="pb-summary-row">
+        <span class="pb-summary-label">Punti difesa liberi</span>
+        <span class="pb-summary-value">{totalLevel - defSum}</span>
+      </div>
+      <div class="pb-summary-row">
+        <span class="pb-summary-label">Punti attacco liberi</span>
+        <span class="pb-summary-value">{totalLevel - atkSum}</span>
+      </div>
+    </div>
+  );
+}
+
 /** Equipped weapons with their attack bonus and damage. */
 export function Attacks() {
   const c = content.value;
