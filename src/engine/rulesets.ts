@@ -6,6 +6,21 @@
 export const inRuleset = (entryId: string, ruleset: string): boolean =>
   entryId.startsWith(`${ruleset}:`) || !/^srd\d+:/.test(entryId);
 
+/**
+ * Whether an entry is offered to a character. A homebrew point-buy (gv10) character takes the classes,
+ * subclasses, spells and feats of the packs people add and none of the SRD's (they are the 5e ones);
+ * every other kind (species, items, words such as skills and schools) follows the edition as usual.
+ */
+export const inSystem = (
+  entry: { id: string; kind: string },
+  character: { ruleset: string; system?: string | undefined },
+): boolean =>
+  character.system === "gv10" && GV10_OWN_KINDS.has(entry.kind)
+    ? !/^srd\d+:/.test(entry.id)
+    : inRuleset(entry.id, character.ruleset);
+
+const GV10_OWN_KINDS: ReadonlySet<string> = new Set(["class", "subclass", "spell", "feat"]);
+
 /** The flag that the backgrounds of the 2024 books set: they give the ability increases, so the species gives none. */
 const BACKGROUND_ASI_FLAG = "ID_INTERNAL_GRANTS_BACKGROUND_ASI";
 

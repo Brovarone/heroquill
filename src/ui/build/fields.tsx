@@ -1,6 +1,6 @@
 import { character, content } from "../../app/store";
 import { userPacks } from "../../app/userPacks";
-import { inRuleset, isBackgroundOf2024, subclassOf } from "../../engine/rulesets";
+import { inSystem, isBackgroundOf2024, subclassOf } from "../../engine/rulesets";
 import { ui } from "../../i18n/ui";
 
 /** Entries of one kind from the active ruleset, sorted by their display name. */
@@ -10,7 +10,7 @@ export function entriesOfKind(kind: string, parent?: string) {
   return (
     [...c.index.values()]
       // The active ruleset's entries, plus packs the user added (any id that is not another SRD's).
-      .filter((e) => e.kind === kind && inRuleset(e.id, character.value.ruleset))
+      .filter((e) => e.kind === kind && inSystem(e, character.value))
       // A background of the 2024 books gives the ability increases and takes those of a 2014 species away:
       // it is not offered to a 2014 character (one it already has stays, so the choice is not lost).
       .filter(

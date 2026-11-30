@@ -1,0 +1,154 @@
+/* ---- Point-buy (gv10): Level Points, allocation, purchases ---- */
+
+.gv-summary {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gv-row > span:first-child {
+  color: var(--muted);
+}
+
+.gv-bar {
+  height: 0.5rem;
+  margin: 0.4rem 0 0.2rem;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.gv-bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.gv-bar-fill[data-over="true"] {
+  background: #9a3a3a;
+}
+
+.gv-section {
+  margin: 1rem 0;
+}
+
+.gv-section > h4 {
+  margin: 0 0 0.4rem;
+}
+
+.gv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.gv-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.gv-item[data-state="owned"] {
+  border-color: var(--accent);
+}
+
+.gv-item[data-state="level"],
+.gv-item[data-state="budget"] {
+  opacity: 0.75;
+}
+
+.gv-name {
+  display: block;
+  font-weight: 600;
+}
+
+.gv-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.gv-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.gv-actions button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.gv-counter {
+  min-width: 1.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gv-alloc {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.gv-note {
+  color: var(--muted);
+  margin: 0.2rem 0 0.6rem;
+}
+
+.gv-numbers {
+  margin-top: 0.5rem;
+}
+
+.gv-round {
+  margin: 0 0 0.9rem;
+}
+
+.gv-round-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+}
+
+.gv-round-actions button {
+  flex: 1 1 6rem;
+  min-height: 2.75rem;
+}
+
+.gv-round-actions button[data-state="spent"] {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.gv-round-actions button[data-state="reserved"] {
+  border-style: dashed;
+}
+
+.gv-choose {
+  min-inline-size: 0;
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px dashed var(--accent);
+}
+
+.gv-choose label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}

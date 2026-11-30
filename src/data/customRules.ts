@@ -1,46 +1,55 @@
 /**
- * Configurazione del motore Homebrew Point-Buy d20 "gv10" (build time).
- * Solo numeri e chiavi: i testi mostrati (nomi, "DR/DV/DT") stanno nei locales.
- * Il contenuto (classi, incantesimi, talenti) sta nei pack, non qui.
- *
- * MOTIVAZIONE: Costanti in TS (non JSON) per:
- * - Type safety completa senza loader/valibot
- * - Tree-shaking: importa solo ciò che serve
- * - Niente I/O build-time; il JSON serve per i pack utente (public/packs/)
+ * Rules of the homebrew point-buy d20 system ("gv10"): numbers, vocabularies and the pure formulas
+ * built on them. It is the one place the engine and the screens read them from; the content
+ * (classes, spells, feats) lives in the packs, not here. Texts the person reads are in the locales.
  */
 
-// ── Costanti di regola ─────────────────────────────────────────────────────
+// ── Rule constants ─────────────────────────────────────────────────────────
 export const PL_PER_LEVEL = 20;
 export const BASE_HP = 10;
 export const FREE_DEFENSE_PER_LEVEL = 1;
 export const FREE_ATTACK_PER_LEVEL = 1;
-/** Pool PM/PD = POOL_BASE + POOL_STEP × (1 + 2 + … + L) = 10 + L(L+1) con STEP = 2 */
+/** A pool of magic or divine points is `POOL_BASE + POOL_STEP × (1 + 2 + … + L)`: 10 + L(L+1). */
 export const POOL_BASE = 10;
 export const POOL_STEP = 2;
+/** The highest level of a spell, and so of a slot. */
+export const MAX_SLOT_LEVEL = 9;
+/** A short rest gives back this fraction (1/n) of the hit points and of the pools. */
+export const SHORT_REST_DIVISOR = 4;
 
-// ── Vocabolari (chiavi interne; le etichette UI sono nei locales) ──────────
+// ── Vocabularies (internal keys; the labels are in the locales) ────────────
 export const CLASS_TYPES = ["warrior", "rogue", "mage", "priest"] as const;
-export const DEFENSES = ["reflex", "will", "fortitude"] as const; // UI: DR, DV, DT
-export const ATTACKS = ["physical", "magical", "divine"] as const; // UI: Fisico, Magico, Divino
+export const DEFENSES = ["reflex", "will", "fortitude"] as const; // shown as DR, DV, DT
+export const ATTACKS = ["physical", "magical", "divine"] as const;
 export const ACTIONS = ["standard", "move", "minor"] as const;
+/** How a spell comes back after it is cast: with an action, or only after a long rest. */
+export const RECOVERIES = ["standard", "move", "minor", "day"] as const;
 
 export type ClassType = (typeof CLASS_TYPES)[number];
 export type DefenseKey = (typeof DEFENSES)[number];
 export type AttackKey = (typeof ATTACKS)[number];
 export type ActionType = (typeof ACTIONS)[number];
+export type Recovery = (typeof RECOVERIES)[number];
 
-// ── Catalogo acquisti ──────────────────────────────────────────────────────
+/** An action can pay for one of a lower rank: standard › move › minor. */
+export const ACTION_RANK: Record<ActionType, number> = { standard: 3, move: 2, minor: 1 };
+
+export const isClassType = (value: unknown): value is ClassType =>
+  typeof value === "string" && (CLASS_TYPES as readonly string[]).includes(value);
+
+export const isActionType = (value: unknown): value is ActionType =>
+  typeof value === "string" && (ACTIONS as readonly string[]).includes(value);
+
+// ── Purchase catalog ───────────────────────────────────────────────────────
 /**
- * `scope: "total"`  → la voce richiede Livello Totale >= minLevel (minLevel è nella voce del pack).
- * `scope: "class"`  → richiede il livello nella classe: quella del `classType` se indicato,
- *                     altrimenti la classe a cui la voce appartiene (talenti di classe).
- * `countable`       → non è una voce del pack ma un contatore (gli slot del Mago).
+ * `scope: "total"`: the entry asks for a total level (its `minLevel`).
+ * `scope: "class"`: it asks for a level in a class (its `minClassLevel`): the class of the
+ * `classType` when there is one, else the class the entry names (`class`).
  */
 export interface CatalogEntry {
   readonly cost: number; // PL
   readonly scope: "total" | "class";
   readonly classType?: ClassType;
-  readonly countable?: boolean;
 }
 
 export const catalog = {
@@ -50,72 +59,142 @@ export const catalog = {
   style: { cost: 4, scope: "class", classType: "rogue" },
   discipline: { cost: 4, scope: "class", classType: "warrior" },
   domain: { cost: 4, scope: "class", classType: "priest" },
-  spell_slot: { cost: 3, scope: "class", classType: "mage", countable: true },
   benefit: { cost: 2, scope: "total" },
-  spell: { cost: 1, scope: "class", classType: "mage" },
 } as const satisfies Record<string, CatalogEntry>;
 
 export type PurchaseCategory = keyof typeof catalog;
 export const PURCHASE_CATEGORIES = Object.keys(catalog) as PurchaseCategory[];
 
+/** A spell in the spellbook (a mage) costs this, and a slot of the mage costs the other. */
+export const SPELL_COST = 1;
+export const SLOT_COST = 3;
+
+/** The `category` of a feat entry, and the purchase it is. */
+export const FEAT_CATEGORIES: Record<string, PurchaseCategory> = {
+  general: "feat_general",
+  race: "feat_race",
+  class: "feat_class",
+  style: "style",
+  discipline: "discipline",
+  domain: "domain",
+  benefit: "benefit",
+};
+
+export const purchaseOfCategory = (category: unknown): PurchaseCategory | undefined =>
+  typeof category === "string" ? FEAT_CATEGORIES[category] : undefined;
+
 export const costOf = (category: PurchaseCategory): number => catalog[category].cost;
 
-// ── Formule pure ───────────────────────────────────────────────────────────
+// ── Levels, budget, hit points, pools ──────────────────────────────────────
 export interface ClassLevelInput {
-  /** Id della voce di classe nel pack (es. "homebrewcore:class/mage") */
+  /** The class entry (`homebrewcore:class/mage`). */
   classId: string;
-  classType: ClassType;
+  classType?: ClassType | undefined;
   level: number;
-  /** PF fissi per livello, dalla classe (`class.data.hpPerLevel`) */
+  /** Fixed hit points per level, from the class (`class.data.hpPerLevel`). */
   hpPerLevel: number;
 }
 
+const levelOf = (c: ClassLevelInput): number => Math.max(0, Math.trunc(c.level));
+
 export const totalLevelOf = (classes: readonly ClassLevelInput[]): number =>
-  classes.reduce((sum, c) => sum + Math.max(0, c.level), 0);
+  classes.reduce((sum, c) => sum + levelOf(c), 0);
 
 export const levelInType = (classes: readonly ClassLevelInput[], type: ClassType): number =>
-  classes.filter((c) => c.classType === type).reduce((sum, c) => sum + Math.max(0, c.level), 0);
+  classes.filter((c) => c.classType === type).reduce((sum, c) => sum + levelOf(c), 0);
+
+export const levelInClass = (classes: readonly ClassLevelInput[], classId: string): number =>
+  classes.filter((c) => c.classId === classId).reduce((sum, c) => sum + levelOf(c), 0);
 
 export const calculatePLBudget = (totalLevel: number): number =>
   Math.max(0, totalLevel) * PL_PER_LEVEL;
 
-/** PL spesi: derivati dalle selezioni, mai memorizzati. */
-export function calculatePLSpent(
-  purchases: readonly { category: PurchaseCategory }[],
-  spellSlots: number,
-): number {
-  const bought = purchases.reduce((sum, p) => sum + costOf(p.category), 0);
-  return bought + Math.max(0, spellSlots) * costOf("spell_slot");
+/** The points spent: from what the character holds, never stored. */
+export function calculatePLSpent(held: {
+  purchases: readonly PurchaseCategory[];
+  bookSpells: number;
+  slots: readonly number[];
+}): number {
+  const bought = held.purchases.reduce((sum, p) => sum + costOf(p), 0);
+  const slots = held.slots.reduce((sum, n) => sum + Math.max(0, n), 0);
+  return bought + Math.max(0, held.bookSpells) * SPELL_COST + slots * SLOT_COST;
 }
 
-/** PF = 10 + Σ (livello × PF fissi della classe) */
+/** Hit points: 10 + the fixed points of every level taken in every class. */
 export const calculateBaseHP = (classes: readonly ClassLevelInput[]): number =>
-  BASE_HP + classes.reduce((sum, c) => sum + Math.max(0, c.level) * c.hpPerLevel, 0);
+  BASE_HP + classes.reduce((sum, c) => sum + levelOf(c) * c.hpPerLevel, 0);
 
-/** PM (Mago) o PD (Sacerdote): 0 senza livelli, altrimenti 10 + 2·(1+…+L). L=3 → 22. */
+/** Magic or divine points: 0 without levels, else 10 + 2 + 4 + … (level 3 → 22). */
 export const calculatePool = (classLevel: number): number =>
   classLevel <= 0 ? 0 : POOL_BASE + (POOL_STEP * classLevel * (classLevel + 1)) / 2;
 
-/** Punti gratuiti da assegnare: 1 difesa e 1 attacco per livello totale (incluso il 1°). */
 export const freeDefensePoints = (totalLevel: number): number =>
   Math.max(0, totalLevel) * FREE_DEFENSE_PER_LEVEL;
 export const freeAttackPoints = (totalLevel: number): number =>
   Math.max(0, totalLevel) * FREE_ATTACK_PER_LEVEL;
 
-/**
- * Il prerequisito di livello di una voce è soddisfatto?
- * @param minLevel  il minimo dichiarato dalla voce nel pack
- * @param classId   per `feat_class`: la classe a cui il talento appartiene
- */
+/** What a short rest gives back of a pool or of the hit points: a quarter, at least 1, never more than is missing. */
+export function shortRestGain(max: number, missing: number): number {
+  if (missing <= 0 || max <= 0) return 0;
+  return Math.min(missing, Math.max(1, Math.floor(max / SHORT_REST_DIVISOR)));
+}
+
+// ── Level requirements ─────────────────────────────────────────────────────
+export interface LevelRequirement {
+  /** Total level asked (entries of `total` scope). */
+  minLevel?: number | undefined;
+  /** Level in the class asked (entries of `class` scope). */
+  minClassLevel?: number | undefined;
+  /** The class the entry belongs to (class feats). */
+  classId?: string | undefined;
+}
+
+/** Whether the level that an entry asks for is reached. */
 export function meetsLevelRequirement(
-  category: PurchaseCategory,
-  minLevel: number,
+  category: PurchaseCategory | "spell",
+  req: LevelRequirement,
   classes: readonly ClassLevelInput[],
-  classId?: string,
 ): boolean {
+  if (category === "spell") return levelInType(classes, "mage") >= (req.minClassLevel ?? 1);
   const entry: CatalogEntry = catalog[category];
-  if (entry.scope === "total") return totalLevelOf(classes) >= minLevel;
-  if (entry.classType) return levelInType(classes, entry.classType) >= minLevel;
-  if (!classId) return false;
-  return classes.filter((c) => c.classId === classId).reduce((s, c) => s + c.level, 0) >= minLevel;
+  if (entry.scope === "total") return totalLevelOf(classes) >= (req.minLevel ?? 1);
+  const min = req.minClassLevel ?? 1;
+  if (entry.classType) return levelInType(classes, entry.classType) >= min;
+  if (!req.classId) return false;
+  return levelInClass(classes, req.classId) >= min;
+}
+
+// ── Spell slots (a mage) ───────────────────────────────────────────────────
+/**
+ * `slots[i]` is how many slots of level `i + 1` there are. They form a tree: there cannot be more
+ * slots of a level than of the one before (3/2/1 and 3/2/2 are valid, 3/1/2 is not).
+ */
+export function isValidSlotProfile(slots: readonly number[]): boolean {
+  if (slots.length > MAX_SLOT_LEVEL) return false;
+  return slots.every(
+    (n, i) => Number.isInteger(n) && n >= 0 && (i === 0 || n <= (slots[i - 1] as number)),
+  );
+}
+
+/** The highest slot level a mage of this level can have: as many levels as the mage has, up to 9. */
+export const maxSlotLevel = (mageLevel: number): number =>
+  Math.max(0, Math.min(MAX_SLOT_LEVEL, Math.trunc(mageLevel)));
+
+/** True when there is no slot of a level above what the mage level allows. */
+export const slotsWithinLevel = (slots: readonly number[], mageLevel: number): boolean =>
+  slots.every((n, i) => n <= 0 || i + 1 <= maxSlotLevel(mageLevel));
+
+export const totalSlots = (slots: readonly number[]): number =>
+  slots.reduce((sum, n) => sum + Math.max(0, n), 0);
+
+/**
+ * Whether spells of these levels fit the slots: a slot holds a spell of its level or lower. Spells
+ * of level 0 are not prepared in slots.
+ */
+export function canPrepare(spellLevels: readonly number[], slots: readonly number[]): boolean {
+  const spells = spellLevels.filter((l) => l > 0).sort((a, b) => b - a);
+  const holders = slots.flatMap((n, i) => Array.from({ length: Math.max(0, n) }, () => i + 1));
+  holders.sort((a, b) => b - a);
+  if (spells.length > holders.length) return false;
+  return spells.every((level, i) => level <= (holders[i] as number));
 }

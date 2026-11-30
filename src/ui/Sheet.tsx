@@ -7,6 +7,7 @@ import { AbilityTiles, Skills } from "./sheet/AbilityBlocks";
 import { ClassFeatures } from "./sheet/ClassFeatures";
 import { Attacks } from "./sheet/CoreStats";
 import { CustomFeaturesPanel } from "./sheet/CustomFeaturesPanel";
+import { DefensesAttacksPanel } from "./sheet/DefensesAttacksPanel";
 import { Defenses, Feats, Inventory, Notes, Proficiencies, SpeciesTraits } from "./sheet/Details";
 import { FormToggle } from "./sheet/FormToggle";
 import { SheetHeader } from "./sheet/SheetHeader";
@@ -92,6 +93,9 @@ export function Sheet() {
           </Part>
         </div>
         <div class="sheet-col col-center">
+          <Part group="combat" order={1}>
+            <DefensesAttacksPanel />
+          </Part>
           <Part group="combat" order={2}>
             <Attacks />
           </Part>

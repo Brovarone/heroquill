@@ -4,13 +4,19 @@ import { content, sheet } from "../../app/store";
 import type { DerivedSheet, SpellcastingResult } from "../../engine/derive";
 import { ui } from "../../i18n/ui";
 import { SpellList } from "../SpellPicker";
+import { SlotPreparation } from "../sheet/SlotPreparation";
 
 /** Why the window is open: asked for by the button of the spells, or the step after a long rest. */
 export const prepareAsked = signal<"button" | "rest" | undefined>(undefined);
 
 /** The classes that prepare their spells (clerics, druids, paladins, wizards...), in the order of the sheet. */
 export function preparingCasters(s: DerivedSheet | undefined): SpellcastingResult[] {
-  return (s?.spellcasters ?? []).filter((caster) => caster.lists.prepared !== undefined);
+  return (s?.spellcasters ?? []).filter(
+    (caster) =>
+      caster.lists.prepared !== undefined &&
+      // A point-buy priest has its powers always prepared (from its domains): nothing to change.
+      !(caster.lists.preparation === "purchased" && caster.lists.known === undefined),
+  );
 }
 
 /**
@@ -56,7 +62,13 @@ export function PrepareSpellsDialog() {
             <input type="search" value={filter} onInput={(e) => setFilter(e.currentTarget.value)} />
           </label>
           {casters.map((caster) =>
-            caster.lists.prepared ? (
+            caster.lists.preparation === "purchased" ? (
+              // A point-buy mage prepares in slots of a level: they are shown here, where it matters.
+              <section key={caster.classId} class="gv-section">
+                <h4>{casters.length > 1 ? c.name(caster.classId) : ui("gv10.slots")}</h4>
+                <SlotPreparation classId={caster.classId} showBook filter={filter} />
+              </section>
+            ) : caster.lists.prepared ? (
               <SpellList
                 key={caster.classId}
                 classId={caster.classId}

@@ -26,7 +26,8 @@ export type WarningCode =
   | "asiTooMany"
   | "invalidSpell"
   | "tooManySpells"
-  | "spellSchool";
+  | "spellSchool"
+  | "spellSlotLevel";
 
 export interface Warning {
   code: WarningCode;

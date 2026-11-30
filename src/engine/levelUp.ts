@@ -3,7 +3,7 @@ import type { Ability, Entry } from "../data/schema";
 import type { Character } from "./character";
 import { type DerivedSheet, type PackIndex, deriveSheet } from "./derive";
 import { unmetPrerequisites } from "./multiclass";
-import { inRuleset } from "./rulesets";
+import { inSystem } from "./rulesets";
 import { subclassLevel } from "./subclass";
 
 export const MAX_LEVEL = 20;
@@ -29,8 +29,10 @@ export interface LevelUpOption {
 /** How the hit points of the new level are decided. */
 export type HpChoice = { type: "average" } | { type: "roll"; value: number };
 
-const classEntries = (index: PackIndex, ruleset: string): Entry[] =>
-  [...index.values()].filter((e) => e.kind === "class" && inRuleset(e.id, ruleset));
+const classEntries = (
+  index: PackIndex,
+  character: { ruleset: string; system?: string | undefined },
+): Entry[] => [...index.values()].filter((e) => e.kind === "class" && inSystem(e, character));
 
 /** The average of a hit die as the rules give it for levelling up: half the die, plus one. */
 export const averageHp = (hitDie: number) => Math.floor(hitDie / 2) + 1;
@@ -59,7 +61,7 @@ export function levelUpOptions(
     isNew: false,
     unmet: [],
   }));
-  for (const entry of classEntries(index, character.ruleset)) {
+  for (const entry of classEntries(index, character)) {
     if (character.classes.some((cl) => cl.classId === entry.id)) continue;
     const own = unmetPrerequisites(classData(entry), score).map((u) => ({
       classId: entry.id,

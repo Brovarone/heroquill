@@ -1,8 +1,9 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
 import { addLog, changePlay, vitals } from "../../app/play";
-import { character, sheet } from "../../app/store";
+import { character, content, sheet } from "../../app/store";
 import { exhaustionLevel } from "../../engine/exhaustion";
+import { gv10ShortRest, spellActions } from "../../engine/gv10/round";
 import { longRest, shortRest } from "../../engine/play";
 import { ui } from "../../i18n/ui";
 import { Panel } from "../sheet/parts";
@@ -38,14 +39,26 @@ export function Rests() {
   ];
 
   const takeShort = () => {
-    changePlay((p) =>
-      shortRest(
+    changePlay((p) => {
+      const rested = shortRest(
         p,
         recovers,
         shortUses.map((r) => r.id),
         shortSome.map((r) => ({ id: r.id, count: r.shortRegain ?? 0 })),
-      ),
-    );
+      );
+      // A point-buy character also gets back a quarter of its hit points and of its pools, and its spells to recover.
+      if (!s.gv10) return rested;
+      return gv10ShortRest(
+        rested,
+        {
+          hpMax: v.max,
+          pools: s.resources
+            .filter((r) => r.reserve === "pm" || r.reserve === "pd")
+            .map((r) => ({ id: r.id, max: r.max })),
+        },
+        (spell) => spellActions(content.value?.index.get(spell)?.data),
+      );
+    });
     addLog({ label: ui("play.shortRestLog"), detail: "" });
   };
 

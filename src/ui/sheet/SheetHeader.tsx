@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { type StepId, openStep } from "../../app/buildState";
+import { rulesChoiceOf } from "../../app/edition";
 import { showView } from "../../app/navigation";
 import { character, content, editionsAvailable, rulesOpen, updateCharacter } from "../../app/store";
 import { type UiKey, ui } from "../../i18n/ui";
@@ -109,7 +110,7 @@ export function SheetHeader() {
             ))}
             {/* Which rules the character follows, when the app has both editions. */}
             {editionsAvailable.value.length > 1 && !rulesOpen.value && (
-              <li title={ui("edition.label")}>{ui(`edition.${ch.ruleset}.name`)}</li>
+              <li title={ui("edition.label")}>{ui(`edition.${rulesChoiceOf(ch)}.name`)}</li>
             )}
           </ul>
           <LevelUpButton class="hero-level-up" />

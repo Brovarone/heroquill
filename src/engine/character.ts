@@ -2,6 +2,7 @@ import { ABILITIES, type Ability, type Effect } from "../data/schema";
 import type { PointBuyRules } from "./abilityScores";
 import type { Coins } from "./coins";
 import type { CustomFeature } from "./custom";
+import { emptyPointBuy } from "./gv10/pointBuy";
 import { inRuleset } from "./rulesets";
 import type { BoardSlot } from "./slots";
 import type { FeatureSetting } from "./uses";
@@ -32,16 +33,17 @@ export interface ClassSpells {
   prepared: string[];
 }
 
-/** gv10: point-buy state (defense/attack allocations, catalog purchases, spell slots counter). */
+/**
+ * gv10 (homebrew point-buy): what the person allocates. What is bought (feats, styles, domains…) is
+ * in `feats`, the spellbook in `spells`, and the points spent are worked out from those.
+ */
 export interface PointBuy {
-  /** Allocated defense points: reflex, will, fortitude. */
+  /** Free defense points given to reflex, will and fortitude (one per level). */
   defense: { reflex: number; will: number; fortitude: number };
-  /** Allocated attack points: physical, magical, divine. */
+  /** Free attack points given to physical, magical and divine attacks (one per level). */
   attack: { physical: number; magical: number; divine: number };
-  /** Purchases from catalog: [{ category, entryId }]. */
-  purchases: { category: string; entry: string }[];
-  /** Number of spell slots purchased (3 PL each). */
-  spellSlots: number;
+  /** Spell slots of a mage bought, by slot level: `[3, 2, 1]` is three of 1st, two of 2nd, one of 3rd. */
+  spellSlots: number[];
 }
 
 /** Who the character is, in the player's own words. All free text; empty means not written yet. */
@@ -154,6 +156,13 @@ export interface PlayState {
    * blessing, a potion, a ruling). They count on the sheet until they are removed or a long rest ends them.
    */
   customEffects?: CustomEffect[];
+  /**
+   * gv10: the actions spent in the round (`standard`, `move`, `minor`); `reserved` is one that a spell
+   * kept up takes. Absent means all three are free.
+   */
+  actions?: Partial<Record<"standard" | "move" | "minor", "spent" | "reserved">>;
+  /** gv10: the spells cast and not yet recovered: they cannot be cast again until their recovery. */
+  toRecover?: string[];
 }
 
 /** An effect of the Active effects panel written by hand: a name and what it does. */
@@ -331,10 +340,22 @@ export const withRulesFlag = (c: Character): Character =>
  * belong to this one and goes, with the picks of a class and the state of Play; what the person wrote,
  * and items, companions and options of the packs (which belong to every edition), stay.
  */
-export function chooseRules(c: Character, ruleset: Character["ruleset"]): void {
+export function chooseRules(
+  c: Character,
+  ruleset: Character["ruleset"],
+  system?: Character["system"],
+): void {
   if (!rulesToChoose(c)) return;
   c.rulesPending = false;
-  if (c.ruleset === ruleset) return;
+  const gv10 = system === "gv10";
+  if (gv10) {
+    c.system = "gv10";
+    c.pointBuy ??= emptyPointBuy();
+  } else {
+    c.system = undefined;
+    c.pointBuy = undefined;
+  }
+  if (c.ruleset === ruleset && !gv10) return;
   const fresh = createCharacter(ruleset);
   const stays = (id: string | undefined) => !id || inRuleset(id, ruleset);
   c.ruleset = ruleset;
@@ -364,7 +385,10 @@ export function chooseRules(c: Character, ruleset: Character["ruleset"]): void {
   if (c.wildShapeForms) c.wildShapeForms = [];
 }
 
-export function createCharacter(ruleset: Character["ruleset"]): Character {
+export function createCharacter(
+  ruleset: Character["ruleset"],
+  system?: Character["system"],
+): Character {
   return {
     id: uuid(),
     schemaVersion: CHARACTER_SCHEMA_VERSION,
@@ -382,5 +406,6 @@ export function createCharacter(ruleset: Character["ruleset"]): Character {
     asi: [],
     feats: [],
     overrides: {},
+    ...(system === "gv10" && { system: "gv10" as const, pointBuy: emptyPointBuy() }),
   };
 }

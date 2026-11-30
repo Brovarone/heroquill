@@ -1,22 +1,22 @@
 import { signal } from "@preact/signals";
-import { EDITIONS, type Ruleset } from "../../app/edition";
-import { character, rulesOpen } from "../../app/store";
+import { type RulesChoice, rulesChoiceOf } from "../../app/edition";
+import { character, rulesChoices, rulesOpen } from "../../app/store";
 import { ui } from "../../i18n/ui";
 
 /** The edition picked in the rules step, for the character it was picked for, until "Continue" settles it. */
-const picked = signal<{ character: string; ruleset: Ruleset } | undefined>(undefined);
+const picked = signal<{ character: string; ruleset: RulesChoice } | undefined>(undefined);
 
-export const pickedRules = (): Ruleset | undefined =>
+export const pickedRules = (): RulesChoice | undefined =>
   picked.value?.character === character.value.id ? picked.value.ruleset : undefined;
 
 /** Which rules the character follows: the first step, done once and for all. */
 export function RulesStep() {
   const open = rulesOpen.value;
-  const chosen = open ? pickedRules() : character.value.ruleset;
+  const chosen = open ? pickedRules() : rulesChoiceOf(character.value);
   return (
     <fieldset class="edition-options" disabled={!open}>
       <legend class="sr-only">{ui("edition.title")}</legend>
-      {EDITIONS.map((e) => (
+      {rulesChoices.value.map((e) => (
         <label key={e} class="edition-option" data-on={chosen === e || undefined}>
           <input
             type="radio"

@@ -1,3 +1,4 @@
+import { canPrepare, totalSlots } from "../data/customRules";
 import { type ClassData, subclassData } from "../data/progression";
 import type { Entry } from "../data/schema";
 import type { ClassSpells } from "./character";
@@ -48,6 +49,8 @@ interface Input {
   subclass: Entry | undefined;
   /** Schools the spells known are limited to (see `SpellPick.restriction`). */
   schools?: string[];
+  /** gv10: the slots a mage bought, by slot level (`[3, 2, 1]`); they say how many spells can be prepared. */
+  slots?: readonly number[];
   warnings: Warning[];
 }
 
@@ -117,6 +120,8 @@ function resolvePick(
 export function highestSpellLevel(data: ClassData, level: number): number {
   const casting = data.spellcasting;
   const row = data.levels.find((l) => l.level === level);
+  // gv10: a spell, like a slot, is of a level up to the level of the class (and never above 9).
+  if (casting?.preparation.type === "purchased") return Math.max(0, Math.min(9, Math.trunc(level)));
   if (casting?.slots === "none") {
     const cap = casting.maxLevel;
     const n =
@@ -199,14 +204,29 @@ export function deriveSpellLists(input: Input): SpellLists {
       : Math.max(1, abilityModifier + Math.floor(level / preparation.levelDivisor));
     lists.prepared = resolvePick(free(picks?.prepared), count, free(leveled), classId, warnings);
   } else if (preparation.type === "purchased") {
-    // gv10: purchased preparation
     if (preparation.mode === "book") {
-      // Mage: known = spells bought (1 PL each), prepared = up to spellSlots bought (3 PL each)
-      // spellSlots is stored in character.pointBuy.spellSlots
-      lists.known = resolvePick(picks?.known ?? [], leveled.length, leveled, classId, warnings);
-      lists.prepared = resolvePick(picks?.prepared ?? [], row?.spellsKnown ?? 0, free(lists.known.chosen), classId, warnings);
+      // A mage buys spells for the book (1 PL each) and slots (3 PL each, by level) to prepare them in.
+      // A spell asks for a level in the class (`minClassLevel`): one that is out of reach is not offered.
+      const reached = leveled.filter((id) => {
+        const min = index.get(id)?.data.minClassLevel;
+        return typeof min !== "number" || min <= level;
+      });
+      // The Level Points limit the book, not a number of spells: nothing is "still to pick".
+      const owned = picks?.known.length ?? 0;
+      lists.known = resolvePick(picks?.known ?? [], owned, reached, classId, warnings);
+      const slots = input.slots ?? [];
+      const prepared = picks?.prepared ?? [];
+      lists.prepared = resolvePick(
+        prepared,
+        Math.max(totalSlots(slots), 0),
+        lists.known.chosen,
+        classId,
+        warnings,
+      );
+      const levels = lists.prepared.chosen.map((id) => Number(index.get(id)?.data.level ?? 0));
+      if (!canPrepare(levels, slots)) warn(warnings, "spellSlotLevel", { class: classId });
     } else {
-      // Priest (domains): all domain powers granted via grantSpell effects, always prepared
+      // A priest has the powers of the domains always prepared (`grantSpell`): nothing to pick.
       lists.prepared = resolvePick([], 0, leveled, classId, warnings);
     }
   } else {

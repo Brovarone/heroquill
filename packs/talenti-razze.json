@@ -1,0 +1,1417 @@
+{
+  "format": "heroquill-pack",
+  "formatVersion": 3,
+  "id": "homebrewcore-talents-general-races",
+  "name": "Homebrew - Talenti Generali e Razze",
+  "lang": "it",
+  "pack": {
+    "manifest": {
+      "id": "homebrewcore-talents-general-races",
+      "ruleset": "custom",
+      "version": "1",
+      "license": "Contenuto homebrew scritto dall'autore",
+      "attribution": "GV Project / Sistema homebrew d20 a punti"
+    },
+    "entries": [
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-addestramento-in-un-arma-esotica",
+        "kind": "feat",
+        "effects": [],
+        "data": {
+          "category": "Generali",
+          "level": 1,
+          "prerequisites": "Addestramento in un’arma dello stesso gruppo"
+        }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-addestramento-in-un-armatura-esotica",
+        "kind": "feat",
+        "effects": [],
+        "data": {
+          "category": "Generali",
+          "level": 1,
+          "prerequisites": "Addestramento in un’armatura dello stesso gruppo"
+        }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-azione-specializzata",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-combattere-alla-cieca",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-competenza-in-un-arma",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1, "prerequisites": "Addestramento nell’arma" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-punti-ferita-aggiuntivi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1, "repeatable": true }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-robustezza-divina",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-robustezza-magica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tiro-ravvicinato",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-1",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-mantenere-potere",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-seguace-combattente",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 2, "prerequisites": "Seguace animale" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tiro-lontano",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-resistenza-al-divino",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-resistenza-al-magico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-seguace-animale-in-contatto",
+        "kind": "feat",
+        "effects": [],
+        "data": {
+          "category": "Generali",
+          "level": 3,
+          "prerequisites": "Seguace animale potenziato"
+        }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tiro-in-sella",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 3, "prerequisites": "Combattere in sella" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-2",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4, "prerequisites": "Infarinatura 1" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-ingaggio-migliorato",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-resistere-ai-critici",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-riflessi-fulminei",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tempra-possente",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tiro-in-mischia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-volonta-di-ferro",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-carisma-da-intrattenitore",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-costituzione-possente",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-destrezza-fulminea",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-forza-brutale",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-intelligenza-superiore",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-saggezza-di-ferro",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-seguace-animale-migliorato",
+        "kind": "feat",
+        "effects": [],
+        "data": {
+          "category": "Generali",
+          "level": 5,
+          "prerequisites": "Seguace animale potenziato"
+        }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-3",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 6, "prerequisites": "Infarinatura 2" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-talento-specializzato",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-di-prestigio",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-ingaggio-potenziato",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-reazione-aggiuntiva",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-riflessi-felini",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tempra-rocciosa",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-tiro-in-mischia-migliorato",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7, "prerequisites": "Tiro in mischia" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-volonta-d-acciaio",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-4",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 8, "prerequisites": "Infarinatura 3" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-difese-estreme",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-5",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Generali", "level": 10, "prerequisites": "Infarinatura 4" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/generali-infarinatura-di-prestigio-ii",
+        "kind": "feat",
+        "effects": [],
+        "data": {
+          "category": "Generali",
+          "level": 10,
+          "prerequisites": "Infarinatura di prestigio"
+        }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-intelligenza-elfica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-passo-selvatico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-armi-elfiche",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-stirpe-magica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-passo-elfico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-riflessi-elfici",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-sensi-elfici",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-sopportare-il-magico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-agilita-elfica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-vista-elfica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-armi-elfiche-migliorate",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 6, "prerequisites": "Armi elfiche" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-rapidita-elfica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-coraggio-elfico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-passo-elfico-migliorato",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 7, "prerequisites": "Passo elfico" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-distantelfo",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 8 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-resistenza-elfica-alla-magia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 8, "prerequisites": "Sopportare il magico" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-caffe-elfico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-scovare-vulnerabilita",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-armi-elfiche-superiori",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 10, "prerequisites": "Armi elfiche migliorate" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/elfo-vista-elfica-superiore",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Elfo", "level": 10, "prerequisites": "Vista elfica" }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-destrezza-fex",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-scorza-dura",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-armi-fex",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-sfuggire",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-mente-ottusa",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-rotolare",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-sfruttare-gli-alleati",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-tempra-fex",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-posizione-prona",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-rimbalzo-fex",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-armi-fex-migliorate",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 6, "prerequisites": "Armi fex" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-fisicita-fex",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-mente-inattaccabile",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-sgusciante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-merdina",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 8 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-resistenza-fex",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 8 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-parachiappette",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-piccola-carogna",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-coniglio",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 10 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/fex-freerider",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Fex", "level": 10 }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-saggezza-dei-boschi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-vita-nei-boschi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-divincolarsi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-propensione-agli-elementi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-affrontare-la-natura",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-resilienza-al-divino",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-rimedi-naturali",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-sfuggire-ai-giganti",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-legame-divino",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-robustezza-dei-folletti",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-interpretare-gli-elementi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-palliativo-naturale",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-focalizzare-l-elemento",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-movimento-libero",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 7, "prerequisites": "Vita nei boschi" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-ponte-di-guarigione",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 8 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-difese-naturali",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/folletto-difese-elementali",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Folletto", "level": 10 }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-carismatico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-conoscenza-dell-ignoto",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-propensione-alla-magia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-sfuggire-ai-giganti-l2",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-attacco-contro-giganti",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-sfuggire-ai-giganti-l3",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-i",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-volonta-gnomica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-ingigantire-la-minaccia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-ottimizzare-soglia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-ii",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 6, "prerequisites": "Capacità magica I" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-fortuna-gnomica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-creare-oggetti-magici",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-invocare-la-sorte",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-iii",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 8, "prerequisites": "Capacità magica II" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-sfidare-la-sorte",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 8 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-prontezza-gnomica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-schiantare-i-giganti",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 9, "prerequisites": "Attacco contro giganti" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-iv",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 10, "prerequisites": "Capacità magica III" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gnomo-creatore-di-oggetti-meravigliosi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gnomo", "level": 10, "prerequisites": "Creare oggetti magici" }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-forza-bestiale",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-ingaggio-gigante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-portata-aumentata",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-resistenza-fisica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-gambalunga",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-spinta-multipla",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-lancio-lungo",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-pellaccia-dura",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-calpestare-i-deboli",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-rabbia-gigante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-schiacciare-i-piccoli",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 6, "prerequisites": "Calpestare i deboli" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-spingi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-crescita-gigante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 7, "prerequisites": "Schiacciare i piccoli" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-solo-contro-tutti",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-scattante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 8, "prerequisites": "Gambalunga" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-vendetta",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 8 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-furia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-scorza-adamantina",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 9, "prerequisites": "Pellaccia dura" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-portata-gigante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 10, "prerequisites": "Portata aumentata" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/gigante-talento-di-decimo",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Gigante", "level": 10 }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-carico-pesante",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-costituzione-nanica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-armi-naniche",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-stirpe-armata",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-posizione-stabile",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-sangue-nanico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-difesa-nanica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-figlio-della-forgia",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-amico-dell-oscurita",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-boh",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-armi-naniche-migliorate",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 6, "prerequisites": "Armi naniche" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-gambe-potenti",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 6 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-difesa-statica",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-forza-sicura",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 7 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-armi-naniche-superiori",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 8, "prerequisites": "Armi naniche migliorate" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-corpo-d-acciaio",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 8, "prerequisites": "Sangue nanico" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-padrone-delle-corazze",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 9, "prerequisites": "Stirpe armata" }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-proteggere-i-compagni",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 9 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-compagno-nano",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 10 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/nano-inarrestabile",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Nano", "level": 10 }
+      },
+
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-difesa-umana",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-eclettico",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 1 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-dote-umana",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-salvezza-umana",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 2 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-conoscenze-esotiche",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-scuotersi",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 3 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-talento-eccelso",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 4 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-resistenza-umana",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 5 }
+      },
+      {
+        "id": "homebrewcore-talents-general-races:feat/umano-immunita-umana",
+        "kind": "feat",
+        "effects": [],
+        "data": { "category": "Umano", "level": 8, "prerequisites": "Resistenza umana" }
+      }
+    ]
+  },
+  "strings": {
+    "homebrewcore-talents-general-races:feat/generali-addestramento-in-un-arma-esotica.name": "Addestramento in un’arma esotica",
+    "homebrewcore-talents-general-races:feat/generali-addestramento-in-un-arma-esotica.desc": "Generali - Livello 1. Requisiti: Addestramento in un’arma dello stesso gruppo. Acquisisce l’addestramento in un’arma esotica.",
+    "homebrewcore-talents-general-races:feat/generali-addestramento-in-un-armatura-esotica.name": "Addestramento in un’armatura esotica",
+    "homebrewcore-talents-general-races:feat/generali-addestramento-in-un-armatura-esotica.desc": "Generali - Livello 1. Requisiti: Addestramento in un’armatura dello stesso gruppo. Acquisisce l’addestramento in un’armatura esotica.",
+    "homebrewcore-talents-general-races:feat/generali-azione-specializzata.name": "Azione specializzata (azione)",
+    "homebrewcore-talents-general-races:feat/generali-azione-specializzata.desc": "Generali - Livello 1. L’azione selezionata avrà un costo in azioni ridotto di 1. Le azioni selezionabili sono: carica, sbilanciare, combattere a due armi, afferrare, disturbare, disarmare.",
+    "homebrewcore-talents-general-races:feat/generali-combattere-alla-cieca.name": "Combattere alla cieca",
+    "homebrewcore-talents-general-races:feat/generali-combattere-alla-cieca.desc": "Generali - Livello 1. +2 al tiro per colpire in mischia quando il bersaglio è sotto l'effetto di occultamento o occultamento totale.",
+    "homebrewcore-talents-general-races:feat/generali-competenza-in-un-arma.name": "Competenza in un’arma (arma)",
+    "homebrewcore-talents-general-races:feat/generali-competenza-in-un-arma.desc": "Generali - Livello 1. Requisiti: Addestramento nell’arma. +1 al tiro per colpire quando utilizza l’arma selezionata.",
+    "homebrewcore-talents-general-races:feat/generali-punti-ferita-aggiuntivi.name": "Punti ferita aggiuntivi",
+    "homebrewcore-talents-general-races:feat/generali-punti-ferita-aggiuntivi.desc": "Generali - Livello 1. Il personaggio ottiene 3 punti ferita. Speciale: Questo talento si può prendere più volte, anche durante lo stesso passaggio di livello.",
+    "homebrewcore-talents-general-races:feat/generali-robustezza-divina.name": "Robustezza divina",
+    "homebrewcore-talents-general-races:feat/generali-robustezza-divina.desc": "Generali - Livello 1. Aggiunge 5 punti al suo punteggio di soglia divina.",
+    "homebrewcore-talents-general-races:feat/generali-robustezza-magica.name": "Robustezza magica",
+    "homebrewcore-talents-general-races:feat/generali-robustezza-magica.desc": "Generali - Livello 1. Aggiunge 5 punti al suo punteggio di soglia magica.",
+    "homebrewcore-talents-general-races:feat/generali-tiro-ravvicinato.name": "Tiro ravvicinato",
+    "homebrewcore-talents-general-races:feat/generali-tiro-ravvicinato.desc": "Generali - Livello 1. +1 al tiro per colpire a distanza quando il bersaglio si trova entro metà dell’incremento di gittata.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-1.name": "Infarinatura 1",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-1.desc": "Generali - Livello 2. Acquisisce i rudimenti di un’altra classe: Guerriero: acquisisce un talento di livello 1. Mago: acquisisce un incantesimo di primo livello come capacità magica. Sacerdote: acquisisce una preghiera di primo livello come capacità divina. Vagabondo: acquisisce uno stile di livello 1. Note: Non è possibile acquistare questo talento se si possiedono livelli della classe selezionata o si sta eseguendo il passaggio di livello al primo livello di una classe.",
+    "homebrewcore-talents-general-races:feat/generali-mantenere-potere.name": "Mantenere potere",
+    "homebrewcore-talents-general-races:feat/generali-mantenere-potere.desc": "Generali - Livello 2. +4 alle prove di concentrazione per non perdere un potere in mantenimento.",
+    "homebrewcore-talents-general-races:feat/generali-seguace-combattente.name": "Seguace combattente",
+    "homebrewcore-talents-general-races:feat/generali-seguace-combattente.desc": "Generali - Livello 2. Requisiti: Seguace animale. Il seguace animale guadagna un livello. Il seguace sarà in grado di combattere attivamente seguendo le direttive del suo padrone, può dare un compito al seguace con l’azione standard.",
+    "homebrewcore-talents-general-races:feat/generali-tiro-lontano.name": "Tiro lontano",
+    "homebrewcore-talents-general-races:feat/generali-tiro-lontano.desc": "Generali - Livello 2. Riduce di 2 il malus causato dall’incremento di gittata.",
+    "homebrewcore-talents-general-races:feat/generali-resistenza-al-divino.name": "Resistenza al divino",
+    "homebrewcore-talents-general-races:feat/generali-resistenza-al-divino.desc": "Generali - Livello 3. +2 alle difese contro attacchi di origine divina.",
+    "homebrewcore-talents-general-races:feat/generali-resistenza-al-magico.name": "Resistenza al magico",
+    "homebrewcore-talents-general-races:feat/generali-resistenza-al-magico.desc": "Generali - Livello 3. +2 alle difese contro attacchi di origine magica.",
+    "homebrewcore-talents-general-races:feat/generali-seguace-animale-in-contatto.name": "Seguace Animale in contatto",
+    "homebrewcore-talents-general-races:feat/generali-seguace-animale-in-contatto.desc": "Generali - Livello 3. Requisiti: Seguace animale potenziato. Il seguace animale guadagna un livello. Riesce a creare un lieve legame telepatico con l’animale: percepisce distanza e direzione dell'animale, il suo stato di salute e l’emozione predominante che sta provando.",
+    "homebrewcore-talents-general-races:feat/generali-tiro-in-sella.name": "Tiro in sella",
+    "homebrewcore-talents-general-races:feat/generali-tiro-in-sella.desc": "Generali - Livello 3. Requisiti: Combattere in sella. Dimezza le penalità al tiro per colpire in caso di attacco a distanza durante il combattimento in sella.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-2.name": "Infarinatura 2",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-2.desc": "Generali - Livello 4. Requisiti: Infarinatura 1. Migliora i rudimenti della classe selezionata: Guerriero: acquisisce un talento di livello 2. Mago: acquisisce un incantesimo di secondo livello come capacità magica. Sacerdote: acquisisce una preghiera di secondo livello come capacità divina. Vagabondo: acquisisce uno stile di livello 1 di qualsiasi albero. Note: Non è possibile acquistare questo talento se si possiedono livelli della classe selezionata o si sta eseguendo il passaggio di livello al un primo livello di una classe.",
+    "homebrewcore-talents-general-races:feat/generali-ingaggio-migliorato.name": "Ingaggio migliorato",
+    "homebrewcore-talents-general-races:feat/generali-ingaggio-migliorato.desc": "Generali - Livello 4. Incrementa il proprio valore di ingaggio di 1.",
+    "homebrewcore-talents-general-races:feat/generali-resistere-ai-critici.name": "Resistere ai critici",
+    "homebrewcore-talents-general-races:feat/generali-resistere-ai-critici.desc": "Generali - Livello 4. Il personaggio riduce di 1 la minaccia di critico degli avversari che lo attaccano.",
+    "homebrewcore-talents-general-races:feat/generali-riflessi-fulminei.name": "Riflessi fulminei",
+    "homebrewcore-talents-general-races:feat/generali-riflessi-fulminei.desc": "Generali - Livello 4. +1 Riflessi.",
+    "homebrewcore-talents-general-races:feat/generali-tempra-possente.name": "Tempra possente",
+    "homebrewcore-talents-general-races:feat/generali-tempra-possente.desc": "Generali - Livello 4. +1 Tempra.",
+    "homebrewcore-talents-general-races:feat/generali-tiro-in-mischia.name": "Tiro in mischia",
+    "homebrewcore-talents-general-races:feat/generali-tiro-in-mischia.desc": "Generali - Livello 4. Quando si effettua un attacco contro un bersaglio impegnato in mischia si può ignorare un malus di -2 dato dalla presenza di nemici del bersaglio adiacenti allo stesso. Speciale: Vedi regolamento per i dettagli sull'attacco a distanza.",
+    "homebrewcore-talents-general-races:feat/generali-volonta-di-ferro.name": "Volontà di ferro",
+    "homebrewcore-talents-general-races:feat/generali-volonta-di-ferro.desc": "Generali - Livello 4. +1 Volontà.",
+    "homebrewcore-talents-general-races:feat/generali-carisma-da-intrattenitore.name": "Carisma da intrattenitore",
+    "homebrewcore-talents-general-races:feat/generali-carisma-da-intrattenitore.desc": "Generali - Livello 5. +5 alle prove di Carisma.",
+    "homebrewcore-talents-general-races:feat/generali-costituzione-possente.name": "Costituzione possente",
+    "homebrewcore-talents-general-races:feat/generali-costituzione-possente.desc": "Generali - Livello 5. +5 alle prove di Costituzione.",
+    "homebrewcore-talents-general-races:feat/generali-destrezza-fulminea.name": "Destrezza fulminea",
+    "homebrewcore-talents-general-races:feat/generali-destrezza-fulminea.desc": "Generali - Livello 5. +5 alle prove di Destrezza.",
+    "homebrewcore-talents-general-races:feat/generali-forza-brutale.name": "Forza brutale",
+    "homebrewcore-talents-general-races:feat/generali-forza-brutale.desc": "Generali - Livello 5. +5 alle prove di Forza.",
+    "homebrewcore-talents-general-races:feat/generali-intelligenza-superiore.name": "Intelligenza superiore",
+    "homebrewcore-talents-general-races:feat/generali-intelligenza-superiore.desc": "Generali - Livello 5. +5 alle prove di Intelligenza.",
+    "homebrewcore-talents-general-races:feat/generali-saggezza-di-ferro.name": "Saggezza di ferro",
+    "homebrewcore-talents-general-races:feat/generali-saggezza-di-ferro.desc": "Generali - Livello 5. +5 alle prove di Saggezza.",
+    "homebrewcore-talents-general-races:feat/generali-seguace-animale-migliorato.name": "Seguace Animale migliorato",
+    "homebrewcore-talents-general-races:feat/generali-seguace-animale-migliorato.desc": "Generali - Livello 5. Requisiti: Seguace animale potenziato. Il seguace animale guadagna un livello. Il seguace utilizza i punteggi Riflessi, Tempra e Volontà del personaggio anziché i propri se migliori.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-3.name": "Infarinatura 3",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-3.desc": "Generali - Livello 6. Requisiti: Infarinatura 2. Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 3. Mago: acquisisce un incantesimo di terzo livello come capacità magica. Sacerdote: acquisisce una preghiera di terzo livello come capacità divina. Vagabondo: acquisisce una diplina di livello 3 di qualsiasi albero e stile. Note: Non è possibile acquistare questo talento se si possiedono livelli della classe selezionata o si sta eseguendo il passaggio di livello al un primo livello di una classe.",
+    "homebrewcore-talents-general-races:feat/generali-talento-specializzato.name": "Talento specializzato (talento)",
+    "homebrewcore-talents-general-races:feat/generali-talento-specializzato.desc": "Generali - Livello 6. Riduce di un'azione un talento selezionato con indicazione di incremento azioni.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-di-prestigio.name": "Infarinatura di prestigio",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-di-prestigio.desc": "Generali - Livello 7. Ottiene un talento di primo livello da una classe di prestigio che sia “collegata” ad una delle sue classi (per collegata si intende che abbia accesso ai talenti della classe base). Non può avere livelli in quella classe e se ne acquisirà in futuro perderà i benefici di questo talento.",
+    "homebrewcore-talents-general-races:feat/generali-ingaggio-potenziato.name": "Ingaggio potenziato",
+    "homebrewcore-talents-general-races:feat/generali-ingaggio-potenziato.desc": "Generali - Livello 7. Incrementa il proprio valore di ingaggio di 1.",
+    "homebrewcore-talents-general-races:feat/generali-reazione-aggiuntiva.name": "Reazione aggiuntiva",
+    "homebrewcore-talents-general-races:feat/generali-reazione-aggiuntiva.desc": "Generali - Livello 7. Il personaggio ha ora diritto ad un'azione immediata aggiuntiva, non può eseguire due azioni immediate nello stesso quarantesimo.",
+    "homebrewcore-talents-general-races:feat/generali-riflessi-felini.name": "Riflessi felini",
+    "homebrewcore-talents-general-races:feat/generali-riflessi-felini.desc": "Generali - Livello 7. +1 Riflessi.",
+    "homebrewcore-talents-general-races:feat/generali-tempra-rocciosa.name": "Tempra rocciosa",
+    "homebrewcore-talents-general-races:feat/generali-tempra-rocciosa.desc": "Generali - Livello 7. +1 Tempra.",
+    "homebrewcore-talents-general-races:feat/generali-tiro-in-mischia-migliorato.name": "Tiro in mischia migliorato",
+    "homebrewcore-talents-general-races:feat/generali-tiro-in-mischia-migliorato.desc": "Generali - Livello 7. Requisiti: Tiro in mischia. Ignora ulteriormente la penalità di -2 al tiro per colpire dato dalla presenza di nemici del bersaglio adiacenti allo stesso.",
+    "homebrewcore-talents-general-races:feat/generali-volonta-d-acciaio.name": "Volontà d’acciaio",
+    "homebrewcore-talents-general-races:feat/generali-volonta-d-acciaio.desc": "Generali - Livello 7. +1 Volontà.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-4.name": "Infarinatura 4",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-4.desc": "Generali - Livello 8. Requisiti: Infarinatura 3. Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 4. Mago: acquisisce un incantesimo di quarto livello come capacità magica. Sacerdote: acquisisce una preghiera di quarto livello come capacità divina. Vagabondo: acquisisce uno stile di livello 3 di qualsiasi albero o stile. Note: Non è possibile acquistare questo talento se si possiedono livelli della classe selezionata o si sta eseguendo il passaggio di livello al un primo livello di una classe.",
+    "homebrewcore-talents-general-races:feat/generali-difese-estreme.name": "Difese estreme",
+    "homebrewcore-talents-general-races:feat/generali-difese-estreme.desc": "Generali - Livello 9. +1 a tutte le difese.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-5.name": "Infarinatura 5",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-5.desc": "Generali - Livello 10. Requisiti: Infarinatura 4. Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 5. Mago: acquisisce un incantesimo di quinto livello come capacità magica. Sacerdote: acquisisce una preghiera di quinto livello come capacità divina. Vagabondo: acquisisce uno stile di livello 5 di qualsiasi albero o stile. Note: Non è possibile acquistare questo talento se si possiedono livelli della classe selezionata o si sta eseguendo il passaggio di livello al un primo livello di una classe.",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-di-prestigio-ii.name": "Infarinatura di prestigio II",
+    "homebrewcore-talents-general-races:feat/generali-infarinatura-di-prestigio-ii.desc": "Generali - Livello 10. Requisiti: Infarinatura di prestigio. Il personaggio ottiene un talento di primo o secondo livello della stessa classe di prestigio di cui ha preso il talento con Infarinatura di Prestigio.",
+
+    "homebrewcore-talents-general-races:feat/elfo-intelligenza-elfica.name": "Intelligenza elfica",
+    "homebrewcore-talents-general-races:feat/elfo-intelligenza-elfica.desc": "Elfo - Livello 1. +2 alle prove di Intelligenza e +2 ai TS Volontà.",
+    "homebrewcore-talents-general-races:feat/elfo-passo-selvatico.name": "Passo selvatico",
+    "homebrewcore-talents-general-races:feat/elfo-passo-selvatico.desc": "Elfo - Livello 1. Seguire le sue tracce richiede una prova con malus -10.",
+    "homebrewcore-talents-general-races:feat/elfo-armi-elfiche.name": "Armi elfiche",
+    "homebrewcore-talents-general-races:feat/elfo-armi-elfiche.desc": "Elfo - Livello 2. +1 ai danni con archi e lame.",
+    "homebrewcore-talents-general-races:feat/elfo-stirpe-magica.name": "Stirpe magica",
+    "homebrewcore-talents-general-races:feat/elfo-stirpe-magica.desc": "Elfo - Livello 2. +1 al tiro per colpire con attacchi di origine magica.",
+    "homebrewcore-talents-general-races:feat/elfo-passo-elfico.name": "Passo elfico",
+    "homebrewcore-talents-general-races:feat/elfo-passo-elfico.desc": "Elfo - Livello 3. +1 alla velocità.",
+    "homebrewcore-talents-general-races:feat/elfo-riflessi-elfici.name": "Riflessi elfici",
+    "homebrewcore-talents-general-races:feat/elfo-riflessi-elfici.desc": "Elfo - Livello 3. +1 Riflessi.",
+    "homebrewcore-talents-general-races:feat/elfo-sensi-elfici.name": "Sensi elfici",
+    "homebrewcore-talents-general-races:feat/elfo-sensi-elfici.desc": "Elfo - Livello 4. Aumenta di 1 l’ingaggio.",
+    "homebrewcore-talents-general-races:feat/elfo-sopportare-il-magico.name": "Sopportare il magico",
+    "homebrewcore-talents-general-races:feat/elfo-sopportare-il-magico.desc": "Elfo - Livello 4. Ottiene RD 2/magico.",
+    "homebrewcore-talents-general-races:feat/elfo-agilita-elfica.name": "Agilità elfica",
+    "homebrewcore-talents-general-races:feat/elfo-agilita-elfica.desc": "Elfo - Livello 5. +1 CA.",
+    "homebrewcore-talents-general-races:feat/elfo-vista-elfica.name": "Vista elfica",
+    "homebrewcore-talents-general-races:feat/elfo-vista-elfica.desc": "Elfo - Livello 5. Ignora le condizioni di occultamento, non quelle di occultamento superiore.",
+    "homebrewcore-talents-general-races:feat/elfo-armi-elfiche-migliorate.name": "Armi elfiche migliorate",
+    "homebrewcore-talents-general-races:feat/elfo-armi-elfiche-migliorate.desc": "Elfo - Livello 6. Requisiti: Armi elfiche. +1 a tiro per colpire e danni con archi e lame.",
+    "homebrewcore-talents-general-races:feat/elfo-rapidita-elfica.name": "Rapidità elfica",
+    "homebrewcore-talents-general-races:feat/elfo-rapidita-elfica.desc": "Elfo - Livello 6. Quando tira l'iniziativa i punteggi dei dadi sotto al 12 sono considerati 12.",
+    "homebrewcore-talents-general-races:feat/elfo-coraggio-elfico.name": "Coraggio elfico",
+    "homebrewcore-talents-general-races:feat/elfo-coraggio-elfico.desc": "Elfo - Livello 7. Immune alle condizioni di impaurito.",
+    "homebrewcore-talents-general-races:feat/elfo-passo-elfico-migliorato.name": "Passo elfico migliorato",
+    "homebrewcore-talents-general-races:feat/elfo-passo-elfico-migliorato.desc": "Elfo - Livello 7. Requisiti: Passo elfico. +1 alla velocità.",
+    "homebrewcore-talents-general-races:feat/elfo-distantelfo.name": "Distantelfo",
+    "homebrewcore-talents-general-races:feat/elfo-distantelfo.desc": "Elfo - Livello 8. Aumenta di 2 la gittata di armi e poteri.",
+    "homebrewcore-talents-general-races:feat/elfo-resistenza-elfica-alla-magia.name": "Resistenza elfica alla magia",
+    "homebrewcore-talents-general-races:feat/elfo-resistenza-elfica-alla-magia.desc": "Elfo - Livello 8. Requisiti: Sopportare il magico. Ottiene +2 a tutte le difese contro attacchi magici e RD 2/magico.",
+    "homebrewcore-talents-general-races:feat/elfo-caffe-elfico.name": "Caffè elfico",
+    "homebrewcore-talents-general-races:feat/elfo-caffe-elfico.desc": "Elfo - Livello 9. Quando esegue uno scatto può fare un quadretto aggiuntivo.",
+    "homebrewcore-talents-general-races:feat/elfo-scovare-vulnerabilita.name": "Scovare vulnerabilità",
+    "homebrewcore-talents-general-races:feat/elfo-scovare-vulnerabilita.desc": "Elfo - Livello 9. +1 alla minaccia di critico.",
+    "homebrewcore-talents-general-races:feat/elfo-armi-elfiche-superiori.name": "Armi elfiche superiori",
+    "homebrewcore-talents-general-races:feat/elfo-armi-elfiche-superiori.desc": "Elfo - Livello 10. Requisiti: Armi elfiche migliorate. +1 a tiro per colpire e danni con archi e lame.",
+    "homebrewcore-talents-general-races:feat/elfo-vista-elfica-superiore.name": "Vista elfica superiore",
+    "homebrewcore-talents-general-races:feat/elfo-vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento.",
+
+    "homebrewcore-talents-general-races:feat/fex-destrezza-fex.name": "Destrezza fex",
+    "homebrewcore-talents-general-races:feat/fex-destrezza-fex.desc": "Fex - Livello 1. +2 alle prove di Destrezza e +4 al tiro di Iniziativa.",
+    "homebrewcore-talents-general-races:feat/fex-scorza-dura.name": "Scorza dura",
+    "homebrewcore-talents-general-races:feat/fex-scorza-dura.desc": "Fex - Livello 1. Ottiene resistenza 3/freddo e 3/fuoco.",
+    "homebrewcore-talents-general-races:feat/fex-armi-fex.name": "Armi fex",
+    "homebrewcore-talents-general-races:feat/fex-armi-fex.desc": "Fex - Livello 2. +1 ai danni quando utilizza armi semplici.",
+    "homebrewcore-talents-general-races:feat/fex-sfuggire.name": "Sfuggire",
+    "homebrewcore-talents-general-races:feat/fex-sfuggire.desc": "Fex - Livello 2. Può aumentare volontariamente di 2 i quadretti se viene spinto o tirato.",
+    "homebrewcore-talents-general-races:feat/fex-mente-ottusa.name": "Mente ottusa",
+    "homebrewcore-talents-general-races:feat/fex-mente-ottusa.desc": "Fex - Livello 3. +2 ai tiri salvezza contro condizioni con descrittore psichico.",
+    "homebrewcore-talents-general-races:feat/fex-rotolare.name": "Rotolare",
+    "homebrewcore-talents-general-races:feat/fex-rotolare.desc": "Fex - Livello 3. Si muove normalmente da prono con movimento strisciare e può scattare.",
+    "homebrewcore-talents-general-races:feat/fex-sfruttare-gli-alleati.name": "Sfruttare gli alleati",
+    "homebrewcore-talents-general-races:feat/fex-sfruttare-gli-alleati.desc": "Fex - Livello 4. +1 al tiro per colpire quando attacca un avversario sopraffatto.",
+    "homebrewcore-talents-general-races:feat/fex-tempra-fex.name": "Tempra fex",
+    "homebrewcore-talents-general-races:feat/fex-tempra-fex.desc": "Fex - Livello 4. +1 Tempra.",
+    "homebrewcore-talents-general-races:feat/fex-posizione-prona.name": "Posizione prona",
+    "homebrewcore-talents-general-races:feat/fex-posizione-prona.desc": "Fex - Livello 5. Non concede VIC quando è prono.",
+    "homebrewcore-talents-general-races:feat/fex-rimbalzo-fex.name": "Rimbalzo fex",
+    "homebrewcore-talents-general-races:feat/fex-rimbalzo-fex.desc": "Fex - Livello 5. Quando viene colpito da un attacco in mischia o a distanza contro CA o DR può, come reazione immediata ricevere una spinta di 3, se vuole cade prono.",
+    "homebrewcore-talents-general-races:feat/fex-armi-fex-migliorate.name": "Armi fex migliorate",
+    "homebrewcore-talents-general-races:feat/fex-armi-fex-migliorate.desc": "Fex - Livello 6. Requisiti: Armi fex. +1 al tiro per colpire e ai danni quando utilizza armi semplici.",
+    "homebrewcore-talents-general-races:feat/fex-fisicita-fex.name": "Fisicità fex",
+    "homebrewcore-talents-general-races:feat/fex-fisicita-fex.desc": "Fex - Livello 6. Recupera 2 punti ferita aggiuntivi quando recupera punti ferita, quando ottiene punti ferita temporanei ne ottiene 2 aggiuntivi.",
+    "homebrewcore-talents-general-races:feat/fex-mente-inattaccabile.name": "Mente inattaccabile",
+    "homebrewcore-talents-general-races:feat/fex-mente-inattaccabile.desc": "Fex - Livello 7. Immune alle condizione di ipnotizzato e dominato.",
+    "homebrewcore-talents-general-races:feat/fex-sgusciante.name": "Sgusciante",
+    "homebrewcore-talents-general-races:feat/fex-sgusciante.desc": "Fex - Livello 7. +2 alle difese quando è adiacente ad una creatura diversa dall'attaccante.",
+    "homebrewcore-talents-general-races:feat/fex-merdina.name": "Merdina",
+    "homebrewcore-talents-general-races:feat/fex-merdina.desc": "Fex - Livello 8. Se un nemico adiacente subisce danni in mischia da un alleato il personaggio può, come reazione immediata, aggiungere il danno base dell'arma che sta impugnando ai danni dell'attacco.",
+    "homebrewcore-talents-general-races:feat/fex-resistenza-fex.name": "Resistenza fex",
+    "homebrewcore-talents-general-races:feat/fex-resistenza-fex.desc": "Fex - Livello 8. Ottiene riduzione del danno 1/totale.",
+    "homebrewcore-talents-general-races:feat/fex-parachiappette.name": "Parachiappette",
+    "homebrewcore-talents-general-races:feat/fex-parachiappette.desc": "Fex - Livello 9. Interruzione immediata: ottiene RD 5/totale (per quanto?).",
+    "homebrewcore-talents-general-races:feat/fex-piccola-carogna.name": "Piccola carogna",
+    "homebrewcore-talents-general-races:feat/fex-piccola-carogna.desc": "Fex - Livello 9. Ottiene +1 al tiro per colpire, ai danni ed alle difese contro nemici di taglia Media o superiore.",
+    "homebrewcore-talents-general-races:feat/fex-coniglio.name": "Coniglio",
+    "homebrewcore-talents-general-races:feat/fex-coniglio.desc": "Fex - Livello 10. Ottiene +3 a tutte le difese quando è sanguinante.",
+    "homebrewcore-talents-general-races:feat/fex-freerider.name": "Freerider",
+    "homebrewcore-talents-general-races:feat/fex-freerider.desc": "Fex - Livello 10. Come reazione immediata può diventare il bersaglio aggiuntivo di un potere che ha come bersaglio un alleato adiacente.",
+
+    "homebrewcore-talents-general-races:feat/folletto-saggezza-dei-boschi.name": "Saggezza dei boschi",
+    "homebrewcore-talents-general-races:feat/folletto-saggezza-dei-boschi.desc": "Folletto - Livello 1. +2 alle prove di Saggezza e RD 1/magico.",
+    "homebrewcore-talents-general-races:feat/folletto-vita-nei-boschi.name": "Vita nei boschi",
+    "homebrewcore-talents-general-races:feat/folletto-vita-nei-boschi.desc": "Folletto - Livello 1. Riduce di 1 il rallentamento dovuto al terreno difficile di origine naturale.",
+    "homebrewcore-talents-general-races:feat/folletto-divincolarsi.name": "Divincolarsi",
+    "homebrewcore-talents-general-races:feat/folletto-divincolarsi.desc": "Folletto - Livello 2. +2 ai tiri salvezza per le condizioni di afferrato, rallentato, immobilizzato e paralizzato.",
+    "homebrewcore-talents-general-races:feat/folletto-propensione-agli-elementi.name": "Propensione agli elementi",
+    "homebrewcore-talents-general-races:feat/folletto-propensione-agli-elementi.desc": "Folletto - Livello 2. Ottiene +1 ai danni con tutti gli attacchi dotati di un descrittore scelto tra fuoco, freddo, fulmine o acido.",
+    "homebrewcore-talents-general-races:feat/folletto-affrontare-la-natura.name": "Affrontare la natura",
+    "homebrewcore-talents-general-races:feat/folletto-affrontare-la-natura.desc": "Folletto - Livello 3. +2 a tiri per colpire e danni contro animali e vegetali.",
+    "homebrewcore-talents-general-races:feat/folletto-resilienza-al-divino.name": "Resilienza al divino",
+    "homebrewcore-talents-general-races:feat/folletto-resilienza-al-divino.desc": "Folletto - Livello 3. +2 alle difese contro attacchi di origine divina.",
+    "homebrewcore-talents-general-races:feat/folletto-rimedi-naturali.name": "Rimedi naturali",
+    "homebrewcore-talents-general-races:feat/folletto-rimedi-naturali.desc": "Folletto - Livello 4. +5 alle prove di Saggezza legate alla guarigione e aggiunge 2 punti ferita quando recupera punti ferita, quando assiste personaggi durante il riposo e quando esegue poteri di cura.",
+    "homebrewcore-talents-general-races:feat/folletto-sfuggire-ai-giganti.name": "Sfuggire ai giganti",
+    "homebrewcore-talents-general-races:feat/folletto-sfuggire-ai-giganti.desc": "Folletto - Livello 4. +2 alla CA e DR contro attacchi in mischia da creature di taglia Media o superiore.",
+    "homebrewcore-talents-general-races:feat/folletto-legame-divino.name": "Legame divino",
+    "homebrewcore-talents-general-races:feat/folletto-legame-divino.desc": "Folletto - Livello 5. Ottiene riduzione dei danni 5/sacro e 5/necrotico.",
+    "homebrewcore-talents-general-races:feat/folletto-robustezza-dei-folletti.name": "Robustezza dei folletti",
+    "homebrewcore-talents-general-races:feat/folletto-robustezza-dei-folletti.desc": "Folletto - Livello 5. Ottiene 2 punti ferita, 4 punti a soglia magica e 4 punti a soglia divina se le possiede.",
+    "homebrewcore-talents-general-races:feat/folletto-interpretare-gli-elementi.name": "Interpretare gli elementi",
+    "homebrewcore-talents-general-races:feat/folletto-interpretare-gli-elementi.desc": "Folletto - Livello 6. +2 a difese contro attacchi con descrittore acido, freddo, fuoco o fulmine.",
+    "homebrewcore-talents-general-races:feat/folletto-palliativo-naturale.name": "Palliativo naturale",
+    "homebrewcore-talents-general-races:feat/folletto-palliativo-naturale.desc": "Folletto - Livello 6. Quando guadagna o assegna PF temporanei può aggiungere 1d6 al totale.",
+    "homebrewcore-talents-general-races:feat/folletto-focalizzare-l-elemento.name": "Focalizzare l'elemento",
+    "homebrewcore-talents-general-races:feat/folletto-focalizzare-l-elemento.desc": "Folletto - Livello 7. Sceglie un elemento tra fuoco, freddo, fulmine ed acido. Aggiunge 1d4 danni di quell'elemento ad ogni suo attacco (va legato a Propensione agli elementi o no?).",
+    "homebrewcore-talents-general-races:feat/folletto-movimento-libero.name": "Movimento libero",
+    "homebrewcore-talents-general-races:feat/folletto-movimento-libero.desc": "Folletto - Livello 7. Requisiti: Vita nei boschi. Immune al terreno difficile di origine naturale.",
+    "homebrewcore-talents-general-races:feat/folletto-ponte-di-guarigione.name": "Ponte di guarigione",
+    "homebrewcore-talents-general-races:feat/folletto-ponte-di-guarigione.desc": "Folletto - Livello 8. +2 alle difese di un bersaglio se riceve o dà PF temporanei o normali; quando il personaggio riceve PF temporanei o normali può dirigerne altrettanti ad un alleato adiacente, è un'azione gratuita.",
+    "homebrewcore-talents-general-races:feat/folletto-difese-naturali.name": "Difese naturali",
+    "homebrewcore-talents-general-races:feat/folletto-difese-naturali.desc": "Folletto - Livello 9. Ottiene +3 alle difese quando si trova in una zona di terreno difficile; i PF temporanei che riceve il personaggio sono considerati PF normali (fino al raggiungimento del massimo, quelli in avanzo saranno PF temporanei).",
+    "homebrewcore-talents-general-races:feat/folletto-difese-elementali.name": "Difese elementali",
+    "homebrewcore-talents-general-races:feat/folletto-difese-elementali.desc": "Folletto - Livello 10. RD 5/fuoco, freddo, frulmine e acido; +3 al tiro per colpire ed ai danni se il personaggio ha PF temporanei.",
+
+    "homebrewcore-talents-general-races:feat/gnomo-carismatico.name": "Carismatico",
+    "homebrewcore-talents-general-races:feat/gnomo-carismatico.desc": "Gnomo - Livello 1. +2 alle prove di Carisma e +2 alle difese ed ai TS contro i poteri con descrittore psichico.",
+    "homebrewcore-talents-general-races:feat/gnomo-conoscenza-dell-ignoto.name": "Conoscenza dell’ignoto",
+    "homebrewcore-talents-general-races:feat/gnomo-conoscenza-dell-ignoto.desc": "Gnomo - Livello 1. +5 alle prove per comprendere incantesimi presenti o in fase di lancio; +1 alle difese contro incantesimi.",
+    "homebrewcore-talents-general-races:feat/gnomo-propensione-alla-magia.name": "Propensione alla magia",
+    "homebrewcore-talents-general-races:feat/gnomo-propensione-alla-magia.desc": "Gnomo - Livello 2. +1 al tiro per colpire con attacchi di origine magica.",
+    "homebrewcore-talents-general-races:feat/gnomo-sfuggire-ai-giganti-l2.name": "Sfuggire ai giganti",
+    "homebrewcore-talents-general-races:feat/gnomo-sfuggire-ai-giganti-l2.desc": "Gnomo - Livello 2. +2 alla CA contro creature di taglia Grande o superiore.",
+    "homebrewcore-talents-general-races:feat/gnomo-attacco-contro-giganti.name": "Attacco contro giganti",
+    "homebrewcore-talents-general-races:feat/gnomo-attacco-contro-giganti.desc": "Gnomo - Livello 3. +1 al tiro per colpire contro creature di taglia grande o superiore.",
+    "homebrewcore-talents-general-races:feat/gnomo-sfuggire-ai-giganti-l3.name": "Sfuggire ai giganti",
+    "homebrewcore-talents-general-races:feat/gnomo-sfuggire-ai-giganti-l3.desc": "Gnomo - Livello 3. Può muoversi nell'area di minaccia delle creature di taglia Grande o superiore senza causare AdO.",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-i.name": "Capacità magica I",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-i.desc": "Gnomo - Livello 4. Un incantesimo di primo livello diventa una capacità magica.",
+    "homebrewcore-talents-general-races:feat/gnomo-volonta-gnomica.name": "Volontà gnomica",
+    "homebrewcore-talents-general-races:feat/gnomo-volonta-gnomica.desc": "Gnomo - Livello 4. +2 Volontà.",
+    "homebrewcore-talents-general-races:feat/gnomo-ingigantire-la-minaccia.name": "Ingigantire la minaccia",
+    "homebrewcore-talents-general-races:feat/gnomo-ingigantire-la-minaccia.desc": "Gnomo - Livello 5. Le creature di taglia Media sono considerate di taglia Grande ai fini dei talenti dello gnomo.",
+    "homebrewcore-talents-general-races:feat/gnomo-ottimizzare-soglia.name": "Ottimizzare soglia",
+    "homebrewcore-talents-general-races:feat/gnomo-ottimizzare-soglia.desc": "Gnomo - Livello 5. Riduce di 1 ogni consumo di soglia magica o divina (minimo 1).",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-ii.name": "Capacità magica II",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-ii.desc": "Gnomo - Livello 6. Requisiti: Capacità magica I. Un incantesimo di secondo livello diventa una capacità magica.",
+    "homebrewcore-talents-general-races:feat/gnomo-fortuna-gnomica.name": "Fortuna gnomica",
+    "homebrewcore-talents-general-races:feat/gnomo-fortuna-gnomica.desc": "Gnomo - Livello 6. Come interruzione immediata il personaggio può aggiungere 1d4 ad un qualsiasi tiro di attacco, difesa, tiro salvezza o prova di abilità (dopo il risultato del tiro).",
+    "homebrewcore-talents-general-races:feat/gnomo-creare-oggetti-magici.name": "Creare oggetti magici",
+    "homebrewcore-talents-general-races:feat/gnomo-creare-oggetti-magici.desc": "Gnomo - Livello 7. Il personaggio è in grado di infondere un incantesimo o una preghiera di massimo livello 4 all'interno di uno stelo o di una runa, anche se non li conosce (in questo caso dovrà trovare qualcuno che lanci il potere al posto suo); il costo in componenti materiali è pari a 25 MO per livello del potere e il tempo necessario è 4 ore per livello del potere. E' inoltre in grado di riconoscere automaticamente i poteri fino al quarto livello infusi in steli e rune.",
+    "homebrewcore-talents-general-races:feat/gnomo-invocare-la-sorte.name": "Invocare la sorte",
+    "homebrewcore-talents-general-races:feat/gnomo-invocare-la-sorte.desc": "Gnomo - Livello 7. Come interruzione immediata può rieffettuare un tiro difesa contro creature di taglia Grande o superiore (considera valido il risultato del secondo tiro).",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-iii.name": "Capacità magica III",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-iii.desc": "Gnomo - Livello 8. Requisiti: Capacità magica II. Un incantesimo di terzo livello diventa una capacità magica.",
+    "homebrewcore-talents-general-races:feat/gnomo-sfidare-la-sorte.name": "Sfidare la sorte",
+    "homebrewcore-talents-general-races:feat/gnomo-sfidare-la-sorte.desc": "Gnomo - Livello 8. Come interruzione immediata il personaggio viene mancato da un un attacco che lo bersaglia; sarà stordito per un round.",
+    "homebrewcore-talents-general-races:feat/gnomo-prontezza-gnomica.name": "Prontezza gnomica",
+    "homebrewcore-talents-general-races:feat/gnomo-prontezza-gnomica.desc": "Gnomo - Livello 9. Ottiene una reazione immediata aggiuntiva, può utilizzarla solo per attivare un talento dello gnomo. Speciale: Non è possibile eseguire due azioni immediate nello stesso quarantesimo.",
+    "homebrewcore-talents-general-races:feat/gnomo-schiantare-i-giganti.name": "Schiantare i giganti",
+    "homebrewcore-talents-general-races:feat/gnomo-schiantare-i-giganti.desc": "Gnomo - Livello 9. Requisiti: Attacco contro giganti. +2 al tiro per colpire ed ai danni contro avversari di taglia Grande o superiore.",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-iv.name": "Capacità magica IV",
+    "homebrewcore-talents-general-races:feat/gnomo-capacita-magica-iv.desc": "Gnomo - Livello 10. Requisiti: Capacità magica III. Un incantesimo di quarto livello diventa una capacità magica.",
+    "homebrewcore-talents-general-races:feat/gnomo-creatore-di-oggetti-meravigliosi.name": "Creatore di oggetti meravigliosi",
+    "homebrewcore-talents-general-races:feat/gnomo-creatore-di-oggetti-meravigliosi.desc": "Gnomo - Livello 10. Requisiti: Creare oggetti magici. Il personaggio è in grado di infondere un incantesimo o una preghiera di massimo livello 8 all'interno di uno stelo o di una runa, anche se non li conosce (in questo caso dovrà trovare qualcuno che lanci il potere al posto suo); il costo in componenti materiali è pari a 25 MO per livello del potere e il tempo necessario è 4 ore per livello del potere. E' inoltre in grado di riconoscere automaticamente i poteri fino all'ottavo livello infusi in steli e rune.",
+
+    "homebrewcore-talents-general-races:feat/gigante-forza-bestiale.name": "Forza bestiale",
+    "homebrewcore-talents-general-races:feat/gigante-forza-bestiale.desc": "Gigante - Livello 1. +2 alle prove di Forza ed aumenta di 1 ogni movimento forzato (spingere, tirare e scorrere) causato dal personaggio.",
+    "homebrewcore-talents-general-races:feat/gigante-ingaggio-gigante.name": "Ingaggio gigante",
+    "homebrewcore-talents-general-races:feat/gigante-ingaggio-gigante.desc": "Gigante - Livello 1. Aumenta di 1 il suo valore di ingaggio (offensivo).",
+    "homebrewcore-talents-general-races:feat/gigante-portata-aumentata.name": "Portata aumentata",
+    "homebrewcore-talents-general-races:feat/gigante-portata-aumentata.desc": "Gigante - Livello 2. Aumenta di 1 la portata.",
+    "homebrewcore-talents-general-races:feat/gigante-resistenza-fisica.name": "Resistenza fisica",
+    "homebrewcore-talents-general-races:feat/gigante-resistenza-fisica.desc": "Gigante - Livello 2. Bonus +1 ai tiri salvezza Tempra e 2 PF.",
+    "homebrewcore-talents-general-races:feat/gigante-gambalunga.name": "Gambalunga",
+    "homebrewcore-talents-general-races:feat/gigante-gambalunga.desc": "Gigante - Livello 3. +1 alla velocità.",
+    "homebrewcore-talents-general-races:feat/gigante-spinta-multipla.name": "Spinta multipla",
+    "homebrewcore-talents-general-races:feat/gigante-spinta-multipla.desc": "Gigante - Livello 3. Con l'azione di spinta può muovere tutti gli adiacenti.",
+    "homebrewcore-talents-general-races:feat/gigante-lancio-lungo.name": "Lancio lungo",
+    "homebrewcore-talents-general-races:feat/gigante-lancio-lungo.desc": "Gigante - Livello 4. Ignora un incremento di gittata. Ottiene +1 ai danni con armi lanciate o scagliate.",
+    "homebrewcore-talents-general-races:feat/gigante-pellaccia-dura.name": "Pellaccia dura",
+    "homebrewcore-talents-general-races:feat/gigante-pellaccia-dura.desc": "Gigante - Livello 4. Riduzione al danno 1/fisico.",
+    "homebrewcore-talents-general-races:feat/gigante-calpestare-i-deboli.name": "Calpestare i deboli",
+    "homebrewcore-talents-general-races:feat/gigante-calpestare-i-deboli.desc": "Gigante - Livello 5. Il personaggio può muoversi nei quadretti occupati da nemici di taglia piccola o inferiore, non subirà AdO dalle creature di taglia piccola o inferiore (causati da questo movimento oppure in generale?).",
+    "homebrewcore-talents-general-races:feat/gigante-rabbia-gigante.name": "Rabbia gigante",
+    "homebrewcore-talents-general-races:feat/gigante-rabbia-gigante.desc": "Gigante - Livello 5. Il personaggio ottiene +1 ai danni quando è sanguinante.",
+    "homebrewcore-talents-general-races:feat/gigante-schiacciare-i-piccoli.name": "Schiacciare i piccoli",
+    "homebrewcore-talents-general-races:feat/gigante-schiacciare-i-piccoli.desc": "Gigante - Livello 6. Requisiti: Calpestare i deboli. +2 ai danni contro bersagli di taglia piccola o meno.",
+    "homebrewcore-talents-general-races:feat/gigante-spingi.name": "Spingi",
+    "homebrewcore-talents-general-races:feat/gigante-spingi.desc": "Gigante - Livello 6. L'azione spinta diventa un'azione minore. Speciale: L'azione spinta è un'azione standard.",
+    "homebrewcore-talents-general-races:feat/gigante-crescita-gigante.name": "Crescita gigante",
+    "homebrewcore-talents-general-races:feat/gigante-crescita-gigante.desc": "Gigante - Livello 7. Requisiti: Schiacciare i piccoli. Il personaggio considera tutte le creature di taglia media come se fossero di taglia piccola.",
+    "homebrewcore-talents-general-races:feat/gigante-solo-contro-tutti.name": "Solo contro tutti",
+    "homebrewcore-talents-general-races:feat/gigante-solo-contro-tutti.desc": "Gigante - Livello 7. Il personaggio è immune alla condizione di sopraffatto.",
+    "homebrewcore-talents-general-races:feat/gigante-scattante.name": "Scattante",
+    "homebrewcore-talents-general-races:feat/gigante-scattante.desc": "Gigante - Livello 8. Requisiti: Gambalunga. +1 alla velocità.",
+    "homebrewcore-talents-general-races:feat/gigante-vendetta.name": "Vendetta",
+    "homebrewcore-talents-general-races:feat/gigante-vendetta.desc": "Gigante - Livello 8. Il personaggio riduce di 1 il totale degli incrementi azione di una singola azione quando è sanguinante. Esempi: un attacco furtivo a distanza (azione +2) effettuato in qualsiasi quadretto del movimento (azione +2) costerà al personaggio azione +3; attacco poderoso (azione +1) con maestria (azione +1) costerà al personaggio azione +1.",
+    "homebrewcore-talents-general-races:feat/gigante-furia.name": "Furia",
+    "homebrewcore-talents-general-races:feat/gigante-furia.desc": "Gigante - Livello 9. Ottiene un'azione immediata aggiuntiva se è sanguinante.",
+    "homebrewcore-talents-general-races:feat/gigante-scorza-adamantina.name": "Scorza adamantina",
+    "homebrewcore-talents-general-races:feat/gigante-scorza-adamantina.desc": "Gigante - Livello 9. Requisiti: Pellaccia dura. Ottiene RD 1/totale.",
+    "homebrewcore-talents-general-races:feat/gigante-portata-gigante.name": "Portata gigante",
+    "homebrewcore-talents-general-races:feat/gigante-portata-gigante.desc": "Gigante - Livello 10. Requisiti: Portata aumentata. Aumenta di 1 la portata.",
+    "homebrewcore-talents-general-races:feat/gigante-talento-di-decimo.name": "Talento di decimo",
+    "homebrewcore-talents-general-races:feat/gigante-talento-di-decimo.desc": "Gigante - Livello 10. Il personaggio può effettuare AdO sui movimenti forzati dei nemici (devono essere specificati i dettagli).",
+
+    "homebrewcore-talents-general-races:feat/nano-carico-pesante.name": "Carico pesante",
+    "homebrewcore-talents-general-races:feat/nano-carico-pesante.desc": "Nano - Livello 1. Riduce di 1 il malus alla velocità dato dall’armatura.",
+    "homebrewcore-talents-general-races:feat/nano-costituzione-nanica.name": "Costituzione nanica",
+    "homebrewcore-talents-general-races:feat/nano-costituzione-nanica.desc": "Nano - Livello 1. +2 alle prove di Costituzione e 1 PF.",
+    "homebrewcore-talents-general-races:feat/nano-armi-naniche.name": "Armi naniche",
+    "homebrewcore-talents-general-races:feat/nano-armi-naniche.desc": "Nano - Livello 2. +1 al tiro per colpire con asce e martelli.",
+    "homebrewcore-talents-general-races:feat/nano-stirpe-armata.name": "Stirpe armata",
+    "homebrewcore-talents-general-races:feat/nano-stirpe-armata.desc": "Nano - Livello 2. +1 CA quando indossa un’armatura pesante.",
+    "homebrewcore-talents-general-races:feat/nano-posizione-stabile.name": "Posizione stabile",
+    "homebrewcore-talents-general-races:feat/nano-posizione-stabile.desc": "Nano - Livello 3. Viene considerato di una taglia superiore per i movimenti forzati e non può essere reso prono.",
+    "homebrewcore-talents-general-races:feat/nano-sangue-nanico.name": "Sangue nanico",
+    "homebrewcore-talents-general-races:feat/nano-sangue-nanico.desc": "Nano - Livello 3. 2 PF, +1 Tempra, viene considerato sanguinante quando scende sotto a un quarto dei suoi punti ferita.",
+    "homebrewcore-talents-general-races:feat/nano-difesa-nanica.name": "Difesa nanica",
+    "homebrewcore-talents-general-races:feat/nano-difesa-nanica.desc": "Nano - Livello 4. +1 a tutte le difese se non sanguinante.",
+    "homebrewcore-talents-general-races:feat/nano-figlio-della-forgia.name": "Figlio della forgia",
+    "homebrewcore-talents-general-races:feat/nano-figlio-della-forgia.desc": "Nano - Livello 4. Resistenza 5/fuoco.",
+    "homebrewcore-talents-general-races:feat/nano-amico-dell-oscurita.name": "Amico dell’oscurità",
+    "homebrewcore-talents-general-races:feat/nano-amico-dell-oscurita.desc": "Nano - Livello 5. Il personaggio raddoppia la distanza di Scurovisione. Ottiene +2 al tiro per colpire contro bersagli in condizione di occultamento e +1 alle difese quando è in condizione di occultamento.",
+    "homebrewcore-talents-general-races:feat/nano-boh.name": "Boh",
+    "homebrewcore-talents-general-races:feat/nano-boh.desc": "Nano - Livello 5. Ottiene RD 1/totale se non è sanguinante.",
+    "homebrewcore-talents-general-races:feat/nano-armi-naniche-migliorate.name": "Armi naniche migliorate",
+    "homebrewcore-talents-general-races:feat/nano-armi-naniche-migliorate.desc": "Nano - Livello 6. Requisiti: Armi naniche. +1 al tiro per colpire e ai danni con asce e martelli.",
+    "homebrewcore-talents-general-races:feat/nano-gambe-potenti.name": "Gambe potenti",
+    "homebrewcore-talents-general-races:feat/nano-gambe-potenti.desc": "Nano - Livello 6. Immune al rallentato e immobilizzato.",
+    "homebrewcore-talents-general-races:feat/nano-difesa-statica.name": "Difesa statica",
+    "homebrewcore-talents-general-races:feat/nano-difesa-statica.desc": "Nano - Livello 7. +1 alle difese se non si è mosso dal round precedente.",
+    "homebrewcore-talents-general-races:feat/nano-forza-sicura.name": "Forza sicura",
+    "homebrewcore-talents-general-races:feat/nano-forza-sicura.desc": "Nano - Livello 7. +1 ai danni se non sanguinante.",
+    "homebrewcore-talents-general-races:feat/nano-armi-naniche-superiori.name": "Armi naniche superiori",
+    "homebrewcore-talents-general-races:feat/nano-armi-naniche-superiori.desc": "Nano - Livello 8. Requisiti: Armi naniche migliorate. +1 al tiro per colpire ed ai danni con asce e martelli.",
+    "homebrewcore-talents-general-races:feat/nano-corpo-d-acciaio.name": "Corpo d'acciaio",
+    "homebrewcore-talents-general-races:feat/nano-corpo-d-acciaio.desc": "Nano - Livello 8. Requisiti: Sangue nanico. 2 PF, +1 Tempra, non è mai nella condizione di sanguinante.",
+    "homebrewcore-talents-general-races:feat/nano-padrone-delle-corazze.name": "Padrone delle corazze",
+    "homebrewcore-talents-general-races:feat/nano-padrone-delle-corazze.desc": "Nano - Livello 9. Requisiti: Stirpe armata. Ignora tutti i malus causati dall'armatura; +1 alla CA e -1 alla minaccia di critico degli attaccanti.",
+    "homebrewcore-talents-general-races:feat/nano-proteggere-i-compagni.name": "Proteggere i compagni",
+    "homebrewcore-talents-general-races:feat/nano-proteggere-i-compagni.desc": "Nano - Livello 9. +1 a tutte le difese e RD 1/totale agli alleati adiacenti.",
+    "homebrewcore-talents-general-races:feat/nano-compagno-nano.name": "Compagno nano",
+    "homebrewcore-talents-general-races:feat/nano-compagno-nano.desc": "Nano - Livello 10. Quando il personaggio ottiene PF temporanei tutti gli alleati adiacenti ne ricevono altrettanti; il personaggio ottiene un bonus alle difese pari ai PF temporanei ottenuti (per un round o finchè ha PF temporanei conserva il bonus? Va specificato).",
+    "homebrewcore-talents-general-races:feat/nano-inarrestabile.name": "Inarrestabile",
+    "homebrewcore-talents-general-races:feat/nano-inarrestabile.desc": "Nano - Livello 10. Il personaggio non cade svenuto quando raggiunge la condizione di morente, agirà normalmente effettuando ogni round il tiro morte (perde 1 PF). Speciale: Il personaggio morirà se raggiunge un punteggio pari al negativo di sanguinante o quando otterrà 1 dal tiro morte.",
+
+    "homebrewcore-talents-general-races:feat/umano-difesa-umana.name": "Difesa umana",
+    "homebrewcore-talents-general-races:feat/umano-difesa-umana.desc": "Umano - Livello 1. +1 a Riflessi, Tempra o Volontà a scelta.",
+    "homebrewcore-talents-general-races:feat/umano-eclettico.name": "Eclettico",
+    "homebrewcore-talents-general-races:feat/umano-eclettico.desc": "Umano - Livello 1. +2 alle abilità addestrate (con beneficio).",
+    "homebrewcore-talents-general-races:feat/umano-dote-umana.name": "Dote umana",
+    "homebrewcore-talents-general-races:feat/umano-dote-umana.desc": "Umano - Livello 2. Ottiene un talento di primo livello di qualsiasi razza.",
+    "homebrewcore-talents-general-races:feat/umano-salvezza-umana.name": "Salvezza umana",
+    "homebrewcore-talents-general-races:feat/umano-salvezza-umana.desc": "Umano - Livello 2. +2 a Salvezza Riflessi, Tempra o Volontà.",
+    "homebrewcore-talents-general-races:feat/umano-conoscenze-esotiche.name": "Conoscenze esotiche",
+    "homebrewcore-talents-general-races:feat/umano-conoscenze-esotiche.desc": "Umano - Livello 3. Ha addestramento in tutte le armi e tutte le armature esotiche.",
+    "homebrewcore-talents-general-races:feat/umano-scuotersi.name": "Scuotersi",
+    "homebrewcore-talents-general-races:feat/umano-scuotersi.desc": "Umano - Livello 3. Con un’azione di movimento aumenta di 1 la ricorrenza di un tiro salvezza su di una condizione continuata. Questa azione non permette di effettuare un tiro salvezza, il tiro salvezza sarà comunque effettuato nel quarantesimo in cui si ha acquisito la condizione.",
+    "homebrewcore-talents-general-races:feat/umano-talento-eccelso.name": "Talento eccelso",
+    "homebrewcore-talents-general-races:feat/umano-talento-eccelso.desc": "Umano - Livello 4. Ottiene nuovamente i benefici di un talento pari o inferiore al secondo livello che già possiede.",
+    "homebrewcore-talents-general-races:feat/umano-resistenza-umana.name": "Resistenza umana",
+    "homebrewcore-talents-general-races:feat/umano-resistenza-umana.desc": "Umano - Livello 5. Il personaggio ottiene resistenza 5 a un descrittore a scelta tra i seguenti: acido, fulmine, fuoco, freddo, psichico, sacro, necrotico, veleno, forza.",
+    "homebrewcore-talents-general-races:feat/umano-immunita-umana.name": "Immunità umana",
+    "homebrewcore-talents-general-races:feat/umano-immunita-umana.desc": "Umano - Livello 8. Requisiti: Resistenza umana. Il personaggio diventa immune al descrittore selezionato con Resistenza umana."
+  },
+  "meta": {
+    "description": "Tutti i talenti delle categorie Generali, Elfo, Fex, Folletto, Gnomo, Gigante, Nano e Umano estratti da talenti.txt in formato heroquill-pack v3."
+  }
+}

@@ -32,6 +32,13 @@ export function LevelUpButton({ class: extra }: { class?: string }) {
       type="button"
       class={extra ? `level-up-button ${extra}` : "level-up-button"}
       onClick={() => {
+        // A point-buy character has no hit die to roll and no ability score improvement to take: a level
+        // is a level more in a class, and the points it brings are given in the build screen.
+        if (character.value.system === "gv10") {
+          openStep.value = "class";
+          showView("build");
+          return;
+        }
         levelUpPhase.value = "choose";
       }}
     >

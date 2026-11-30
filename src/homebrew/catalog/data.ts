@@ -436,9 +436,7 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
                 field("fromTable", bool),
               ],
               // gv10: purchased preparation - spells known from book (mage) or domains (priest)
-              purchased: [
-                field("mode", choice("book", "domains"), { required: true, level: g }),
-              ],
+              purchased: [field("mode", choice("book", "domains"), { required: true, level: g })],
             },
           },
           { required: true },
@@ -531,7 +529,26 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
     }),
   ],
   feat: [
-    field("category", oneOf("origin", "general", "fighting-style", "epic-boon"), { level: g }),
+    field(
+      "category",
+      oneOf(
+        "origin",
+        "general",
+        "fighting-style",
+        "epic-boon",
+        // gv10 (homebrew point-buy): the category is what the feat costs in Level Points.
+        "race",
+        "class",
+        "style",
+        "discipline",
+        "domain",
+        "benefit",
+      ),
+      { level: g },
+    ),
+    field("minLevel", whole(1, 20), { doc: "gv10: the total level it asks for." }),
+    field("minClassLevel", whole(1, 20), { doc: "gv10: the level in its class it asks for." }),
+    field("class", ref("class"), { doc: "gv10: the class a class feat belongs to." }),
     field("builtIn", bool),
     field("prerequisites", list(PREREQUISITE), { level: g }),
     field("requires", text),
@@ -562,6 +579,18 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
     field("classes", refs("class"), { required: true, level: g }),
     field("pointCost", number, {
       doc: "Points it takes from the reserve of a class that casts without slots (its level when absent).",
+    }),
+    field("minClassLevel", whole(1, 20), {
+      doc: "gv10: the level in the class that casts it that the spell asks for.",
+    }),
+    field("castAction", oneOf("standard", "move", "minor"), {
+      doc: "gv10: the action it takes to cast it (standard when absent).",
+    }),
+    field("recoveryAction", oneOf("standard", "move", "minor", "day"), {
+      doc: "gv10: what it takes to cast it again: an action, or `day` for only after a long rest.",
+    }),
+    field("maintainAction", oneOf("standard", "move", "minor"), {
+      doc: "gv10: the action it takes every round, from the next one, to keep it going.",
     }),
     field("attackType", choice("melee", "ranged"), {
       doc: "The spell is cast with an attack roll.",

@@ -1,226 +1,281 @@
+import type { ComponentChildren } from "preact";
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import {
-  costOf,
-  calculatePLBudget,
-  calculatePLSpent,
-  freeDefensePoints,
-  freeAttackPoints,
+  PURCHASE_CATEGORIES,
   type PurchaseCategory,
-  type ClassType,
+  SLOT_COST,
+  canPrepare,
+  levelInType,
+  maxSlotLevel,
+  purchaseOfCategory,
+  totalSlots,
 } from "../../data/customRules";
-import { checkPrerequisites } from "../../engine/gv10/prereq";
+import type { Entry } from "../../data/schema";
+import { adjustSlot } from "../../engine/gv10/allocation";
+import { emptyPointBuy } from "../../engine/gv10/pointBuy";
+import {
+  type Offer,
+  buyFeat,
+  buySpell,
+  featOffer,
+  refundFeat,
+  refundSpell,
+  spellOffer,
+  togglePrepared,
+} from "../../engine/gv10/purchase";
+import { classLevelInputs } from "../../engine/gv10/sheet";
+import { inSystem } from "../../engine/rulesets";
+import { ui } from "../../i18n/ui";
+import "../gv10.css";
+import { DefensesAttacksPanel } from "../sheet/DefensesAttacksPanel";
+import { SlotPreparation } from "../sheet/SlotPreparation";
 
-/** Step per acquisti Point-Buy (gv10) */
-export function PointBuyStep() {
-  const ch = character.value;
-  const c = content.value;
-  const s = sheet.value;
-  if (!c || !s || ch.system !== "gv10") return null;
+/** Why something cannot be taken, in words; nothing when it can. */
+function reason(o: Offer): string {
+  if (o.state === "budget") return ui("gv10.noPL");
+  if (o.state !== "level") return "";
+  const inClass = o.needs.inClass;
+  if (inClass !== undefined || o.needs.total === undefined)
+    return ui("gv10.needsClassLevel", { n: inClass ?? 1 });
+  return ui("gv10.needsLevel", { n: o.needs.total });
+}
 
-  const totalLevel = ch.classes.reduce((sum, cl) => sum + cl.level, 0);
-  const budget = calculatePLBudget(totalLevel);
-  const pb = ch.pointBuy ?? {
-    defense: { reflex: 0, will: 0, fortitude: 0 },
-    attack: { physical: 0, magical: 0, divine: 0 },
-    purchases: [],
-    spellSlots: 0,
-  };
-  const spent = calculatePLSpent(pb.purchases as readonly { category: PurchaseCategory }[], pb.spellSlots);
-  const remaining = budget - spent;
-
-  // Mappa classId -> classType per prerequisiti
-  const classTypeMap = new Map<string, "warrior" | "rogue" | "mage" | "priest">();
-  for (const cl of ch.classes) {
-    const entry = c.index.get(cl.classId);
-    if (entry?.data?.classType) classTypeMap.set(cl.classId, entry.data.classType as ClassType);
-  }
-
-  const categories: { id: PurchaseCategory; label: string; icon: string }[] = [
-    { id: "feat_general", label: "Talento Generale", icon: "✨" },
-    { id: "feat_race", label: "Talento di Razza", icon: "🧬" },
-    { id: "feat_class", label: "Talento di Classe", icon: "🎓" },
-    { id: "style", label: "Stile (Ladro)", icon: "🗡️" },
-    { id: "discipline", label: "Disciplina (Guerriero)", icon: "🛡️" },
-    { id: "domain", label: "Dominio (Sacerdote)", icon: "✝️" },
-    { id: "benefit", label: "Beneficio", icon: "💎" },
-    { id: "spell", label: "Incantesimo nel Libro", icon: "📜" },
-    { id: "spell_slot", label: "Slot Mago", icon: "🔮" },
-  ];
-
-  const freeDef = freeDefensePoints(totalLevel);
-  const freeAtk = freeAttackPoints(totalLevel);
-  const defSum = pb.defense.reflex + pb.defense.will + pb.defense.fortitude;
-  const atkSum = pb.attack.physical + pb.attack.magical + pb.attack.divine;
-
-  const incDef = (def: "reflex" | "will" | "fortitude") => {
-    if (defSum >= freeDef) return;
-    updateCharacter((d) => {
-      const next = d.pointBuy ?? {
-        defense: { reflex: 0, will: 0, fortitude: 0 },
-        attack: { physical: 0, magical: 0, divine: 0 },
-        purchases: [],
-        spellSlots: 0,
-      };
-      next.defense[def]++;
-      d.pointBuy = next;
-    });
-  };
-  const decDef = (def: "reflex" | "will" | "fortitude") => {
-    if (pb.defense[def] <= 0) return;
-    updateCharacter((d) => {
-      const next = d.pointBuy ?? {
-        defense: { reflex: 0, will: 0, fortitude: 0 },
-        attack: { physical: 0, magical: 0, divine: 0 },
-        purchases: [],
-        spellSlots: 0,
-      };
-      next.defense[def]--;
-      d.pointBuy = next;
-    });
-  };
-  const incAtk = (atk: "physical" | "magical" | "divine") => {
-    if (atkSum >= freeAtk) return;
-    updateCharacter((d) => {
-      const next = d.pointBuy ?? {
-        defense: { reflex: 0, will: 0, fortitude: 0 },
-        attack: { physical: 0, magical: 0, divine: 0 },
-        purchases: [],
-        spellSlots: 0,
-      };
-      next.attack[atk]++;
-      d.pointBuy = next;
-    });
-  };
-  const decAtk = (atk: "physical" | "magical" | "divine") => {
-    if (pb.attack[atk] <= 0) return;
-    updateCharacter((d) => {
-      const next = d.pointBuy ?? {
-        defense: { reflex: 0, will: 0, fortitude: 0 },
-        attack: { physical: 0, magical: 0, divine: 0 },
-        purchases: [],
-        spellSlots: 0,
-      };
-      next.attack[atk]--;
-      d.pointBuy = next;
-    });
-  };
-
-  const purchaseCategory = (category: PurchaseCategory) => {
-    const cost = costOf(category);
-    if (remaining < cost) return;
-    const prereq = checkPrerequisites(category, 1, ch.classes, classTypeMap);
-    if (!prereq.ok) return;
-    updateCharacter((d) => {
-      const next = d.pointBuy ?? {
-        defense: { reflex: 0, will: 0, fortitude: 0 },
-        attack: { physical: 0, magical: 0, divine: 0 },
-        purchases: [],
-        spellSlots: 0,
-      };
-      if (category === "spell_slot") {
-        next.spellSlots++;
-      } else {
-        next.purchases.push({ category, entry: `${category}:${next.purchases.length}` });
-      }
-      d.pointBuy = next;
-    });
-  };
-
-  const refundCategory = (category: PurchaseCategory, index: number) => {
-    updateCharacter((d) => {
-      const next = d.pointBuy ?? {
-        defense: { reflex: 0, will: 0, fortitude: 0 },
-        attack: { physical: 0, magical: 0, divine: 0 },
-        purchases: [],
-        spellSlots: 0,
-      };
-      if (category === "spell_slot") {
-        if (next.spellSlots > 0) next.spellSlots--;
-      } else {
-        if (index >= 0 && index < next.purchases.length) next.purchases.splice(index, 1);
-      }
-      d.pointBuy = next;
-    });
-  };
-
+/** One thing that can be taken with Level Points: its name and cost, and the button to take it or give it back. */
+function OfferRow({
+  name,
+  detail,
+  offer,
+  onBuy,
+  onRefund,
+  extra,
+}: {
+  name: string;
+  detail?: string;
+  offer: Offer;
+  onBuy: () => void;
+  onRefund: () => void;
+  extra?: ComponentChildren;
+}) {
+  const why = reason(offer);
+  const meta = [detail, ui("gv10.cost", { n: offer.cost }), why].filter(Boolean).join(" · ");
   return (
-    <div class="pointbuy-step">
-      {/* Budget Bar */}
-      <div class="pb-budget-bar">
-        <div class="pb-budget-label">PL Budget</div>
-        <div class="pb-budget-value">
-          <span class={remaining < 0 ? "pb-over" : ""}>{spent} / {budget} PL</span>
-          <div class="pb-budget-bar-bg">
-            <div class="pb-budget-bar-fill" style={{ width: `${Math.min(100, (spent / budget) * 100)}%` }} />
-          </div>
-        </div>
-      </div>
-
-      {/* Free Points Allocation */}
-      <div class="pb-free-points">
-        <div class="pb-section">
-          <h4>Difese</h4>
-          <p class="pb-muted">{freeDef - defSum} punti liberi</p>
-          <div class="pb-alloc-row">
-            <AllocationControl label="DR (Riflessi)" value={pb.defense.reflex} max={freeDef} onInc={() => incDef("reflex")} onDec={() => decDef("reflex")} disabled={defSum >= freeDef} />
-            <AllocationControl label="DV (Volontà)" value={pb.defense.will} max={freeDef} onInc={() => incDef("will")} onDec={() => decDef("will")} disabled={defSum >= freeDef} />
-            <AllocationControl label="DT (Tempra)" value={pb.defense.fortitude} max={freeDef} onInc={() => incDef("fortitude")} onDec={() => decDef("fortitude")} disabled={defSum >= freeDef} />
-          </div>
-        </div>
-        <div class="pb-section">
-          <h4>Attacchi</h4>
-          <p class="pb-muted">{freeAtk - atkSum} punti liberi</p>
-          <div class="pb-alloc-row">
-            <AllocationControl label="Fisico" value={pb.attack.physical} max={freeAtk} onInc={() => incAtk("physical")} onDec={() => decAtk("physical")} disabled={atkSum >= freeAtk} />
-            <AllocationControl label="Magico" value={pb.attack.magical} max={freeAtk} onInc={() => incAtk("magical")} onDec={() => decAtk("magical")} disabled={atkSum >= freeAtk} />
-            <AllocationControl label="Divino" value={pb.attack.divine} max={freeAtk} onInc={() => incAtk("divine")} onDec={() => decAtk("divine")} disabled={atkSum >= freeAtk} />
-          </div>
-        </div>
-      </div>
-
-      {/* Catalog Purchases */}
-      <div class="pb-catalog">
-        <h4>Catalogo Acquisti</h4>
-        <div class="pb-categories">
-          {categories.map((cat) => {
-            const cost = costOf(cat.id);
-            const prereq = checkPrerequisites(cat.id, 1, ch.classes, classTypeMap);
-            const count = pb.purchases.filter((p) => p.category === cat.id).length;
-            const canBuy = remaining >= cost && prereq.ok;
-            return (
-              <div key={cat.id} class={`pb-category${!canBuy ? " pb-disabled" : ""}`}>
-                <span class="pb-cat-icon">{cat.icon}</span>
-                <span class="pb-cat-label">{cat.label}</span>
-                <span class="pb-cat-cost">{cost} PL</span>
-                <span class="pb-cat-count">×{count}</span>
-                {!prereq.ok && <span class="pb-prereq" title={prereq.unmet.map((u) => u.description).join(", ")}>🔒</span>}
-                <button class="pb-btn" disabled={!canBuy} onClick={() => purchaseCategory(cat.id)}>
-                  Acquista
-                </button>
-                <button class="pb-btn pb-btn-refund" disabled={count === 0 || !canBuy} onClick={() => refundCategory(cat.id, count - 1)}>
-                  −
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
+    <li class="gv-item" data-state={offer.state}>
+      <span>
+        <span class="gv-name">{name}</span>
+        <span class="gv-meta">{meta}</span>
+      </span>
+      <span class="gv-actions">
+        {extra}
+        {offer.state === "owned" ? (
+          // Giving something back is never blocked, even when no points are left.
+          <button type="button" class="secondary" onClick={onRefund}>
+            {ui("gv10.refund")}
+          </button>
+        ) : (
+          <button type="button" disabled={offer.state !== "available"} onClick={onBuy}>
+            {ui("gv10.buy")}
+          </button>
+        )}
+      </span>
+    </li>
   );
 }
 
-function AllocationControl({ label, value, max, onInc, onDec, disabled }: { label: string; value: number; max: number; onInc: () => void; onDec: () => void; disabled: boolean }) {
-  const canInc = value < max;
+/** The step of the Level Points of a point-buy (gv10) character: what they buy, and where the free points go. */
+export function PointBuyStep() {
+  const ch = character.value;
+  const c = content.value;
+  const g = sheet.value?.gv10;
+  if (!c || !g) return <p class="muted">{ui("gv10.noPack")}</p>;
+
+  const classes = classLevelInputs(ch, c.index);
+  const mageLevel = levelInType(classes, "mage");
+  const mages = classes.filter((cl) => cl.classType === "mage");
+  const pb = ch.pointBuy ?? emptyPointBuy();
+  const entries = [...c.index.values()].filter((e) => inSystem(e, ch));
+  const byName = (a: Entry, b: Entry) => c.name(a.id).localeCompare(c.name(b.id));
+
+  const featsOf = (category: PurchaseCategory) =>
+    entries
+      .filter((e) => e.kind === "feat" && purchaseOfCategory(e.data.category) === category)
+      .sort(byName);
+  const percent = g.budget > 0 ? Math.min(100, (g.spent.total / g.budget) * 100) : 0;
+  const slotsUsedBy = (classId: string) => ch.spells[classId]?.prepared.length ?? 0;
+
   return (
-    <div class="pb-alloc">
-      <span class="pb-alloc-label">{label}</span>
-      <button class="pb-btn-small" onClick={onDec} disabled={disabled || value <= 0}>
-        −
-      </button>
-      <span class="pb-alloc-value">{value}</span>
-      <button class="pb-btn-small" onClick={onInc} disabled={disabled || !canInc}>
-        +
-      </button>
-    </div>
+    <>
+      <div class="gv-summary">
+        <div class="gv-row">
+          <span>{ui("gv10.totalLevel")}</span>
+          <b>{g.totalLevel}</b>
+        </div>
+        <div class="gv-row">
+          <span>{ui("gv10.pl")}</span>
+          <b>{ui("gv10.plSpent", { spent: g.spent.total, budget: g.budget })}</b>
+        </div>
+        <div class="gv-bar" aria-hidden="true">
+          <div class="gv-bar-fill" data-over={g.overspent} style={{ width: `${percent}%` }} />
+        </div>
+        <div class="gv-row">
+          <span>{ui("gv10.hp")}</span>
+          <b>{g.hp}</b>
+        </div>
+      </div>
+
+      <DefensesAttacksPanel />
+
+      {PURCHASE_CATEGORIES.map((category) => {
+        const feats = featsOf(category);
+        if (feats.length === 0) return null;
+        return (
+          <section class="gv-section" key={category}>
+            <h4>{ui(`gv10.cat.${category}`)}</h4>
+            <ul class="gv-list">
+              {feats.map((entry) => {
+                const offer = featOffer(entry, ch.feats, classes, g.remaining);
+                if (!offer) return null;
+                return (
+                  <OfferRow
+                    key={entry.id}
+                    name={c.name(entry.id)}
+                    offer={offer}
+                    onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
+                    onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
+                  />
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+      {PURCHASE_CATEGORIES.every((category) => featsOf(category).length === 0) && (
+        <p class="muted">{ui("gv10.empty")}</p>
+      )}
+
+      <section class="gv-section">
+        <h4>{ui("gv10.book")}</h4>
+        {mages.length === 0 ? (
+          <p class="muted">{ui("gv10.noMage")}</p>
+        ) : (
+          <p class="gv-note">{ui("gv10.bookHint")}</p>
+        )}
+        {mages.map((mage) => {
+          const book = ch.spells[mage.classId]?.known ?? [];
+          const prepared = ch.spells[mage.classId]?.prepared ?? [];
+          const spells = entries
+            .filter(
+              (e) =>
+                e.kind === "spell" &&
+                Array.isArray(e.data.classes) &&
+                e.data.classes.includes(mage.classId),
+            )
+            .sort((a, b) => Number(a.data.level) - Number(b.data.level) || byName(a, b));
+          const levelOf = (id: string) => Number(c.index.get(id)?.data.level ?? 0);
+          return (
+            <ul class="gv-list" key={mage.classId}>
+              {spells.map((entry) => {
+                const offer = spellOffer(entry, book, classes, g.remaining);
+                const isPrepared = prepared.includes(entry.id);
+                const fits =
+                  isPrepared ||
+                  (prepared.length < totalSlots(pb.spellSlots) &&
+                    canPrepare([...prepared.map(levelOf), levelOf(entry.id)], pb.spellSlots));
+                return (
+                  <OfferRow
+                    key={entry.id}
+                    name={c.name(entry.id)}
+                    detail={ui("gv10.slotLevel", { n: levelOf(entry.id) })}
+                    offer={offer}
+                    onBuy={() => updateCharacter((d) => buySpell(d, mage.classId, entry.id))}
+                    onRefund={() => updateCharacter((d) => refundSpell(d, mage.classId, entry.id))}
+                    extra={
+                      offer.state === "owned" && (
+                        <button
+                          type="button"
+                          class="secondary"
+                          disabled={!fits}
+                          title={fits ? undefined : ui("gv10.noSlot")}
+                          onClick={() =>
+                            updateCharacter((d) => togglePrepared(d, mage.classId, entry.id))
+                          }
+                        >
+                          {isPrepared ? ui("gv10.putAway") : ui("gv10.prepare")}
+                        </button>
+                      )
+                    }
+                  />
+                );
+              })}
+            </ul>
+          );
+        })}
+      </section>
+
+      {mages.length > 0 && (
+        <section class="gv-section">
+          <h4>{ui("gv10.slots")}</h4>
+          <p class="gv-note">{ui("gv10.slotsHint")}</p>
+          <p class="gv-note">
+            {ui("gv10.slotsFree", {
+              used: mages.reduce((sum, m) => sum + slotsUsedBy(m.classId), 0),
+              total: totalSlots(pb.spellSlots),
+            })}
+          </p>
+          <ul class="gv-list">
+            {Array.from({ length: maxSlotLevel(mageLevel) }, (_, i) => i + 1).map((level) => {
+              const count = pb.spellSlots[level - 1] ?? 0;
+              const canAdd = g.remaining >= SLOT_COST && adjustSlot(pb, level, 1, mageLevel) !== pb;
+              return (
+                <li class="gv-item" key={level}>
+                  <span class="gv-name">{ui("gv10.slotLevel", { n: level })}</span>
+                  <span class="gv-actions">
+                    <button
+                      type="button"
+                      class="secondary"
+                      aria-label={ui("gv10.slotRemove", { n: level })}
+                      disabled={count <= 0}
+                      onClick={() =>
+                        updateCharacter((d) => {
+                          d.pointBuy = adjustSlot(
+                            d.pointBuy ?? emptyPointBuy(),
+                            level,
+                            -1,
+                            mageLevel,
+                          );
+                        })
+                      }
+                    >
+                      −
+                    </button>
+                    <b class="gv-counter">{count}</b>
+                    <button
+                      type="button"
+                      class="secondary"
+                      aria-label={ui("gv10.slotAdd", { n: level })}
+                      disabled={!canAdd}
+                      onClick={() =>
+                        updateCharacter((d) => {
+                          d.pointBuy = adjustSlot(
+                            d.pointBuy ?? emptyPointBuy(),
+                            level,
+                            1,
+                            mageLevel,
+                          );
+                        })
+                      }
+                    >
+                      +
+                    </button>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {mages.map((mage) => (
+            <SlotPreparation key={mage.classId} classId={mage.classId} showBook={false} />
+          ))}
+        </section>
+      )}
+    </>
   );
 }

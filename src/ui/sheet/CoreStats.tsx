@@ -1,7 +1,9 @@
 import type { ComponentChildren } from "preact";
 import { character, content, isForced, shownSheet, updateCharacter } from "../../app/store";
+import { ATTACKS, DEFENSES } from "../../data/customRules";
 import type { DamageResult } from "../../engine/equipment";
 import type { ExplainTarget } from "../../engine/explain";
+import type { Gv10Sheet } from "../../engine/gv10/sheet";
 import { OVERRIDE } from "../../engine/overrides";
 import { type UiKey, signed, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
@@ -102,45 +104,42 @@ export function KeyNumbers() {
       <Stat label={ui("sheet.speed")} forced={isForced(OVERRIDE.speed)} explain={{ kind: "speed" }}>
         {s.speed === undefined ? "—" : distance(s.speed)}
       </Stat>
-      <Stat label={ui("quick.proficiency")}>{signed(s.proficiencyBonus)}</Stat>
-      <Stat label={ui("sheet.hitDice")}>{hitDice || "—"}</Stat>
+      {s.gv10 ? (
+        // A point-buy character has no proficiency bonus and no hit dice: its Level Points and its level.
+        <>
+          <Stat label={ui("gv10.pl")}>
+            {s.gv10.spent.total}/{s.gv10.budget}
+          </Stat>
+          <Stat label={ui("gv10.totalLevel")}>{s.gv10.totalLevel}</Stat>
+        </>
+      ) : (
+        <>
+          <Stat label={ui("quick.proficiency")}>{signed(s.proficiencyBonus)}</Stat>
+          <Stat label={ui("sheet.hitDice")}>{hitDice || "—"}</Stat>
+        </>
+      )}
+      {s.gv10 && <Gv10Numbers gv10={s.gv10} />}
     </div>
   );
 }
 
-/** gv10: PL budget and defense/attack points in the key numbers band. */
-export function KeyNumbersGv10() {
-  const ch = character.value;
-  if (!ch || ch.system !== "gv10") return null;
-  const pb = ch.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-  const totalLevel = ch.classes.reduce((sum, cl) => sum + cl.level, 0);
-  const budget = ch.classes.length * 20;
-  const spent = pb.purchases.length * 5 + pb.spellSlots * 3; // rough approximation
-  const defSum = pb.defense.reflex + pb.defense.will + pb.defense.fortitude;
-  const atkSum = pb.attack.physical + pb.attack.magical + pb.attack.divine;
+/** The defenses, attacks and pools of a point-buy character, in the band of the key numbers. */
+function Gv10Numbers({ gv10 }: { gv10: Gv10Sheet }) {
   return (
-    <div class="hero-numbers">
-      <div class="pb-summary-row">
-        <span class="pb-summary-label">PL Budget</span>
-        <span class="pb-summary-value">{spent} / {budget} PL</span>
-      </div>
-      <div class="pb-summary-row">
-        <span class="pb-summary-label">DR / DV / DT</span>
-        <span class="pb-summary-value">{pb.defense.reflex} / {pb.defense.will} / {pb.defense.fortitude}</span>
-      </div>
-      <div class="pb-summary-row">
-        <span class="pb-summary-label">Attacchi</span>
-        <span class="pb-summary-value">{pb.attack.physical} / {pb.attack.magical} / {pb.attack.divine}</span>
-      </div>
-      <div class="pb-summary-row">
-        <span class="pb-summary-label">Punti difesa liberi</span>
-        <span class="pb-summary-value">{totalLevel - defSum}</span>
-      </div>
-      <div class="pb-summary-row">
-        <span class="pb-summary-label">Punti attacco liberi</span>
-        <span class="pb-summary-value">{totalLevel - atkSum}</span>
-      </div>
-    </div>
+    <>
+      {DEFENSES.map((key) => (
+        <Stat key={key} label={ui(`gv10.short.${key}`)}>
+          {gv10.defenses[key].total}
+        </Stat>
+      ))}
+      {ATTACKS.map((key) => (
+        <Stat key={key} label={ui(`gv10.short.${key}`)}>
+          {signed(gv10.attacks[key].total)}
+        </Stat>
+      ))}
+      {gv10.pools.pm > 0 && <Stat label={ui("gv10.pm")}>{gv10.pools.pm}</Stat>}
+      {gv10.pools.pd > 0 && <Stat label={ui("gv10.pd")}>{gv10.pools.pd}</Stat>}
+    </>
   );
 }
 

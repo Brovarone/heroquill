@@ -1,83 +1,114 @@
-import { character, content, sheet, updateCharacter } from "../../app/store";
+import { sheet, updateCharacter } from "../../app/store";
+import { ATTACKS, type AttackKey, DEFENSES, type DefenseKey } from "../../data/customRules";
+import { adjustPoint } from "../../engine/gv10/allocation";
+import { emptyPointBuy } from "../../engine/gv10/pointBuy";
+import type { Gv10Number } from "../../engine/gv10/sheet";
+import { signed, ui } from "../../i18n/ui";
+import "../gv10.css";
 import { Panel } from "./parts";
 
-/** Pannello per allocare punti difesa (DR/DV/DT) e attacchi (Fisico/Magico/Divino) - sistema gv10 */
-export function DefensesAttacksPanel() {
-  const ch = character.value;
-  const c = content.value;
-  const s = sheet.value;
-  if (!c || !s || ch.system !== "gv10") return null;
-
-  const pb = ch.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-  const freeDef = s.level - (pb.defense.reflex + pb.defense.will + pb.defense.fortitude);
-  const freeAtk = s.level - (pb.attack.physical + pb.attack.magical + pb.attack.divine);
-
-  const incDef = (k: "reflex" | "will" | "fortitude") => {
-    if (freeDef <= 0) return;
-    updateCharacter((d) => {
-      const pb = d.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-      pb.defense[k]++;
-      d.pointBuy = pb;
-    });
-  };
-  const decDef = (k: "reflex" | "will" | "fortitude") => {
-    if (pb.defense[k] <= 0) return;
-    updateCharacter((d) => {
-      const pb = d.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-      pb.defense[k]--;
-      d.pointBuy = pb;
-    });
-  };
-  const incAtk = (k: "physical" | "magical" | "divine") => {
-    if (freeAtk <= 0) return;
-    updateCharacter((d) => {
-      const pb = d.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-      pb.attack[k]++;
-      d.pointBuy = pb;
-    });
-  };
-  const decAtk = (k: "physical" | "magical" | "divine") => {
-    if (pb.attack[k] <= 0) return;
-    updateCharacter((d) => {
-      const pb = d.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-      pb.attack[k]--;
-      d.pointBuy = pb;
-    });
-  };
-
+/** One defense or attack: what it is worth and the two buttons that move a free point in or out of it. */
+function PointRow({
+  name,
+  value,
+  canGive,
+  onGive,
+  onTake,
+}: {
+  name: string;
+  value: Gv10Number;
+  canGive: boolean;
+  onGive: () => void;
+  onTake: () => void;
+}) {
   return (
-    <Panel title="Difese e Attacchi" tint="combat">
-      <div class="pb-da-panel">
-        <div class="pb-da-section">
-          <h4>Difese (DR / DV / DT)</h4>
-          <p class="pb-muted">{freeDef} punti liberi</p>
-          <div class="pb-da-row">
-            <DefControl label="DR (Riflessi)" value={pb.defense.reflex} onInc={() => incDef("reflex")} onDec={() => decDef("reflex")} disabled={freeDef <= 0} />
-            <DefControl label="DV (Volontà)" value={pb.defense.will} onInc={() => incDef("will")} onDec={() => decDef("will")} disabled={freeDef <= 0} />
-            <DefControl label="DT (Tempra)" value={pb.defense.fortitude} onInc={() => incDef("fortitude")} onDec={() => decDef("fortitude")} disabled={freeDef <= 0} />
-          </div>
-        </div>
-        <div class="pb-da-section">
-          <h4>Attacchi (Fisico / Magico / Divino)</h4>
-          <p class="pb-muted">{freeAtk} punti liberi</p>
-          <div class="pb-da-row">
-            <DefControl label="Fisico" value={pb.attack.physical} onInc={() => incAtk("physical")} onDec={() => decAtk("physical")} disabled={freeAtk <= 0} />
-            <DefControl label="Magico" value={pb.attack.magical} onInc={() => incAtk("magical")} onDec={() => decAtk("magical")} disabled={freeAtk <= 0} />
-            <DefControl label="Divino" value={pb.attack.divine} onInc={() => incAtk("divine")} onDec={() => decAtk("divine")} disabled={freeAtk <= 0} />
-          </div>
-        </div>
-      </div>
-    </Panel>
+    <li class="gv-item">
+      <span>
+        <span class="gv-name">{name}</span>
+        {value.bonus !== 0 && <span class="gv-meta">{signed(value.bonus)}</span>}
+      </span>
+      <span class="gv-actions">
+        <button
+          type="button"
+          class="secondary"
+          aria-label={ui("gv10.take", { name })}
+          // Taking a point back is always possible while there is one to take.
+          disabled={value.allocated <= 0}
+          onClick={onTake}
+        >
+          −
+        </button>
+        <b class="gv-counter">{value.total}</b>
+        <button
+          type="button"
+          class="secondary"
+          aria-label={ui("gv10.give", { name })}
+          disabled={!canGive}
+          onClick={onGive}
+        >
+          +
+        </button>
+      </span>
+    </li>
   );
 }
 
-function DefControl({ label, value, onInc, onDec, disabled }: { label: string; value: number; onInc: () => void; onDec: () => void; disabled: boolean }) {
+/** The free points of a point-buy (gv10) character: one defense and one attack per level, given as the person likes. */
+export function DefensesAttacksPanel() {
+  const g = sheet.value?.gv10;
+  if (!g) return null;
+
+  const moveDefense = (key: DefenseKey, delta: 1 | -1) =>
+    updateCharacter((d) => {
+      d.pointBuy = adjustPoint(
+        d.pointBuy ?? emptyPointBuy(),
+        "defense",
+        key,
+        delta,
+        g.free.defense.left,
+      );
+    });
+  const moveAttack = (key: AttackKey, delta: 1 | -1) =>
+    updateCharacter((d) => {
+      d.pointBuy = adjustPoint(
+        d.pointBuy ?? emptyPointBuy(),
+        "attack",
+        key,
+        delta,
+        g.free.attack.left,
+      );
+    });
+  const left = (n: number) => (n > 0 ? ui("gv10.freeLeft", { n }) : ui("gv10.freeNone"));
+
   return (
-    <div class="pb-def-control">
-      <span class="pb-def-label">{label}</span>
-      <button class="pb-btn-small" onClick={onDec} disabled={disabled || value <= 0}>−</button>
-      <span class="pb-def-value">{value}</span>
-      <button class="pb-btn-small" onClick={onInc} disabled={disabled}>+</button>
-    </div>
+    <Panel title={ui("gv10.defenses")} className="gv-panel">
+      <p class="gv-note">{left(g.free.defense.left)}</p>
+      <ul class="gv-list">
+        {DEFENSES.map((key) => (
+          <PointRow
+            key={key}
+            name={ui(`gv10.defense.${key}`)}
+            value={g.defenses[key]}
+            canGive={g.free.defense.left > 0}
+            onGive={() => moveDefense(key, 1)}
+            onTake={() => moveDefense(key, -1)}
+          />
+        ))}
+      </ul>
+      <h4>{ui("gv10.attacks")}</h4>
+      <p class="gv-note">{left(g.free.attack.left)}</p>
+      <ul class="gv-list">
+        {ATTACKS.map((key) => (
+          <PointRow
+            key={key}
+            name={ui(`gv10.attack.${key}`)}
+            value={g.attacks[key]}
+            canGive={g.free.attack.left > 0}
+            onGive={() => moveAttack(key, 1)}
+            onTake={() => moveAttack(key, -1)}
+          />
+        ))}
+      </ul>
+    </Panel>
   );
 }

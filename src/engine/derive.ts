@@ -25,6 +25,13 @@ import {
   exhaustionModifiers,
 } from "./exhaustion";
 import { type FeatureValue, deriveFeatureValues } from "./featureValues";
+import {
+  GV10_SILENT_WARNINGS,
+  type Gv10Sheet,
+  addGv10Pools,
+  deriveGv10,
+  spellAttackKey,
+} from "./gv10/sheet";
 import { type AppliedModifier, appliedModifiers, total } from "./modifiers";
 import { type Movement, deriveMovement, deriveSenses } from "./movement";
 import { type CasterInput, casterKind, slotPools, unmetPrerequisites } from "./multiclass";
@@ -165,6 +172,8 @@ export interface DerivedSheet extends EquipmentResult, ChecksResult {
   asi: { available: number; used: number };
   /** Problems found while deriving. Never blocking: the sheet is still produced. */
   warnings: Warning[];
+  /** The homebrew point-buy numbers (Level Points, defenses, attacks, pools); only for a gv10 character. */
+  gv10?: Gv10Sheet;
 }
 
 const MAX_LEVEL = 20;
@@ -509,6 +518,7 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
           index,
           subclass: subEntry,
           ...(subCasting && cast !== data && subCasting.schools && { schools: subCasting.schools }),
+          ...(character.system === "gv10" && { slots: character.pointBuy?.spellSlots ?? [] }),
           warnings,
         }),
       });
@@ -714,6 +724,34 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
     return sum + m.value * levels;
   }, 0);
 
+  // gv10 (homebrew point-buy): the numbers that replace the 5e ones. The 5e sheet is worked out as
+  // always; these are put over it.
+  const gv10 =
+    character.system === "gv10"
+      ? deriveGv10({
+          character,
+          index,
+          bonus: {
+            defReflex: total(appliedModifiers(sourced, "defReflex", state)),
+            defWill: total(appliedModifiers(sourced, "defWill", state)),
+            defFortitude: total(appliedModifiers(sourced, "defFortitude", state)),
+            attackPhysical: total(appliedModifiers(sourced, "attackPhysical", state)),
+            attackMagical: total(appliedModifiers(sourced, "attackMagical", state)),
+            attackDivine: total(appliedModifiers(sourced, "attackDivine", state)),
+          },
+          hpExtra: hpBonus + total(hpFlat),
+          armorClass: equipment.armorClass,
+        })
+      : undefined;
+  if (gv10)
+    for (const caster of casters) {
+      // Spells are cast with the magical or the divine attack, unless forced in Free edit.
+      if (numberOverride(character.overrides, OVERRIDE.spellAttack) === undefined)
+        caster.attackBonus =
+          gv10.attacks[spellAttackKey(index.get(caster.classId)?.data.classType)].total +
+          total(spellAttackMods);
+    }
+
   // Where each bonus comes from, once, for the sheet to show.
   const bonuses: AppliedModifier[] = [];
   const seen = new Set<string>();
@@ -767,6 +805,7 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
     ...deriveUses(sourced, valueState, reserveRecharge),
     ...deriveFreeSpells(sourced, levelOf),
   );
+  if (gv10) addGv10Pools(resources, gv10.pools, reserveRecharge);
 
   return {
     ...equipment,
@@ -788,9 +827,14 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
     hitPoints: {
       max:
         hpOverride ??
-        exhaustedHitPoints(character.ruleset, exhaustion, hp + hpBonus + total(hpFlat)),
+        exhaustedHitPoints(
+          character.ruleset,
+          exhaustion,
+          gv10 ? gv10.hp : hp + hpBonus + total(hpFlat),
+        ),
       overridden: hpOverride !== undefined,
-      hitDice,
+      // A point-buy character has no hit dice: the hit points are fixed per level.
+      hitDice: gv10 ? {} : hitDice,
     },
     proficiencies,
     traits,
@@ -942,7 +986,16 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
     feats: [
       ...new Set([...chosen.filter((e) => e.kind === "feat").map((e) => e.id), ...givenFeats]),
     ],
-    asi: { available: asiAvailable, used: asiUsed },
-    warnings,
+    asi: gv10 ? { available: 0, used: 0 } : { available: asiAvailable, used: asiUsed },
+    warnings: gv10 ? warnings.filter((w) => !GV10_SILENT_WARNINGS.has(w.code)) : warnings,
+    ...(gv10 && {
+      gv10,
+      // Armor class does not read Dexterity.
+      armorClass: {
+        ...equipment.armorClass,
+        value: gv10.ac,
+        parts: equipment.armorClass.parts.filter((p) => p.source !== "dex"),
+      },
+    }),
   };
 }

@@ -1,0 +1,568 @@
+{
+  "format": "heroquill-pack",
+  "formatVersion": 3,
+  "id": "homebrewcore-spells-l1",
+  "name": "Homebrew - Incantesimi Lv. 1",
+  "lang": "it",
+  "pack": {
+    "manifest": {
+      "id": "homebrewcore-spells-l1",
+      "ruleset": "custom",
+      "version": "1",
+      "license": "Contenuto homebrew scritto dall'autore",
+      "attribution": "GV Project / Sistema homebrew d20 a punti"
+    },
+    "entries": [
+      {
+        "id": "homebrewcore-spells-l1:spell/allarme",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "turn",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/blocca-porte",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "components": ["V"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/legame-vitale",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "abjuration",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/frastornare",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/ipnosi",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/linguasciolta",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "enchantment",
+          "components": ["V"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "turn"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/comprensione-dei-linguaggi",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "components": [],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/individuazione-del-magico",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "divination",
+          "components": [],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/addensare-l-ombra",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/armatura-magica",
+        "kind": "spell",
+        "effects": [
+          {
+            "type": "damageReduction",
+            "value": 2,
+            "damage": ["bludgeoning", "piercing", "slashing"],
+            "note": "fisico"
+          }
+        ],
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/disco-fluttuante",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/luce",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "conjuration",
+          "components": [],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/aura-imperscrutabile",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "turn",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/cambiare-sembianze",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "turn",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/suono-fantasma",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "illusion",
+          "components": [],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/esplosione-rovente",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard",
+          "damage": [{ "damageType": { "index": "fire" }, "damageAtSlotLevel": { "1": "1d6" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/onda-tonante",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard",
+          "damage": [{ "damageType": { "index": "force" }, "damageAtSlotLevel": { "1": "1d6" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/sfera-di-forza-minore",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor",
+          "damage": [{ "damageType": { "index": "force" }, "damageAtSlotLevel": { "1": "1d6" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/vampa-gelida",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "evocation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "minor",
+          "damage": [{ "damageType": { "index": "cold" }, "damageAtSlotLevel": { "1": "1d6" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/alleanza-blasfema",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/incuti-paura",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/raggio-oscuro",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor",
+          "damage": [{ "damageType": { "index": "necrotic" }, "damageAtSlotLevel": { "1": "1d4" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/tocco-necrotico",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "necromancy",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor",
+          "damage": [{ "damageType": { "index": "necrotic" }, "damageAtSlotLevel": { "1": "1d4" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/aura-furtiva",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/focus-magico",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "turn"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/mano-magica",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "minor",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/orecchio-assoluto",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/prestidigitazione",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/riparare",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "turn",
+          "recoveryAction": "free"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/sangue-acido",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor",
+          "damage": [{ "damageType": { "index": "acid" }, "damageAtSlotLevel": { "1": "1d6" } }]
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/scassinare",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/sigillo-arcano",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "turn",
+          "recoveryAction": "standard"
+        }
+      },
+      {
+        "id": "homebrewcore-spells-l1:spell/stretta-folgorante",
+        "kind": "spell",
+        "effects": [],
+        "data": {
+          "level": 1,
+          "school": "transmutation",
+          "components": ["V", "S"],
+          "ritual": false,
+          "concentration": false,
+          "castAction": "standard",
+          "recoveryAction": "minor",
+          "damage": [
+            { "damageType": { "index": "lightning" }, "damageAtSlotLevel": { "1": "1d8" } }
+          ]
+        }
+      }
+    ]
+  },
+  "strings": {
+    "homebrewcore-spells-l1:spell/allarme.name": "Allarme",
+    "homebrewcore-spells-l1:spell/allarme.desc": "Livello 1 - Abiurazione. Descrittori: zona. Componenti: V, S. Azioni: un turno. Area: emanazione 5 entro 10. Bersagli: -. Durata: otto ore (I). Effetto: se qualcuno entra nella zona l'allarme scatta. L'allarme può essere sonoro o mentale (lo sente solo il personaggio). Il personaggio può designare un qualsiasi numero di bersagli per cui l'allarme non entra in funzione. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/blocca-porte.name": "Blocca porte",
+    "homebrewcore-spells-l1:spell/blocca-porte.desc": "Livello 1 - Abiurazione. Descrittori: psichico. Componenti: V. Azioni: minore. Area: distanza 10. Bersagli: Porta o finestra. Durata: mantenere minore. Effetto: la porta o finestra bersaglio viene chiusa magicamente. La prova da superare per sfondarla o scassinarla è 30. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/legame-vitale.name": "Legame vitale",
+    "homebrewcore-spells-l1:spell/legame-vitale.desc": "Livello 1 - Abiurazione. Descrittori: -. Componenti: V, S. Azioni: standard. Area: contatto. Bersagli: Famiglio. Durata: un giorno. Effetto: il famiglio dell'incantatore ottiene resistenza 10/totale. Per ogni danno ridotto dal famiglio l'incantatore perderà punti vita, fino ad un massimo di 10. Raggiunti i 10 punti ferita complessivi persi il potere ha immediatamente termine. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/frastornare.name": "Frastornare",
+    "homebrewcore-spells-l1:spell/frastornare.desc": "Livello 1 - Ammaliamento. Descrittori: psichico. Componenti: V, S. Azioni: standard. Area: distanza 5. Bersagli: Creatura. Durata: istantanea. Effetto: Attacco +0, difesa volontà, colpito: frastornato un round. Recupero: minore.",
+    "homebrewcore-spells-l1:spell/ipnosi.name": "Ipnosi",
+    "homebrewcore-spells-l1:spell/ipnosi.desc": "Livello 1 - Ammaliamento. Descrittori: psichico. Componenti: V, S. Azioni: standard. Area: distanza 5. Bersagli: Creatura. Durata: mantenere standard. Effetto: il bersaglio subisce l'attacco +0, difesa volontà, colpito: ipnotizzato continuato (V). Recupero: standard.",
+    "homebrewcore-spells-l1:spell/linguasciolta.name": "Linguasciolta",
+    "homebrewcore-spells-l1:spell/linguasciolta.desc": "Livello 1 - Ammaliamento. Descrittori: -. Componenti: V. Azioni: minore. Area: personale. Bersagli: Personaggio. Durata: un turno. Effetto: il personaggio guadagna un bonus magico di +5 a tutte le prove di Carisma e +1 ai tiri per colpire con descrittore psichico. Recupero: turno.",
+    "homebrewcore-spells-l1:spell/comprensione-dei-linguaggi.name": "Comprensione dei linguaggi",
+    "homebrewcore-spells-l1:spell/comprensione-dei-linguaggi.desc": "Livello 1 - Divinazione. Descrittori: -. Componenti: -. Azioni: standard. Area: personale. Bersagli: Personaggio. Durata: mantenere minore. Effetto: il personaggio è in grado di capire qualsiasi linguaggio scritto o parlato, tranne il linguaggio magico. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/individuazione-del-magico.name": "Individuazione del magico",
+    "homebrewcore-spells-l1:spell/individuazione-del-magico.desc": "Livello 1 - Divinazione. Descrittori: -. Componenti: -. Azioni: standard. Area: propagazione ravvicinata 5. Bersagli: -. Durata: istantanea. Effetto: il personaggio percepisce la presenza e la posizione di eventuali fonti magiche nell'area, la scuola principale e la potenza dell'incantamento (bassa liv. 1-3, media liv 4-7, alta liv 8-10). Recupero: standard.",
+    "homebrewcore-spells-l1:spell/addensare-l-ombra.name": "Addensare l'ombra",
+    "homebrewcore-spells-l1:spell/addensare-l-ombra.desc": "Livello 1 - Evocazione. Descrittori: -. Componenti: V, S. Azioni: minore. Area: personale. Bersagli: Personaggio. Durata: un round. Effetto: il personaggio gode di occultamento e copertura. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/armatura-magica.name": "Armatura magica",
+    "homebrewcore-spells-l1:spell/armatura-magica.desc": "Livello 1 - Evocazione. Descrittori: -. Componenti: V, S. Azioni: standard. Area: personale. Bersagli: Personaggio. Durata: mantenere minore. Effetto: il personaggio ottiene riduzione del danno 2/fisico. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/disco-fluttuante.name": "Disco fluttuante",
+    "homebrewcore-spells-l1:spell/disco-fluttuante.desc": "Livello 1 - Evocazione. Descrittori: evocazione. Componenti: V, S. Azioni: standard. Area: distanza 5. Bersagli: -. Durata: un'ora (I). Effetto: nel quadretto libero designato compare un disco di 90 cm (occupa il quadretto) che è in grado di trasportare 10 slot di ingombro e fluttua a 90 cm dal terreno. Durante la sua azione di movimento il personaggio può muovere il disco di 4. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/luce.name": "Luce",
+    "homebrewcore-spells-l1:spell/luce.desc": "Livello 1 - Evocazione. Descrittori: -. Componenti: -. Azioni: minore. Area: distanza 5. Bersagli: -. Durata: un turno. Effetto: l'oggetto genera luce normale per un'emanazione ad area 4. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/aura-imperscrutabile.name": "Aura imperscrutabile",
+    "homebrewcore-spells-l1:spell/aura-imperscrutabile.desc": "Livello 1 - Illusione. Descrittori: -. Componenti: V, S. Azioni: un turno. Area: contatto. Bersagli: oggetto magico. Durata: un giorno (I). Effetto: il bersaglio assume una consistenza non magica se sottoposto a individuazione. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/cambiare-sembianze.name": "Cambiare sembianze",
+    "homebrewcore-spells-l1:spell/cambiare-sembianze.desc": "Livello 1 - Illusione. Descrittori: -. Componenti: V, S. Azioni: un turno. Area: personale. Bersagli: Personaggio. Durata: un giorno (I). Effetto: il personaggio può modificare il suo aspetto per apparire qualcuno di diverso della stessa taglia. Il camuffamento può essere annullato con un'azione minore. Chiunque interagisca attivamente con il personaggio (toccandolo o attaccandolo) può effettuare una prova di Intelligenza contro Carisma. Se il personaggio ha intenzione di sembrare una persona specifica chiunque interagisca ha un bonus +5 sulla prova. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/suono-fantasma.name": "Suono fantasma",
+    "homebrewcore-spells-l1:spell/suono-fantasma.desc": "Livello 1 - Illusione. Descrittori: -. Componenti: -. Azioni: minore. Area: distanza 20. Bersagli: -. Durata: istantanea. Effetto: il personaggio genera un suono in un punto entro gittata. Il suono può essere basso come un sussurro o alto come un potente urlo, con questo incantesimo non è possibile parlare. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/esplosione-rovente.name": "Esplosione rovente",
+    "homebrewcore-spells-l1:spell/esplosione-rovente.desc": "Livello 1 - Invocazione. Descrittori: fuoco. Componenti: V, S. Azioni: standard. Area: emanazione 1 entro 10. Bersagli: Creature. Durata: istantanea. Effetto: Attacco +0, difesa riflessi, colpito: 1d6 danni da fuoco. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/onda-tonante.name": "Onda tonante",
+    "homebrewcore-spells-l1:spell/onda-tonante.desc": "Livello 1 - Invocazione. Descrittori: forza. Componenti: V, S. Azioni: standard. Area: propagazione ravvicinata 3. Bersagli: Creature. Durata: istantanea. Effetto: Attacco +0, difesa tempra, colpito: 1d6 danni da forza, spinge di 1d4. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/sfera-di-forza-minore.name": "Sfera di forza minore",
+    "homebrewcore-spells-l1:spell/sfera-di-forza-minore.desc": "Livello 1 - Invocazione. Descrittori: forza, raggio. Componenti: V, S. Azioni: standard. Area: distanza 20. Bersagli: Creatura. Durata: istantanea. Effetto: Attacco +0, difesa riflessi, colpito: 1d6 danni da forza e spinto 1. Recupero: minore.",
+    "homebrewcore-spells-l1:spell/vampa-gelida.name": "Vampa gelida",
+    "homebrewcore-spells-l1:spell/vampa-gelida.desc": "Livello 1 - Invocazione. Descrittori: freddo. Componenti: V, S. Azioni: minore. Area: vampa 6. Bersagli: Creature. Durata: istantanea. Effetto: I bersagli subiscono l'attacco +0, difesa riflessi, colpito: 1d6 danni da freddo e rallentato 2 continuato (T). Recupero: minore.",
+    "homebrewcore-spells-l1:spell/alleanza-blasfema.name": "Alleanza blasfema",
+    "homebrewcore-spells-l1:spell/alleanza-blasfema.desc": "Livello 1 - Necromanzia. Descrittori: zona. Componenti: V, S. Azioni: standard. Area: emanazione ravvicinata 3 (C) (P). Bersagli: Creature non-morte. Durata: mantenere minore. Effetto: i bersagli guadagnano resistenza 5/divino e +1 alle difese. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/incuti-paura.name": "Incuti Paura",
+    "homebrewcore-spells-l1:spell/incuti-paura.desc": "Livello 1 - Necromanzia. Descrittori: psichico. Componenti: V, S. Azioni: standard. Area: distanza 10. Bersagli: Creatura. Durata: istantanea. Effetto: Il bersaglio subisce l'attacco +0, difesa volontà, colpito: impaurito dal personaggio continuato (V). Recupero: standard.",
+    "homebrewcore-spells-l1:spell/raggio-oscuro.name": "Raggio oscuro",
+    "homebrewcore-spells-l1:spell/raggio-oscuro.desc": "Livello 1 - Necromanzia. Descrittori: necrotico, raggio. Componenti: V, S. Azioni: standard. Area: distanza 5. Bersagli: Creatura. Durata: istantanea. Effetto: Attacco +0, difesa riflessi, colpito: 1d4 danni necrotici, il personaggio ottiene lo stesso punteggio in punti ferita temporanei. Recupero: minore.",
+    "homebrewcore-spells-l1:spell/tocco-necrotico.name": "Tocco necrotico",
+    "homebrewcore-spells-l1:spell/tocco-necrotico.desc": "Livello 1 - Necromanzia. Descrittori: necrotico. Componenti: V, S. Azioni: standard. Area: contatto. Bersagli: Creatura. Durata: istantanea. Effetto: Attacco +2, difesa riflessi, colpito: 1d4 danni necrotici e -1 al tiro per colpire per un round. Recupero: minore.",
+    "homebrewcore-spells-l1:spell/aura-furtiva.name": "Aura furtiva",
+    "homebrewcore-spells-l1:spell/aura-furtiva.desc": "Livello 1 - Trasmutazione. Descrittori: zona. Componenti: V, S. Azioni: standard. Area: emanazione ravvicinata 3 (C) (P). Bersagli: alleati. Durata: mantenere minore. Effetto: i bersagli ottengono un bonus magico di +8 a furtività. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/focus-magico.name": "Focus magico",
+    "homebrewcore-spells-l1:spell/focus-magico.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: standard. Area: contatto. Bersagli: Arma, strumento o 50 proiettili. Durata: un turno. Effetto: utilizzare il bersaglio consente di ottenere bonus +1 a tiro per colpire e danni. Recupero: turno.",
+    "homebrewcore-spells-l1:spell/mano-magica.name": "Mano magica",
+    "homebrewcore-spells-l1:spell/mano-magica.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: minore. Area: distanza 5. Bersagli: oggetto. Durata: istantanea. Effetto: telecinesi di un oggetto del peso inferiore a 5 Kg. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/orecchio-assoluto.name": "Orecchio assoluto",
+    "homebrewcore-spells-l1:spell/orecchio-assoluto.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: standard. Area: personale. Bersagli: Personaggio. Durata: mantenere movimento. Effetto: il personaggio gode di un bonus +10 alla percezione per suoni con fonte entro 20 quadretti da lui. Inoltre, gode di un +1 al txc a tutti i poteri con descrittore suono. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/prestidigitazione.name": "Prestidigitazione",
+    "homebrewcore-spells-l1:spell/prestidigitazione.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: standard. Area: distanza 5. Bersagli: -. Durata: mantenere minore. Effetto: permette di effettuare trucchi minori con l'azione standard. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/riparare.name": "Riparare",
+    "homebrewcore-spells-l1:spell/riparare.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: un turno. Area: contatto. Bersagli: oggetto. Durata: istantanea. Effetto: ripara completamente un oggetto danneggiato in modo irreparabile. Recupero: gratuita.",
+    "homebrewcore-spells-l1:spell/sangue-acido.name": "Sangue acido",
+    "homebrewcore-spells-l1:spell/sangue-acido.desc": "Livello 1 - Trasmutazione. Descrittori: acido. Componenti: V, S. Azioni: standard. Area: distanza 10. Bersagli: Creatura. Durata: istantanea. Effetto: il bersaglio subisce l'attacco +0, difesa tempra, colpito: 1d6 danni da acido e 2danni da acido continuati (T). Recupero: minore.",
+    "homebrewcore-spells-l1:spell/scassinare.name": "Scassinare",
+    "homebrewcore-spells-l1:spell/scassinare.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: standard. Area: contatto. Bersagli: oggetto. Durata: istantanea. Effetto: il bersaglio (una porta, una finestra o uno scrigno chiuso a chiave o magicamente) diventa apribile. Recupero: minore.",
+    "homebrewcore-spells-l1:spell/sigillo-arcano.name": "Sigillo Arcano",
+    "homebrewcore-spells-l1:spell/sigillo-arcano.desc": "Livello 1 - Trasmutazione. Descrittori: -. Componenti: V, S. Azioni: un turno. Area: contatto. Bersagli: oggetto. Durata: dieci giorni (I). Effetto: permette di imprimere un simbolo o una runa personale su di un oggetto. Il simbolo può essere visibile a tutti o visibile solo agli occhi del personaggio. Il personaggio può far sparire il simbolo con un'azione minore. Recupero: standard.",
+    "homebrewcore-spells-l1:spell/stretta-folgorante.name": "Stretta folgorante",
+    "homebrewcore-spells-l1:spell/stretta-folgorante.desc": "Livello 1 - Trasmutazione. Descrittori: fulmine. Componenti: V, S. Azioni: standard. Area: contatto. Bersagli: Creatura. Durata: istantanea. Effetto: +3 al tiro per colpire se il bersaglio indossa un'armatura pesante. Attacco 0, difesa riflessi, colpito: 1d8 danni da fulmine. Recupero: minore."
+  },
+  "meta": {
+    "description": "Tutti i 34 incantesimi di livello 1 estratti da grajaversion.org/Powers/Spells in formato heroquill-pack v3."
+  }
+}

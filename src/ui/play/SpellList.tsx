@@ -21,6 +21,14 @@ import {
 } from "../../engine/casting";
 import type { DerivedSheet } from "../../engine/derive";
 import { durationRounds } from "../../engine/durations";
+import {
+  castSpell,
+  dropMaintenance,
+  recoverSpell,
+  restoreCast,
+  snapshotOf,
+  spellActions,
+} from "../../engine/gv10/round";
 import { doubleDice } from "../../engine/monsterRolls";
 import {
   applyHealing,
@@ -38,6 +46,7 @@ import { type SpellRow, collectSpellRows } from "../spellRows";
 import { spellDetail } from "../spells/SpellInfo";
 import { announceCast, startCast } from "./CastDialog";
 import { PrepareSpellsButton, preparingCasters } from "./PrepareSpells";
+import { RoundTracker } from "./RoundTracker";
 import { ChecksIcon, FocusIcon, HealIcon, SaveIcon } from "./icons";
 
 /**
@@ -214,6 +223,15 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
       : caster.spellLimit !== undefined && pointCost > caster.spellLimit
         ? ui("play.overLimit", { n: caster.spellLimit })
         : ui("play.noPoints", { reserve: reserveName(caster.reserve).toLowerCase() });
+  // A point-buy (gv10) spell takes an action, cannot be cast again until it is recovered, and may be kept up.
+  const sa = s.gv10 ? spellActions(c.index.get(id)?.data) : undefined;
+  const gate = sa ? castSpell(play, id, sa) : undefined;
+  const blocked = gate && "refused" in gate ? gate.refused : undefined;
+  const toRecover = sa !== undefined && (play.toRecover ?? []).includes(id);
+  const recovery = sa && toRecover ? recoverSpell(play, id, sa) : undefined;
+  const recoverRefusal = recovery && "refused" in recovery ? recovery.refused : undefined;
+  const actionsOf = (spell: string) => spellActions(c.index.get(spell)?.data);
+  const before = snapshotOf(play);
   const cast = () =>
     startCast({
       name,
@@ -228,6 +246,14 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           }
         : undefined,
       onCast: (option) => {
+        if (sa)
+          changePlay(
+            (p) => {
+              const r = castSpell(p, id, sa);
+              return "refused" in r ? p : r.play;
+            },
+            { undo: false },
+          );
         if (option.kind !== "slot" && option.kind !== "pact") return;
         slotChoice.value = {
           ...slotChoice.value,
@@ -239,6 +265,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
       },
       // What was picked before the cast comes back with the slot.
       onUndo: () => {
+        if (sa) changePlay((p) => restoreCast(p, before), { undo: false });
         const { [choiceKey]: _, ...rest } = slotChoice.value;
         slotChoice.value = choice ? { ...rest, [choiceKey]: choice } : rest;
       },
@@ -305,7 +332,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             <button
               type="button"
               class="card-btn card-primary"
-              disabled={plan.type === "none"}
+              disabled={plan.type === "none" || blocked !== undefined}
               onClick={cast}
             >
               {plan.type !== "none" || caster?.reserve
@@ -317,6 +344,45 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             </button>
           )}
           {reserveProblem && <small class="card-warn">{reserveProblem}</small>}
+          {blocked && (
+            <small class="card-warn">
+              {blocked === "toRecover" ? ui("gv10.toRecover") : ui("gv10.noAction")}
+            </small>
+          )}
+          {toRecover && (
+            <button
+              type="button"
+              class="card-btn"
+              disabled={recoverRefusal !== undefined}
+              title={
+                recoverRefusal === "day"
+                  ? ui("gv10.recoverDay")
+                  : recoverRefusal === "noAction"
+                    ? ui("gv10.noAction")
+                    : undefined
+              }
+              onClick={() =>
+                changePlay(
+                  (p) => {
+                    const r = sa ? recoverSpell(p, id, sa) : undefined;
+                    return r && "play" in r ? r.play : p;
+                  },
+                  { undo: false },
+                )
+              }
+            >
+              {ui("gv10.recover")}
+            </button>
+          )}
+          {sa?.maintain && active && (
+            <button
+              type="button"
+              class="card-btn"
+              onClick={() => changePlay((p) => dropMaintenance(p, id, actionsOf), { undo: false })}
+            >
+              {ui("gv10.drop")}
+            </button>
+          )}
           {ritual && (
             <button
               type="button"
@@ -504,6 +570,7 @@ export function PlaySpells() {
   return (
     <Panel title={ui("play.spells")} className="spells-panel">
       {s.armorClass.untrained && <p class="note">{ui("armor.untrained")}</p>}
+      <RoundTracker />
       {concentrating && <ConcentrationBanner spell={concentrating} />}
       <SpellToolbar levels={levels} />
       {levels.map((level) => (

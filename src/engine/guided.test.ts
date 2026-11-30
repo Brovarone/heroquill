@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Entry } from "../data/schema";
 import { srd51Index as index } from "../test/srd51";
-import { createCharacter } from "./character";
+import { CHARACTER_SCHEMA_VERSION, createCharacter } from "./character";
 import { parseCharacter } from "./characterSchema";
 import { deriveSheet } from "./derive";
 
@@ -188,7 +188,7 @@ describe("character migration", () => {
     };
     const upgraded = parseCharacter(v1);
     expect(upgraded).toMatchObject({
-      schemaVersion: 6,
+      schemaVersion: CHARACTER_SCHEMA_VERSION,
       feats: [],
       story: { ideals: "", notes: "" },
       spells: {},

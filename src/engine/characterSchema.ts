@@ -196,6 +196,14 @@ const CharacterSchema = v.object({
         }),
       ),
     ),
+    actions: v.optional(
+      v.object({
+        standard: v.optional(v.picklist(["spent", "reserved"])),
+        move: v.optional(v.picklist(["spent", "reserved"])),
+        minor: v.optional(v.picklist(["spent", "reserved"])),
+      }),
+    ),
+    toRecover: v.optional(v.array(v.string())),
   }),
   asi: v.array(v.pipe(v.array(AbilitySchema), v.minLength(1), v.maxLength(2))),
   feats: v.array(v.string()),
@@ -211,30 +219,23 @@ const CharacterSchema = v.object({
       }),
     ),
   ),
-  /** gv10: point-buy state (defense/attack allocations, catalog purchases, spell slots counter). */
+  /** gv10 (homebrew point-buy): the free points given to defenses and attacks, and the mage's slots by level. */
   pointBuy: v.optional(
     v.object({
-      /** Allocated defense points: reflex, will, fortitude. */
       defense: v.object({
-        reflex: v.pipe(v.number(), v.integer(), v.minValue(0)),
-        will: v.pipe(v.number(), v.integer(), v.minValue(0)),
-        fortitude: v.pipe(v.number(), v.integer(), v.minValue(0)),
+        reflex: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99)),
+        will: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99)),
+        fortitude: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99)),
       }),
-      /** Allocated attack points: physical, magical, divine. */
       attack: v.object({
-        physical: v.pipe(v.number(), v.integer(), v.minValue(0)),
-        magical: v.pipe(v.number(), v.integer(), v.minValue(0)),
-        divine: v.pipe(v.number(), v.integer(), v.minValue(0)),
+        physical: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99)),
+        magical: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99)),
+        divine: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99)),
       }),
-      /** Purchases from catalog: [{ category, entryId }]. */
-      purchases: v.array(
-        v.object({
-          category: v.string(),
-          entry: v.string(),
-        }),
+      spellSlots: v.pipe(
+        v.array(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99))),
+        v.maxLength(9),
       ),
-      /** Number of spell slots purchased (3 PL each). */
-      spellSlots: v.pipe(v.number(), v.integer(), v.minValue(0)),
     }),
   ),
 });
@@ -255,13 +256,10 @@ const migrations: Record<number, (doc: Record<string, unknown>) => Record<string
   4: (doc) => ({ ...doc, story: createStory() }),
   // 5 -> 6: feats, taken in place of ability score improvements.
   5: (doc) => ({ ...doc, feats: [] }),
-  // 6 -> 7: gv10 point-buy homebrew. Add system (default "5e") and empty pointBuy.
-  // Characters without system are treated as "5e" for backward compatibility.
-  6: (doc) => ({
-    ...doc,
-    system: doc.system ?? "5e",
-    pointBuy: doc.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 },
-  }),
+  // 6 -> 7: gv10 (homebrew point-buy). `system` and `pointBuy` are optional and a character without
+  // them is a 5e one, so nothing changes; the version moves on so that an older app refuses a gv10
+  // character instead of opening it as a 5e one and dropping what it does not know.
+  6: (doc) => doc,
 };
 
 export class CharacterParseError extends Error {}

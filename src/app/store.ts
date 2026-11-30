@@ -27,7 +27,7 @@ import {
 } from "../storage/characters";
 import { decodeShare, isShareHash } from "../storage/share";
 import { parseBackup, parseImportFile } from "../storage/transfer";
-import { editionsIn } from "./edition";
+import { type RulesChoice, editionsIn } from "./edition";
 import { refreshEncounterCount } from "./encounterCount";
 import { EXAMPLE_ID, buildExample } from "./example";
 import { showView, view } from "./navigation";
@@ -221,16 +221,34 @@ export const editionsAvailable = computed(() =>
   editionsIn((content.value?.packs ?? []).map((p) => p.manifest.ruleset)),
 );
 
-/** True while the first step of the build screen, the rules, is still to be done. With one edition there is nothing to ask. */
+/** True when a pack with point-buy classes (`hpPerLevel`) is loaded: the homebrew system can be chosen. */
+export const gv10Available = computed(() => {
+  const index = content.value?.index;
+  if (!index || !editionsAvailable.value.includes("srd51")) return false;
+  for (const e of index.values())
+    if (e.kind === "class" && !/^srd\d+:/.test(e.id) && typeof e.data.hpPerLevel === "number")
+      return true;
+  return false;
+});
+
+/** What the first step offers: the editions that are loaded, and the point-buy system when its pack is. */
+export const rulesChoices = computed<RulesChoice[]>(() => [
+  ...editionsAvailable.value,
+  ...(gv10Available.value ? (["gv10"] as const) : []),
+]);
+
+/** True while the first step of the build screen, the rules, is still to be done. With one choice there is nothing to ask. */
 export const rulesOpen = computed(
-  () => editionsAvailable.value.length > 1 && rulesToChoose(character.value),
+  () => rulesChoices.value.length > 1 && rulesToChoose(character.value),
 );
 
 /** Settles the rules of the open character: they pick the rules every later step uses. */
-export function setRules(ruleset: Character["ruleset"]) {
+export function setRules(choice: RulesChoice) {
   // What could be taken back belongs to the rules of before.
   dismissUndo();
-  updateCharacter((d) => chooseRules(d, ruleset));
+  updateCharacter((d) =>
+    choice === "gv10" ? chooseRules(d, "srd51", "gv10") : chooseRules(d, choice),
+  );
 }
 
 /** "New character": opens a blank one on the build screen, whose first step is the rules. */

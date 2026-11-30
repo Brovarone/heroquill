@@ -1,12 +1,11 @@
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import { MAX_LEVEL } from "../../engine/levelUp";
 import { subclassLevel } from "../../engine/subclass";
-import { PL_PER_LEVEL } from "../../data/customRules";
-import { getTotalLevel } from "../../engine/gv10/budget";
 import { ui } from "../../i18n/ui";
 import { Choices } from "../Choices";
 import { CardSelect, classFact } from "./CardSelect";
 import { ClassInfo } from "./EntryInfo";
+import "../gv10.css";
 import { Select, entriesOfKind, parseWhole } from "./fields";
 
 /** The classes of the character: level and subclass of each, and a way to add another. */
@@ -19,15 +18,8 @@ export function ClassStep() {
   const warnings = (sheet.value?.warnings ?? []).filter((w) => w.code === "multiclassPrerequisite");
   const index = content.value?.index;
   const subclassAt = (classId: string) => (index ? subclassLevel(classId, index) : undefined);
-  // gv10: mostra budget PL e PF fissi per classe quando system === "gv10"
-  const budget = ch.system === "gv10" ? getTotalLevel(classes) * PL_PER_LEVEL : undefined;
-  const hpPerClass = ch.system === "gv10"
-    ? classes.map((cl) => {
-        const entry = index?.get(cl.classId);
-        const hpPerLevel = entry?.data?.hpPerLevel ?? 0;
-        return { classId: cl.classId, level: cl.level, hpPerLevel };
-      })
-    : [];
+  // A point-buy (gv10) character: its Level Points and hit points, from the sheet.
+  const gv = sheet.value?.gv10;
 
   return (
     <>
@@ -145,21 +137,19 @@ export function ClassStep() {
 
       {classes.length > 0 && (
         <>
-          {ch.system === "gv10" && budget !== undefined && (
-            <div class="pb-summary">
-              <div class="pb-summary-row">
-                <span class="pb-summary-label">Livello Totale</span>
-                <span class="pb-summary-value">{total}</span>
+          {gv && (
+            <div class="gv-summary">
+              <div class="gv-row">
+                <span>{ui("gv10.totalLevel")}</span>
+                <b>{gv.totalLevel}</b>
               </div>
-              <div class="pb-summary-row">
-                <span class="pb-summary-label">Budget PL</span>
-                <span class="pb-summary-value">{budget} PL</span>
+              <div class="gv-row">
+                <span>{ui("gv10.pl")}</span>
+                <b>{gv.budget} PL</b>
               </div>
-              <div class="pb-summary-row">
-                <span class="pb-summary-label">PF per Classe</span>
-                <span class="pb-summary-value">
-                  {hpPerClass.map((h) => `${content.value?.name(h.classId) ?? h.classId}: +${h.level * (h.hpPerLevel as number)} PF`).join(", ")}
-                </span>
+              <div class="gv-row">
+                <span>{ui("gv10.hp")}</span>
+                <b>{gv.hp}</b>
               </div>
             </div>
           )}

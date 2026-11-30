@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createCharacter, CHARACTER_SCHEMA_VERSION } from "./character";
+import { CHARACTER_SCHEMA_VERSION, createCharacter } from "./character";
 import { CharacterParseError, parseCharacter } from "./characterSchema";
 
 describe("parseCharacter", () => {
@@ -36,52 +36,74 @@ describe("parseCharacter", () => {
 });
 
 describe("migration v6 → v7 (gv10 point-buy)", () => {
-  it("migrates a v6 character to v7 with system=5e and empty pointBuy", () => {
+  const v6Of = (c: ReturnType<typeof createCharacter>) => {
+    const raw = JSON.parse(JSON.stringify(c)) as Record<string, unknown>;
+    raw.schemaVersion = 6;
+    return raw;
+  };
+
+  it("a v6 character opens as it was: it is a 5e one and gets nothing added", () => {
     const v6 = createCharacter("srd51");
     v6.name = "Test";
     v6.choices.species = "srd51:species/elf";
     v6.classes = [{ classId: "srd51:class/fighter", level: 3 }];
-    // Remove v7 fields to simulate v6
-    const v6raw = JSON.parse(JSON.stringify(v6)) as Record<string, unknown>;
-    delete v6raw.system;
-    delete v6raw.pointBuy;
-    v6raw.schemaVersion = 6;
 
-    const migrated = parseCharacter(v6raw);
+    const migrated = parseCharacter(v6Of(v6));
 
-    expect(migrated.schemaVersion).toBe(CHARACTER_SCHEMA_VERSION); // 7
-    expect(migrated.system).toBe("5e");
-    expect(migrated.pointBuy).toEqual({
-      defense: { reflex: 0, will: 0, fortitude: 0 },
-      attack: { physical: 0, magical: 0, divine: 0 },
-      purchases: [],
-      spellSlots: 0,
-    });
-    // Original v6 data preserved
+    expect(migrated.schemaVersion).toBe(CHARACTER_SCHEMA_VERSION);
+    expect(migrated.system).toBeUndefined();
+    expect(migrated.pointBuy).toBeUndefined();
     expect(migrated.name).toBe("Test");
     expect(migrated.classes).toEqual(v6.classes);
   });
+});
 
-  it("preserves 5e calculations after migration (system=5e)", () => {
-    const v6 = createCharacter("srd51");
-    v6.name = "Migrated";
-    v6.choices.species = "srd51:species/dwarf";
-    v6.classes = [{ classId: "srd51:class/cleric", level: 5 }];
-    v6.abilityBase = { str: 14, dex: 12, con: 14, int: 10, wis: 16, cha: 13 };
-    const v6raw = JSON.parse(JSON.stringify(v6)) as Record<string, unknown>;
-    delete v6raw.system;
-    delete v6raw.pointBuy;
-    v6raw.schemaVersion = 6;
+describe("a gv10 (point-buy) character", () => {
+  const gv10 = () => {
+    const c = createCharacter("srd51", "gv10");
+    c.name = "Mira";
+    c.classes = [{ classId: "homebrewcore:class/mage", level: 3 }];
+    c.feats = ["homebrewcore:feat/alert"];
+    c.pointBuy = {
+      defense: { reflex: 1, will: 2, fortitude: 0 },
+      attack: { physical: 0, magical: 3, divine: 0 },
+      spellSlots: [3, 2, 1],
+    };
+    return c;
+  };
 
-    const migrated = parseCharacter(v6raw);
+  it("is made as a gv10 character with nothing allocated", () => {
+    const c = createCharacter("srd51", "gv10");
+    expect(c.system).toBe("gv10");
+    expect(c.pointBuy).toEqual({
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    });
+    expect(createCharacter("srd51").system).toBeUndefined();
+  });
 
-    // Verify it's treated as 5e (system defaults to "5e")
-    expect(migrated.system).toBe("5e");
-    expect(migrated.ruleset).toBe("srd51");
-    // The derived calculations should work exactly as before
-    expect(migrated.classes).toHaveLength(1);
-    const firstClass = migrated.classes[0];
-    expect(firstClass).toBeDefined();
-    if (firstClass) expect(firstClass.level).toBe(5);
+  it("is kept whole when it is saved and read again", () => {
+    const c = gv10();
+    c.play.actions = { standard: "spent", minor: "reserved" };
+    c.play.toRecover = ["homebrewcore:spell/magic-missile"];
+    c.play.activeSpells = ["homebrewcore:spell/mage-armor"];
+    expect(parseCharacter(JSON.parse(JSON.stringify(c)))).toEqual(c);
+  });
+
+  it.each([
+    ["more than nine levels of slots", [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]],
+    ["a negative number of slots", [-1]],
+    ["a slot count that is not whole", [1.5]],
+  ])("rejects %s", (_label, spellSlots) => {
+    const c = gv10();
+    if (c.pointBuy) c.pointBuy.spellSlots = spellSlots;
+    expect(() => parseCharacter(JSON.parse(JSON.stringify(c)))).toThrow(CharacterParseError);
+  });
+
+  it("rejects an action state that is not one", () => {
+    const raw = JSON.parse(JSON.stringify(gv10())) as { play: Record<string, unknown> };
+    raw.play.actions = { standard: "busy" };
+    expect(() => parseCharacter(raw)).toThrow(CharacterParseError);
   });
 });

@@ -1075,8 +1075,10 @@ it by hand. Run `npm run docs:pack` to update it.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `hitDie` | number (integer, min 4, max 20) | **yes** |  |
+| `hpPerLevel` | number (integer, min 1, max 20) | no |  |
+| `classType` | `warrior` or `rogue` or `mage` or `priest` or `custom` | no |  |
 | `primaryAbility` | list of `str` or `dex` or `con` or `int` or `wis` or `cha` | no |  |
-| `multiclassing` | object { prerequisites, prerequisiteOptions?, proficiencies, proficiencyChoices? } | **yes** |  |
+| `multiclassing` | object { prerequisites, prerequisiteOptions?, proficiencies, proficiencyChoices? } | no |  |
 | `multiclassing.prerequisites` | list of object { ability, minimum } | **yes** |  |
 | `multiclassing.prerequisites[].ability` | `str` or `dex` or `con` or `int` or `wis` or `cha` | **yes** |  |
 | `multiclassing.prerequisites[].minimum` | number | **yes** |  |
@@ -1087,7 +1089,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `multiclassing.prerequisiteOptions.from[].minimum` | number | **yes** |  |
 | `multiclassing.proficiencies` | list of text | **yes** |  |
 | `multiclassing.proficiencyChoices` | list of any JSON | no |  |
-| `levels` | list of object { level, features, abilityScoreImprovements, cantripsKnown?, spellsKnown?, spellSlots?, classSpecific? } | **yes** |  |
+| `levels` | list of object { level, features, abilityScoreImprovements, cantripsKnown?, spellsKnown?, spellSlots?, classSpecific? } | no |  |
 | `levels[].level` | number (integer, min 1, max 20) | **yes** |  |
 | `levels[].features` | list of entry id (feature) | **yes** |  |
 | `levels[].abilityScoreImprovements` | number | **yes** |  |
@@ -1103,12 +1105,13 @@ it by hand. Run `npm run docs:pack` to update it.
 | `spellcasting.reserve` | text | no | The reserve of the pack that a class without slots pays from. |
 | `spellcasting.maxLevel` | any JSON | no | For a class without slots: "half" (half the class level, rounded up) or { column } of the class table. |
 | `spellcasting.limit` | text | no | A column of the class table: the most points one spell can take. |
-| `spellcasting.preparation` | one of (by `type`): `known`, `prepared`, `spellbook` | **yes** |  |
+| `spellcasting.preparation` | one of (by `type`): `known`, `prepared`, `spellbook`, `purchased` | **yes** |  |
 | `spellcasting.preparation(type=prepared).levelDivisor` | number | **yes** |  |
 | `spellcasting.preparation(type=prepared).fromTable` | boolean | no |  |
 | `spellcasting.preparation(type=spellbook).initial` | number | **yes** |  |
 | `spellcasting.preparation(type=spellbook).perLevel` | number | **yes** |  |
 | `spellcasting.preparation(type=spellbook).fromTable` | boolean | no |  |
+| `spellcasting.preparation(type=purchased).mode` | `book` or `domains` | **yes** |  |
 | `startingEquipment` | list of object { item, quantity? } or object { category, count? } or object { gold } | no |  |
 | `startingChoices` | list of object { options } | no |  |
 | `startingChoices[].options` | list of object { items, requires? } | **yes** |  |
@@ -1189,6 +1192,10 @@ it by hand. Run `npm run docs:pack` to update it.
 | `concentration` | boolean | **yes** |  |
 | `classes` | list of entry id (class) | **yes** |  |
 | `pointCost` | number | no | Points it takes from the reserve of a class that casts without slots (its level when absent). |
+| `minClassLevel` | number (integer, min 1, max 20) | no | gv10: the level in the class that casts it that the spell asks for. |
+| `castAction` | `standard` or `move` or `minor` (a menu) | no | gv10: the action it takes to cast it (standard when absent). |
+| `recoveryAction` | `standard` or `move` or `minor` or `day` (a menu) | no | gv10: what it takes to cast it again: an action, or `day` for only after a long rest. |
+| `maintainAction` | `standard` or `move` or `minor` (a menu) | no | gv10: the action it takes every round, from the next one, to keep it going. |
 | `attackType` | `melee` or `ranged` | no | The spell is cast with an attack roll. |
 | `damage` | list of object { damageType?, damageAtSlotLevel?, damageAtCharacterLevel? } | no |  |
 | `damage[].damageType` | object { index } | no |  |
@@ -1298,7 +1305,10 @@ No fields: the entry is its name and its text.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `category` | `origin` or `general` or `fighting-style` or `epic-boon` (a menu) | no |  |
+| `category` | `origin` or `general` or `fighting-style` or `epic-boon` or `race` or `class` or `style` or `discipline` or `domain` or `benefit` (a menu) | no |  |
+| `minLevel` | number (integer, min 1, max 20) | no | gv10: the total level it asks for. |
+| `minClassLevel` | number (integer, min 1, max 20) | no | gv10: the level in its class it asks for. |
+| `class` | entry id (class) | no | gv10: the class a class feat belongs to. |
 | `builtIn` | boolean | no |  |
 | `prerequisites` | list of object { type, level } or object { type, feature } or object { type, spell } or object { ability, minimum } | no |  |
 | `requires` | text | no |  |
@@ -1573,7 +1583,7 @@ A flat bonus to a number of the sheet. `target` is `ac`, `speed`, `initiative`, 
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `target` | `ac` or `speed` or `initiative` or `attack` or `damage` or `hpPerLevel` or `hp` or `save` or `skill` or `spellAttack` or `spellDc` | **yes** |  |
+| `target` | `ac` or `speed` or `initiative` or `attack` or `damage` or `hpPerLevel` or `hp` or `save` or `skill` or `spellAttack` or `spellDc` or `defReflex` or `defWill` or `defFortitude` or `attackPhysical` or `attackMagical` or `attackDivine` | **yes** |  |
 | `value` | number | **yes** |  |
 | `plus` | `str` or `dex` or `con` or `int` or `wis` or `cha` or `"proficiency"` | no |  |
 | `skill` | slug of a skill | no |  |

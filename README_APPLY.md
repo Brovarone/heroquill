@@ -12,6 +12,7 @@
    npm run lint
    npm run build
    npm test
+   npm run dev
    ```
    - `docs:pack` rigenera `docs/PACK_FORMAT.md` (serve ai test della documentazione).
    - `format` mette a posto formattazione e ordine degli import (la patch non è formattata con Biome).

@@ -1,9 +1,10 @@
 import type { ComponentChildren } from "preact";
 import { useEffect } from "preact/hooks";
 import { type StepId, openStep } from "../../app/buildState";
+import { rulesChoiceOf } from "../../app/edition";
 import { showView } from "../../app/navigation";
 import { hpUndo } from "../../app/play";
-import { character, content, editionsAvailable, rulesOpen, setRules, sheet } from "../../app/store";
+import { character, content, rulesChoices, rulesOpen, setRules, sheet } from "../../app/store";
 import {
   assignAbilitiesForMe,
   classPriority,
@@ -20,15 +21,13 @@ import { AbilityScores } from "../AbilityScores";
 import { Choices } from "../Choices";
 import { SpellPicker } from "../SpellPicker";
 import { Welcome } from "../Welcome";
-// import { PointBuyStep } from "./PointBuyStep"; // TODO: riattivare quando StepId include "pointbuy"
 import { type ChoiceOrigin, characterOrigins, choiceOrigin } from "../choiceOrigin";
 import { classColor } from "../classColor";
 import { ClassStep } from "./ClassStep";
 import { FeaturesStep } from "./FeaturesStep";
-import { PointBuyStep } from "./PointBuyStep";
 import { FreeEditStep } from "./FreeEditStep";
-import { calculatePLBudget, calculatePLSpent, type PurchaseCategory } from "../../data/customRules";
 import { LevelUpButton } from "./LevelUp";
+import { PointBuyStep } from "./PointBuyStep";
 import { RulesStep, pickedRules } from "./RulesStep";
 import { StoryStep } from "./StoryStep";
 import { BackgroundStep, EquipmentStep, SpeciesStep } from "./steps";
@@ -128,10 +127,8 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   const backgroundLeft = pendingOf(["background"]);
   const classLeft = pendingOf(["class"]);
   const otherLeft = pendingOf(["other"]);
-  const totalLevel = ch.classes.reduce((sum, cl) => sum + cl.level, 0);
-  const pb = ch.pointBuy ?? { defense: { reflex: 0, will: 0, fortitude: 0 }, attack: { physical: 0, magical: 0, divine: 0 }, purchases: [], spellSlots: 0 };
-  const spent = calculatePLSpent(pb.purchases as readonly { category: PurchaseCategory }[], pb.spellSlots);
-  const budget = calculatePLBudget(totalLevel);
+  // A point-buy (gv10) character: the Level Points and the free points are in its sheet.
+  const gv = s?.gv10;
   const asiLeft = s ? s.asi.available - s.asi.used : 0;
   const spells = spellsLeft();
   const left = (n: number) => (n > 0 ? ui("build.left", { n }) : "");
@@ -172,17 +169,16 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
         </>
       ),
     },
-    // gv10: step per acquisti Point-Buy (solo per sistema gv10)
-    // gv10: step per acquisti Point-Buy (solo per sistema gv10)
-    ...(ch.system === "gv10"
+    // The point-buy system: what the Level Points buy and where the free points go.
+    ...(gv
       ? [
           {
-            id: "pointbuy" as StepId,
-            title: "build.class" as UiKey,
+            id: "pointbuy" as const,
+            title: "build.pointbuy" as const,
             icon: "💎",
-            status: spent < budget ? `${budget - spent} PL left` : "",
-            done: spent === budget,
-            hint: "Acquista talenti, stili, discipline, domini, benefici, incantesimi e slot",
+            status: gv.overspent ? ui("gv10.overspent") : ui("gv10.plLeft", { n: gv.remaining }),
+            done: !gv.overspent && gv.free.defense.left === 0 && gv.free.attack.left === 0,
+            hint: ui("build.hint.pointbuy"),
             body: <PointBuyStep />,
           },
         ]
@@ -240,7 +236,8 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
         </>
       ),
     });
-  if (s && s.spellcasters.length > 0)
+  // A point-buy character buys its spells in its own step.
+  if (s && s.spellcasters.length > 0 && !gv)
     refine.push({
       id: "spells",
       title: "build.spells",
@@ -298,12 +295,12 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     body: <FreeEditStep />,
   });
   // With both editions in the app, the rules come first: every later step depends on them.
-  if (editionsAvailable.value.length > 1)
+  if (rulesChoices.value.length > 1)
     basics.unshift({
       id: "rules",
       title: "build.rules",
       icon: "",
-      status: rulesOpen.value ? "" : ui(`edition.${ch.ruleset}.name`),
+      status: rulesOpen.value ? "" : ui(`edition.${rulesChoiceOf(ch)}.name`),
       done: !rulesOpen.value,
       hint: ui(rulesOpen.value ? "edition.hint" : "build.hint.rules"),
       body: <RulesStep />,
