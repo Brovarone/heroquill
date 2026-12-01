@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import * as fs from "fs";
+import * as path from "path";
 import {
   type ClassLevelInput,
   calculateBaseHP,
@@ -16,6 +18,17 @@ import {
   slotsWithinLevel,
   totalLevelOf,
 } from "./customRules";
+
+const dataDir = path.resolve(__dirname, "../../data/gv10");
+const gv10Classes: { entries: Array<{ id: string; kind: string; data: Record<string, unknown> }> } = JSON.parse(
+  fs.readFileSync(path.join(dataDir, "classes.json"), "utf8"),
+);
+const gv10Feats: { entries: Array<{ id: string; kind: string; data: Record<string, unknown> }> } = JSON.parse(
+  fs.readFileSync(path.join(dataDir, "feats.json"), "utf8"),
+);
+const gv10Species: { entries: Array<{ id: string; kind: string; data: Record<string, unknown> }> } = JSON.parse(
+  fs.readFileSync(path.join(dataDir, "species.json"), "utf8"),
+);
 
 // Guerriero 1 / Ladro 2
 const classes: ClassLevelInput[] = [
@@ -121,5 +134,134 @@ describe("gv10: spell slots", () => {
     expect(canPrepare([1, 1, 1, 1, 1, 1, 1], [3, 2, 1])).toBe(false);
     expect(canPrepare([0, 0], [])).toBe(true); // cantrips need no slot
     expect(canPrepare([2], [3])).toBe(false); // three slots of level 1 only
+  });
+});
+
+const feats = gv10Feats.entries.filter((e: { kind: string }) => e.kind === "feat");
+
+describe("gv10: class and race data", () => {
+  const classes = gv10Classes.entries.filter((e: { kind: string }) => e.kind === "class");
+  const classIds = classes.map((c: { id: string }) => c.id);
+
+  it("all 14 GV classes are defined", () => {
+    expect(classIds).toHaveLength(14);
+    expect(classIds).toContain("gv10:class/fighter");
+    expect(classIds).toContain("gv10:class/rogue");
+    expect(classIds).toContain("gv10:class/mage");
+    expect(classIds).toContain("gv10:class/priest");
+    expect(classIds).toContain("gv10:class/assassino");
+    expect(classIds).toContain("gv10:class/barbaro");
+    expect(classIds).toContain("gv10:class/bardo");
+    expect(classIds).toContain("gv10:class/druido");
+    expect(classIds).toContain("gv10:class/magewar");
+    expect(classIds).toContain("gv10:class/monaco");
+    expect(classIds).toContain("gv10:class/paladino");
+    expect(classIds).toContain("gv10:class/ranger");
+    expect(classIds).toContain("gv10:class/sciamano");
+    expect(classIds).toContain("gv10:class/specialista");
+  });
+
+  it("every class has hitDie, hpPerLevel, classType and primaryAbility", () => {
+    for (const c of classes) {
+      const d = c.data as Record<string, unknown>;
+      expect(typeof d.hitDie).toBe("number");
+      expect(typeof d.hpPerLevel).toBe("number");
+      expect(["warrior", "rogue", "mage", "priest", "custom"]).toContain(d.classType);
+      expect(Array.isArray(d.primaryAbility)).toBe(true);
+    }
+  });
+
+  it("purchaseOfCategory maps race and class", () => {
+    expect(purchaseOfCategory("race")).toBe("feat_race");
+    expect(purchaseOfCategory("class")).toBe("feat_class");
+    expect(purchaseOfCategory("general")).toBe("feat_general");
+  });
+
+  it("class feats require the named class level", () => {
+    const fighter = { classId: "gv10:class/fighter", minClassLevel: 1 };
+    const allClasses: ClassLevelInput[] = [
+      { classId: "gv10:class/fighter", classType: "warrior", level: 3, hpPerLevel: 7 },
+    ];
+    expect(meetsLevelRequirement("feat_class", fighter, allClasses)).toBe(true);
+    expect(
+      meetsLevelRequirement("feat_class", { ...fighter, classId: "gv10:class/mage" }, allClasses),
+    ).toBe(false);
+    expect(meetsLevelRequirement("feat_class", { minClassLevel: 5 }, allClasses)).toBe(false);
+  });
+
+  it("race feats require the total character level", () => {
+    const allClasses: ClassLevelInput[] = [
+      { classId: "gv10:class/fighter", classType: "warrior", level: 2, hpPerLevel: 7 },
+      { classId: "gv10:class/rogue", classType: "rogue", level: 1, hpPerLevel: 5 },
+    ];
+    expect(meetsLevelRequirement("feat_race", { minLevel: 3 }, allClasses)).toBe(true);
+    expect(meetsLevelRequirement("feat_race", { minLevel: 4 }, allClasses)).toBe(false);
+  });
+
+  it("every class feat has class + minClassLevel", () => {
+    const classFeats = feats.filter((f) => (f.data as Record<string, unknown>).category === "class");
+    for (const f of classFeats) {
+      const d = f.data as Record<string, unknown>;
+      expect(typeof d.class).toBe("string");
+      expect(typeof d.minClassLevel).toBe("number");
+      expect(classIds.includes(d.class as string)).toBe(true);
+    }
+  });
+
+  it("every race feat has race + minLevel", () => {
+    const raceFeats = feats.filter((f) => (f.data as Record<string, unknown>).category === "race");
+    for (const f of raceFeats) {
+      const d = f.data as Record<string, unknown>;
+      expect(typeof d.race).toBe("string");
+      expect(typeof d.minLevel).toBe("number");
+    }
+  });
+
+  it("class IDs referenced by feats exist in classes.json", () => {
+    const classIdSet = new Set(classIds);
+    for (const f of feats) {
+      const d = f.data as Record<string, unknown>;
+      if (d.category === "class" && d.class) {
+        expect(classIdSet.has(d.class as string)).toBe(true);
+      }
+    }
+  });
+});
+
+describe("gv10: species data", () => {
+  const species = gv10Species.entries.filter((e: { kind: string }) => e.kind === "species");
+
+  it("all 8 GV species are defined", () => {
+    const speciesIds = species.map((s: { id: string }) => s.id);
+    expect(speciesIds).toHaveLength(8);
+    expect(speciesIds).toContain("gv10:species/elfo");
+    expect(speciesIds).toContain("gv10:species/fex");
+    expect(speciesIds).toContain("gv10:species/folletto");
+    expect(speciesIds).toContain("gv10:species/gnomo");
+    expect(speciesIds).toContain("gv10:species/gigante");
+    expect(speciesIds).toContain("gv10:species/mezzonano");
+    expect(speciesIds).toContain("gv10:species/nano");
+    expect(speciesIds).toContain("gv10:species/umano");
+  });
+
+  it("every species has speed and size", () => {
+    for (const s of species) {
+      const d = s.data as Record<string, unknown>;
+      expect(typeof d.speed).toBe("number");
+      expect(["tiny", "small", "medium", "large", "huge", "gargantuan"]).toContain(d.size);
+    }
+  });
+
+  it("every species feat references an existing species id", () => {
+    const speciesIdSet = new Set(species.map((s: { id: string }) => s.id));
+    const raceFeats = feats.filter(
+      (f) => (f.data as Record<string, unknown>).category === "race",
+    );
+    for (const f of raceFeats) {
+      const d = f.data as Record<string, unknown>;
+      if (d.race) {
+        expect(speciesIdSet.has(d.race as string)).toBe(true);
+      }
+    }
   });
 });

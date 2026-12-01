@@ -1,0 +1,82 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:species/elfo",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "int", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/fex",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "dex", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/folletto",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "wis", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/gnomo",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "cha", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/gigante",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "str", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/mezzonano",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "con", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/nano",
+      "kind": "species",
+      "effects": [
+        { "type": "abilityBonus", "ability": "con", "value": 2 },
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    },
+    {
+      "id": "gv10:species/umano",
+      "kind": "species",
+      "effects": [
+        { "type": "proficiency", "category": "language", "target": "common" }
+      ],
+      "data": { "speed": 30, "size": "medium" }
+    }
+  ]
+}

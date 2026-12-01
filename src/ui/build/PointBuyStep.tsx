@@ -95,10 +95,41 @@ export function PointBuyStep() {
   const entries = [...c.index.values()].filter((e) => inSystem(e, ch));
   const byName = (a: Entry, b: Entry) => c.name(a.id).localeCompare(c.name(b.id));
 
+  const totalLevel = g.totalLevel;
+  const speciesId = ch.choices.species;
+  const classById = new Map(classes.map((cl) => [cl.classId, cl.level]));
+
+  /** Livello a cui un feat diventa disponibile (minClassLevel per i feat di classe, minLevel per gli altri). */
+  const featLevel = (entry: Entry): number => {
+    const d = entry.data as Record<string, unknown>;
+    if (d.category === "class" && typeof d.minClassLevel === "number") return d.minClassLevel;
+    if (typeof d.minLevel === "number") return d.minLevel;
+    return 1;
+  };
+
+  /** Un feat è acquistabile solo se la razza/classe del personaggio lo permette e il livello è raggiunto. */
+  const isFeatAvailable = (entry: Entry): boolean => {
+    const d = entry.data as Record<string, unknown>;
+    const cat = d.category as string | undefined;
+    if (cat === "race") {
+      const race = d.race as string | undefined;
+      const min = typeof d.minLevel === "number" ? d.minLevel : 1;
+      return race === speciesId && totalLevel >= min;
+    }
+    if (cat === "class") {
+      const classId = d.class as string | undefined;
+      const min = typeof d.minClassLevel === "number" ? d.minClassLevel : 1;
+      const cl = classId ? classById.get(classId) : undefined;
+      return cl !== undefined && cl >= min;
+    }
+    const min = typeof d.minLevel === "number" ? d.minLevel : 1;
+    return totalLevel >= min;
+  };
+
   const featsOf = (category: PurchaseCategory) =>
     entries
-      .filter((e) => e.kind === "feat" && purchaseOfCategory(e.data.category) === category)
-      .sort(byName);
+      .filter((e) => e.kind === "feat" && purchaseOfCategory(e.data.category) === category && isFeatAvailable(e))
+      .sort((a, b) => featLevel(a) - featLevel(b) || byName(a, b));
   const percent = g.budget > 0 ? Math.min(100, (g.spent.total / g.budget) * 100) : 0;
   const slotsUsedBy = (classId: string) => ch.spells[classId]?.prepared.length ?? 0;
 
@@ -127,6 +158,87 @@ export function PointBuyStep() {
       {PURCHASE_CATEGORIES.map((category) => {
         const feats = featsOf(category);
         if (feats.length === 0) return null;
+
+        // I feat di razza si raggruppano per singola razza (data.race).
+        if (category === "feat_race") {
+          const byRace = new Map<string, Entry[]>();
+          for (const entry of feats) {
+            const raceId = (entry.data.race as string | undefined) ?? "gv10:species/nessuna";
+            const list = byRace.get(raceId) ?? [];
+            list.push(entry);
+            byRace.set(raceId, list);
+          }
+          return (
+            <section class="gv-section" key={category}>
+              <h4>{ui(`gv10.cat.${category}`)}</h4>
+              {[...byRace.entries()].map(([raceId, raceFeats]) => {
+                const raceSlug = raceId.split("/").pop() ?? raceId;
+                const raceName = raceSlug.charAt(0).toUpperCase() + raceSlug.slice(1);
+                return (
+                  <section key={raceId} class="gv-race-group">
+                    <h5>{raceName}</h5>
+                    <ul class="gv-list">
+                      {raceFeats.map((entry) => {
+                        const offer = featOffer(entry, ch.feats, classes, g.remaining);
+                        if (!offer) return null;
+                        return (
+                          <OfferRow
+                            key={entry.id}
+                            name={c.name(entry.id)}
+                            offer={offer}
+                            onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
+                            onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })}
+            </section>
+          );
+        }
+
+        // I feat di classe si raggruppano per singola classe (data.class).
+        if (category === "feat_class") {
+          const byClass = new Map<string, Entry[]>();
+          for (const entry of feats) {
+            const classId = (entry.data.class as string | undefined) ?? "gv10:class/nessuna";
+            const list = byClass.get(classId) ?? [];
+            list.push(entry);
+            byClass.set(classId, list);
+          }
+          return (
+            <section class="gv-section" key={category}>
+              <h4>{ui(`gv10.cat.${category}`)}</h4>
+              {[...byClass.entries()].map(([classId, classFeats]) => {
+                const classSlug = classId.split("/").pop() ?? classId;
+                const className = classSlug.charAt(0).toUpperCase() + classSlug.slice(1);
+                return (
+                  <section key={classId} class="gv-class-group">
+                    <h5>{className}</h5>
+                    <ul class="gv-list">
+                      {classFeats.map((entry) => {
+                        const offer = featOffer(entry, ch.feats, classes, g.remaining);
+                        if (!offer) return null;
+                        return (
+                          <OfferRow
+                            key={entry.id}
+                            name={c.name(entry.id)}
+                            offer={offer}
+                            onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
+                            onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })}
+            </section>
+          );
+        }
+
         return (
           <section class="gv-section" key={category}>
             <h4>{ui(`gv10.cat.${category}`)}</h4>
