@@ -51,6 +51,11 @@
   gap: 0.4rem;
 }
 
+/* Defenses and attacks: six entries in a 2×3 grid. */
+.gv-da-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .gv-item {
   display: flex;
   align-items: center;

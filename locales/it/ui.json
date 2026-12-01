@@ -2999,6 +2999,8 @@
   "gv10.hp": "Punti ferita",
   "gv10.defenses": "Difese",
   "gv10.attacks": "Attacchi",
+  "gv10.defensesAndAttacks": "Difese e Attacchi",
+  "gv10.freeLeftAttack": "{defense} punti difesa, {attack} punti attacco",
   "gv10.defense.reflex": "Riflessi (DR)",
   "gv10.defense.will": "Volontà (DV)",
   "gv10.defense.fortitude": "Tempra (DT)",

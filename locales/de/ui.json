@@ -2999,6 +2999,8 @@
   "gv10.hp": "Trefferpunkte",
   "gv10.defenses": "Verteidigungen",
   "gv10.attacks": "Angriffe",
+  "gv10.defensesAndAttacks": "Verteidigungen und Angriffe",
+  "gv10.freeLeftAttack": "{defense} Verteidigungspunkte, {attack} Angriffspunkte",
   "gv10.defense.reflex": "Reflex (DR)",
   "gv10.defense.will": "Wille (DV)",
   "gv10.defense.fortitude": "Zähigkeit (DT)",

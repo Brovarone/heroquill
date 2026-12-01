@@ -53,7 +53,8 @@ function PointRow({
   );
 }
 
-/** The free points of a point-buy (gv10) character: one defense and one attack per level, given as the person likes. */
+/** The free points of a point-buy (gv10) character: one defense and one attack per level,
+ * given as the person likes. All six (three defenses, three attacks) sit in one 2×3 grid. */
 export function DefensesAttacksPanel() {
   const g = sheet.value?.gv10;
   if (!g) return null;
@@ -78,36 +79,52 @@ export function DefensesAttacksPanel() {
         g.free.attack.left,
       );
     });
+
   const left = (n: number) => (n > 0 ? ui("gv10.freeLeft", { n }) : ui("gv10.freeNone"));
 
+  const freeDef = g.free.defense.left;
+  const freeAtt = g.free.attack.left;
+  const freeNote =
+    freeDef > 0 || freeAtt > 0
+      ? ui("gv10.freeLeftAttack", {
+          defense: left(freeDef),
+          attack: left(freeAtt),
+        })
+      : ui("gv10.freeNone");
+
+  // One row per entry, three columns: defenses and attacks share the same 2×3 grid.
   return (
-    <Panel title={ui("gv10.defenses")} className="gv-panel">
-      <p class="gv-note">{left(g.free.defense.left)}</p>
-      <ul class="gv-list">
-        {DEFENSES.map((key) => (
-          <PointRow
-            key={key}
-            name={ui(`gv10.defense.${key}`)}
-            value={g.defenses[key]}
-            canGive={g.free.defense.left > 0}
-            onGive={() => moveDefense(key, 1)}
-            onTake={() => moveDefense(key, -1)}
-          />
-        ))}
-      </ul>
-      <h4>{ui("gv10.attacks")}</h4>
-      <p class="gv-note">{left(g.free.attack.left)}</p>
-      <ul class="gv-list">
-        {ATTACKS.map((key) => (
-          <PointRow
-            key={key}
-            name={ui(`gv10.attack.${key}`)}
-            value={g.attacks[key]}
-            canGive={g.free.attack.left > 0}
-            onGive={() => moveAttack(key, 1)}
-            onTake={() => moveAttack(key, -1)}
-          />
-        ))}
+    <Panel title={ui("gv10.defensesAndAttacks")} className="gv-panel">
+      <p class="gv-note">{freeNote}</p>
+      <ul class="gv-list gv-da-grid">
+        {DEFENSES.map((key) => {
+          const name = ui(`gv10.defense.${key}`);
+          const value = g.defenses[key];
+          return (
+            <PointRow
+              key={key}
+              name={name}
+              value={value}
+              canGive={g.free.defense.left > 0}
+              onGive={() => moveDefense(key, 1)}
+              onTake={() => moveDefense(key, -1)}
+            />
+          );
+        })}
+        {ATTACKS.map((key) => {
+          const name = ui(`gv10.attack.${key}`);
+          const value = g.attacks[key];
+          return (
+            <PointRow
+              key={key}
+              name={name}
+              value={value}
+              canGive={g.free.attack.left > 0}
+              onGive={() => moveAttack(key, 1)}
+              onTake={() => moveAttack(key, -1)}
+            />
+          );
+        })}
       </ul>
     </Panel>
   );
