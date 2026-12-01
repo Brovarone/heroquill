@@ -1,0 +1,10 @@
+{
+  "fighter.name": "Guerriero",
+  "fighter.desc": "Combattente addestrato. +7 punti ferita per livello.",
+  "rogue.name": "Ladro",
+  "rogue.desc": "Agile e furtivo. +5 punti ferita per livello.",
+  "mage.name": "Mago",
+  "mage.desc": "Lancia incantesimi con i Punti Magia. +4 punti ferita per livello.",
+  "priest.name": "Sacerdote",
+  "priest.desc": "Usa i poteri dei suoi domini con i Punti Divini. +5 punti ferita per livello."
+}

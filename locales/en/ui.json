@@ -3045,7 +3045,7 @@
   "gv10.prepared": "Prepared",
   "gv10.putAway": "Put away",
   "gv10.noSlot": "No free slot",
-  "gv10.noPack": "No pack with point-buy classes is loaded: import the Homebrew core pack.",
+  "gv10.noPack": "The point-buy content is not available.",
   "gv10.round": "Round",
   "gv10.action.standard": "Standard",
   "gv10.action.move": "Move",

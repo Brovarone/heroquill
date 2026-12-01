@@ -1,0 +1,16 @@
+{
+  "lucky.name": "Fortunato",
+  "lucky.desc": "Talento generale d'esempio.",
+  "born-traveler.name": "Viandante",
+  "born-traveler.desc": "Talento di razza d'esempio.",
+  "iron-grip.name": "Presa di ferro",
+  "iron-grip.desc": "Talento di classe del Guerriero, d'esempio.",
+  "feint.name": "Finta",
+  "feint.desc": "Stile del Ladro, d'esempio.",
+  "parry.name": "Parata",
+  "parry.desc": "Disciplina del Guerriero: +1 alla Difesa Riflessi.",
+  "healing-domain.name": "Dominio della Guarigione",
+  "healing-domain.desc": "Dominio del Sacerdote: dà sempre preparato il potere Tocco guaritore.",
+  "trained-eye.name": "Occhio allenato",
+  "trained-eye.desc": "Beneficio: +1 all'Attacco fisico."
+}

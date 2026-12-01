@@ -4,6 +4,12 @@
  * (classes, spells, feats) lives in the packs, not here. Texts the person reads are in the locales.
  */
 
+/** The built-in pack of the system (`data/gv10/`): only a point-buy character sees what is in it. */
+export const GV10_PACK_ID = "gv10";
+
+/** Whether an entry belongs to the pack of the point-buy system. */
+export const isGv10Entry = (entryId: string): boolean => entryId.startsWith(`${GV10_PACK_ID}:`);
+
 // ── Rule constants ─────────────────────────────────────────────────────────
 export const PL_PER_LEVEL = 20;
 export const BASE_HP = 10;

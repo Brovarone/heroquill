@@ -1,0 +1,17 @@
+{
+  "magic-missile.name": "Dardo incantato",
+  "magic-missile.desc": "Invocazione. Descrittori: forza, raggio. Componenti: V, S. Azioni: standard. Bersagli: creatura. Effetto: 1d4+1 danni da forza. Recupero: minore.",
+  "magic-missile.castingTime": "Azione standard",
+  "magic-missile.range": "Distanza 20",
+  "magic-missile.duration": "Istantanea",
+  "mage-armor.name": "Armatura magica",
+  "mage-armor.desc": "Evocazione. Descrittori: nessuno. Componenti: V, S. Azioni: standard. Bersagli: il personaggio. Effetto: il personaggio ottiene riduzione del danno 2/fisico. Recupero: standard.",
+  "mage-armor.castingTime": "Azione standard",
+  "mage-armor.range": "Personale",
+  "mage-armor.duration": "Mantenere (minore)",
+  "healing-touch.name": "Tocco guaritore",
+  "healing-touch.desc": "Potere del Dominio della Guarigione: cura 1d6+1 punti ferita a una creatura toccata. Recupero: minore.",
+  "healing-touch.castingTime": "Azione standard",
+  "healing-touch.range": "Tocco",
+  "healing-touch.duration": "Istantanea"
+}

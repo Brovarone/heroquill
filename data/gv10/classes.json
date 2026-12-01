@@ -1,0 +1,148 @@
+{
+	"manifest": {
+		"id": "gv10",
+		"ruleset": "custom",
+		"version": "1",
+		"license": "Contenuto homebrew scritto dall'autore",
+		"attribution": "GV Project / Sistema homebrew d20 a punti"
+	},
+	"entries": [
+		{
+			"id": "gv10:class/fighter",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 10,
+				"hpPerLevel": 7,
+				"classType": "warrior",
+				"primaryAbility": [
+					"str"
+				]
+			}
+		},
+		{
+			"id": "gv10:class/rogue",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 8,
+				"hpPerLevel": 5,
+				"classType": "rogue",
+				"primaryAbility": [
+					"dex"
+				]
+			}
+		},
+		{
+			"id": "gv10:class/mage",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 6,
+				"hpPerLevel": 4,
+				"classType": "mage",
+				"primaryAbility": [
+					"int"
+				],
+				"spellcasting": {
+					"ability": "int",
+					"startsAtLevel": 1,
+					"preparation": {
+						"type": "purchased",
+						"mode": "book"
+					},
+					"slots": "none",
+					"reserve": "pm"
+				}
+			}
+		},
+		{
+			"id": "gv10:class/priest",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 8,
+				"hpPerLevel": 5,
+				"classType": "priest",
+				"primaryAbility": [
+					"wis"
+				],
+				"spellcasting": {
+					"ability": "wis",
+					"startsAtLevel": 1,
+					"preparation": {
+						"type": "purchased",
+						"mode": "domains"
+					},
+					"slots": "none",
+					"reserve": "pd"
+				}
+			}
+		},
+		{
+			"id": "gv10:class/assassino",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 8,
+				"hpPerLevel": 5,
+				"classType": "rogue",
+				"primaryAbility": [
+					"dex"
+				]
+			}
+		},
+		{
+			"id": "gv10:class/barbaro",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 12,
+				"hpPerLevel": 7,
+				"classType": "warrior",
+				"primaryAbility": [
+					"str"
+				]
+			}
+		},
+		{
+			"id": "gv10:class/bardo",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 8,
+				"hpPerLevel": 5,
+				"classType": "custom",
+				"primaryAbility": [
+					"cha"
+				]
+			}
+		},
+		{
+			"id": "gv10:class/druido",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 8,
+				"hpPerLevel": 5,
+				"classType": "custom",
+				"primaryAbility": [
+					"wis"
+				]
+			}
+		},
+		{
+			"id": "gv10:class/magewar",
+			"kind": "class",
+			"effects": [],
+			"data": {
+				"hitDie": 8,
+				"hpPerLevel": 5,
+				"classType": "custom",
+				"primaryAbility": [
+					"str"
+				]
+			}
+		}
+	]
+}

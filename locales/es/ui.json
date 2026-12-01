@@ -3045,7 +3045,7 @@
   "gv10.prepared": "Preparado",
   "gv10.putAway": "Guardar",
   "gv10.noSlot": "Ningún espacio libre",
-  "gv10.noPack": "No hay cargado ningún paquete con clases de puntos: importa el paquete Homebrew core.",
+  "gv10.noPack": "El contenido del sistema de puntos no está disponible.",
   "gv10.round": "Ronda",
   "gv10.action.standard": "Estándar",
   "gv10.action.move": "Movimiento",

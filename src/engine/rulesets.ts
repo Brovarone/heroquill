@@ -1,10 +1,17 @@
+/** `isGv10Entry` lives in `customRules.ts` together with the other gv10 rules;
+ * there is no separate `data/gv10` module.
+ */
+import { isGv10Entry } from "../data/customRules";
+
 /**
  * Which rules an entry belongs to. The SRD packs carry their edition in the id prefix (`srd51:`,
  * `srd52:`); a pack the person added (Aurora, homebrew) has any other prefix and belongs to every
  * edition. A character sees its own edition's SRD plus those packs, never the other SRD.
  */
 export const inRuleset = (entryId: string, ruleset: string): boolean =>
-  entryId.startsWith(`${ruleset}:`) || !/^srd\d+:/.test(entryId);
+  entryId.startsWith(`${ruleset}:`) ||
+  // Packs the person added belong to every edition; the built-in point-buy pack to none of them.
+  (!/^srd\d+:/.test(entryId) && !isGv10Entry(entryId));
 
 /**
  * Whether an entry is offered to a character. A homebrew point-buy (gv10) character takes the classes,
@@ -14,10 +21,15 @@ export const inRuleset = (entryId: string, ruleset: string): boolean =>
 export const inSystem = (
   entry: { id: string; kind: string },
   character: { ruleset: string; system?: string | undefined },
-): boolean =>
-  character.system === "gv10" && GV10_OWN_KINDS.has(entry.kind)
+): boolean => {
+  if (character.system !== "gv10") return inRuleset(entry.id, character.ruleset);
+  // Everything the point-buy pack holds; of the rest, what packs people added bring for the kinds
+  // that are the system's own, and the edition's words (skills, schools, damage types…) otherwise.
+  if (isGv10Entry(entry.id)) return true;
+  return GV10_OWN_KINDS.has(entry.kind)
     ? !/^srd\d+:/.test(entry.id)
     : inRuleset(entry.id, character.ruleset);
+};
 
 const GV10_OWN_KINDS: ReadonlySet<string> = new Set(["class", "subclass", "spell", "feat"]);
 

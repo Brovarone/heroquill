@@ -1,0 +1,98 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:spell/magic-missile",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d4+1"
+            }
+          }
+        ],
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/mage-armor",
+      "kind": "spell",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "bludgeoning",
+            "piercing",
+            "slashing"
+          ],
+          "note": "fisico"
+        }
+      ],
+      "data": {
+        "level": 1,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/healing-touch",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "healAtSlotLevel": {
+          "1": "1d6+1"
+        },
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    }
+  ]
+}

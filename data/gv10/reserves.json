@@ -1,0 +1,27 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:reserve/pm",
+      "kind": "reserve",
+      "effects": [],
+      "data": {
+        "recharge": "long"
+      }
+    },
+    {
+      "id": "gv10:reserve/pd",
+      "kind": "reserve",
+      "effects": [],
+      "data": {
+        "recharge": "long"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:feat/lucky",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/born-traveler",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/iron-grip",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/feint",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/parry",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "defReflex",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/healing-domain",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "grantSpell",
+          "spell": "gv10:spell/healing-touch"
+        }
+      ],
+      "data": {
+        "category": "domain",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/trained-eye",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attackPhysical",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1
+      }
+    }
+  ]
+}

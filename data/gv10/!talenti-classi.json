@@ -1,0 +1,368 @@
+{
+	"manifest": {
+      "id": "gv10",
+      "ruleset": "custom",
+      "version": "1",
+      "license": "Contenuto GV scritto dall'autore",
+      "attribution": "GV Project / Sistema homebrew d20 a punti"
+    },
+    "entries": [
+      { "id": "gv10:feat/guerriero-attacco-poderoso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1, "actions": "1" } },
+      { "id": "gv10:feat/guerriero-carica-poderosa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1 } },
+      { "id": "gv10:feat/guerriero-colpo-potente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1, "actions": "1" } },
+      { "id": "gv10:feat/guerriero-colpo-preciso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1, "actions": "1" } },
+      { "id": "gv10:feat/guerriero-competenza-in-gruppo-di-armi", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1 } },
+      { "id": "gv10:feat/guerriero-competenza-in-un-armatura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1 } },
+      { "id": "gv10:feat/guerriero-pelle-resistente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1 } },
+      { "id": "gv10:feat/guerriero-proteggere-il-seguace-animale", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 1, "prerequisites": "Seguace animale" } },
+
+      { "id": "gv10:feat/guerriero-ardore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2 } },
+      { "id": "gv10:feat/guerriero-attacco-sconsiderato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2, "actions": "1" } },
+      { "id": "gv10:feat/guerriero-competenza-nell-elmo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2 } },
+      { "id": "gv10:feat/guerriero-concentrarsi-sul-nemico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2, "actions": "1" } },
+      { "id": "gv10:feat/guerriero-incalzare", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2 } },
+      { "id": "gv10:feat/guerriero-maestria", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2, "actions": "1" } },
+      { "id": "gv10:feat/guerriero-sbilanciare-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2 } },
+      { "id": "gv10:feat/guerriero-seconda-disciplina", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 2 } },
+
+      { "id": "gv10:feat/guerriero-carica-aggressiva", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3 } },
+      { "id": "gv10:feat/guerriero-critico-incalzante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3, "prerequisites": "Incalzare" } },
+      { "id": "gv10:feat/guerriero-difesa-alleata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3 } },
+      { "id": "gv10:feat/guerriero-distrarre", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3 } },
+      { "id": "gv10:feat/guerriero-gonfiare-i-muscoli", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3, "prerequisites": "Pelle resistente" } },
+      { "id": "gv10:feat/guerriero-maestria-alleata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3, "prerequisites": "Maestria" } },
+      { "id": "gv10:feat/guerriero-portata-avvicinante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 3 } },
+
+      { "id": "gv10:feat/guerriero-carica-falciante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4 } },
+      { "id": "gv10:feat/guerriero-colpo-potente-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4, "prerequisites": "Colpo potente" } },
+      { "id": "gv10:feat/guerriero-deviare-frecce", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4 } },
+      { "id": "gv10:feat/guerriero-difesa-caparbia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4 } },
+      { "id": "gv10:feat/guerriero-furia-sanguinante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4 } },
+      { "id": "gv10:feat/guerriero-gregario-difensivo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/guerriero-incalzare-sanguinante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4, "prerequisites": "Incalzare" } },
+      { "id": "gv10:feat/guerriero-specializzazione-nell-arma", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4, "prerequisites": "Competenza nell’arma (arma)" } },
+      { "id": "gv10:feat/guerriero-specializzazione-nell-armatura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 4, "prerequisites": "Competenza nell’armatura (armatura)" } },
+
+      { "id": "gv10:feat/guerriero-ardore-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 5, "prerequisites": "Ardore" } },
+      { "id": "gv10:feat/guerriero-bloccare-la-fuga", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 5 } },
+      { "id": "gv10:feat/guerriero-carica-in-sella", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 5, "prerequisites": "Combattere in sella" } },
+      { "id": "gv10:feat/guerriero-critico-potente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 5 } },
+      { "id": "gv10:feat/guerriero-presa-della-scimmia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 5 } },
+
+      { "id": "gv10:feat/guerriero-carica-precisa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+      { "id": "gv10:feat/guerriero-critico-nell-ascia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+      { "id": "gv10:feat/guerriero-gregario-da-battaglia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/guerriero-mazzata-scattante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+      { "id": "gv10:feat/guerriero-offensiva-del-martello", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+      { "id": "gv10:feat/guerriero-precisione-della-lama", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+      { "id": "gv10:feat/guerriero-puntare-la-lancia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+      { "id": "gv10:feat/guerriero-reazione-difensiva", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 6 } },
+
+      { "id": "gv10:feat/guerriero-addestramento-nell-elmo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7, "prerequisites": "Competenza nell'elmo" } },
+      { "id": "gv10:feat/guerriero-attacco-poderoso-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7, "prerequisites": "Attacco poderoso" } },
+      { "id": "gv10:feat/guerriero-carica-specializzata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7 } },
+      { "id": "gv10:feat/guerriero-distrarre-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7, "prerequisites": "Distrarre" } },
+      { "id": "gv10:feat/guerriero-maestria-nell-arma", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7, "prerequisites": "Specializzazione nell’arma (arma)" } },
+      { "id": "gv10:feat/guerriero-maestria-nell-armatura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7, "prerequisites": "Specializzazione nell’armatura (armatura)" } },
+      { "id": "gv10:feat/guerriero-sbilanciare-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 7, "prerequisites": "Sbilanciare migliorato" } },
+
+      { "id": "gv10:feat/guerriero-addestramento-nelle-reazioni", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 8 } },
+      { "id": "gv10:feat/guerriero-critico-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 8, "prerequisites": "Addestramento nelle armi (arma)" } },
+      { "id": "gv10:feat/guerriero-deviare-frecce-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 8, "prerequisites": "Deviare frecce" } },
+
+      { "id": "gv10:feat/guerriero-incalzare-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 9, "prerequisites": "Incalzare migliorato" } },
+      { "id": "gv10:feat/guerriero-portata-con-minaccia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 9 } },
+
+      { "id": "gv10:feat/guerriero-arte-nell-arma", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 10, "prerequisites": "Maestria nell’arma (arma)" } },
+      { "id": "gv10:feat/guerriero-arte-nell-armatura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/fighter", "level": 10, "prerequisites": "Maestria nell’armatura (armatura)" } },
+
+      { "id": "gv10:feat/mago-competenza-nello-strumento", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 1, "prerequisites": "Addestramento nello strumento" } },
+      { "id": "gv10:feat/mago-famiglio-arcano", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 1, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/mago-incantesimo-potente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 1, "actions": "1" } },
+      { "id": "gv10:feat/mago-incantesimo-preciso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 1, "actions": "1" } },
+
+      { "id": "gv10:feat/mago-affinita-arcana", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2 } },
+      { "id": "gv10:feat/mago-ardore-arcano", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2 } },
+      { "id": "gv10:feat/mago-canalizzare-potere", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2, "actions": "2" } },
+      { "id": "gv10:feat/mago-focalizzazione-arcana", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2 } },
+      { "id": "gv10:feat/mago-incantesimo-esteso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2, "actions": "2" } },
+      { "id": "gv10:feat/mago-incantesimo-immobile", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2, "actions": "1" } },
+      { "id": "gv10:feat/mago-incantesimo-intenso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2, "actions": "1" } },
+      { "id": "gv10:feat/mago-incantesimo-silenzioso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 2, "actions": "1" } },
+
+      { "id": "gv10:feat/mago-evocazione-potenziata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3 } },
+      { "id": "gv10:feat/mago-incantesimo-in-sella", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "prerequisites": "Combattere in sella" } },
+      { "id": "gv10:feat/mago-incantesimo-lontano", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "actions": "1" } },
+      { "id": "gv10:feat/mago-incantesimo-vampirico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "actions": "1" } },
+      { "id": "gv10:feat/mago-specializzazione-nel-bastone", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "prerequisites": "Competenza in uno strumento (bastone)" } },
+      { "id": "gv10:feat/mago-specializzazione-nel-globo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "prerequisites": "Competenza in uno strumento (globo)" } },
+      { "id": "gv10:feat/mago-specializzazione-nel-pugnale", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "prerequisites": "Competenza in uno strumento (pugnale)" } },
+      { "id": "gv10:feat/mago-specializzazione-nella-bacchetta", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "prerequisites": "Competenza in uno strumento (bacchetta)" } },
+      { "id": "gv10:feat/mago-specializzazione-nella-verga", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 3, "prerequisites": "Competenza in uno strumento (verga)" } },
+
+      { "id": "gv10:feat/mago-affinita-arcana-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 4, "prerequisites": "Affinità arcana" } },
+      { "id": "gv10:feat/mago-famiglio-canalizzatore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 4, "prerequisites": "Seguace animale", "actions": "1" } },
+      { "id": "gv10:feat/mago-focalizzazione-arcana-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 4, "prerequisites": "Focalizzazione arcana" } },
+      { "id": "gv10:feat/mago-incantesimo-potente-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 4, "prerequisites": "Incantesimo potente" } },
+      { "id": "gv10:feat/mago-incantesimo-preciso-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 4, "prerequisites": "Incantesimo preciso" } },
+      { "id": "gv10:feat/mago-infondere-stelo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 4 } },
+
+      { "id": "gv10:feat/mago-ardore-arcano-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 5, "prerequisites": "Ardore arcano" } },
+      { "id": "gv10:feat/mago-canalizzare-potere-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 5, "prerequisites": "Canalizzare potere" } },
+      { "id": "gv10:feat/mago-incantesimo-esteso-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 5, "prerequisites": "Incantesimo esteso", "actions": "2" } },
+      { "id": "gv10:feat/mago-incantesimo-inarrestabile", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 5, "actions": "1" } },
+      { "id": "gv10:feat/mago-incantesimo-intenso-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 5, "prerequisites": "Incantesimo intenso", "actions": "1" } },
+      { "id": "gv10:feat/mago-mantenimento-doppio", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 5 } },
+
+      { "id": "gv10:feat/mago-affinita-arcana-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Affinità arcana migliorato" } },
+      { "id": "gv10:feat/mago-evocazione-potenziata-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Evocazione potenziata" } },
+      { "id": "gv10:feat/mago-famiglio-magico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/mago-focalizzazione-arcana-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Focalizzazione arcana migliorato" } },
+      { "id": "gv10:feat/mago-incantesimo-lontano-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Incantesimo lontano", "actions": "1" } },
+      { "id": "gv10:feat/mago-maestria-nel-bastone", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Specializzazione nel bastone" } },
+      { "id": "gv10:feat/mago-maestria-nel-globo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Specializzazione nel globo" } },
+      { "id": "gv10:feat/mago-maestria-nel-pugnale", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Specializzazione nel pugnale" } },
+      { "id": "gv10:feat/mago-maestria-nella-bacchetta", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Specializzazione nella bacchetta" } },
+      { "id": "gv10:feat/mago-maestria-nella-verga", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 6, "prerequisites": "Specializzazione nella verga" } },
+
+      { "id": "gv10:feat/mago-esperto-metamago", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 7 } },
+      { "id": "gv10:feat/mago-incantesimo-potente-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 7, "prerequisites": "Incantesimo potente" } },
+      { "id": "gv10:feat/mago-incantesimo-preciso-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 7, "prerequisites": "Incantesimo preciso" } },
+      { "id": "gv10:feat/mago-infondere-stelo-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 7, "prerequisites": "Infondere stelo" } },
+
+      { "id": "gv10:feat/mago-affinita-arcana-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 8, "prerequisites": "Affinità arcana potenziato" } },
+      { "id": "gv10:feat/mago-conoscenze-mistiche", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 8 } },
+      { "id": "gv10:feat/mago-focalizzazione-arcana-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 8, "prerequisites": "Focalizzazione arcana potenziato" } },
+      { "id": "gv10:feat/mago-incantesimo-esteso-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 8, "prerequisites": "Incantesimo esteso migliorato", "actions": "2" } },
+      { "id": "gv10:feat/mago-incantesimo-intenso-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 8, "prerequisites": "Incantesimo intenso migliorato", "actions": "1" } },
+
+      { "id": "gv10:feat/mago-evocazione-potenziata-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 9, "prerequisites": "Evocazione potenziata migliorata" } },
+      { "id": "gv10:feat/mago-incantesimo-lontano-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 9, "prerequisites": "Incantesimo lontano migliorato", "actions": "1" } },
+
+      { "id": "gv10:feat/mago-affinita-arcana-supremo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10, "prerequisites": "Affinità arcana superiore" } },
+      { "id": "gv10:feat/mago-focalizzazione-arcana-supremo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10, "prerequisites": "Focalizzazione arcana superiore" } },
+      { "id": "gv10:feat/mago-incantesimo-incontenibile", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10, "actions": "1" } },
+      { "id": "gv10:feat/mago-incantesimo-potente-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10, "prerequisites": "Incantesimo potente" } },
+      { "id": "gv10:feat/mago-incantesimo-preciso-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10, "prerequisites": "Incantesimo preciso" } },
+      { "id": "gv10:feat/mago-infondere-stelo-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10, "prerequisites": "Infondere stelo migliorata" } },
+      { "id": "gv10:feat/mago-invulnerabilita-arcana", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/mage", "level": 10 } },
+
+      { "id": "gv10:feat/sacerdote-compagno-divino", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 1, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/sacerdote-dominio-focalizzato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 1 } },
+      { "id": "gv10:feat/sacerdote-legame-con-il-simbolo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 1 } },
+      { "id": "gv10:feat/sacerdote-preghiera-potente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 1 } },
+      { "id": "gv10:feat/sacerdote-preghiera-precisa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 1 } },
+      { "id": "gv10:feat/sacerdote-simbolo-sacro-divino", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 1 } },
+
+      { "id": "gv10:feat/sacerdote-fervore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 2 } },
+      { "id": "gv10:feat/sacerdote-preghiera-estesa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 2 } },
+      { "id": "gv10:feat/sacerdote-preghiera-intensa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 2 } },
+      { "id": "gv10:feat/sacerdote-preghiera-lontana", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 2 } },
+      { "id": "gv10:feat/sacerdote-preghiera-silenziosa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 2 } },
+      { "id": "gv10:feat/sacerdote-simbolo-sacro-protettivo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 2 } },
+
+      { "id": "gv10:feat/sacerdote-ardore-divino", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 3 } },
+      { "id": "gv10:feat/sacerdote-dono-divino", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 3, "actions": "1" } },
+      { "id": "gv10:feat/sacerdote-preghiera-infervorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 3 } },
+      { "id": "gv10:feat/sacerdote-simbolo-sacro-luminoso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 3 } },
+      { "id": "gv10:feat/sacerdote-soglia-divina-potenziata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 3 } },
+
+      { "id": "gv10:feat/sacerdote-compagno-in-sintonia", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/sacerdote-dominio-preferito", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4 } },
+      { "id": "gv10:feat/sacerdote-infondere-runa", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4 } },
+      { "id": "gv10:feat/sacerdote-padronanza-delle-preghiere", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4 } },
+      { "id": "gv10:feat/sacerdote-preghiera-leggera", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4 } },
+      { "id": "gv10:feat/sacerdote-preghiera-potente-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4, "prerequisites": "Preghiera potente" } },
+      { "id": "gv10:feat/sacerdote-preghiera-precisa-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4, "prerequisites": "Preghiera precisa" } },
+      { "id": "gv10:feat/sacerdote-simbolo-sacro-alleato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 4 } },
+
+      { "id": "gv10:feat/sacerdote-ardore-divino-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 5, "prerequisites": "Ardore divino" } },
+      { "id": "gv10:feat/sacerdote-preghiera-estesa-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 5, "prerequisites": "Preghiera estesa" } },
+      { "id": "gv10:feat/sacerdote-preghiera-intensa-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 5, "prerequisites": "Preghiera intensa" } },
+      { "id": "gv10:feat/sacerdote-preghiera-logorante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 5 } },
+      { "id": "gv10:feat/sacerdote-preghiera-lontana-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 5, "prerequisites": "Preghiera lontana" } },
+      { "id": "gv10:feat/sacerdote-simbolo-sacro-difensivo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 5 } },
+
+      { "id": "gv10:feat/sacerdote-compagno-devoto", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 6, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/sacerdote-dominio-fortificante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 6 } },
+      { "id": "gv10:feat/sacerdote-simbolo-sacro-presente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 6 } },
+
+      { "id": "gv10:feat/sacerdote-infondere-runa-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 7, "prerequisites": "Infondere runa" } },
+      { "id": "gv10:feat/sacerdote-preghiera-potente-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 7, "prerequisites": "Preghiera potente" } },
+      { "id": "gv10:feat/sacerdote-preghiera-precisa-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 7, "prerequisites": "Preghiera precisa" } },
+
+      { "id": "gv10:feat/sacerdote-padronanza-delle-preghiere-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 8, "prerequisites": "Padronanza delle preghiere" } },
+      { "id": "gv10:feat/sacerdote-preghiera-estesa-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 8, "prerequisites": "Preghiera estesa migliorata" } },
+      { "id": "gv10:feat/sacerdote-preghiera-intensa-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 8, "prerequisites": "Preghiera intensa migliorata" } },
+      { "id": "gv10:feat/sacerdote-preghiera-lontana-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 8, "prerequisites": "Preghiera lontana migliorata" } },
+
+      { "id": "gv10:feat/sacerdote-infondere-runa-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 10, "prerequisites": "Infondere runa migliorato" } },
+      { "id": "gv10:feat/sacerdote-preghiera-potente-suprema", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 10, "prerequisites": "Preghiera potente" } },
+      { "id": "gv10:feat/sacerdote-preghiera-precisa-suprema", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/priest", "level": 10, "prerequisites": "Preghiera precisa" } },
+
+      { "id": "gv10:feat/vagabondo-correre", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 1 } },
+      { "id": "gv10:feat/vagabondo-esperto-di-vita", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 1 } },
+      { "id": "gv10:feat/vagabondo-iniziativa-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 1 } },
+      { "id": "gv10:feat/vagabondo-movimento-veloce", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 1 } },
+      { "id": "gv10:feat/vagabondo-sgherro-alleato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 1, "prerequisites": "Seguace animale" } },
+
+      { "id": "gv10:feat/vagabondo-aggiramento", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-attacco-prono", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-eludere", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-furtivo-azzoppante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2, "prerequisites": "Attacco furtivo" } },
+      { "id": "gv10:feat/vagabondo-mobilita", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-passo-furtivo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-pie-veloce", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2, "prerequisites": "Correre" } },
+      { "id": "gv10:feat/vagabondo-rapidita", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-schivare-prodigioso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+      { "id": "gv10:feat/vagabondo-sete-di-sangue", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 2 } },
+
+      { "id": "gv10:feat/vagabondo-arte-della-strada", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 3 } },
+      { "id": "gv10:feat/vagabondo-correre-attento", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 3, "prerequisites": "Correre" } },
+      { "id": "gv10:feat/vagabondo-danno-incrementato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 3, "actions": "1" } },
+      { "id": "gv10:feat/vagabondo-diversivo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 3 } },
+      { "id": "gv10:feat/vagabondo-furtivo-scattante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 3, "prerequisites": "Attacco furtivo" } },
+      { "id": "gv10:feat/vagabondo-sfruttare-la-copertura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 3 } },
+
+      { "id": "gv10:feat/vagabondo-eccellere", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4 } },
+      { "id": "gv10:feat/vagabondo-fuga-prona", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4 } },
+      { "id": "gv10:feat/vagabondo-mobilita-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4, "prerequisites": "Mobilità" } },
+      { "id": "gv10:feat/vagabondo-nascondersi-nel-buio", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4 } },
+      { "id": "gv10:feat/vagabondo-schivare-prodigioso-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4, "prerequisites": "Schivare prodigioso" } },
+      { "id": "gv10:feat/vagabondo-sgherro-talentuoso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4, "prerequisites": "Seguace animale" } },
+      { "id": "gv10:feat/vagabondo-tiro-nascosto", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 4, "prerequisites": "Vagabondo furtivo" } },
+
+      { "id": "gv10:feat/vagabondo-eludere-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 5, "prerequisites": "Eludere" } },
+      { "id": "gv10:feat/vagabondo-movimento-veloce-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 5 } },
+
+      { "id": "gv10:feat/vagabondo-correre-in-combattimento", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 6, "prerequisites": "Correre" } },
+      { "id": "gv10:feat/vagabondo-eliminare-fastidio", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 6 } },
+      { "id": "gv10:feat/vagabondo-furtivo-emorragico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 6, "prerequisites": "Attacco furtivo" } },
+      { "id": "gv10:feat/vagabondo-passo-furtivo-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 6, "prerequisites": "Passo furtivo" } },
+      { "id": "gv10:feat/vagabondo-sgherro-stiloso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 6, "prerequisites": "Seguace animale" } },
+
+      { "id": "gv10:feat/vagabondo-colpo-di-reni-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 7, "prerequisites": "Colpo di reni, Fuga prona" } },
+      { "id": "gv10:feat/vagabondo-scurovisione", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 7 } },
+      { "id": "gv10:feat/vagabondo-sfruttare-l-errore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 7 } },
+      { "id": "gv10:feat/vagabondo-ultima-speranza", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 7 } },
+
+      { "id": "gv10:feat/vagabondo-anticipare", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 8 } },
+      { "id": "gv10:feat/vagabondo-danno-incrementato-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 8, "prerequisites": "Danno incrementato" } },
+      { "id": "gv10:feat/vagabondo-furtivo-immobilizzante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 8, "prerequisites": "Attacco furtivo" } },
+      { "id": "gv10:feat/vagabondo-rapidita-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 8, "prerequisites": "Rapidità" } },
+      { "id": "gv10:feat/vagabondo-vantaggio-migliorato-potenziato-da-eliminare", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 8, "prerequisites": "Vantaggio migliorato" } },
+
+      { "id": "gv10:feat/vagabondo-furtivo-scattante-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 9, "prerequisites": "Furtivo scattante" } },
+      { "id": "gv10:feat/vagabondo-movimento-tattico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 9 } },
+      { "id": "gv10:feat/vagabondo-scampare-alla-morte", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 9 } },
+
+      { "id": "gv10:feat/vagabondo-attacco-improvviso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 10 } },
+      { "id": "gv10:feat/vagabondo-scherzare-il-tempo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 10 } },
+      { "id": "gv10:feat/vagabondo-schivare-prodigioso-supremo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/rogue", "level": 10, "prerequisites": "Schivare prodigioso migliorato" } },
+
+      { "id": "gv10:feat/assassino-colpo-mortale", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 1 } },
+      { "id": "gv10:feat/assassino-conoscere-veleni", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 1 } },
+      { "id": "gv10:feat/assassino-studiare-il-nemico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 1 } },
+
+      { "id": "gv10:feat/assassino-applicare-veleno", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 2, "prerequisites": "Conoscere veleni" } },
+      { "id": "gv10:feat/assassino-scuotersi", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 2 } },
+
+      { "id": "gv10:feat/assassino-scomparso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 3 } },
+      { "id": "gv10:feat/assassino-veleno-alternativo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 3, "prerequisites": "Applicare veleno" } },
+
+      { "id": "gv10:feat/assassino-colpo-mortale-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 4, "prerequisites": "Colpo mortale" } },
+      { "id": "gv10:feat/assassino-scatto-improvviso", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 4 } },
+      { "id": "gv10:feat/assassino-veleno-potenziati", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 4, "prerequisites": "Applicare veleno" } },
+
+      { "id": "gv10:feat/assassino-sinergia-con-l-ombra", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 5 } },
+      { "id": "gv10:feat/assassino-studiare-il-nemico-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 5, "prerequisites": "Studiare il nemico" } },
+
+      { "id": "gv10:feat/assassino-artista-della-fuga", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 6 } },
+      { "id": "gv10:feat/assassino-sfruttare-il-vantaggio", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 6 } },
+      { "id": "gv10:feat/assassino-veleni-mortali", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 6, "prerequisites": "Veleni potenziati" } },
+
+      { "id": "gv10:feat/assassino-colpo-mortale-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 7, "prerequisites": "Colpo mortale" } },
+      { "id": "gv10:feat/assassino-ultima-fuga", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/assassino", "level": 7 } },
+
+      { "id": "gv10:feat/barbaro-ira", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 1 } },
+      { "id": "gv10:feat/barbaro-movimento-veloce", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 1 } },
+      { "id": "gv10:feat/barbaro-pelle-dura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 1 } },
+
+      { "id": "gv10:feat/barbaro-ira-aggressiva", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 2, "prerequisites": "Ira" } },
+      { "id": "gv10:feat/barbaro-schivata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 2 } },
+      { "id": "gv10:feat/barbaro-spallata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 2 } },
+
+      { "id": "gv10:feat/barbaro-aggressivita-esagerata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 3 } },
+      { "id": "gv10:feat/barbaro-durezza-del-corpo", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 3 } },
+      { "id": "gv10:feat/barbaro-ira-inarrestabile", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 3, "prerequisites": "Ira" } },
+
+      { "id": "gv10:feat/barbaro-ira-agile", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 4, "prerequisites": "Ira" } },
+      { "id": "gv10:feat/barbaro-pelle-dura-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 4, "prerequisites": "Pelle dura" } },
+      { "id": "gv10:feat/barbaro-scossa-di-adrenalina", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 4, "actions": "2" } },
+
+      { "id": "gv10:feat/barbaro-ardore-di-sangue", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 5 } },
+      { "id": "gv10:feat/barbaro-ira-sfrenata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 5, "prerequisites": "Ira" } },
+      { "id": "gv10:feat/barbaro-schivata-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 5 } },
+
+      { "id": "gv10:feat/barbaro-ira-rinvigorente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 6, "prerequisites": "Ira" } },
+      { "id": "gv10:feat/barbaro-pelle-dura-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 6, "prerequisites": "Pelle dura" } },
+      { "id": "gv10:feat/barbaro-spinta-suprema", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 6 } },
+
+      { "id": "gv10:feat/barbaro-ardore-di-sangue-potenziato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 7, "prerequisites": "Ardore di sangue" } },
+      { "id": "gv10:feat/barbaro-attacco-turbinante", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 7, "actions": "1" } },
+      { "id": "gv10:feat/barbaro-controllare-ira", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/barbaro", "level": 7, "prerequisites": "Ira" } },
+
+      { "id": "gv10:feat/bardo-conoscenze-bardiche", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 1 } },
+      { "id": "gv10:feat/bardo-conoscere-protezioni", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 1 } },
+      { "id": "gv10:feat/bardo-ispirazione", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 1 } },
+
+      { "id": "gv10:feat/bardo-ispirazione-rinvigorente", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 2 } },
+      { "id": "gv10:feat/bardo-musica-difensiva", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 2 } },
+      { "id": "gv10:feat/bardo-talento-bardico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 2 } },
+
+      { "id": "gv10:feat/bardo-dono-bardico", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 3 } },
+      { "id": "gv10:feat/bardo-ispirazione-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 3 } },
+
+      { "id": "gv10:feat/bardo-ispirazione-rinvigorente-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 4, "prerequisites": "Ispirazione rinvigorente" } },
+      { "id": "gv10:feat/bardo-talento-bardico-migliorato", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 4 } },
+
+      { "id": "gv10:feat/bardo-ispirazione-potenziata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 5 } },
+      { "id": "gv10:feat/bardo-rinforzare-gli-alleati", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 5 } },
+
+      { "id": "gv10:feat/bardo-ispirazione-rinvigorente-divina", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 6, "prerequisites": "Ispirazione rinvigorente migliorata" } },
+      { "id": "gv10:feat/bardo-talento-bardico-superiore", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 6 } },
+
+      { "id": "gv10:feat/bardo-ispirazione-divina", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/bardo", "level": 7 } },
+
+      { "id": "gv10:feat/druido-alleati-animali", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 1 } },
+      { "id": "gv10:feat/druido-forma-animale", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 1 } },
+      { "id": "gv10:feat/druido-senso-della-natura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 1 } },
+
+      { "id": "gv10:feat/druido-difendere-gli-alleati-animali", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 2 } },
+      { "id": "gv10:feat/druido-forma-animale-acquatica", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 2 } },
+      { "id": "gv10:feat/druido-potenziare-gli-elementi", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 2 } },
+
+      { "id": "gv10:feat/druido-comandare-alleati-animali", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 3 } },
+      { "id": "gv10:feat/druido-elemento-affine", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 3, "prerequisites": "Senso della natura" } },
+      { "id": "gv10:feat/druido-forma-animale-migliorata", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 3 } },
+
+      { "id": "gv10:feat/druido-forma-animale-grande", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 4 } },
+      { "id": "gv10:feat/druido-gestire-gli-elementi", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 4 } },
+
+      { "id": "gv10:feat/druido-comunione-con-gli-elementi", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 5, "actions": "1" } },
+      { "id": "gv10:feat/druido-forma-animale-totale", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 5 } },
+
+      { "id": "gv10:feat/druido-preghiere-animali", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/druido", "level": 6, "prerequisites": "Forma animale" } },
+
+      { "id": "gv10:feat/magewar-attacco-arcano", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 1, "actions": "1" } },
+      { "id": "gv10:feat/magewar-canalizzare-potere", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 1 } },
+      { "id": "gv10:feat/magewar-potere-in-armatura", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 1 } },
+      { "id": "gv10:feat/magewar-strumento-arma", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 1 } },
+
+      { "id": "gv10:feat/magewar-arma-arcana", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 2, "actions": "1" } },
+      { "id": "gv10:feat/magewar-canalizzare-potere-a-distanza", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 2, "actions": "2" } },
+      { "id": "gv10:feat/magewar-difesa-arcana", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 2 } },
+
+      { "id": "gv10:feat/magewar-danno-arcano", "kind": "feat", "effects": [], "data": { "category": "feat_class", "class": "gv10:class/magewar", "level": 3, "actions": "1" } }
+    ]
+}

@@ -1,20 +1,16 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parsePackFile } from "../storage/packs";
+import { homebrewPacks } from "../test/gv10";
 import { srd51Packs } from "../test/srd51";
 import { type Character, createCharacter } from "./character";
 import { deriveSheet, indexPacks } from "./derive";
 
-const homebrew = parsePackFile(
-  readFileSync(new URL("../../packs/homebrewcore.dndpack.json", import.meta.url), "utf-8"),
-).pack;
-const index = indexPacks(...srd51Packs, homebrew);
+const index = indexPacks(...srd51Packs, ...homebrewPacks);
 
-const FIGHTER = "homebrewcore:class/fighter";
-const ROGUE = "homebrewcore:class/rogue";
-const MAGE = "homebrewcore:class/mage";
-const DART = "homebrewcore:spell/magic-missile"; // level 2
-const ARMOR = "homebrewcore:spell/mage-armor"; // level 1
+const FIGHTER = "gv10:class/fighter";
+const ROGUE = "gv10:class/rogue";
+const MAGE = "gv10:class/mage";
+const DART = "gv10:spell/magic-missile"; // level 2
+const ARMOR = "gv10:spell/mage-armor"; // level 1
 
 const gv10 = (classes: Character["classes"]): Character => {
   const c = createCharacter("srd51", "gv10");
@@ -53,7 +49,7 @@ describe("deriveSheet of a gv10 character: Fighter 1 / Rogue 2", () => {
 
 describe("deriveSheet of a gv10 character: allocation and purchases", () => {
   const c = gv10([{ classId: FIGHTER, level: 2 }]);
-  c.feats = ["homebrewcore:feat/parry", "homebrewcore:feat/trained-eye"];
+  c.feats = ["gv10:feat/parry", "gv10:feat/trained-eye"];
   c.pointBuy = {
     defense: { reflex: 1, will: 0, fortitude: 1 },
     attack: { physical: 2, magical: 0, divine: 0 },
