@@ -552,6 +552,7 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
     field("class", ref("class"), { doc: "gv10: the class a class feat belongs to." }),
     field("race", ref("species"), { doc: "gv10: the species a race feat belongs to." }),
     field("actions", text, { doc: "gv10: the action cost of the feat, written as text." }),
+    field("desc", text, { doc: "gv10: testo del talento (origine HTML), usato per derivare gli effetti." }),
     field("builtIn", bool),
     field("prerequisites", { type: "union", of: [list(PREREQUISITE), text] }, { level: g }),
     field("requires", text),

@@ -232,8 +232,8 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // +N a CA / alla CA
-  const mAC = d.match(/^\s*\+(\d+)\s+a\s+(?:alla\s+)?CA\b/i);
+  // +N a CA / alla CA (anche con segno negativo per malus)
+  const mAC = d.match(/^\s*([+-]?\d+)\s+a\s+(?:alla\s+)?CA\b/i);
   if (mAC) {
     const v = parseInt(mAC[1], 10);
     effects.push({ type: 'modifier', target: 'ac', value: v });
@@ -245,6 +245,15 @@ function parseSimpleEffects(desc) {
   if (mInit) {
     const v = parseInt(mInit[1], 10);
     effects.push({ type: 'modifier', target: 'initiative', value: v });
+    return effects;
+  }
+
+  // +N al tiro salvezza di Riflessi / Tempra / Volontà (specifico)
+  const mSaveKey = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+salvezza\s+di\s+(Riflessi|Tempra|Volontà)\b/i);
+  if (mSaveKey) {
+    const v = parseInt(mSaveKey[1], 10);
+    const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveKey[2]];
+    effects.push({ type: 'modifier', target, value: v });
     return effects;
   }
 
@@ -268,8 +277,8 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // N punti ferita
-  const mHP = d.match(/(\d+)\s+punti\s+ferita/i);
+  // N punti ferita / N PF
+  const mHP = d.match(/(\d+)\s+(?:punti\s+ferita|PF)\b/i);
   if (mHP) {
     const v = parseInt(mHP[1], 10);
     effects.push({ type: 'modifier', target: 'hp', value: v });
@@ -321,6 +330,9 @@ for (const t of allTalents) {
   } else {
     data.minLevel = t.level;
   }
+
+  // Salva il testo del talento nel JSON (utile per debugging e riuso)
+  if (t.desc && t.desc.trim()) data.desc = t.desc;
 
   // Effetti semplici compilati
   const simpleEffects = parseSimpleEffects(t.desc);

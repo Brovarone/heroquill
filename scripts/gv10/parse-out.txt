@@ -3,8 +3,8 @@ Entries generate: 583
 Stringhe generate: 1166
 Duplicati: 8
 Per categoria: {"general":44,"class":413,"race":126}
-Effetti semplici compilati: 81
-Semplici ma effetto non mappato (effects: []): 502
+Effetti semplici compilati: 87
+Semplici ma effetto non mappato (effects: []): 496
 
 Duplicati (risolti con classe come discriminante):
   - Movimento veloce → movimento-veloce-barbaro (class: barbaro)
