@@ -9,7 +9,7 @@ import {
 } from "../../app/rulesView";
 import { type SearchHit, browse, kindsOf, search } from "../../app/search";
 import { GROUP_PREFIX, groupHits } from "../../app/searchGroups";
-import { character, content, editionsAvailable } from "../../app/store";
+import { character, content, editionsAvailable, gv10Available } from "../../app/store";
 import { type UiKey, ui } from "../../i18n/ui";
 import { EntryDetail } from "./EntryDetail";
 import { VariantsDetail } from "./Variants";
@@ -41,7 +41,11 @@ export function RulesPage() {
 
   if (!c) return null;
   const ruleset = rulesEdition.value ?? character.value.ruleset;
-  const both = editionsAvailable.value.length > 1;
+  const editionList = [
+    ...editionsAvailable.value,
+    ...(gv10Available.value ? (["gv10"] as const) : []),
+  ];
+  const both = editionList.length > 1;
   const present = kindsOf(c, ruleset);
   // The monsters are a large pack: their button is there before they are loaded, and loads them.
   const kinds = present.includes("monster") ? present : [...present, "monster" as const];
@@ -75,11 +79,11 @@ export function RulesPage() {
         {both && (
           <fieldset class="segmented rules-edition">
             <legend class="sr-only">{ui("edition.label")}</legend>
-            {(["srd51", "srd52"] as const).map((e) => (
+            {editionList.map((e) => (
               <button
                 type="button"
                 key={e}
-                class={ruleset === e ? "on" : ""}
+                class={`chip${ruleset === e ? " on" : ""}`}
                 aria-pressed={ruleset === e}
                 onClick={() => {
                   rulesEdition.value = e;
@@ -87,7 +91,7 @@ export function RulesPage() {
                   setShown(STEP);
                 }}
               >
-                {ui(`edition.${e}.name`)}
+                {ui(`edition.${e}.name` as UiKey)}
               </button>
             ))}
           </fieldset>
