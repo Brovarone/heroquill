@@ -176,7 +176,7 @@ function parseSimpleEffects(desc) {
   const mDef = d.match(/^\s*\+(\d+)\s+a\s+(Riflessi|Tempra|Volontà)\b/i);
   if (mDef) {
     const v = parseInt(mDef[1], 10);
-    const target = { Riflessi: 'defReflex', Tempra: 'defFortitude', Volontà: 'defWill' }[mDef[2]];
+    const target = { Riflessi: 'baseReflex', Tempra: 'baseFortitude', Volontà: 'baseWill' }[mDef[2]];
     effects.push({ type: 'modifier', target, value: v });
     return effects;
   }

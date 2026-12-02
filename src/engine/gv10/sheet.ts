@@ -167,7 +167,7 @@ export interface Gv10Input {
   character: Pick<Character, "classes" | "feats" | "spells" | "pointBuy">;
   index: Index;
   /** The bonuses that features and items give (`modifier` effects on the targets of the system). */
-  bonus: Record<"defReflex" | "defWill" | "defFortitude", number> &
+  bonus: Record<"baseReflex" | "baseWill" | "baseFortitude", number> &
     Record<"defenseReflex" | "defenseWill" | "defenseFortitude", number> &
     Record<"saveReflex" | "saveWill" | "saveFortitude", number> &
     Record<"attackPhysical" | "attackMagical" | "attackDivine", number>;
@@ -194,9 +194,9 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
   const defenseBase = calculateBaseDefenses(character);
   const attackBase = calculateBaseAttacks(character);
   const baseBonus: Record<DefenseKey, number> = {
-    reflex: bonus.defReflex,
-    will: bonus.defWill,
-    fortitude: bonus.defFortitude,
+    reflex: bonus.baseReflex,
+    will: bonus.baseWill,
+    fortitude: bonus.baseFortitude,
   };
   const defenseBonus: Record<DefenseKey, number> = {
     reflex: bonus.defenseReflex,

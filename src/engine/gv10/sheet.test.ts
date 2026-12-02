@@ -31,9 +31,9 @@ const index = new Map<string, Entry>(
 );
 
 const NO_BONUS = {
-  defReflex: 0,
-  defWill: 0,
-  defFortitude: 0,
+  baseReflex: 0,
+  baseWill: 0,
+  baseFortitude: 0,
   defenseReflex: 0,
   defenseWill: 0,
   defenseFortitude: 0,
@@ -112,7 +112,7 @@ describe("gv10 sheet: allocation, bonuses and hit point extras", () => {
     const sheet = deriveGv10({
       character: c,
       index,
-      bonus: { ...NO_BONUS, defFortitude: 2, attackPhysical: 1 },
+      bonus: { ...NO_BONUS, baseFortitude: 2, attackPhysical: 1 },
       hpExtra: 3,
       armorClass: UNARMORED,
     });

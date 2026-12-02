@@ -46,9 +46,9 @@ export const MODIFIER_TARGETS = [
   "spellAttack",
   "spellDc",
   // gv10 homebrew point-buy: difese e attacchi
-  "defReflex",
-  "defWill",
-  "defFortitude",
+  "baseReflex",
+  "baseWill",
+  "baseFortitude",
   "defenseReflex",
   "defenseWill",
   "defenseFortitude",

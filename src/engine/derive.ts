@@ -732,9 +732,9 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
           character,
           index,
           bonus: {
-            defReflex: total(appliedModifiers(sourced, "defReflex", state)),
-            defWill: total(appliedModifiers(sourced, "defWill", state)),
-            defFortitude: total(appliedModifiers(sourced, "defFortitude", state)),
+            baseReflex: total(appliedModifiers(sourced, "baseReflex", state)),
+            baseWill: total(appliedModifiers(sourced, "baseWill", state)),
+            baseFortitude: total(appliedModifiers(sourced, "baseFortitude", state)),
             defenseReflex: total(appliedModifiers(sourced, "defenseReflex", state)),
             defenseWill: total(appliedModifiers(sourced, "defenseWill", state)),
             defenseFortitude: total(appliedModifiers(sourced, "defenseFortitude", state)),

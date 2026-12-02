@@ -346,7 +346,7 @@
       "effects": [
         {
           "type": "modifier",
-          "target": "defReflex",
+          "target": "baseReflex",
           "value": 1
         }
       ],
@@ -1402,17 +1402,17 @@
       "effects": [
         {
           "type": "modifier",
-          "target": "defReflex",
+          "target": "baseReflex",
           "value": 2
         },
         {
           "type": "modifier",
-          "target": "defWill",
+          "target": "baseWill",
           "value": 2
         },
         {
           "type": "modifier",
-          "target": "defFortitude",
+          "target": "baseFortitude",
           "value": 2
         }
       ],
@@ -2449,17 +2449,17 @@
       "effects": [
         {
           "type": "modifier",
-          "target": "defReflex",
+          "target": "baseReflex",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defWill",
+          "target": "baseWill",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defFortitude",
+          "target": "baseFortitude",
           "value": 1
         }
       ],
@@ -2687,17 +2687,17 @@
       "effects": [
         {
           "type": "modifier",
-          "target": "defReflex",
+          "target": "baseReflex",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defWill",
+          "target": "baseWill",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defFortitude",
+          "target": "baseFortitude",
           "value": 1
         }
       ],
@@ -5778,17 +5778,17 @@
       "effects": [
         {
           "type": "modifier",
-          "target": "defReflex",
+          "target": "baseReflex",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defWill",
+          "target": "baseWill",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defFortitude",
+          "target": "baseFortitude",
           "value": 1
         }
       ],
@@ -5953,17 +5953,17 @@
       "effects": [
         {
           "type": "modifier",
-          "target": "defReflex",
+          "target": "baseReflex",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defWill",
+          "target": "baseWill",
           "value": 1
         },
         {
           "type": "modifier",
-          "target": "defFortitude",
+          "target": "baseFortitude",
           "value": 1
         }
       ],
