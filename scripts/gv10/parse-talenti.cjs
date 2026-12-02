@@ -1,0 +1,326 @@
+const fs = require('fs');
+const path = require('path');
+
+const htmlPath = path.join('CLAUDE', 'Sito', 'Talenti.html');
+let html = fs.readFileSync(htmlPath, 'utf8');
+
+const decode = (s) => s
+  .replace(/&#224;/g, 'à').replace(/&#232;/g, 'è').replace(/&#233;/g, 'é')
+  .replace(/&#236;/g, 'ì').replace(/&#242;/g, 'ò').replace(/&#249;/g, 'ù')
+  .replace(/&#237;/g, 'í').replace(/&#241;/g, 'ñ').replace(/&#252;/g, 'ü')
+  .replace(/&#243;/g, 'ó').replace(/&#225;/g, 'á').replace(/&#231;/g, 'ç')
+  .replace(/&#226;/g, 'â').replace(/&#234;/g, 'ê').replace(/&#238;/g, 'î')
+  .replace(/&#244;/g, 'ô').replace(/&#250;/g, 'û').replace(/&quot;/g, '"')
+  .replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+const categoryMap = {
+  Generali: 'general',
+  Elfo: 'race', Fex: 'race', Folletto: 'race', Gnomo: 'race',
+  Gigante: 'race', Nano: 'race', Umano: 'race', Mezzonano: 'race',
+  Guerriero: 'class', Mago: 'class', Sacerdote: 'class', Vagabondo: 'class',
+  Assassino: 'class', Barbaro: 'class', Bardo: 'class', Druido: 'class',
+  Magewar: 'class', Specialista: 'class', Monaco: 'class', Paladino: 'class',
+  Ranger: 'class', Sciamano: 'class',
+};
+const classIdMap = {
+  Guerriero: 'fighter', Mago: 'mage', Sacerdote: 'priest', Vagabondo: 'rogue',
+  Assassino: 'assassino', Barbaro: 'barbaro', Bardo: 'bardo', Druido: 'druido',
+  Magewar: 'magewar', Specialista: 'specialista', Monaco: 'monaco',
+  Paladino: 'paladino', Ranger: 'ranger', Sciamano: 'sciamano',
+};
+const raceSlugMap = {
+  Elfo: 'elfo', Fex: 'fex', Folletto: 'folletto', Gnomo: 'gnomo',
+  Gigante: 'gigante', Nano: 'nano', Umano: 'umano', Mezzonano: 'mezzonano',
+};
+
+// ── Carico le liste di riferimento per la validazione incrociata ──────────
+const classes = JSON.parse(fs.readFileSync(path.join('data', 'gv10', 'classes.json'), 'utf8'));
+const species = JSON.parse(fs.readFileSync(path.join('data', 'gv10', 'species.json'), 'utf8'));
+const classIds = new Set(classes.entries.map((e) => e.id));
+const speciesIds = new Set(species.entries.map((e) => e.id));
+
+// ── Trovo i tab pane ──────────────────────────────────────────────────────
+const tabStarts = [];
+let pos = 0;
+while (true) {
+  const i = html.indexOf('id="hctab', pos);
+  if (i === -1) break;
+  const j = html.indexOf('"', i + 10);
+  const id = html.slice(i + 4, j);
+  tabStarts.push({ id, pos: i });
+  pos = j + 1;
+}
+
+// ── Titoli dei tab ────────────────────────────────────────────────────────
+const tabTitles = {};
+let k = 0;
+const titleRe = /id="(hctab\d+)"[^>]*>\s*<h1[^>]*class="text-center title"[^>]*>([^<]+)<\/h1>/g;
+let tm;
+while ((tm = titleRe.exec(html)) !== null) {
+  tabTitles[tm[1]] = tm[2].trim();
+}
+
+const allTalents = [];
+
+for (let t = 0; t < tabStarts.length; t++) {
+  const tabId = tabStarts[t].id;
+  const start = tabStarts[t].pos;
+  let end = html.length;
+  if (t + 1 < tabStarts.length) end = tabStarts[t + 1].pos;
+  const tabContent = html.slice(start, end);
+  const title = tabTitles[tabId] || 'Senza titolo';
+  const cat = categoryMap[title] || 'general';
+
+  // Precompilo i collapse
+  const collapses = [];
+  let cpos = 0;
+  while (true) {
+    const ci = tabContent.indexOf('href="#collapseGen', cpos);
+    if (ci === -1) break;
+    const numMatch = /-(\d+)"/.exec(tabContent.slice(ci));
+    if (numMatch) {
+      collapses.push({ pos: ci, level: parseInt(numMatch[1], 10) });
+    }
+    cpos = ci + 1;
+  }
+
+  // Blocchi col-sm-4
+  const colStart = '<div class="col-sm-4">';
+  let searchFrom = 0;
+  while (true) {
+    const idx = tabContent.indexOf(colStart, searchFrom);
+    if (idx === -1) break;
+    // Trovo fine blocco: due </div>
+    let d1 = tabContent.indexOf('</div>', idx);
+    if (d1 === -1) break;
+    let d2 = tabContent.indexOf('</div>', d1 + 6);
+    if (d2 === -1) break;
+    const block = tabContent.slice(idx, d2 + 6);
+    searchFrom = d2 + 6;
+
+    // nome
+    const h2i = block.indexOf('<h2>');
+    const h2j = block.indexOf('</h2>', h2i);
+    if (h2i === -1 || h2j === -1) continue;
+    const name = decode(block.slice(h2i + 4, h2j).trim());
+
+    // em
+    let requisiti = '';
+    let azioni = '';
+    let esearch = 0;
+    while (true) {
+      const ei = block.indexOf('<em>', esearch);
+      if (ei === -1) break;
+      const ej = block.indexOf('</em>', ei);
+      if (ej === -1) break;
+      const e = decode(block.slice(ei + 4, ej).trim());
+      if (e.startsWith('Requisiti:')) requisiti = e.replace(/^Requisiti:\s*/, '');
+      else if (e.startsWith('Azioni:')) azioni = e.replace(/^Azioni:\s*/, '');
+      esearch = ej + 5;
+    }
+
+    // p
+    let desc = '';
+    const pi = block.indexOf('<p>');
+    const pj = block.indexOf('</p>', pi);
+    if (pi !== -1 && pj !== -1) desc = decode(block.slice(pi + 3, pj).trim());
+
+    // livello: ultimo collapse prima di idx
+    let level = 1;
+    let best = null;
+    for (const c of collapses) {
+      if (c.pos < idx) best = c; else break;
+    }
+    if (best) level = best.level;
+
+    allTalents.push({ name, desc, requisiti, azioni, level, tabName: title, cat });
+  }
+}
+
+// ── Ordino per livello, poi per nome ──────────────────────────────────────
+allTalents.sort((a, b) => {
+  if (a.level !== b.level) return a.level - b.level;
+  return a.name.localeCompare(b.name);
+});
+
+function slugify(name) {
+  return name
+    .toLowerCase()
+    .replace(/[àáâãäå]/g, 'a').replace(/[èéêë]/g, 'e').replace(/[ìíîï]/g, 'i')
+    .replace(/[òóôõö]/g, 'o').replace(/[ùúûü]/g, 'u').replace(/[ç]/g, 'c')
+    .replace(/[ñ]/g, 'n').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+// ── Parsing effetti semplici: "+N a X" → effetti modifier strutturati ─────
+function parseSimpleEffects(desc) {
+  const effects = [];
+  const d = desc;
+
+  // +N a tutte le difese
+  const mAllDef = d.match(/^\s*\+(\d+)\s+a\s+tutte\s+le\s+difese/i);
+  if (mAllDef) {
+    const v = parseInt(mAllDef[1], 10);
+    effects.push({ type: 'modifier', target: 'defReflex', value: v });
+    effects.push({ type: 'modifier', target: 'defWill', value: v });
+    effects.push({ type: 'modifier', target: 'defFortitude', value: v });
+    return effects;
+  }
+
+  // +N a Riflessi / Tempra / Volontà
+  const mDef = d.match(/^\s*\+(\d+)\s+a\s+(Riflessi|Tempra|Volontà)\b/i);
+  if (mDef) {
+    const v = parseInt(mDef[1], 10);
+    const target = { Riflessi: 'defReflex', Tempra: 'defFortitude', Volontà: 'defWill' }[mDef[2]];
+    effects.push({ type: 'modifier', target, value: v });
+    return effects;
+  }
+
+  // +N al tiro per colpire e danni
+  const mAttDmg = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+per\s+colpire\s+e\s+danni/i);
+  if (mAttDmg) {
+    const v = parseInt(mAttDmg[1], 10);
+    effects.push({ type: 'modifier', target: 'attack', value: v });
+    effects.push({ type: 'modifier', target: 'damage', value: v });
+    return effects;
+  }
+
+  // +N al tiro per colpire
+  const mAtt = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+per\s+colpire\b/i);
+  if (mAtt) {
+    const v = parseInt(mAtt[1], 10);
+    effects.push({ type: 'modifier', target: 'attack', value: v });
+    return effects;
+  }
+
+  // +N ai danni
+  const mDmg = d.match(/^\s*\+(\d+)\s+ai\s+danni\b/i);
+  if (mDmg) {
+    const v = parseInt(mDmg[1], 10);
+    effects.push({ type: 'modifier', target: 'damage', value: v });
+    return effects;
+  }
+
+  // +N a CA / alla CA
+  const mAC = d.match(/^\s*\+(\d+)\s+a\s+(?:alla\s+)?CA\b/i);
+  if (mAC) {
+    const v = parseInt(mAC[1], 10);
+    effects.push({ type: 'modifier', target: 'ac', value: v });
+    return effects;
+  }
+
+  // +N al tiro di Iniziativa
+  const mInit = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+di\s+Iniziativa\b/i);
+  if (mInit) {
+    const v = parseInt(mInit[1], 10);
+    effects.push({ type: 'modifier', target: 'initiative', value: v });
+    return effects;
+  }
+
+  // +N a tutti i tiri salvezza
+  const mAllSave = d.match(/^\s*\+(\d+)\s+a\s+tutti\s+i\s+tiri\s+salvezza\b/i);
+  if (mAllSave) {
+    const v = parseInt(mAllSave[1], 10);
+    effects.push({ type: 'modifier', target: 'saveReflex', value: v });
+    effects.push({ type: 'modifier', target: 'saveWill', value: v });
+    effects.push({ type: 'modifier', target: 'saveFortitude', value: v });
+    return effects;
+  }
+
+  // N punti ferita
+  const mHP = d.match(/(\d+)\s+punti\s+ferita/i);
+  if (mHP) {
+    const v = parseInt(mHP[1], 10);
+    effects.push({ type: 'modifier', target: 'hp', value: v });
+    return effects;
+  }
+
+  return [];
+}
+
+const entries = [];
+const strings = {};
+const seenSlugs = {};
+const dupes = [];
+const validationErrors = [];
+let effectsCompiled = 0;
+let effectsSimpleButUnmapped = 0;
+
+for (const t of allTalents) {
+  let slug = slugify(t.name);
+  if (seenSlugs[slug] !== undefined) {
+    seenSlugs[slug]++;
+    slug = slug + '-' + seenSlugs[slug];
+    dupes.push({ name: t.name, slug });
+  } else {
+    seenSlugs[slug] = 0;
+  }
+
+  const fullId = `gv10:feat/${slug}`;
+  const data = { category: t.cat };
+
+  if (t.cat === 'class') {
+    const classSlug = classIdMap[t.tabName] || slugify(t.tabName);
+    data.class = `gv10:class/${classSlug}`;
+    data.minClassLevel = t.level;
+    if (!classIds.has(data.class)) {
+      validationErrors.push(`classe sconosciuta ${data.class} per feat ${fullId}`);
+    }
+  } else if (t.cat === 'race') {
+    const raceSlug = raceSlugMap[t.tabName] || slugify(t.tabName);
+    data.race = `gv10:species/${raceSlug}`;
+    data.minLevel = t.level;
+    if (!speciesIds.has(data.race)) {
+      validationErrors.push(`specie sconosciuta ${data.race} per feat ${fullId}`);
+    }
+  } else {
+    data.minLevel = t.level;
+  }
+
+  // Effetti semplici compilati (stanno a livello top-level dell'entry, non dentro data)
+  const simpleEffects = parseSimpleEffects(t.desc);
+  if (simpleEffects.length > 0) {
+    effectsCompiled++;
+  } else {
+    // Anche se classificato semplice dal report, se non mappabile lo segnalo
+    effectsSimpleButUnmapped++;
+  }
+
+  entries.push({ id: fullId, kind: 'feat', effects: simpleEffects, data });
+
+  const descFull = `${t.tabName} - Livello ${t.level}.${t.requisiti ? ' Requisiti: ' + t.requisiti + '.' : ''} ${t.desc}`.replace(/\s+/g, ' ').trim();
+  strings[`${slug}.name`] = t.name;
+  strings[`${slug}.desc`] = descFull;
+}
+
+const featsData = {
+  manifest: {
+    id: 'gv10',
+    ruleset: 'custom',
+    version: '1',
+    license: "Contenuto homebrew scritto dall'autore",
+    attribution: 'GV Project / Sistema homebrew d20 a punti',
+  },
+  entries,
+};
+
+fs.writeFileSync(path.join('data', 'gv10', 'feats.json'), JSON.stringify(featsData, null, 2));
+fs.writeFileSync(path.join('locales', 'it', 'gv10', 'feats.json'), JSON.stringify(strings, null, 2));
+
+const byCat = {};
+for (const t of allTalents) byCat[t.cat] = (byCat[t.cat] || 0) + 1;
+
+let out = '';
+out += `Totale talenti trovati: ${allTalents.length}\n`;
+out += `Entries generate: ${entries.length}\n`;
+out += `Stringhe generate: ${Object.keys(strings).length}\n`;
+out += `Duplicati: ${dupes.length}\n`;
+out += `Per categoria: ${JSON.stringify(byCat)}\n`;
+out += `Effetti semplici compilati: ${effectsCompiled}\n`;
+out += `Semplici ma effetto non mappato (effects: []): ${effectsSimpleButUnmapped}\n`;
+if (dupes.length) out += `Duplicati: ${JSON.stringify(dupes)}\n`;
+if (validationErrors.length) {
+  out += `\nERRORI DI VALIDAZIONE:\n`;
+  for (const e of validationErrors) out += `  - ${e}\n`;
+}
+fs.writeFileSync('parse-out.txt', out, 'utf8');
+console.log(out);

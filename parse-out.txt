@@ -1,0 +1,8 @@
+Totale talenti trovati: 583
+Entries generate: 583
+Stringhe generate: 1166
+Duplicati: 8
+Per categoria: {"general":44,"class":413,"race":126}
+Effetti semplici compilati: 81
+Semplici ma effetto non mappato (effects: []): 502
+Duplicati: [{"name":"Movimento veloce","slug":"movimento-veloce-1"},{"name":"Canalizzare potere","slug":"canalizzare-potere-1"},{"name":"Simbolo sacro protettivo","slug":"simbolo-sacro-protettivo-1"},{"name":"Scatto divino","slug":"scatto-divino-1"},{"name":"Scuotersi","slug":"scuotersi-1"},{"name":"Sfuggire ai giganti","slug":"sfuggire-ai-giganti-1"},{"name":"Sfuggire ai giganti","slug":"sfuggire-ai-giganti-2"},{"name":"Arte della maledizione","slug":"arte-della-maledizione-1"}]
