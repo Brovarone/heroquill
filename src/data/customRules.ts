@@ -24,7 +24,7 @@ export const MAX_SLOT_LEVEL = 9;
 export const SHORT_REST_DIVISOR = 4;
 
 // ── Vocabularies (internal keys; the labels are in the locales) ────────────
-export const CLASS_TYPES = ["warrior", "rogue", "mage", "priest"] as const;
+export const CLASS_TYPES = ["warrior", "rogue", "mage", "priest", "custom"] as const;
 export const DEFENSES = ["reflex", "will", "fortitude"] as const; // shown as DR, DV, DT
 export const ATTACKS = ["physical", "magical", "divine"] as const;
 /** The three actions of a round. */
