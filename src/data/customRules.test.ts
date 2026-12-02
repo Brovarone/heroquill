@@ -54,8 +54,8 @@ describe("gv10: budget, hit points, pools", () => {
     expect(calculatePool(0)).toBe(0);
   });
 
-  it("one defense point and one attack point per total level", () => {
-    expect(freeDefensePoints(3)).toBe(3);
+  it("two defense points and one attack point per total level", () => {
+    expect(freeDefensePoints(3)).toBe(6);
     expect(freeAttackPoints(3)).toBe(3);
   });
 

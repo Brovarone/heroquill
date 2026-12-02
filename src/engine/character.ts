@@ -157,10 +157,12 @@ export interface PlayState {
    */
   customEffects?: CustomEffect[];
   /**
-   * gv10: the actions spent in the round (`standard`, `move`, `minor`); `reserved` is one that a spell
-   * kept up takes. Absent means all three are free.
+   * gv10: the actions spent in the round (`standard`, `move`, `minor`) plus the immediate one;
+   * `reserved` is one that a spell kept up takes. Absent means all three (and the immediate) are free.
    */
-  actions?: Partial<Record<"standard" | "move" | "minor", "spent" | "reserved">>;
+  actions?: Partial<
+    Record<"standard" | "move" | "minor" | "immediate", "spent" | "reserved">
+  >;
   /** gv10: the spells cast and not yet recovered: they cannot be cast again until their recovery. */
   toRecover?: string[];
 }

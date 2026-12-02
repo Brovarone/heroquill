@@ -15,6 +15,7 @@ import {
   isValidSlotProfile,
   levelInType,
   maxSlotLevel,
+  prestigeOpen,
   purchaseOfCategory,
   slotsWithinLevel,
   totalLevelOf,
@@ -36,13 +37,20 @@ export function classLevelInputs(
   return character.classes.flatMap((cl) => {
     const entry = index.get(cl.classId);
     if (!entry) return [];
-    const { classType, hpPerLevel } = entry.data;
+    const { classType, hpPerLevel, prestige, baseClasses } = entry.data;
+    // A prestige class names the base classes it asks levels in; it advances their types too.
+    const requires = prestige === true && Array.isArray(baseClasses) ? (baseClasses as string[]) : [];
+    const advances = requires.flatMap((id) => {
+      const type = index.get(id)?.data.classType;
+      return isClassType(type) ? [type] : [];
+    });
     return [
       {
         classId: cl.classId,
         classType: isClassType(classType) ? classType : undefined,
         level: cl.level,
         hpPerLevel: typeof hpPerLevel === "number" ? hpPerLevel : 0,
+        ...(requires.length > 0 && { requires, advances }),
       },
     ];
   });
@@ -87,14 +95,25 @@ export function calculateBaseAttacks(
   return { physical: attack.physical, magical: attack.magical, divine: attack.divine };
 }
 
-/** Armor class: 10 or the armor, plus shield and bonuses. It does not read Dexterity and it does not grow with the level. */
-export function calculateArmorClass(armor: {
-  value: number;
-  overridden: boolean;
-  parts: readonly { source: string; value: number }[];
-}): number {
+/**
+ * Armor class: half the base Reflex (rounded down; a negative base counts whole), plus armor, shield
+ * and what features add. There is no 10 to start from, Dexterity does not count and it does not grow
+ * with the level.
+ */
+export function calculateArmorClass(
+  armor: {
+    value: number;
+    overridden: boolean;
+    parts: readonly { source: string; value: number }[];
+  },
+  baseReflex: number,
+): number {
   if (armor.overridden) return armor.value;
-  return armor.parts.filter((p) => p.source !== "dex").reduce((sum, p) => sum + p.value, 0);
+  const reflex = baseReflex >= 0 ? Math.floor(baseReflex / 2) : baseReflex;
+  const worn = armor.parts
+    .filter((p) => p.source !== "base" && p.source !== "dex")
+    .reduce((sum, p) => sum + p.value, 0);
+  return reflex + worn;
 }
 
 // ── The sheet ──────────────────────────────────────────────────────────────
@@ -106,6 +125,16 @@ export interface Gv10Number {
   total: number;
 }
 
+/** The three defenses of the sheet: the base ones, the defenses against attacks, and the saving throws. */
+export interface Gv10Defense {
+  /** The base defense (Reflex, Will or Fortitude): points given plus what features and items add. */
+  base: Gv10Number;
+  /** The defense against attacks (DR, DV or DT): the base one plus what features add to it. */
+  defense: number;
+  /** The saving throw (TSR, TST or TSV): the base one plus half the base Will plus what features add. */
+  save: number;
+}
+
 export interface Gv10Sheet {
   totalLevel: number;
   /** The Level Points: 20 for each level. */
@@ -115,31 +144,32 @@ export interface Gv10Sheet {
   overspent: boolean;
   /** Hit points before what features add (10 + the fixed points of the levels). */
   baseHp: number;
+  /** The hit points a point of base Fortitude gives. */
+  fortitudeHp: number;
   hp: number;
+  /** Armor class: half the base Reflex, armor and shield, and what features add. */
   ac: number;
-  defenses: Record<DefenseKey, Gv10Number>;
+  defenses: Record<DefenseKey, Gv10Defense>;
   attacks: Record<AttackKey, Gv10Number>;
-  /** The free points: one defense and one attack per level. */
+  /** The free points: two defense points and one attack point per level. */
   free: {
     defense: { total: number; allocated: number; left: number };
     attack: { total: number; allocated: number; left: number };
   };
   /** Magic points of a mage and divine points of a priest (0 without levels). */
   pools: { pm: number; pd: number };
-  slots: {
-    profile: number[];
-    total: number;
-    valid: boolean;
-    withinLevel: boolean;
-    maxLevel: number;
-  };
+  slots: { profile: number[]; total: number; valid: boolean; withinLevel: boolean; maxLevel: number };
+  /** Prestige classes taken without the levels they ask for in the base classes. */
+  prestigeClosed: string[];
 }
 
 export interface Gv10Input {
   character: Pick<Character, "classes" | "feats" | "spells" | "pointBuy">;
   index: Index;
-  /** The bonuses that features and items give (`modifier` effects on the new targets). */
+  /** The bonuses that features and items give (`modifier` effects on the targets of the system). */
   bonus: Record<"defReflex" | "defWill" | "defFortitude", number> &
+    Record<"defenseReflex" | "defenseWill" | "defenseFortitude", number> &
+    Record<"saveReflex" | "saveWill" | "saveFortitude", number> &
     Record<"attackPhysical" | "attackMagical" | "attackDivine", number>;
   /** Hit points that features add to the base. */
   hpExtra: number;
@@ -163,10 +193,20 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
 
   const defenseBase = calculateBaseDefenses(character);
   const attackBase = calculateBaseAttacks(character);
-  const defenseBonus: Record<DefenseKey, number> = {
+  const baseBonus: Record<DefenseKey, number> = {
     reflex: bonus.defReflex,
     will: bonus.defWill,
     fortitude: bonus.defFortitude,
+  };
+  const defenseBonus: Record<DefenseKey, number> = {
+    reflex: bonus.defenseReflex,
+    will: bonus.defenseWill,
+    fortitude: bonus.defenseFortitude,
+  };
+  const saveBonus: Record<DefenseKey, number> = {
+    reflex: bonus.saveReflex,
+    will: bonus.saveWill,
+    fortitude: bonus.saveFortitude,
   };
   const attackBonus: Record<AttackKey, number> = {
     physical: bonus.attackPhysical,
@@ -178,9 +218,20 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
     bonus: add,
     total: allocated + add,
   });
-  const defenses = Object.fromEntries(
-    DEFENSES.map((k) => [k, number(defenseBase[k], defenseBonus[k])]),
+  const base = Object.fromEntries(
+    DEFENSES.map((k) => [k, number(defenseBase[k], baseBonus[k])]),
   ) as Record<DefenseKey, Gv10Number>;
+  const halfWill = Math.floor(base.will.total / 2);
+  const defenses = Object.fromEntries(
+    DEFENSES.map((k) => [
+      k,
+      {
+        base: base[k],
+        defense: base[k].total + defenseBonus[k],
+        save: base[k].total + halfWill + saveBonus[k],
+      },
+    ]),
+  ) as Record<DefenseKey, Gv10Defense>;
   const attacks = Object.fromEntries(
     ATTACKS.map((k) => [k, number(attackBase[k], attackBonus[k])]),
   ) as Record<AttackKey, Gv10Number>;
@@ -191,6 +242,8 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
   const attAllocated = SUM(Object.values(pointBuy.attack));
   const mageLevel = levelInType(classes, "mage");
   const baseHp = calculateBaseHP(classes);
+  // A point of base Fortitude is a hit point more.
+  const fortitudeHp = base.fortitude.total;
 
   return {
     totalLevel,
@@ -199,8 +252,9 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
     remaining: budget - total,
     overspent: total > budget,
     baseHp,
-    hp: baseHp + input.hpExtra,
-    ac: calculateArmorClass(input.armorClass),
+    fortitudeHp,
+    hp: baseHp + fortitudeHp + input.hpExtra,
+    ac: calculateArmorClass(input.armorClass, base.reflex.total),
     defenses,
     attacks,
     free: {
@@ -218,6 +272,9 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
       withinLevel: slotsWithinLevel(pointBuy.spellSlots, mageLevel),
       maxLevel: maxSlotLevel(mageLevel),
     },
+    prestigeClosed: classes
+      .filter((c) => c.requires !== undefined && c.level > 0 && !prestigeOpen(c, classes))
+      .map((c) => c.classId),
   };
 }
 

@@ -34,6 +34,12 @@ const NO_BONUS = {
   defReflex: 0,
   defWill: 0,
   defFortitude: 0,
+  defenseReflex: 0,
+  defenseWill: 0,
+  defenseFortitude: 0,
+  saveReflex: 0,
+  saveWill: 0,
+  saveFortitude: 0,
   attackPhysical: 0,
   attackMagical: 0,
   attackDivine: 0,
@@ -78,13 +84,13 @@ describe("gv10 sheet: Fighter 1 / Rogue 2", () => {
   });
 
   it("armor class ignores Dexterity", () => {
-    expect(sheet.ac).toBe(10);
+    expect(sheet.ac).toBe(0);
   });
 
   it("starts with three free points of each and nothing allocated", () => {
-    expect(sheet.free.defense).toEqual({ total: 3, allocated: 0, left: 3 });
+    expect(sheet.free.defense).toEqual({ total: 6, allocated: 0, left: 6 });
     expect(sheet.free.attack).toEqual({ total: 3, allocated: 0, left: 3 });
-    expect(sheet.defenses.reflex.total).toBe(0);
+    expect(sheet.defenses.reflex.base.total).toBe(0);
     expect(sheet.attacks.divine.total).toBe(0);
   });
 
@@ -110,11 +116,11 @@ describe("gv10 sheet: allocation, bonuses and hit point extras", () => {
       hpExtra: 3,
       armorClass: UNARMORED,
     });
-    expect(sheet.defenses.fortitude).toEqual({ allocated: 1, bonus: 2, total: 3 });
+    expect(sheet.defenses.fortitude.base).toEqual({ allocated: 1, bonus: 2, total: 3 });
     expect(sheet.attacks.physical).toEqual({ allocated: 2, bonus: 1, total: 3 });
-    expect(sheet.free.defense.left).toBe(0);
+    expect(sheet.free.defense.left).toBe(2);
     expect(sheet.free.attack.left).toBe(0);
-    expect(sheet.hp).toBe(10 + 14 + 3);
+    expect(sheet.hp).toBe(10 + 14 + 3 + 3);
   });
 
   it("calculateBaseDefenses is the points allocated", () => {
@@ -138,8 +144,8 @@ describe("gv10 sheet: armor class", () => {
         { source: "shield", value: 2 },
       ],
     };
-    expect(calculateArmorClass(armored)).toBe(16);
-    expect(calculateArmorClass({ ...armored, overridden: true, value: 21 })).toBe(21);
+    expect(calculateArmorClass(armored, 0)).toBe(16);
+    expect(calculateArmorClass({ ...armored, overridden: true, value: 21 }, 0)).toBe(21);
   });
 });
 

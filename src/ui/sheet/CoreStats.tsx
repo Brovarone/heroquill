@@ -128,8 +128,8 @@ function Gv10Numbers({ gv10 }: { gv10: Gv10Sheet }) {
   return (
     <>
       {DEFENSES.map((key) => (
-        <Stat key={key} label={ui(`gv10.short.${key}`)}>
-          {gv10.defenses[key].total}
+        <Stat key={key} label={ui(`gv10.save.${key}` as UiKey)}>
+          {gv10.defenses[key].save}
         </Stat>
       ))}
       {ATTACKS.map((key) => (

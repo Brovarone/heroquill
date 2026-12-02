@@ -53,8 +53,8 @@ function PointRow({
   );
 }
 
-/** The free points of a point-buy (gv10) character: one defense and one attack per level,
- * given as the person likes. All six (three defenses, three attacks) sit in one 2×3 grid. */
+/** The free points of a point-buy (gv10) character: two defense points and one attack point
+ * per level, given as the person likes. All six (three defenses, three attacks) sit in one 2×3 grid. */
 export function DefensesAttacksPanel() {
   const g = sheet.value?.gv10;
   if (!g) return null;
@@ -99,7 +99,7 @@ export function DefensesAttacksPanel() {
       <ul class="gv-list gv-da-grid">
         {DEFENSES.map((key) => {
           const name = ui(`gv10.defense.${key}`);
-          const value = g.defenses[key];
+          const value = g.defenses[key].base;
           return (
             <PointRow
               key={key}

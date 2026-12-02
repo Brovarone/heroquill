@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
 import { changePlay } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
-import { ACTIONS } from "../../data/customRules";
+import { ACTIONS, ACTION_SLOTS } from "../../data/customRules";
 import {
   type SpellActions,
   canPayAll,
@@ -36,7 +36,7 @@ export function RoundTracker() {
     choosing.value = next.needsChoice ? { character: id, keep: [] } : undefined;
   };
   const picked = kept.filter((m) => asking?.keep.includes(m.spell));
-  const payable = canPayAll(picked.map((m) => m.action));
+  const payable = canPayAll(picked.flatMap((m) => ACTION_SLOTS[m.action]));
 
   return (
     <section class="gv-round" aria-label={ui("gv10.round")}>

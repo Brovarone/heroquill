@@ -4,6 +4,8 @@ import {
   type SpellActions,
   canPayAll,
   castSpell,
+  spendFor,
+  slotsOf,
   confirmMaintenance,
   dropMaintenance,
   freeAction,
@@ -11,12 +13,12 @@ import {
   payingAction,
   recoverSpell,
   restoreCast,
-  shortRestSpells,
   snapshotOf,
+  toggleAction,
+  shortRestSpells,
   spellActions,
   spendAction,
   startRound,
-  toggleAction,
 } from "./round";
 
 const play = (over: Partial<PlayState> = {}): PlayState => ({
@@ -92,13 +94,13 @@ describe("gv10 round: actions and conversion", () => {
 describe("gv10 round: magic missile (recovered with a minor action)", () => {
   it("cannot be cast again until it is recovered", () => {
     const cast = done(castSpell(play(), "dart", SPELLS.dart as SpellActions));
-    expect(cast.paidWith).toBe("standard");
+    expect(cast.paidWith).toEqual(["standard"]);
     expect(cast.play.toRecover).toEqual(["dart"]);
     expect(cast.play.actions).toEqual({ standard: "spent" });
     expect("refused" in castSpell(cast.play, "dart", SPELLS.dart as SpellActions)).toBe(true);
 
     const back = done(recoverSpell(cast.play, "dart", SPELLS.dart as SpellActions));
-    expect(back.paidWith).toBe("minor");
+    expect(back.paidWith).toEqual(["minor"]);
     expect(back.play.toRecover).toBeUndefined();
     expect(back.play.actions).toEqual({ standard: "spent", minor: "spent" });
     const again = castSpell(
@@ -119,20 +121,13 @@ describe("gv10 round: magic missile (recovered with a minor action)", () => {
 
   it("recovery needs a free action", () => {
     const cast = done(castSpell(play(), "dart", SPELLS.dart as SpellActions));
-    const full = {
-      ...cast.play,
-      actions: { standard: "spent", move: "spent", minor: "spent" },
-    } as PlayState;
-    expect(recoverSpell(full, "dart", SPELLS.dart as SpellActions)).toEqual({
-      refused: "noAction",
-    });
+    const full = { ...cast.play, actions: { standard: "spent", move: "spent", minor: "spent" } } as PlayState;
+    expect(recoverSpell(full, "dart", SPELLS.dart as SpellActions)).toEqual({ refused: "noAction" });
   });
 
   it("a spell that comes back only after a long rest cannot be recovered with an action", () => {
     const cast = done(castSpell(play(), "bolt", SPELLS.bolt as SpellActions));
-    expect(recoverSpell(cast.play, "bolt", SPELLS.bolt as SpellActions)).toEqual({
-      refused: "day",
-    });
+    expect(recoverSpell(cast.play, "bolt", SPELLS.bolt as SpellActions)).toEqual({ refused: "day" });
   });
 });
 
@@ -161,7 +156,7 @@ describe("gv10 round: mage armor (kept up with a minor action)", () => {
   it("can be recovered while it is kept up, and the new cast replaces the effect", () => {
     const started = startRound(done(castSpell(play(), "armor", A)).play, actionsOf).play;
     const back = done(recoverSpell(started, "armor", A));
-    expect(back.paidWith).toBe("standard");
+    expect(back.paidWith).toEqual(["standard"]);
     expect(back.play.activeSpells).toEqual(["armor"]);
     const again = done(castSpell(startRound(back.play, actionsOf).play, "armor", A));
     expect(again.play.activeSpells).toEqual(["armor"]); // one effect, not two
@@ -197,11 +192,7 @@ describe("gv10 round: the start of a round", () => {
     expect("refused" in confirmMaintenance(state, ["m1", "m2", "m3", "m4"], actionsOf)).toBe(true);
     const chosen = done(confirmMaintenance(state, ["m1", "m3", "m4"], actionsOf));
     expect(chosen.play.activeSpells).toEqual(["m1", "m3", "m4"]);
-    expect(chosen.play.actions).toEqual({
-      minor: "reserved",
-      move: "reserved",
-      standard: "reserved",
-    });
+    expect(chosen.play.actions).toEqual({ minor: "reserved", move: "reserved", standard: "reserved" });
   });
 
   it("a round without anything kept up gives three free actions", () => {
@@ -275,5 +266,73 @@ describe("gv10 round: by hand", () => {
     expect(back.toRecover).toBeUndefined();
     expect(back.actions).toBeUndefined();
     expect(back.activeSpells).toEqual(["shield"]);
+  });
+});
+
+describe("gv10 round: the ladder of actions", () => {
+  it("an extended action is a standard and a minor one, a maximum one a standard and a move", () => {
+    expect(slotsOf("extended")).toEqual(["standard", "minor"]);
+    expect(slotsOf("maxStandard")).toEqual(["standard", "move"]);
+    expect(slotsOf("fullRound")).toEqual(["standard", "move", "minor"]);
+    const extended = spendFor(play(), "extended");
+    expect(extended.play.actions).toEqual({ standard: "spent", minor: "spent" });
+    expect(extended.paidWith).toEqual(["standard", "minor"]);
+    const full = spendFor(play(), "fullRound");
+    expect(full.play.actions).toEqual({ standard: "spent", move: "spent", minor: "spent" });
+  });
+
+  it("a higher action stands for the lower one an action takes", () => {
+    // The minor action is spent: an extended action takes a standard and a move in its place.
+    const busy = play({ actions: { minor: "spent" } });
+    const paid = spendFor(busy, "extended");
+    expect(paid.play.actions).toEqual({ minor: "spent", standard: "spent", move: "spent" });
+  });
+
+  it("an action that cannot be paid in full changes nothing", () => {
+    const busy = play({ actions: { move: "spent", minor: "spent" } });
+    const refused = spendFor(busy, "extended");
+    expect(refused.paidWith).toBeUndefined();
+    expect(refused.play).toBe(busy);
+  });
+
+  it("an immediate action is one a round and takes none of the three", () => {
+    const first = spendFor(play(), "immediateReaction");
+    expect(first.play.actions).toEqual({ immediate: "spent" });
+    expect(first.paidWith).toEqual([]);
+    expect(spendFor(first.play, "immediateInterrupt").paidWith).toBeUndefined();
+    expect(spendFor(first.play, "standard").paidWith).toEqual(["standard"]);
+  });
+
+  it("a spell cast with an immediate action, or for free, or in five minutes, takes no round action", () => {
+    const reaction: SpellActions = { cast: "immediateReaction", recovery: "free" };
+    const cast = done(castSpell(play(), "shield", reaction));
+    expect(cast.play.actions).toEqual({ immediate: "spent" });
+    // Recovered at no cost, it is there to cast again... but not with the reaction already used.
+    const back = done(recoverSpell(cast.play, "shield", reaction));
+    expect(back.paidWith).toEqual([]);
+    expect(castSpell(back.play, "shield", reaction)).toEqual({ refused: "noAction" });
+    const slow: SpellActions = { cast: "turn", recovery: "turn" };
+    expect(done(castSpell(play(), "ward", slow)).play.actions).toBeUndefined();
+  });
+
+  it("a new round gives the immediate action back", () => {
+    const state = play({ actions: { immediate: "spent", standard: "spent" } });
+    expect(startRound(state, actionsOf).play.actions).toBeUndefined();
+  });
+
+  it("the immediate action can be tapped by hand", () => {
+    const tapped = toggleAction(play(), "immediate");
+    expect(tapped.actions).toEqual({ immediate: "spent" });
+    expect(toggleAction(tapped, "immediate").actions).toBeUndefined();
+  });
+
+  it("what is kept up with an extended action takes a standard and a minor one each round", () => {
+    SPELLS.aura = { cast: "standard", recovery: "standard", maintain: "extended" };
+    const r = startRound(play({ activeSpells: ["aura"] }), actionsOf);
+    expect(r.needsChoice).toBe(false);
+    expect(r.play.actions).toEqual({ standard: "reserved", minor: "reserved" });
+    const dropped = dropMaintenance(r.play, "aura", actionsOf);
+    expect(dropped.activeSpells).toBeUndefined();
+    expect(dropped.actions).toBeUndefined();
   });
 });

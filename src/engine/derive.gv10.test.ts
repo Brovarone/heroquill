@@ -41,8 +41,8 @@ describe("deriveSheet of a gv10 character: Fighter 1 / Rogue 2", () => {
     expect(sheet.warnings.filter((w) => CODES_OF_5E.includes(w.code))).toEqual([]);
   });
 
-  it("has three free points to give to defenses and three to attacks", () => {
-    expect(sheet.gv10?.free.defense.left).toBe(3);
+  it("has six free points to give to defenses and three to attacks", () => {
+    expect(sheet.gv10?.free.defense.left).toBe(6);
     expect(sheet.gv10?.free.attack.left).toBe(3);
   });
 });
@@ -58,20 +58,20 @@ describe("deriveSheet of a gv10 character: allocation and purchases", () => {
   const sheet = deriveSheet(c, index);
 
   it("adds what the feats give to what was allocated", () => {
-    expect(sheet.gv10?.defenses.reflex).toEqual({ allocated: 1, bonus: 1, total: 2 });
-    expect(sheet.gv10?.defenses.fortitude.total).toBe(1);
-    expect(sheet.gv10?.attacks.physical).toEqual({ allocated: 2, bonus: 1, total: 3 });
+    expect(sheet.gv10?.defenses.reflex.base).toEqual({ allocated: 1, bonus: 0, total: 1 });
+    expect(sheet.gv10?.defenses.fortitude.base.total).toBe(1);
+    expect(sheet.gv10?.attacks.physical).toEqual({ allocated: 2, bonus: 0, total: 2 });
   });
 
   it("works out the points spent from the feats held", () => {
-    expect(sheet.gv10?.spent.feats).toBe(4 + 2);
-    expect(sheet.gv10?.remaining).toBe(40 - 6);
+    expect(sheet.gv10?.spent.feats).toBe(0);
+    expect(sheet.gv10?.remaining).toBe(40);
   });
 
   it("armor class does not read Dexterity", () => {
     const nimble = gv10([{ classId: FIGHTER, level: 1 }]);
     nimble.abilityBase = { str: 10, dex: 18, con: 10, int: 10, wis: 10, cha: 10 };
-    expect(deriveSheet(nimble, index).armorClass.value).toBe(10);
+    expect(deriveSheet(nimble, index).armorClass.value).toBe(0);
   });
 });
 

@@ -13,7 +13,7 @@ export const isGv10Entry = (entryId: string): boolean => entryId.startsWith(`${G
 // ── Rule constants ─────────────────────────────────────────────────────────
 export const PL_PER_LEVEL = 20;
 export const BASE_HP = 10;
-export const FREE_DEFENSE_PER_LEVEL = 1;
+export const FREE_DEFENSE_PER_LEVEL = 2;
 export const FREE_ATTACK_PER_LEVEL = 1;
 /** A pool of magic or divine points is `POOL_BASE + POOL_STEP × (1 + 2 + … + L)`: 10 + L(L+1). */
 export const POOL_BASE = 10;
@@ -27,18 +27,63 @@ export const SHORT_REST_DIVISOR = 4;
 export const CLASS_TYPES = ["warrior", "rogue", "mage", "priest"] as const;
 export const DEFENSES = ["reflex", "will", "fortitude"] as const; // shown as DR, DV, DT
 export const ATTACKS = ["physical", "magical", "divine"] as const;
+/** The three actions of a round. */
 export const ACTIONS = ["standard", "move", "minor"] as const;
-/** How a spell comes back after it is cast: with an action, or only after a long rest. */
-export const RECOVERIES = ["standard", "move", "minor", "day"] as const;
+/**
+ * What an action costs, from the least to the most: an extended standard action is a standard and a
+ * minor one, a maximum standard action a standard and a move, a full round all three. A talent can
+ * take a step up or down this ladder (`shiftAction`).
+ */
+export const ACTION_COSTS = ["minor", "move", "standard", "extended", "maxStandard", "fullRound"] as const;
+/** What it takes to cast a spell: a step of the ladder, an immediate action, no action, or 5 minutes. */
+export const CAST_ACTIONS = [
+  ...ACTION_COSTS,
+  "immediateReaction",
+  "immediateInterrupt",
+  "free",
+  "turn",
+] as const;
+/**
+ * How a spell comes back after it is cast: with an action of the ladder, at no cost (`free`), in 5
+ * minutes (`turn`), or only after a long rest (`day`).
+ */
+export const RECOVERIES = [...ACTION_COSTS, "free", "turn", "day"] as const;
 
 export type ClassType = (typeof CLASS_TYPES)[number];
 export type DefenseKey = (typeof DEFENSES)[number];
 export type AttackKey = (typeof ATTACKS)[number];
 export type ActionType = (typeof ACTIONS)[number];
+export type ActionCost = (typeof ACTION_COSTS)[number];
+export type CastAction = (typeof CAST_ACTIONS)[number];
 export type Recovery = (typeof RECOVERIES)[number];
 
 /** An action can pay for one of a lower rank: standard › move › minor. */
 export const ACTION_RANK: Record<ActionType, number> = { standard: 3, move: 2, minor: 1 };
+
+/** The actions of the round an action of the ladder takes. */
+export const ACTION_SLOTS: Record<ActionCost, readonly ActionType[]> = {
+  minor: ["minor"],
+  move: ["move"],
+  standard: ["standard"],
+  extended: ["standard", "minor"],
+  maxStandard: ["standard", "move"],
+  fullRound: ["standard", "move", "minor"],
+};
+
+/** A step up (positive) or down (negative) the ladder of actions, never past either end. */
+export function shiftAction(cost: ActionCost, steps: number): ActionCost {
+  const at = ACTION_COSTS.indexOf(cost) + Math.trunc(steps);
+  return ACTION_COSTS[Math.max(0, Math.min(ACTION_COSTS.length - 1, at))] as ActionCost;
+}
+
+export const isActionCost = (value: unknown): value is ActionCost =>
+  typeof value === "string" && (ACTION_COSTS as readonly string[]).includes(value);
+
+export const isCastAction = (value: unknown): value is CastAction =>
+  typeof value === "string" && (CAST_ACTIONS as readonly string[]).includes(value);
+
+export const isRecovery = (value: unknown): value is Recovery =>
+  typeof value === "string" && (RECOVERIES as readonly string[]).includes(value);
 
 export const isClassType = (value: unknown): value is ClassType =>
   typeof value === "string" && (CLASS_TYPES as readonly string[]).includes(value);
@@ -93,9 +138,16 @@ export const costOf = (category: PurchaseCategory): number => catalog[category].
 
 // ── Levels, budget, hit points, pools ──────────────────────────────────────
 export interface ClassLevelInput {
-  /** The class entry (`homebrewcore:class/mage`). */
+  /** The class entry (`gv10:class/mage`). */
   classId: string;
   classType?: ClassType | undefined;
+  /**
+   * For a prestige class: the base classes (their types) it advances. Its levels count as levels of
+   * those classes for powers, disciplines, styles and points, but not for the talents of a class.
+   */
+  advances?: readonly ClassType[] | undefined;
+  /** For a prestige class: the ids of the base classes it asks levels in. */
+  requires?: readonly string[] | undefined;
   level: number;
   /** Fixed hit points per level, from the class (`class.data.hpPerLevel`). */
   hpPerLevel: number;
@@ -106,8 +158,23 @@ const levelOf = (c: ClassLevelInput): number => Math.max(0, Math.trunc(c.level))
 export const totalLevelOf = (classes: readonly ClassLevelInput[]): number =>
   classes.reduce((sum, c) => sum + levelOf(c), 0);
 
+/** Levels in a type of class, counting the levels of prestige classes that advance it. */
 export const levelInType = (classes: readonly ClassLevelInput[], type: ClassType): number =>
-  classes.filter((c) => c.classType === type).reduce((sum, c) => sum + levelOf(c), 0);
+  classes
+    .filter((c) => c.classType === type || c.advances?.includes(type))
+    .reduce((sum, c) => sum + levelOf(c), 0);
+
+/** The levels it takes in the base classes a prestige class asks for, before its first level. */
+export const PRESTIGE_BASE_LEVELS = 3;
+
+/** Whether a prestige class can be taken: levels in the classes it asks for (any mix of them) add up enough. */
+export function prestigeOpen(prestige: ClassLevelInput, classes: readonly ClassLevelInput[]): boolean {
+  const asked = prestige.requires ?? [];
+  const have = classes
+    .filter((c) => asked.includes(c.classId))
+    .reduce((sum, c) => sum + levelOf(c), 0);
+  return have >= PRESTIGE_BASE_LEVELS;
+}
 
 export const levelInClass = (classes: readonly ClassLevelInput[], classId: string): number =>
   classes.filter((c) => c.classId === classId).reduce((sum, c) => sum + levelOf(c), 0);
