@@ -1,0 +1,17 @@
+Totale talenti trovati: 583
+Entries generate: 583
+Stringhe generate: 1166
+Duplicati: 8
+Per categoria: {"general":44,"class":413,"race":126}
+Effetti semplici compilati: 81
+Semplici ma effetto non mappato (effects: []): 502
+
+Duplicati (risolti con classe come discriminante):
+  - Movimento veloce → movimento-veloce-barbaro (class: barbaro)
+  - Canalizzare potere → canalizzare-potere-mage (class: mage)
+  - Simbolo sacro protettivo → simbolo-sacro-protettivo-priest (class: priest)
+  - Scatto divino → scatto-divino-monaco (class: monaco)
+  - Scuotersi → scuotersi-1 (class: -)
+  - Sfuggire ai giganti → sfuggire-ai-giganti-1 (class: -)
+  - Sfuggire ai giganti → sfuggire-ai-giganti-2 (class: -)
+  - Arte della maledizione → arte-della-maledizione-sciamano (class: sciamano)

@@ -53,7 +53,6 @@ while (true) {
 
 // ── Titoli dei tab ────────────────────────────────────────────────────────
 const tabTitles = {};
-let k = 0;
 const titleRe = /id="(hctab\d+)"[^>]*>\s*<h1[^>]*class="text-center title"[^>]*>([^<]+)<\/h1>/g;
 let tm;
 while ((tm = titleRe.exec(html)) !== null) {
@@ -90,7 +89,6 @@ for (let t = 0; t < tabStarts.length; t++) {
   while (true) {
     const idx = tabContent.indexOf(colStart, searchFrom);
     if (idx === -1) break;
-    // Trovo fine blocco: due </div>
     let d1 = tabContent.indexOf('</div>', idx);
     if (d1 === -1) break;
     let d2 = tabContent.indexOf('</div>', d1 + 6);
@@ -98,13 +96,11 @@ for (let t = 0; t < tabStarts.length; t++) {
     const block = tabContent.slice(idx, d2 + 6);
     searchFrom = d2 + 6;
 
-    // nome
     const h2i = block.indexOf('<h2>');
     const h2j = block.indexOf('</h2>', h2i);
     if (h2i === -1 || h2j === -1) continue;
     const name = decode(block.slice(h2i + 4, h2j).trim());
 
-    // em
     let requisiti = '';
     let azioni = '';
     let esearch = 0;
@@ -119,13 +115,11 @@ for (let t = 0; t < tabStarts.length; t++) {
       esearch = ej + 5;
     }
 
-    // p
     let desc = '';
     const pi = block.indexOf('<p>');
     const pj = block.indexOf('</p>', pi);
     if (pi !== -1 && pj !== -1) desc = decode(block.slice(pi + 3, pj).trim());
 
-    // livello: ultimo collapse prima di idx
     let level = 1;
     let best = null;
     for (const c of collapses) {
@@ -152,12 +146,15 @@ function slugify(name) {
 }
 
 // ── Parsing effetti semplici: "+N a X" → effetti modifier strutturati ─────
+// N.B.: "Riflessi/Tempra/Volontà" sono le difese base (assegnate con i punti),
+// "Difesa Riflessi/Tempra/Volontà" (DR/DT/DV) sono le difese contro attacchi.
+// Sono target diversi: defReflex/defWill/defFortitude vs defenseReflex/defenseWill/defenseFortitude.
 function parseSimpleEffects(desc) {
   const effects = [];
-  const d = desc;
+  const d = desc.trim();
 
-  // +N a tutte le difese
-  const mAllDef = d.match(/^\s*\+(\d+)\s+a\s+tutte\s+le\s+difese/i);
+  // +N a tutte le difese (base)
+  const mAllDef = d.match(/^\s*\+(\d+)\s+a\s+tutte\s+le\s+difese\b/i);
   if (mAllDef) {
     const v = parseInt(mAllDef[1], 10);
     effects.push({ type: 'modifier', target: 'defReflex', value: v });
@@ -166,7 +163,16 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // +N a Riflessi / Tempra / Volontà
+  // +N a Difesa Riflessi / Difesa Tempra / Difesa Volontà (contro attacchi: DR/DT/DV)
+  const mDefD = d.match(/^\s*\+(\d+)\s+a\s+(?:difesa\s+)?(Riflessi|Tempra|Volontà)\s*(?:contro|$)/i);
+  if (mDefD && /difesa/i.test(d)) {
+    const v = parseInt(mDefD[1], 10);
+    const target = { Riflessi: 'defenseReflex', Tempra: 'defenseFortitude', Volontà: 'defenseWill' }[mDefD[2]];
+    effects.push({ type: 'modifier', target, value: v });
+    return effects;
+  }
+
+  // +N a Riflessi / Tempra / Volontà (difesa base)
   const mDef = d.match(/^\s*\+(\d+)\s+a\s+(Riflessi|Tempra|Volontà)\b/i);
   if (mDef) {
     const v = parseInt(mDef[1], 10);
@@ -175,8 +181,18 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
+  // +N a tutte le difese contro [tipo]
+  const mAllDefVs = d.match(/^\s*\+(\d+)\s+a\s+tutte\s+le\s+difese\s+contro/i);
+  if (mAllDefVs) {
+    const v = parseInt(mAllDefVs[1], 10);
+    effects.push({ type: 'modifier', target: 'defReflex', value: v });
+    effects.push({ type: 'modifier', target: 'defWill', value: v });
+    effects.push({ type: 'modifier', target: 'defFortitude', value: v });
+    return effects;
+  }
+
   // +N al tiro per colpire e danni
-  const mAttDmg = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+per\s+colpire\s+e\s+danni/i);
+  const mAttDmg = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+per\s+colpire\s+e\s+danni\b/i);
   if (mAttDmg) {
     const v = parseInt(mAttDmg[1], 10);
     effects.push({ type: 'modifier', target: 'attack', value: v });
@@ -184,7 +200,15 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // +N al tiro per colpire
+  // +N al tiro per colpire in mischia / a distanza / contro
+  const mAttCtx = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+per\s+colpire\s+(?:in\s+mischia|a\s+distanza|contro)\b/i);
+  if (mAttCtx) {
+    const v = parseInt(mAttCtx[1], 10);
+    effects.push({ type: 'modifier', target: 'attack', value: v });
+    return effects;
+  }
+
+  // +N al tiro per colpire (generico)
   const mAtt = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+per\s+colpire\b/i);
   if (mAtt) {
     const v = parseInt(mAtt[1], 10);
@@ -196,6 +220,14 @@ function parseSimpleEffects(desc) {
   const mDmg = d.match(/^\s*\+(\d+)\s+ai\s+danni\b/i);
   if (mDmg) {
     const v = parseInt(mDmg[1], 10);
+    effects.push({ type: 'modifier', target: 'damage', value: v });
+    return effects;
+  }
+
+  // +N ai danni con [arma]
+  const mDmgCtx = d.match(/^\s*\+(\d+)\s+ai\s+danni\s+(?:con|con l|con la)\b/i);
+  if (mDmgCtx) {
+    const v = parseInt(mDmgCtx[1], 10);
     effects.push({ type: 'modifier', target: 'damage', value: v });
     return effects;
   }
@@ -226,6 +258,16 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
+  // +N al tiro salvezza (generico)
+  const mSave = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+salvezza\b/i);
+  if (mSave) {
+    const v = parseInt(mSave[1], 10);
+    effects.push({ type: 'modifier', target: 'saveReflex', value: v });
+    effects.push({ type: 'modifier', target: 'saveWill', value: v });
+    effects.push({ type: 'modifier', target: 'saveFortitude', value: v });
+    return effects;
+  }
+
   // N punti ferita
   const mHP = d.match(/(\d+)\s+punti\s+ferita/i);
   if (mHP) {
@@ -247,10 +289,14 @@ let effectsSimpleButUnmapped = 0;
 
 for (const t of allTalents) {
   let slug = slugify(t.name);
+  const classSlug = t.cat === 'class' ? (classIdMap[t.tabName] || slugify(t.tabName)) : null;
+
   if (seenSlugs[slug] !== undefined) {
     seenSlugs[slug]++;
-    slug = slug + '-' + seenSlugs[slug];
-    dupes.push({ name: t.name, slug });
+    // Usa la classe come discriminante se disponibile, altrimenti il numero
+    const disc = classSlug ? `-${classSlug}` : `-${seenSlugs[slug]}`;
+    slug = slug + disc;
+    dupes.push({ name: t.name, slug, originalSlug: slugify(t.name), class: classSlug });
   } else {
     seenSlugs[slug] = 0;
   }
@@ -259,8 +305,8 @@ for (const t of allTalents) {
   const data = { category: t.cat };
 
   if (t.cat === 'class') {
-    const classSlug = classIdMap[t.tabName] || slugify(t.tabName);
-    data.class = `gv10:class/${classSlug}`;
+    const classId = classSlug ? `gv10:class/${classSlug}` : `gv10:class/${slugify(t.tabName)}`;
+    data.class = classId;
     data.minClassLevel = t.level;
     if (!classIds.has(data.class)) {
       validationErrors.push(`classe sconosciuta ${data.class} per feat ${fullId}`);
@@ -276,12 +322,11 @@ for (const t of allTalents) {
     data.minLevel = t.level;
   }
 
-  // Effetti semplici compilati (stanno a livello top-level dell'entry, non dentro data)
+  // Effetti semplici compilati
   const simpleEffects = parseSimpleEffects(t.desc);
   if (simpleEffects.length > 0) {
     effectsCompiled++;
   } else {
-    // Anche se classificato semplice dal report, se non mappabile lo segnalo
     effectsSimpleButUnmapped++;
   }
 
@@ -303,8 +348,13 @@ const featsData = {
   entries,
 };
 
+// Scrivi i dati nella cartella del progetto
 fs.writeFileSync(path.join('data', 'gv10', 'feats.json'), JSON.stringify(featsData, null, 2));
 fs.writeFileSync(path.join('locales', 'it', 'gv10', 'feats.json'), JSON.stringify(strings, null, 2));
+
+// Report e parse-out nella stessa cartella dello script
+const scriptDir = path.join(__dirname);
+const outDir = scriptDir;
 
 const byCat = {};
 for (const t of allTalents) byCat[t.cat] = (byCat[t.cat] || 0) + 1;
@@ -317,10 +367,13 @@ out += `Duplicati: ${dupes.length}\n`;
 out += `Per categoria: ${JSON.stringify(byCat)}\n`;
 out += `Effetti semplici compilati: ${effectsCompiled}\n`;
 out += `Semplici ma effetto non mappato (effects: []): ${effectsSimpleButUnmapped}\n`;
-if (dupes.length) out += `Duplicati: ${JSON.stringify(dupes)}\n`;
+if (dupes.length) {
+  out += `\nDuplicati (risolti con classe come discriminante):\n`;
+  for (const d of dupes) out += `  - ${d.name} → ${d.slug} (class: ${d.class ?? '-'})\n`;
+}
 if (validationErrors.length) {
   out += `\nERRORI DI VALIDAZIONE:\n`;
   for (const e of validationErrors) out += `  - ${e}\n`;
 }
-fs.writeFileSync('parse-out.txt', out, 'utf8');
+fs.writeFileSync(path.join(outDir, 'parse-out.txt'), out, 'utf8');
 console.log(out);
