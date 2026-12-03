@@ -214,7 +214,7 @@
         "class": "gv10:class/priest",
         "minClassLevel": 1,
         "desc": "Il seguace animale ottiene un livello. Il personaggio ottiene +2 alle prove di Saggezza quando il seguace si trova entro 10 da lui, tutte le preghiere del personaggio con area personale influenzano anche il seguace; il seguace può anche acquisire un tratto divino che gli permette di emettere luce fioca ad emanazione 1",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -456,7 +456,7 @@
         "class": "gv10:class/mage",
         "minClassLevel": 1,
         "desc": "Il seguace animale ottiene un livello. Il personaggio ottiene un +2 alle prove di Intelligenza quando il seguace animale è entro 10, il seguace acquisisce la capacità di comunicare nel linguaggio preferito dal padrone e può aggiungere un tratto da esterno",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -795,7 +795,7 @@
         "class": "gv10:class/fighter",
         "minClassLevel": 1,
         "desc": "Il seguace animale guadagna un livello.Se il personaggio ed il seguace sono adiacenti il personaggio, come interruzione immediata, può subire un attacco fisico diretto al suo seguace come se ne fosse il bersaglio",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -904,7 +904,7 @@
         "class": "gv10:class/rogue",
         "minClassLevel": 1,
         "desc": "Il seguace animale ottiene un livello. Il personaggio ha +2 alle prove di abilità quando il seguace si trova entro 10 da lui, inoltre il seguace sarà in grado di eseguire azioni legate alle abilità del suo padrone utilizzando il punteggio del padrone (es. svuotare tasche, scalare) con i limiti fisici e intellettivi del seguace.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -938,7 +938,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 1,
         "desc": "Il personaggio ottiene un talento Seguace animale di quarto livello o inferiore di guerriero o vagabondo.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -1851,7 +1851,7 @@
         "category": "general",
         "minLevel": 2,
         "desc": "Il seguace animale guadagna un livello. Il seguace sarà in grado di combattere attivamente seguendo le direttive del suo padrone,  può dare un compito al seguace con l’azione standard",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -1924,7 +1924,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 2,
         "desc": "Il personaggio ottiene un talento Seguace animale di quinto livello o inferiore di guerriero o vagabondo.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -2708,7 +2708,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 3,
         "desc": "Il personaggio ottiene un talento Seguace animale di sesto livello o inferiore di guerriero o vagabondo.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -2967,7 +2967,7 @@
         "class": "gv10:class/priest",
         "minClassLevel": 4,
         "desc": "Il seguace animale ottiene un livello. Il personaggio può decidere che ogni preghiera abbia come bersaglio anche il seguace se esso si trova entro 10 da lui. In questo caso il potere costerà il doppio in punti di soglia divina",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -3062,7 +3062,7 @@
         "class": "gv10:class/mage",
         "minClassLevel": 4,
         "desc": "Il famiglio ottiene un livello. Il personaggio può decidere che i suoi incantesimi abbiano origine dal seguace se esso si trova entro 10 quadretti",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -3164,7 +3164,7 @@
         "class": "gv10:class/fighter",
         "minClassLevel": 4,
         "desc": "Il seguace animale guadagna un livello. Il seguace garantisce un  +1 a tutte le difese del personaggio quando gli è adiacente, inoltre può utilizzare un’interruzione immediata quando riceve un attacco in mischia per costringere l’attaccante ad avere come bersaglio il seguace che si trova adiacente al personaggio.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -3669,7 +3669,7 @@
         "class": "gv10:class/rogue",
         "minClassLevel": 4,
         "desc": "Il seguace animale ottiene un livello. Il compagno ottiene due talenti da vagabondo di 4 livello o inferiore.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -3703,7 +3703,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 4,
         "desc": "Il personaggio ottiene un talento Seguace animale di settimo livello o inferiore di guerriero o vagabondo.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -4553,7 +4553,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 5,
         "desc": "Il personaggio ottiene un talento Seguace animale di ottavo livello o inferiore di guerriero o vagabondo.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -4805,7 +4805,7 @@
         "class": "gv10:class/priest",
         "minClassLevel": 6,
         "desc": "Il seguace animale ottiene un livello. Se il compagno diventa sanguinante il personaggio si infervora, inoltre può sempre decidere di utilizzare punti ferita del seguace invece di punti di soglia divina per il lancio delle preghiere se si trova entro 10 da lui",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -4910,7 +4910,7 @@
         "class": "gv10:class/mage",
         "minClassLevel": 6,
         "desc": "Il famiglio acquisisce un livello. Può selezionare 2 incantesimi di 4 livello e renderli capacità magiche innate del seguace",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -4980,7 +4980,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 6,
         "desc": "Il seguace animale guadagna un livello. Il personaggio può vedere dagli occhi del compagno animale come azione gratuita; con un'azione minore può utilizzare tutti i sensi dell'animale ed impartigli un comando che verrà eseguito autonomamente. Il personaggio può inoltre utilizzare le sue azioni come se fossero quelle dell'animale per comandarlo attivamente. Il personaggio mantiene la percezione dell'ambiente circostante.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -5003,7 +5003,7 @@
         "class": "gv10:class/fighter",
         "minClassLevel": 6,
         "desc": "Il seguace animale guadagna un livello. Acquisisce due talenti da guerriero di massimo secondo livello.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -5329,7 +5329,7 @@
         "class": "gv10:class/rogue",
         "minClassLevel": 6,
         "desc": "Il seguace animale ottiene un livello. Il compagno ottiene due stili appartenenti allo stesso gruppo di livello 5 o inferiore.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -5553,7 +5553,7 @@
         "class": "gv10:class/ranger",
         "minClassLevel": 7,
         "desc": "Se il personaggio sta per raggiungere un punteggio di punti ferita pari o inferiore a 0, raggiungerà invece 1 punto ferita e la differenza sarà causata al compagno animale se quest'ultimo non è in condizioni di morente, stabile o morto.",
-        "prerequisites": "Seguace animale"
+        "prerequisites": "gv10:feat/seguace-animale"
       }
     },
     {
@@ -7176,6 +7176,17 @@
         "minLevel": 10,
         "desc": "Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento",
         "prerequisites": "gv10:feat/vista-elfica"
+      }
+    },
+    {
+      "id": "gv10:feat/seguace-animale",
+      "kind": "feat",
+      "name": "Seguace Animale",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "desc": "Il personaggio ottiene un seguace animale che lo accompagna e lo assiste in combattimento."
       }
     }
   ]

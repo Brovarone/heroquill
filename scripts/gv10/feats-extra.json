@@ -1,0 +1,17 @@
+{
+  "//": "Feat extra che non sono presenti nell'HTML di Talenti.html ma sono necessari come prerequisiti o benefici.",
+  "//": "Ogni entry ha id, kind, effects, data e name (per la risoluzione dei prerequisiti).",
+  "entries": [
+    {
+      "id": "gv10:feat/seguace-animale",
+      "kind": "feat",
+      "name": "Seguace Animale",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "desc": "Il personaggio ottiene un seguace animale che lo accompagna e lo assiste in combattimento."
+      }
+    }
+  ]
+}

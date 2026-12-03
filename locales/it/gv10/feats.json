@@ -1164,5 +1164,7 @@
   "talento-di-decimo.name": "Talento di decimo",
   "talento-di-decimo.desc": "Gigante - Livello 10. Il personaggio può effettuare AdO sui movimenti forzati dei nemici (devono essere specificati i dettagli)",
   "vista-elfica-superiore.name": "Vista elfica superiore",
-  "vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento"
+  "vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento",
+  "seguace-animale.name": "Seguace Animale",
+  "seguace-animale.desc": "Il personaggio ottiene un seguace animale che lo accompagna e lo assiste in combattimento."
 }

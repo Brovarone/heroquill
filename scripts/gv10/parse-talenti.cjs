@@ -39,6 +39,14 @@ const species = JSON.parse(fs.readFileSync(path.join('data', 'gv10', 'species.js
 const classIds = new Set(classes.entries.map((e) => e.id));
 const speciesIds = new Set(species.entries.map((e) => e.id));
 
+// ── Carico i feat extra (non presenti nell'HTML, es. benefici) ─────────────
+const extraFeatsPath = path.join(__dirname, 'feats-extra.json');
+let extraFeats = [];
+if (fs.existsSync(extraFeatsPath)) {
+  const extraData = JSON.parse(fs.readFileSync(extraFeatsPath, 'utf8'));
+  extraFeats = extraData.entries || [];
+}
+
 // ── Carico gli override manuali (feat già corretti a mano) ─────────────────
 const overridesPath = path.join(__dirname, 'feats-manual-overrides.json');
 let manualOverrides = {};
@@ -401,27 +409,36 @@ for (const t of allTalents) {
   strings[`${slug}.desc`] = descFull;
 }
 
+// ── Aggiungo i feat extra (benefici non presenti nell'HTML) ─────────────────
+for (const extra of extraFeats) {
+  entries.push(extra);
+  if (extra.name) {
+    strings[`${slugify(extra.name)}.name`] = extra.name;
+    if (extra.data.desc) {
+      strings[`${slugify(extra.name)}.desc`] = extra.data.desc;
+    }
+  }
+}
+
 // ── Secondo passaggio: risolvi i prerequisiti feat-nome a feat-ID ───────────
 // Costruisco una mappa nome→fullId solo per nomi unici (non ambigui).
 const nameToIdMap = {};
 const nameCounts = {};
 for (const e of entries) {
-  // Recupero il nome dallo slug (è la parte dopo l'ultimo - se c'è discriminante,
-  // ma più semplice: uso il nome originale che avevo salvato in _prereqRaw? No,
-  // non ho il nome originale qui. Uso lo slug originale senza discriminante.
-  // Per semplicità, uso l'id completo come chiave e provo a matchare per nome.
-  // Dato che non ho salvato il nome originale nell'entry, ricostruisco dallo slug:
-  // lo slug è slugify(nome) eventualmente con -discriminante.
-  // Per trovare il nome, cerco tra allTalents.
-  const talent = allTalents.find((t) => slugify(t.name) === e.id.split('/')[1].replace(/-\d+$/, '')) ||
-                allTalents.find((t) => `gv10:feat/${slugify(t.name)}` === e.id) ||
-                allTalents.find((t) => {
-                  const baseSlug = slugify(t.name);
-                  return e.id === `gv10:feat/${baseSlug}` ||
-                         e.id.startsWith(`gv10:feat/${baseSlug}-`);
-                });
-  if (talent) {
-    const key = talent.name;
+  // Recupero il nome: per gli extra uso e.name, per gli HTML cerco in allTalents
+  let talentName = e.name;
+  if (!talentName) {
+    const talent = allTalents.find((t) => slugify(t.name) === e.id.split('/')[1].replace(/-\d+$/, '')) ||
+                  allTalents.find((t) => `gv10:feat/${slugify(t.name)}` === e.id) ||
+                  allTalents.find((t) => {
+                    const baseSlug = slugify(t.name);
+                    return e.id === `gv10:feat/${baseSlug}` ||
+                           e.id.startsWith(`gv10:feat/${baseSlug}-`);
+                  });
+    if (talent) talentName = talent.name;
+  }
+  if (talentName) {
+    const key = talentName.toLowerCase();
     nameCounts[key] = (nameCounts[key] || 0) + 1;
     if (!nameToIdMap[key]) nameToIdMap[key] = [];
     nameToIdMap[key].push(e.id);
@@ -434,8 +451,8 @@ let prereqUnresolved = 0;
 for (const e of entries) {
   const raw = e.data._prereqRaw;
   if (!raw) continue;
-  // Cerca il prerequisito nei nomi unici
-  const candidates = nameToIdMap[raw];
+  // Cerca il prerequisito nei nomi unici (case-insensitive)
+  const candidates = nameToIdMap[raw.toLowerCase()];
   if (candidates && candidates.length === 1) {
     e.data.prerequisites = candidates[0];
     delete e.data._prereqRaw;
