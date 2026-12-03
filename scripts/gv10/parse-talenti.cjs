@@ -426,6 +426,14 @@ out += `Effetti semplici compilati automaticamente: ${effectsCompiled}\n`;
 out += `Effetti da override manuale: ${effectsManual}\n`;
 out += `Semplici ma effetto non mappato (effects: []): ${effectsSimpleButUnmapped}\n`;
 
+if (effectsManual > 0) {
+  out += `\nEffetti da override manuale (preservati, non ricalcolati):\n`;
+  for (const [fullId, ov] of Object.entries(manualOverrides)) {
+    if (fullId === "//") continue; // chiave di commento, non un feat
+    out += `  - ${fullId} → ${JSON.stringify(ov.effects)}\n`;
+  }
+}
+
 if (dupes.length) {
   out += `\nDuplicati (risolti con classe come discriminante):\n`;
   for (const d of dupes) out += `  - ${d.name} → ${d.slug} (class: ${d.class ?? '-'})\n`;
