@@ -1740,7 +1740,13 @@
     {
       "id": "gv10:feat/salvezza-umana",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "saveReflex",
+          "value": 2
+        }
+      ],
       "data": {
         "category": "race",
         "race": "gv10:species/umano",

@@ -1,0 +1,13 @@
+{
+  "//": "Questi feat sono già stati corretti manualmente. Lo script li lascia così come sono e non sovrascrive i loro effetti.",
+  "gv10:feat/colpo-potente": {
+    "effects": [
+      { "type": "modifier", "target": "damage", "value": 1 }
+    ]
+  },
+  "gv10:feat/colpo-preciso": {
+    "effects": [
+      { "type": "modifier", "target": "attack", "value": 1 }
+    ]
+  }
+}

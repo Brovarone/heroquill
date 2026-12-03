@@ -3,8 +3,9 @@ Entries generate: 583
 Stringhe generate: 1166
 Duplicati: 8
 Per categoria: {"general":44,"class":413,"race":126}
-Effetti semplici compilati: 87
-Semplici ma effetto non mappato (effects: []): 496
+Effetti semplici compilati automaticamente: 86
+Effetti da override manuale: 2
+Semplici ma effetto non mappato (effects: []): 495
 
 Duplicati (risolti con classe come discriminante):
   - Movimento veloce → movimento-veloce-barbaro (class: barbaro)
@@ -15,3 +16,14 @@ Duplicati (risolti con classe come discriminante):
   - Sfuggire ai giganti → sfuggire-ai-giganti-1 (class: -)
   - Sfuggire ai giganti → sfuggire-ai-giganti-2 (class: -)
   - Arte della maledizione → arte-della-maledizione-sciamano (class: sciamano)
+
+=== RIESUMO MOTIVI EFFETTI NON COMPILATI ===
+Totale feat senza effetti: 495
+  - senza effetto semplice riconoscibile: 338
+  - meccanica non mappata: incremento azioni / azione immediata: 43
+  - meccanica non mappata: soglia magica / divina: 37
+  - meccanica non mappata: quadretti / movimento forzato: 27
+  - meccanica: velocità (non mappabile automaticamente): 17
+  - meccanica: tiro salvezza (non mappabile automaticamente): 16
+  - meccanica non mappata: riduzione danno / RD: 13
+  - meccanica non mappata: mantenimento: 4

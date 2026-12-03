@@ -39,6 +39,13 @@ const species = JSON.parse(fs.readFileSync(path.join('data', 'gv10', 'species.js
 const classIds = new Set(classes.entries.map((e) => e.id));
 const speciesIds = new Set(species.entries.map((e) => e.id));
 
+// ── Carico gli override manuali (feat già corretti a mano) ─────────────────
+const overridesPath = path.join(__dirname, 'feats-manual-overrides.json');
+let manualOverrides = {};
+if (fs.existsSync(overridesPath)) {
+  manualOverrides = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
+}
+
 // ── Trovo i tab pane ──────────────────────────────────────────────────────
 const tabStarts = [];
 let pos = 0;
@@ -146,9 +153,16 @@ function slugify(name) {
 }
 
 // ── Parsing effetti semplici: "+N a X" → effetti modifier strutturati ─────
-// N.B.: "Riflessi/Tempra/Volontà" sono le difese base (assegnate con i punti),
-// "Difesa Riflessi/Tempra/Volontà" (DR/DT/DV) sono le difese contro attacchi.
-// Sono target diversi: defReflex/defWill/defFortitude vs defenseReflex/defenseWill/defenseFortitude.
+// Target disponibili in MODIFIER_TARGETS:
+//   ac, speed, initiative, attack, damage, hpPerLevel, hp, save, skill,
+//   spellAttack, spellDc, baseReflex/baseWill/baseFortitude,
+//   defenseReflex/defenseWill/defenseFortitude,
+//   saveReflex/saveWill/saveFortitude,
+//   attackPhysical/attackMagical/attackDivine
+//
+// Meccaniche SENZA target diretto (lascio effects: [] e le segnalo):
+//   riduzione danno / RD, quadretti, incremento azioni,
+//   soglia magica/divina, mantenimento
 function parseSimpleEffects(desc) {
   const effects = [];
   const d = desc.trim();
@@ -157,9 +171,9 @@ function parseSimpleEffects(desc) {
   const mAllDef = d.match(/^\s*\+(\d+)\s+a\s+tutte\s+le\s+difese\b/i);
   if (mAllDef) {
     const v = parseInt(mAllDef[1], 10);
-    effects.push({ type: 'modifier', target: 'defReflex', value: v });
-    effects.push({ type: 'modifier', target: 'defWill', value: v });
-    effects.push({ type: 'modifier', target: 'defFortitude', value: v });
+    effects.push({ type: 'modifier', target: 'baseReflex', value: v });
+    effects.push({ type: 'modifier', target: 'baseWill', value: v });
+    effects.push({ type: 'modifier', target: 'baseFortitude', value: v });
     return effects;
   }
 
@@ -181,13 +195,41 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // +N a tutte le difese contro [tipo]
-  const mAllDefVs = d.match(/^\s*\+(\d+)\s+a\s+tutte\s+le\s+difese\s+contro/i);
-  if (mAllDefVs) {
-    const v = parseInt(mAllDefVs[1], 10);
-    effects.push({ type: 'modifier', target: 'defReflex', value: v });
-    effects.push({ type: 'modifier', target: 'defWill', value: v });
-    effects.push({ type: 'modifier', target: 'defFortitude', value: v });
+  // +N al tiro salvezza di Riflessi / Tempra / Volontà (specifico)
+  const mSaveKey = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+salvezza\s+di\s+(Riflessi|Tempra|Volontà)\b/i);
+  if (mSaveKey) {
+    const v = parseInt(mSaveKey[1], 10);
+    const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveKey[2]];
+    effects.push({ type: 'modifier', target, value: v });
+    return effects;
+  }
+
+  // +N a Salvezza Riflessi / Salvezza Tempra / Salvezza Volontà (TSR/TST/TSV)
+  const mSaveNome = d.match(/^\s*\+(\d+)\s+a\s+Salvezza\s+(Riflessi|Tempra|Volontà)\b/i);
+  if (mSaveNome) {
+    const v = parseInt(mSaveNome[1], 10);
+    const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveNome[2]];
+    effects.push({ type: 'modifier', target, value: v });
+    return effects;
+  }
+
+  // +N a tutti i tiri salvezza
+  const mAllSave = d.match(/^\s*\+(\d+)\s+a\s+tutti\s+i\s+tiri\s+salvezza\b/i);
+  if (mAllSave) {
+    const v = parseInt(mAllSave[1], 10);
+    effects.push({ type: 'modifier', target: 'saveReflex', value: v });
+    effects.push({ type: 'modifier', target: 'saveWill', value: v });
+    effects.push({ type: 'modifier', target: 'saveFortitude', value: v });
+    return effects;
+  }
+
+  // +N al tiro salvezza (generico)
+  const mSave = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+salvezza\b/i);
+  if (mSave) {
+    const v = parseInt(mSave[1], 10);
+    effects.push({ type: 'modifier', target: 'saveReflex', value: v });
+    effects.push({ type: 'modifier', target: 'saveWill', value: v });
+    effects.push({ type: 'modifier', target: 'saveFortitude', value: v });
     return effects;
   }
 
@@ -248,32 +290,11 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // +N al tiro salvezza di Riflessi / Tempra / Volontà (specifico)
-  const mSaveKey = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+salvezza\s+di\s+(Riflessi|Tempra|Volontà)\b/i);
-  if (mSaveKey) {
-    const v = parseInt(mSaveKey[1], 10);
-    const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveKey[2]];
-    effects.push({ type: 'modifier', target, value: v });
-    return effects;
-  }
-
-  // +N a tutti i tiri salvezza
-  const mAllSave = d.match(/^\s*\+(\d+)\s+a\s+tutti\s+i\s+tiri\s+salvezza\b/i);
-  if (mAllSave) {
-    const v = parseInt(mAllSave[1], 10);
-    effects.push({ type: 'modifier', target: 'saveReflex', value: v });
-    effects.push({ type: 'modifier', target: 'saveWill', value: v });
-    effects.push({ type: 'modifier', target: 'saveFortitude', value: v });
-    return effects;
-  }
-
-  // +N al tiro salvezza (generico)
-  const mSave = d.match(/^\s*\+(\d+)\s+al\s+tiro\s+salvezza\b/i);
-  if (mSave) {
-    const v = parseInt(mSave[1], 10);
-    effects.push({ type: 'modifier', target: 'saveReflex', value: v });
-    effects.push({ type: 'modifier', target: 'saveWill', value: v });
-    effects.push({ type: 'modifier', target: 'saveFortitude', value: v });
+  // +N alla velocità
+  const mSpeed = d.match(/^\s*\+(\d+)\s+alla\s+velocità\b/i);
+  if (mSpeed) {
+    const v = parseInt(mSpeed[1], 10);
+    effects.push({ type: 'modifier', target: 'speed', value: v });
     return effects;
   }
 
@@ -294,7 +315,13 @@ const seenSlugs = {};
 const dupes = [];
 const validationErrors = [];
 let effectsCompiled = 0;
+let effectsManual = 0;
 let effectsSimpleButUnmapped = 0;
+const noEffectReasons = {};
+
+function recordNoEffect(slug, reason) {
+  noEffectReasons[reason] = (noEffectReasons[reason] || 0) + 1;
+}
 
 for (const t of allTalents) {
   let slug = slugify(t.name);
@@ -302,7 +329,6 @@ for (const t of allTalents) {
 
   if (seenSlugs[slug] !== undefined) {
     seenSlugs[slug]++;
-    // Usa la classe come discriminante se disponibile, altrimenti il numero
     const disc = classSlug ? `-${classSlug}` : `-${seenSlugs[slug]}`;
     slug = slug + disc;
     dupes.push({ name: t.name, slug, originalSlug: slugify(t.name), class: classSlug });
@@ -331,18 +357,38 @@ for (const t of allTalents) {
     data.minLevel = t.level;
   }
 
-  // Salva il testo del talento nel JSON (utile per debugging e riuso)
-  if (t.desc && t.desc.trim()) data.desc = t.desc;
+  // Se c'è un override manuale, usa quello e non ricalcola
+  const override = manualOverrides[fullId];
+  let effects = [];
+  let source = 'auto';
 
-  // Effetti semplici compilati
-  const simpleEffects = parseSimpleEffects(t.desc);
-  if (simpleEffects.length > 0) {
-    effectsCompiled++;
+  if (override && override.effects) {
+    effects = override.effects;
+    source = 'manual';
+    effectsManual++;
   } else {
-    effectsSimpleButUnmapped++;
+    const simpleEffects = parseSimpleEffects(t.desc);
+    if (simpleEffects.length > 0) {
+      effects = simpleEffects;
+      effectsCompiled++;
+    } else {
+      effectsSimpleButUnmapped++;
+      // Determina il motivo per il report
+      const d = (t.desc || '').toLowerCase();
+      if (/rd\s*\d|\riduzione del danno/.test(d)) recordNoEffect(slug, 'meccanica non mappata: riduzione danno / RD');
+      else if (/quadretti|spingere|tirare|movimento forzato/.test(d)) recordNoEffect(slug, 'meccanica non mappata: quadretti / movimento forzato');
+      else if (/azione immediata|azione gratuita|incremento azione/.test(d)) recordNoEffect(slug, 'meccanica non mappata: incremento azioni / azione immediata');
+      else if (/soglia magica|soglia divina|punti di soglia/.test(d)) recordNoEffect(slug, 'meccanica non mappata: soglia magica / divina');
+      else if (/mantenimento|mantenere/.test(d)) recordNoEffect(slug, 'meccanica non mappata: mantenimento');
+      else if (/salvezza|tsr|tst|tsv/.test(d)) recordNoEffect(slug, 'meccanica: tiro salvezza (non mappabile automaticamente)');
+      else if (/velocità/.test(d)) recordNoEffect(slug, 'meccanica: velocità (non mappabile automaticamente)');
+      else recordNoEffect(slug, 'senza effetto semplice riconoscibile');
+    }
   }
 
-  entries.push({ id: fullId, kind: 'feat', effects: simpleEffects, data });
+  entries.push({ id: fullId, kind: 'feat', effects, data });
+
+  if (t.desc && t.desc.trim()) data.desc = t.desc;
 
   const descFull = `${t.tabName} - Livello ${t.level}.${t.requisiti ? ' Requisiti: ' + t.requisiti + '.' : ''} ${t.desc}`.replace(/\s+/g, ' ').trim();
   strings[`${slug}.name`] = t.name;
@@ -366,7 +412,6 @@ fs.writeFileSync(path.join('locales', 'it', 'gv10', 'feats.json'), JSON.stringif
 
 // Report e parse-out nella stessa cartella dello script
 const scriptDir = path.join(__dirname);
-const outDir = scriptDir;
 
 const byCat = {};
 for (const t of allTalents) byCat[t.cat] = (byCat[t.cat] || 0) + 1;
@@ -377,15 +422,30 @@ out += `Entries generate: ${entries.length}\n`;
 out += `Stringhe generate: ${Object.keys(strings).length}\n`;
 out += `Duplicati: ${dupes.length}\n`;
 out += `Per categoria: ${JSON.stringify(byCat)}\n`;
-out += `Effetti semplici compilati: ${effectsCompiled}\n`;
+out += `Effetti semplici compilati automaticamente: ${effectsCompiled}\n`;
+out += `Effetti da override manuale: ${effectsManual}\n`;
 out += `Semplici ma effetto non mappato (effects: []): ${effectsSimpleButUnmapped}\n`;
+
 if (dupes.length) {
   out += `\nDuplicati (risolti con classe come discriminante):\n`;
   for (const d of dupes) out += `  - ${d.name} → ${d.slug} (class: ${d.class ?? '-'})\n`;
 }
+
 if (validationErrors.length) {
   out += `\nERRORI DI VALIDAZIONE:\n`;
   for (const e of validationErrors) out += `  - ${e}\n`;
 }
-fs.writeFileSync(path.join(outDir, 'parse-out.txt'), out, 'utf8');
+
+out += `\n=== RIESUMO MOTIVI EFFETTI NON COMPILATI ===\n`;
+const totalNoEffect = effectsSimpleButUnmapped;
+out += `Totale feat senza effetti: ${totalNoEffect}\n`;
+if (Object.keys(noEffectReasons).length > 0) {
+  for (const [reason, n] of Object.entries(noEffectReasons).sort((a, b) => b[1] - a[1])) {
+    out += `  - ${reason}: ${n}\n`;
+  }
+} else {
+  out += `  (nessuno)\n`;
+}
+
+fs.writeFileSync(path.join(scriptDir, 'parse-out.txt'), out, 'utf8');
 console.log(out);
