@@ -14,7 +14,8 @@
       "data": {
         "category": "general",
         "minLevel": 1,
-        "desc": "Acquisisce l’addestramento in un’arma esotica"
+        "desc": "Acquisisce l’addestramento in un’arma esotica",
+        "prerequisites": "Addestramento in un’arma dello stesso gruppo"
       }
     },
     {
@@ -24,7 +25,8 @@
       "data": {
         "category": "general",
         "minLevel": 1,
-        "desc": "Acquisisce l’addestramento in un’armatura esotica"
+        "desc": "Acquisisce l’addestramento in un’armatura esotica",
+        "prerequisites": "Addestramento in un’armatura dello stesso gruppo"
       }
     },
     {
@@ -211,7 +213,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 1,
-        "desc": "Il seguace animale ottiene un livello. Il personaggio ottiene +2 alle prove di Saggezza quando il seguace si trova entro 10 da lui, tutte le preghiere del personaggio con area personale influenzano anche il seguace; il seguace può anche acquisire un tratto divino che gli permette di emettere luce fioca ad emanazione 1"
+        "desc": "Il seguace animale ottiene un livello. Il personaggio ottiene +2 alle prove di Saggezza quando il seguace si trova entro 10 da lui, tutte le preghiere del personaggio con area personale influenzano anche il seguace; il seguace può anche acquisire un tratto divino che gli permette di emettere luce fioca ad emanazione 1",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -244,7 +247,8 @@
       "data": {
         "category": "general",
         "minLevel": 1,
-        "desc": "+1 al tiro per colpire quando utilizza l’arma selezionata"
+        "desc": "+1 al tiro per colpire quando utilizza l’arma selezionata",
+        "prerequisites": "Addestramento nell’arma"
       }
     },
     {
@@ -278,7 +282,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 1,
-        "desc": "+1 al tiro per colpire utilizzando lo strumento scelto"
+        "desc": "+1 al tiro per colpire utilizzando lo strumento scelto",
+        "prerequisites": "Addestramento nello strumento"
       }
     },
     {
@@ -450,7 +455,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 1,
-        "desc": "Il seguace animale ottiene un livello. Il personaggio ottiene un +2 alle prove di Intelligenza quando il seguace animale è entro 10, il seguace acquisisce la capacità di comunicare nel linguaggio preferito dal padrone e può aggiungere un tratto da esterno"
+        "desc": "Il seguace animale ottiene un livello. Il personaggio ottiene un +2 alle prove di Intelligenza quando il seguace animale è entro 10, il seguace acquisisce la capacità di comunicare nel linguaggio preferito dal padrone e può aggiungere un tratto da esterno",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -788,7 +794,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 1,
-        "desc": "Il seguace animale guadagna un livello.Se il personaggio ed il seguace sono adiacenti il personaggio, come interruzione immediata, può subire un attacco fisico diretto al suo seguace come se ne fosse il bersaglio"
+        "desc": "Il seguace animale guadagna un livello.Se il personaggio ed il seguace sono adiacenti il personaggio, come interruzione immediata, può subire un attacco fisico diretto al suo seguace come se ne fosse il bersaglio",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -896,7 +903,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 1,
-        "desc": "Il seguace animale ottiene un livello. Il personaggio ha +2 alle prove di abilità quando il seguace si trova entro 10 da lui, inoltre il seguace sarà in grado di eseguire azioni legate alle abilità del suo padrone utilizzando il punteggio del padrone (es. svuotare tasche, scalare) con i limiti fisici e intellettivi del seguace."
+        "desc": "Il seguace animale ottiene un livello. Il personaggio ha +2 alle prove di abilità quando il seguace si trova entro 10 da lui, inoltre il seguace sarà in grado di eseguire azioni legate alle abilità del suo padrone utilizzando il punteggio del padrone (es. svuotare tasche, scalare) con i limiti fisici e intellettivi del seguace.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -929,7 +937,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 1,
-        "desc": "Il personaggio ottiene un talento Seguace animale di quarto livello o inferiore di guerriero o vagabondo."
+        "desc": "Il personaggio ottiene un talento Seguace animale di quarto livello o inferiore di guerriero o vagabondo.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -1028,7 +1037,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 2,
-        "desc": "E' in grado di applicare una dose di veleno su di un’arma con un’azione standard. Il veleno durerà un turno per poi perdere efficacia. Un attacco a segno consuma il veleno applicato sull’arma. Il veleno causerà 2 danni continuati (T) da veleno in aggiunta al danno dell'arma."
+        "desc": "E' in grado di applicare una dose di veleno su di un’arma con un’azione standard. Il veleno durerà un turno per poi perdere efficacia. Un attacco a segno consuma il veleno applicato sull’arma. Il veleno causerà 2 danni continuati (T) da veleno in aggiunta al danno dell'arma.",
+        "prerequisites": "gv10:feat/conoscere-veleni"
       }
     },
     {
@@ -1217,7 +1227,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 2,
-        "desc": "Colpo rapido rende il bersaglio rintronato 2 per un round"
+        "desc": "Colpo rapido rende il bersaglio rintronato 2 per un round",
+        "prerequisites": "gv10:feat/colpo-rapido-i"
       }
     },
     {
@@ -1250,7 +1261,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 2,
-        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello"
+        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello",
+        "prerequisites": "gv10:feat/conoscenze-specialistiche-i"
       }
     },
     {
@@ -1261,7 +1273,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 2,
-        "desc": "Il personaggio approfondisce le conoscenze nei confronti della razza selezionata con Nemico Prescelto, arriva a conoscere alcuni aspetti delle abitudini della stessa e alcune qualità speciali a discrezione del DM. Sarà inoltre in grado di percepire la presenza di un individuo della razza selezionata entro 18 metri (anche se non individuabile) e di identificarne l'esatta posizione entro 6 metri."
+        "desc": "Il personaggio approfondisce le conoscenze nei confronti della razza selezionata con Nemico Prescelto, arriva a conoscere alcuni aspetti delle abitudini della stessa e alcune qualità speciali a discrezione del DM. Sarà inoltre in grado di percepire la presenza di un individuo della razza selezionata entro 18 metri (anche se non individuabile) e di identificarne l'esatta posizione entro 6 metri.",
+        "prerequisites": "gv10:feat/nemico-prescelto"
       }
     },
     {
@@ -1394,7 +1407,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 2,
-        "desc": "Può ridurre di 1d6 i danni da furtivo per rendere il bersaglio rallentato 3 continuato (T), non è possibile ridurre più di 1d6"
+        "desc": "Può ridurre di 1d6 i danni da furtivo per rendere il bersaglio rallentato 3 continuato (T), non è possibile ridurre più di 1d6",
+        "prerequisites": "Attacco furtivo"
       }
     },
     {
@@ -1470,7 +1484,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 2,
-        "desc": "Quando utilizza Ira ottiene +1 ai danni e -1 alle difese in aggiunta ai normali effetti"
+        "desc": "Quando utilizza Ira ottiene +1 ai danni e -1 alle difese in aggiunta ai normali effetti",
+        "prerequisites": "gv10:feat/ira"
       }
     },
     {
@@ -1530,7 +1545,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 2,
-        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 2 potrà scegliere talenti di metamagia di quinto livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione"
+        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 2 potrà scegliere talenti di metamagia di quinto livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione",
+        "prerequisites": "gv10:feat/metamagia-specializzata-i"
       }
     },
     {
@@ -1590,7 +1606,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 2,
-        "desc": "Può effettuare una curva di 45° mentre corre o carica"
+        "desc": "Può effettuare una curva di 45° mentre corre o carica",
+        "prerequisites": "gv10:feat/correre"
       }
     },
     {
@@ -1833,7 +1850,8 @@
       "data": {
         "category": "general",
         "minLevel": 2,
-        "desc": "Il seguace animale guadagna un livello. Il seguace sarà in grado di combattere attivamente seguendo le direttive del suo padrone,  può dare un compito al seguace con l’azione standard"
+        "desc": "Il seguace animale guadagna un livello. Il seguace sarà in grado di combattere attivamente seguendo le direttive del suo padrone,  può dare un compito al seguace con l’azione standard",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -1905,7 +1923,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 2,
-        "desc": "Il personaggio ottiene un talento Seguace animale di quinto livello o inferiore di guerriero o vagabondo."
+        "desc": "Il personaggio ottiene un talento Seguace animale di quinto livello o inferiore di guerriero o vagabondo.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -2070,7 +2089,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 3,
-        "desc": "Infligge 1d8 danni fisici"
+        "desc": "Infligge 1d8 danni fisici",
+        "prerequisites": "gv10:feat/colpo-rapido-i"
       }
     },
     {
@@ -2103,7 +2123,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 3,
-        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello"
+        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello",
+        "prerequisites": "gv10:feat/conoscenze-specialistiche-ii"
       }
     },
     {
@@ -2114,7 +2135,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 3,
-        "desc": "+1 alla velocità quando corre, non concede VIC a causa della corsa"
+        "desc": "+1 alla velocità quando corre, non concede VIC a causa della corsa",
+        "prerequisites": "gv10:feat/correre"
       }
     },
     {
@@ -2125,7 +2147,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 3,
-        "desc": "Può effettuare l’azione di incalzare come reazione immediata quando mette a segno un colpo critico"
+        "desc": "Può effettuare l’azione di incalzare come reazione immediata quando mette a segno un colpo critico",
+        "prerequisites": "gv10:feat/incalzare"
       }
     },
     {
@@ -2235,7 +2258,8 @@
         "category": "class",
         "class": "gv10:class/druido",
         "minClassLevel": 3,
-        "desc": "Il personaggio ottiene immunità dall'elemento selezionato, tutti i suoi attacchi aggiungono il descrittore elemento in aggiunta agli altri descrittori."
+        "desc": "Il personaggio ottiene immunità dall'elemento selezionato, tutti i suoi attacchi aggiungono il descrittore elemento in aggiunta agli altri descrittori.",
+        "prerequisites": "gv10:feat/senso-della-natura"
       }
     },
     {
@@ -2268,7 +2292,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 3,
-        "desc": "Può ridurre di 1d6 il danno del furtivo per effettuare uno scatto di un quadretto come reazione immediata (se il furtivo deriva dallo stile Reazioni Immediate lo scatto sarà compreso nell’azione furtiva)"
+        "desc": "Può ridurre di 1d6 il danno del furtivo per effettuare uno scatto di un quadretto come reazione immediata (se il furtivo deriva dallo stile Reazioni Immediate lo scatto sarà compreso nell’azione furtiva)",
+        "prerequisites": "Attacco furtivo"
       }
     },
     {
@@ -2296,7 +2321,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 3,
-        "desc": "Può utilizzare un’azione standard per ottenere 5 punti ferita temporanei se non indossa armature"
+        "desc": "Può utilizzare un’azione standard per ottenere 5 punti ferita temporanei se non indossa armature",
+        "prerequisites": "gv10:feat/pelle-resistente"
       }
     },
     {
@@ -2307,7 +2333,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 3,
-        "desc": "L'azione di imposizione delle mani è ora un'azione di movimento invece di standard; aumenta il massimo di soglia utilizzabile a 10 punti"
+        "desc": "L'azione di imposizione delle mani è ora un'azione di movimento invece di standard; aumenta il massimo di soglia utilizzabile a 10 punti",
+        "prerequisites": "gv10:feat/imposizione-delle-mani"
       }
     },
     {
@@ -2318,7 +2345,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 3,
-        "desc": "Non deve più effettuare prove di concentrazione quando lancia un potere in sella"
+        "desc": "Non deve più effettuare prove di concentrazione quando lancia un potere in sella",
+        "prerequisites": "Combattere in sella"
       }
     },
     {
@@ -2362,7 +2390,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 3,
-        "desc": "Immune alle condizioni di rallentato e immobilizzato se sta utilizzando Ira"
+        "desc": "Immune alle condizioni di rallentato e immobilizzato se sta utilizzando Ira",
+        "prerequisites": "gv10:feat/ira"
       }
     },
     {
@@ -2384,7 +2413,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 3,
-        "desc": "Come Maestria ma il bonus può essere assegnato ad un alleato adiacente"
+        "desc": "Come Maestria ma il bonus può essere assegnato ad un alleato adiacente",
+        "prerequisites": "gv10:feat/maestria"
       }
     },
     {
@@ -2417,7 +2447,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 3,
-        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 3 potrà scegliere talenti di metamagia di sesto livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione"
+        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 3 potrà scegliere talenti di metamagia di sesto livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione",
+        "prerequisites": "gv10:feat/metamagia-specializzata-ii"
       }
     },
     {
@@ -2428,7 +2459,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 3,
-        "desc": "+1 velocità"
+        "desc": "+1 velocità",
+        "prerequisites": "gv10:feat/movimento-accelerato-i"
       }
     },
     {
@@ -2450,7 +2482,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 3,
-        "desc": "Ottiene +2 alle difese e RD 1/totale contro la razza selezionata con Nemico prescelto"
+        "desc": "Ottiene +2 alle difese e RD 1/totale contro la razza selezionata con Nemico prescelto",
+        "prerequisites": "gv10:feat/nemico-prescelto"
       }
     },
     {
@@ -2618,7 +2651,8 @@
       "data": {
         "category": "general",
         "minLevel": 3,
-        "desc": "Il seguace animale guadagna un livello.  riesce a creare un lieve legame telepatico con l’animale: percepisce distanza e direzione dell'animale, il suo stato di salute e l’emozione predominante che sta provando"
+        "desc": "Il seguace animale guadagna un livello.  riesce a creare un lieve legame telepatico con l’animale: percepisce distanza e direzione dell'animale, il suo stato di salute e l’emozione predominante che sta provando",
+        "prerequisites": "Seguace animale potenziato"
       }
     },
     {
@@ -2673,7 +2707,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 3,
-        "desc": "Il personaggio ottiene un talento Seguace animale di sesto livello o inferiore di guerriero o vagabondo."
+        "desc": "Il personaggio ottiene un talento Seguace animale di sesto livello o inferiore di guerriero o vagabondo.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -2722,7 +2757,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 3,
-        "desc": "+1 a tutte le difese"
+        "desc": "+1 a tutte le difese",
+        "prerequisites": "Competenza in uno strumento (bastone)"
       }
     },
     {
@@ -2733,7 +2769,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 3,
-        "desc": "-1 ai tiri salvezza dei bersagli dei poteri"
+        "desc": "-1 ai tiri salvezza dei bersagli dei poteri",
+        "prerequisites": "Competenza in uno strumento (globo)"
       }
     },
     {
@@ -2755,7 +2792,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 3,
-        "desc": "+1 al tiro per colpire e danni con incantesimi di contatto ed aree ravvicinate"
+        "desc": "+1 al tiro per colpire e danni con incantesimi di contatto ed aree ravvicinate",
+        "prerequisites": "Competenza in uno strumento (pugnale)"
       }
     },
     {
@@ -2772,7 +2810,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 3,
-        "desc": "+1 al tiro per colpire con incantesimi a distanza"
+        "desc": "+1 al tiro per colpire con incantesimi a distanza",
+        "prerequisites": "Competenza in uno strumento (bacchetta)"
       }
     },
     {
@@ -2783,7 +2822,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 3,
-        "desc": "Gli incantesimi possono avere l’area incrementata di 1, le vampe la lunghezza sarà raddoppiata, per i muri può scegliere se raddoppiare la lunghezza o l'altezza"
+        "desc": "Gli incantesimi possono avere l’area incrementata di 1, le vampe la lunghezza sarà raddoppiata, per i muri può scegliere se raddoppiare la lunghezza o l'altezza",
+        "prerequisites": "Competenza in uno strumento (verga)"
       }
     },
     {
@@ -2804,7 +2844,8 @@
       "data": {
         "category": "general",
         "minLevel": 3,
-        "desc": "Dimezza le penalità al tiro per colpire in caso di attacco a distanza durante il combattimento in sella"
+        "desc": "Dimezza le penalità al tiro per colpire in caso di attacco a distanza durante il combattimento in sella",
+        "prerequisites": "Combattere in sella"
       }
     },
     {
@@ -2826,7 +2867,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 3,
-        "desc": "Quando prepara una dose di veleno può aggiungere uno di questi effetti al veleno: rallentato 2, frastornato, scosso 3."
+        "desc": "Quando prepara una dose di veleno può aggiungere uno di questi effetti al veleno: rallentato 2, frastornato, scosso 3.",
+        "prerequisites": "gv10:feat/applicare-veleno"
       }
     },
     {
@@ -2843,7 +2885,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 4,
-        "desc": "+1 ai danni quando usa un potere con descrittore selezionato"
+        "desc": "+1 ai danni quando usa un potere con descrittore selezionato",
+        "prerequisites": "Affinità arcana"
       }
     },
     {
@@ -2887,7 +2930,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 4,
-        "desc": "+2d8 danni quando utilizza il colpo mortale"
+        "desc": "+2d8 danni quando utilizza il colpo mortale",
+        "prerequisites": "gv10:feat/colpo-mortale"
       }
     },
     {
@@ -2898,7 +2942,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 4,
-        "desc": "Il danno di colpo potente è ora 1d4 invece di 1"
+        "desc": "Il danno di colpo potente è ora 1d4 invece di 1",
+        "prerequisites": "gv10:feat/colpo-potente"
       }
     },
     {
@@ -2909,7 +2954,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 4,
-        "desc": "Il personaggio può effettuare due attacchi utilizzando Colpo rapido, ognuno di essi può essere effettuato prima o dopo l'attacco standard"
+        "desc": "Il personaggio può effettuare due attacchi utilizzando Colpo rapido, ognuno di essi può essere effettuato prima o dopo l'attacco standard",
+        "prerequisites": "gv10:feat/colpo-rapido-i"
       }
     },
     {
@@ -2920,7 +2966,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 4,
-        "desc": "Il seguace animale ottiene un livello. Il personaggio può decidere che ogni preghiera abbia come bersaglio anche il seguace se esso si trova entro 10 da lui. In questo caso il potere costerà il doppio in punti di soglia divina"
+        "desc": "Il seguace animale ottiene un livello. Il personaggio può decidere che ogni preghiera abbia come bersaglio anche il seguace se esso si trova entro 10 da lui. In questo caso il potere costerà il doppio in punti di soglia divina",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -2931,7 +2978,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 4,
-        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello"
+        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello",
+        "prerequisites": "gv10:feat/conoscenze-specialistiche-iii"
       }
     },
     {
@@ -3013,7 +3061,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 4,
-        "desc": "Il famiglio ottiene un livello. Il personaggio può decidere che i suoi incantesimi abbiano origine dal seguace se esso si trova entro 10 quadretti"
+        "desc": "Il famiglio ottiene un livello. Il personaggio può decidere che i suoi incantesimi abbiano origine dal seguace se esso si trova entro 10 quadretti",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -3052,7 +3101,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 4,
-        "desc": "+1 al tiro per colpire quando utilizza un potere con descrittore selezionato"
+        "desc": "+1 al tiro per colpire quando utilizza un potere con descrittore selezionato",
+        "prerequisites": "Focalizzazione arcana"
       }
     },
     {
@@ -3113,7 +3163,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 4,
-        "desc": "Il seguace animale guadagna un livello. Il seguace garantisce un  +1 a tutte le difese del personaggio quando gli è adiacente, inoltre può utilizzare un’interruzione immediata quando riceve un attacco in mischia per costringere l’attaccante ad avere come bersaglio il seguace che si trova adiacente al personaggio."
+        "desc": "Il seguace animale guadagna un livello. Il seguace garantisce un  +1 a tutte le difese del personaggio quando gli è adiacente, inoltre può utilizzare un’interruzione immediata quando riceve un attacco in mischia per costringere l’attaccante ad avere come bersaglio il seguace che si trova adiacente al personaggio.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -3124,7 +3175,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 4,
-        "desc": "Può effettuare l'azione di incalzare quando rende sanguinante un avversario"
+        "desc": "Può effettuare l'azione di incalzare quando rende sanguinante un avversario",
+        "prerequisites": "gv10:feat/incalzare"
       }
     },
     {
@@ -3141,7 +3193,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 4,
-        "desc": "+1 ai danni quando usa incantesimo potente"
+        "desc": "+1 ai danni quando usa incantesimo potente",
+        "prerequisites": "gv10:feat/incantesimo-potente"
       }
     },
     {
@@ -3158,7 +3211,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 4,
-        "desc": "+1 al tiro per colpire quando usa incantesimo preciso"
+        "desc": "+1 al tiro per colpire quando usa incantesimo preciso",
+        "prerequisites": "gv10:feat/incantesimo-preciso"
       }
     },
     {
@@ -3168,7 +3222,8 @@
       "data": {
         "category": "general",
         "minLevel": 4,
-        "desc": "Migliora i rudimenti della classe selezionata: Guerriero: acquisisce un talento di livello 2. Mago: acquisisce un incantesimo di secondo livello come capacità magica. Sacerdote: acquisisce una preghiera di secondo livello come capacità divina. Vagabondo: acquisisce uno stile di livello 1 di qualsiasi albero"
+        "desc": "Migliora i rudimenti della classe selezionata: Guerriero: acquisisce un talento di livello 2. Mago: acquisisce un incantesimo di secondo livello come capacità magica. Sacerdote: acquisisce una preghiera di secondo livello come capacità divina. Vagabondo: acquisisce uno stile di livello 1 di qualsiasi albero",
+        "prerequisites": "gv10:feat/infarinatura-1"
       }
     },
     {
@@ -3211,7 +3266,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 4,
-        "desc": "+2 a velocità e può scattare di 2 quadretti quando utilizza Ira"
+        "desc": "+2 a velocità e può scattare di 2 quadretti quando utilizza Ira",
+        "prerequisites": "gv10:feat/ira"
       }
     },
     {
@@ -3222,7 +3278,8 @@
         "category": "class",
         "class": "gv10:class/bardo",
         "minClassLevel": 4,
-        "desc": "Ispirazione rinvigorente concede 1d4 aggiuntivo"
+        "desc": "Ispirazione rinvigorente concede 1d4 aggiuntivo",
+        "prerequisites": "gv10:feat/ispirazione-rinvigorente"
       }
     },
     {
@@ -3288,7 +3345,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 4,
-        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 4 Specialista 1 potrà scegliere talenti di metamagia di quinto livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione"
+        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 4 Specialista 1 potrà scegliere talenti di metamagia di quinto livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione",
+        "prerequisites": "gv10:feat/metamagia-specializzata-iii"
       }
     },
     {
@@ -3299,7 +3357,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 4,
-        "desc": "+4 alle difese contro attacchi di opportunità"
+        "desc": "+4 alle difese contro attacchi di opportunità",
+        "prerequisites": "gv10:feat/mobilita"
       }
     },
     {
@@ -3321,7 +3380,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 4,
-        "desc": "Il personaggio ottiene un ulteriore +1 al tiro per colpire ed ai danni contro la razza prescelta."
+        "desc": "Il personaggio ottiene un ulteriore +1 al tiro per colpire ed ai danni contro la razza prescelta.",
+        "prerequisites": "gv10:feat/nemico-prescelto"
       }
     },
     {
@@ -3354,7 +3414,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 4,
-        "desc": "Riduzione del danno 1/totale"
+        "desc": "Riduzione del danno 1/totale",
+        "prerequisites": "gv10:feat/pelle-dura"
       }
     },
     {
@@ -3376,7 +3437,8 @@
         "category": "class",
         "class": "gv10:class/magewar",
         "minClassLevel": 4,
-        "desc": "Riduce di altri 5 punti la penalità di armatura durante il lancio di poteri"
+        "desc": "Riduce di altri 5 punti la penalità di armatura durante il lancio di poteri",
+        "prerequisites": "gv10:feat/potere-in-armatura"
       }
     },
     {
@@ -3415,7 +3477,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 4,
-        "desc": "+1 ai danni quando usa preghiera potente"
+        "desc": "+1 ai danni quando usa preghiera potente",
+        "prerequisites": "gv10:feat/preghiera-potente"
       }
     },
     {
@@ -3432,7 +3495,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 4,
-        "desc": "+1 al tiro per colpire quando usa preghiera precisa"
+        "desc": "+1 al tiro per colpire quando usa preghiera precisa",
+        "prerequisites": "gv10:feat/preghiera-precisa"
       }
     },
     {
@@ -3524,7 +3588,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 4,
-        "desc": "Non concede VIC quando è scosso o frastornato"
+        "desc": "Non concede VIC quando è scosso o frastornato",
+        "prerequisites": "gv10:feat/schivare-prodigioso"
       }
     },
     {
@@ -3552,7 +3617,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 4,
-        "desc": "Abiurazione, quando lancia con successo un potere della scuola ottiene RD 2/totale per un round"
+        "desc": "Abiurazione, quando lancia con successo un potere della scuola ottiene RD 2/totale per un round",
+        "prerequisites": "gv10:feat/scuola-focalizzata"
       }
     },
     {
@@ -3602,7 +3668,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 4,
-        "desc": "Il seguace animale ottiene un livello. Il compagno ottiene due talenti da vagabondo di 4 livello o inferiore."
+        "desc": "Il seguace animale ottiene un livello. Il compagno ottiene due talenti da vagabondo di 4 livello o inferiore.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -3635,7 +3702,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 4,
-        "desc": "Il personaggio ottiene un talento Seguace animale di settimo livello o inferiore di guerriero o vagabondo."
+        "desc": "Il personaggio ottiene un talento Seguace animale di settimo livello o inferiore di guerriero o vagabondo.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -3663,7 +3731,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 4,
-        "desc": "+1 ai danni con l’arma"
+        "desc": "+1 ai danni con l’arma",
+        "prerequisites": "Competenza nell’arma (arma)"
       }
     },
     {
@@ -3674,7 +3743,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 4,
-        "desc": "Riduzione del danno 1/totale quando indossa l’armatura"
+        "desc": "Riduzione del danno 1/totale quando indossa l’armatura",
+        "prerequisites": "Competenza nell’armatura (armatura)"
       }
     },
     {
@@ -3738,7 +3808,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 4,
-        "desc": "Quando effettua un attacco a distanza da nascosto e manca può rimanere nascosto"
+        "desc": "Quando effettua un attacco a distanza da nascosto e manca può rimanere nascosto",
+        "prerequisites": "Vagabondo furtivo"
       }
     },
     {
@@ -3749,7 +3820,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 4,
-        "desc": "Il veleno causa 4 danni continuati (T) invece di 2"
+        "desc": "Il veleno causa 4 danni continuati (T) invece di 2",
+        "prerequisites": "gv10:feat/applicare-veleno"
       }
     },
     {
@@ -3803,7 +3875,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 5,
-        "desc": "Quando colpisce un avversario con un potere può recuperare 3 punti di soglia magica come reazione immediata"
+        "desc": "Quando colpisce un avversario con un potere può recuperare 3 punti di soglia magica come reazione immediata",
+        "prerequisites": "gv10:feat/ardore-arcano"
       }
     },
     {
@@ -3831,7 +3904,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 5,
-        "desc": "Quando colpisce un avversario può recuperare un potere con recupero minore come reazione immediata"
+        "desc": "Quando colpisce un avversario può recuperare un potere con recupero minore come reazione immediata",
+        "prerequisites": "gv10:feat/ardore-divino"
       }
     },
     {
@@ -3848,7 +3922,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 5,
-        "desc": "Può ottenere 5 punti ferita temporanei come reazione immediata ogni volta che mette a segno un attacco."
+        "desc": "Può ottenere 5 punti ferita temporanei come reazione immediata ogni volta che mette a segno un attacco.",
+        "prerequisites": "gv10:feat/ardore"
       }
     },
     {
@@ -3892,7 +3967,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 5,
-        "desc": "Riduce di 1 l’azione di canalizzare potere"
+        "desc": "Riduce di 1 l’azione di canalizzare potere",
+        "prerequisites": "Canalizzare potere"
       }
     },
     {
@@ -3903,7 +3979,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 5,
-        "desc": "La cavalcatura ha diritto ad un'azione di movimento (se ne ha ancora a disposizione) dopo aver effettuato una carica con attacco da parte del cavaliere (vedi Combattimento in Sella nella sezione Combattimento). L'azione di movimento in questione deve esse"
+        "desc": "La cavalcatura ha diritto ad un'azione di movimento (se ne ha ancora a disposizione) dopo aver effettuato una carica con attacco da parte del cavaliere (vedi Combattimento in Sella nella sezione Combattimento). L'azione di movimento in questione deve esse",
+        "prerequisites": "Combattere in sella"
       }
     },
     {
@@ -3924,7 +4001,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 5,
-        "desc": "Colpo rapido frastorna un round"
+        "desc": "Colpo rapido frastorna un round",
+        "prerequisites": "gv10:feat/colpo-rapido-i"
       }
     },
     {
@@ -3946,7 +4024,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 5,
-        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello"
+        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello",
+        "prerequisites": "gv10:feat/conoscenze-specialistiche-iv"
       }
     },
     {
@@ -3988,7 +4067,8 @@
         "category": "class",
         "class": "gv10:class/magewar",
         "minClassLevel": 5,
-        "desc": "Ottiene resistenza 2/totale, i danni assorbiti in questo modo consumano altrettanti punti di soglia magica"
+        "desc": "Ottiene resistenza 2/totale, i danni assorbiti in questo modo consumano altrettanti punti di soglia magica",
+        "prerequisites": "gv10:feat/difesa-arcana"
       }
     },
     {
@@ -3999,7 +4079,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 5,
-        "desc": "Il personaggio ottiene RD 1/totale quando è infervorato."
+        "desc": "Il personaggio ottiene RD 1/totale quando è infervorato.",
+        "prerequisites": "gv10:feat/difesa-della-fede"
       }
     },
     {
@@ -4010,7 +4091,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 5,
-        "desc": "Immune a tutti gli effetti di mancato"
+        "desc": "Immune a tutti gli effetti di mancato",
+        "prerequisites": "gv10:feat/eludere"
       }
     },
     {
@@ -4053,7 +4135,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 5,
-        "desc": "Gli incantesimi ad emanazione e propagazione hanno l'area incrementata di 2, gli incantesimi con area vampa hanno la vampa con lunghezza triplicata mentre quelli con area muro possono triplicare la lunghezza o l'altezza a scelta"
+        "desc": "Gli incantesimi ad emanazione e propagazione hanno l'area incrementata di 2, gli incantesimi con area vampa hanno la vampa con lunghezza triplicata mentre quelli con area muro possono triplicare la lunghezza o l'altezza a scelta",
+        "prerequisites": "gv10:feat/incantesimo-esteso"
       }
     },
     {
@@ -4075,7 +4158,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 5,
-        "desc": "-1 ai tiri salvezza dei bersagli dei poteri"
+        "desc": "-1 ai tiri salvezza dei bersagli dei poteri",
+        "prerequisites": "gv10:feat/incantesimo-intenso"
       }
     },
     {
@@ -4118,7 +4202,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 5,
-        "desc": "Immune ai poteri con descrittore psichico quando è utilizza Ira"
+        "desc": "Immune ai poteri con descrittore psichico quando è utilizza Ira",
+        "prerequisites": "gv10:feat/ira"
       }
     },
     {
@@ -4151,7 +4236,8 @@
         "category": "class",
         "class": "gv10:class/magewar",
         "minClassLevel": 5,
-        "desc": "Può spendere fino a 6 punti quando utilizza l'azione di Attacco arcano o Danno arcano"
+        "desc": "Può spendere fino a 6 punti quando utilizza l'azione di Attacco arcano o Danno arcano",
+        "prerequisites": "Attacco arcano oppure Danno arcano"
       }
     },
     {
@@ -4184,7 +4270,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 5,
-        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 5 potrà scegliere talenti di metamagia di ottavo livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione"
+        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 5 potrà scegliere talenti di metamagia di ottavo livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione",
+        "prerequisites": "gv10:feat/metamagia-specializzata-iv"
       }
     },
     {
@@ -4195,7 +4282,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 5,
-        "desc": "+1 velocità"
+        "desc": "+1 velocità",
+        "prerequisites": "gv10:feat/movimento-accelerato-ii"
       }
     },
     {
@@ -4228,7 +4316,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 5,
-        "desc": "Gli alleati entro 5 dal personaggio ottengono i suoi stessi bonus nei confronti della razza selezionata con Nemico prescelto."
+        "desc": "Gli alleati entro 5 dal personaggio ottengono i suoi stessi bonus nei confronti della razza selezionata con Nemico prescelto.",
+        "prerequisites": "gv10:feat/nemico-prescelto"
       }
     },
     {
@@ -4261,7 +4350,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 5,
-        "desc": "Le preghiere ad emanazione e propagazione hanno l'area incrementata di 2, le preghiere con area vampa hanno la lunghezza triplicata mentre quelli con area muro possono triplicare la lunghezza o l'altezza a scelta.\r\nIl costo in punti di soglia divina raddoppia."
+        "desc": "Le preghiere ad emanazione e propagazione hanno l'area incrementata di 2, le preghiere con area vampa hanno la lunghezza triplicata mentre quelli con area muro possono triplicare la lunghezza o l'altezza a scelta.\r\nIl costo in punti di soglia divina raddoppia.",
+        "prerequisites": "gv10:feat/preghiera-estesa"
       }
     },
     {
@@ -4272,7 +4362,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 5,
-        "desc": "-2 ai tiri salvezza dei bersagli della preghiera consumando il doppio del costo in punti di soglia divina"
+        "desc": "-2 ai tiri salvezza dei bersagli della preghiera consumando il doppio del costo in punti di soglia divina",
+        "prerequisites": "gv10:feat/preghiera-intensa"
       }
     },
     {
@@ -4294,7 +4385,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 5,
-        "desc": "Triplica la distanza di una preghiera consumando il doppio del costo in punti di soglia divina"
+        "desc": "Triplica la distanza di una preghiera consumando il doppio del costo in punti di soglia divina",
+        "prerequisites": "gv10:feat/preghiera-lontana"
       }
     },
     {
@@ -4393,7 +4485,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 5,
-        "desc": "Quando viene mancato da un attacco il personaggio può scattare un quadretto come reazione immediata utilizzando 5 punti di Soglia Divina; se ha appena utilizzato Difese Ki questo scatto è un'azione gratuita e non costa SD"
+        "desc": "Quando viene mancato da un attacco il personaggio può scattare un quadretto come reazione immediata utilizzando 5 punti di Soglia Divina; se ha appena utilizzato Difese Ki questo scatto è un'azione gratuita e non costa SD",
+        "prerequisites": "Difesa Ki"
       }
     },
     {
@@ -4414,7 +4507,8 @@
       "data": {
         "category": "general",
         "minLevel": 5,
-        "desc": "Il seguace animale guadagna un livello. Il seguace utilizza i punteggi Riflessi, Tempra e Volontà del personaggio anziché i propri se migliori"
+        "desc": "Il seguace animale guadagna un livello. Il seguace utilizza i punteggi Riflessi, Tempra e Volontà del personaggio anziché i propri se migliori",
+        "prerequisites": "Seguace animale potenziato"
       }
     },
     {
@@ -4458,7 +4552,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 5,
-        "desc": "Il personaggio ottiene un talento Seguace animale di ottavo livello o inferiore di guerriero o vagabondo."
+        "desc": "Il personaggio ottiene un talento Seguace animale di ottavo livello o inferiore di guerriero o vagabondo.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -4491,7 +4586,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 5,
-        "desc": "Riduce a un round completo il tempo di studio del nemico"
+        "desc": "Riduce a un round completo il tempo di studio del nemico",
+        "prerequisites": "gv10:feat/studiare-il-nemico"
       }
     },
     {
@@ -4530,7 +4626,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "+1 ai danni quando utilizza un potere con descrittore selezionato"
+        "desc": "+1 ai danni quando utilizza un potere con descrittore selezionato",
+        "prerequisites": "Affinità arcana migliorato"
       }
     },
     {
@@ -4552,7 +4649,8 @@
         "category": "race",
         "race": "gv10:species/elfo",
         "minLevel": 6,
-        "desc": "+1 a tiro per colpire e danni con archi e lame"
+        "desc": "+1 a tiro per colpire e danni con archi e lame",
+        "prerequisites": "gv10:feat/armi-elfiche"
       }
     },
     {
@@ -4569,7 +4667,8 @@
         "category": "race",
         "race": "gv10:species/fex",
         "minLevel": 6,
-        "desc": "+1 al tiro per colpire e ai danni quando utilizza armi semplici"
+        "desc": "+1 al tiro per colpire e ai danni quando utilizza armi semplici",
+        "prerequisites": "gv10:feat/armi-fex"
       }
     },
     {
@@ -4586,7 +4685,8 @@
         "category": "race",
         "race": "gv10:species/nano",
         "minLevel": 6,
-        "desc": "+1 al tiro per colpire e ai danni con asce e martelli"
+        "desc": "+1 al tiro per colpire e ai danni con asce e martelli",
+        "prerequisites": "gv10:feat/armi-naniche"
       }
     },
     {
@@ -4663,7 +4763,8 @@
         "category": "race",
         "race": "gv10:species/gnomo",
         "minLevel": 6,
-        "desc": "Un incantesimo di secondo livello diventa una capacità magica"
+        "desc": "Un incantesimo di secondo livello diventa una capacità magica",
+        "prerequisites": "gv10:feat/capacita-magica-i"
       }
     },
     {
@@ -4691,7 +4792,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 6,
-        "desc": "L'attacco infligge 1d10 danni fisici"
+        "desc": "L'attacco infligge 1d10 danni fisici",
+        "prerequisites": "gv10:feat/colpo-rapido-migliorato"
       }
     },
     {
@@ -4702,7 +4804,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 6,
-        "desc": "Il seguace animale ottiene un livello. Se il compagno diventa sanguinante il personaggio si infervora, inoltre può sempre decidere di utilizzare punti ferita del seguace invece di punti di soglia divina per il lancio delle preghiere se si trova entro 10 da lui"
+        "desc": "Il seguace animale ottiene un livello. Se il compagno diventa sanguinante il personaggio si infervora, inoltre può sempre decidere di utilizzare punti ferita del seguace invece di punti di soglia divina per il lancio delle preghiere se si trova entro 10 da lui",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -4713,7 +4816,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 6,
-        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello"
+        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello",
+        "prerequisites": "gv10:feat/conoscenze-specialistiche-v"
       }
     },
     {
@@ -4730,7 +4834,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 6,
-        "desc": "I talenti Attacco sacro e Punizione divina non hanno più incremento azione; il personaggio ottiene 3 punti ferita temporanei quando utilizza quei talenti."
+        "desc": "I talenti Attacco sacro e Punizione divina non hanno più incremento azione; il personaggio ottiene 3 punti ferita temporanei quando utilizza quei talenti.",
+        "prerequisites": "Attacco sacro o Punizione divina"
       }
     },
     {
@@ -4741,7 +4846,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 6,
-        "desc": "La penalità al tiro per colpire in conseguenza di una corsa è ridotta a -2"
+        "desc": "La penalità al tiro per colpire in conseguenza di una corsa è ridotta a -2",
+        "prerequisites": "gv10:feat/correre"
       }
     },
     {
@@ -4791,7 +4897,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Le creature evocate compaiono con un livello aggiuntivo"
+        "desc": "Le creature evocate compaiono con un livello aggiuntivo",
+        "prerequisites": "gv10:feat/evocazione-potenziata"
       }
     },
     {
@@ -4802,7 +4909,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Il famiglio acquisisce un livello. Può selezionare 2 incantesimi di 4 livello e renderli capacità magiche innate del seguace"
+        "desc": "Il famiglio acquisisce un livello. Può selezionare 2 incantesimi di 4 livello e renderli capacità magiche innate del seguace",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -4836,7 +4944,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "+1 al tiro per colpire quando utilizza un potere con descrittore selezionato"
+        "desc": "+1 al tiro per colpire quando utilizza un potere con descrittore selezionato",
+        "prerequisites": "Focalizzazione arcana migliorato"
       }
     },
     {
@@ -4858,7 +4967,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 6,
-        "desc": "Può ridurre di 1d6 il suo danno da furtivo per infliggere al bersaglio 2 danni continuati (T). E' possibile ridurre di un qualsiasi numero il d6 del furtivo incrementando i danni continuati"
+        "desc": "Può ridurre di 1d6 il suo danno da furtivo per infliggere al bersaglio 2 danni continuati (T). E' possibile ridurre di un qualsiasi numero il d6 del furtivo incrementando i danni continuati",
+        "prerequisites": "Attacco furtivo"
       }
     },
     {
@@ -4869,7 +4979,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 6,
-        "desc": "Il seguace animale guadagna un livello. Il personaggio può vedere dagli occhi del compagno animale come azione gratuita; con un'azione minore può utilizzare tutti i sensi dell'animale ed impartigli un comando che verrà eseguito autonomamente. Il personaggio può inoltre utilizzare le sue azioni come se fossero quelle dell'animale per comandarlo attivamente. Il personaggio mantiene la percezione dell'ambiente circostante."
+        "desc": "Il seguace animale guadagna un livello. Il personaggio può vedere dagli occhi del compagno animale come azione gratuita; con un'azione minore può utilizzare tutti i sensi dell'animale ed impartigli un comando che verrà eseguito autonomamente. Il personaggio può inoltre utilizzare le sue azioni come se fossero quelle dell'animale per comandarlo attivamente. Il personaggio mantiene la percezione dell'ambiente circostante.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -4891,7 +5002,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 6,
-        "desc": "Il seguace animale guadagna un livello. Acquisisce due talenti da guerriero di massimo secondo livello."
+        "desc": "Il seguace animale guadagna un livello. Acquisisce due talenti da guerriero di massimo secondo livello.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -4902,7 +5014,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 6,
-        "desc": "Imposizione delle mani è un'azione minore ed il massimo di punti soglia divina utilizzabili è 15"
+        "desc": "Imposizione delle mani è un'azione minore ed il massimo di punti soglia divina utilizzabili è 15",
+        "prerequisites": "gv10:feat/imposizione-rapida"
       }
     },
     {
@@ -4913,7 +5026,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Triplica la gittata del potere"
+        "desc": "Triplica la gittata del potere",
+        "prerequisites": "gv10:feat/incantesimo-lontano"
       }
     },
     {
@@ -4923,7 +5037,8 @@
       "data": {
         "category": "general",
         "minLevel": 6,
-        "desc": "Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 3. Mago: acquisisce un incantesimo di terzo livello come capacità magica. Sacerdote: acquisisce una preghiera di terzo livello come capacità divina. Vagabondo: acquisisce una diplina di livello 3 di qualsiasi albero e stile"
+        "desc": "Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 3. Mago: acquisisce un incantesimo di terzo livello come capacità magica. Sacerdote: acquisisce una preghiera di terzo livello come capacità divina. Vagabondo: acquisisce una diplina di livello 3 di qualsiasi albero e stile",
+        "prerequisites": "gv10:feat/infarinatura-2"
       }
     },
     {
@@ -4951,7 +5066,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 6,
-        "desc": "8 punti ferita temporanei invece di 4 quando utilizza Ira"
+        "desc": "8 punti ferita temporanei invece di 4 quando utilizza Ira",
+        "prerequisites": "gv10:feat/ira"
       }
     },
     {
@@ -4962,7 +5078,8 @@
         "category": "class",
         "class": "gv10:class/bardo",
         "minClassLevel": 6,
-        "desc": "Ispirazione rinvigorente concede 1d4 aggiuntivo"
+        "desc": "Ispirazione rinvigorente concede 1d4 aggiuntivo",
+        "prerequisites": "gv10:feat/ispirazione-rinvigorente-migliorata"
       }
     },
     {
@@ -4973,7 +5090,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Ottiene riduzione del danno 3/totale, i danni assorbiti in questo modo consumano pari soglia magica"
+        "desc": "Ottiene riduzione del danno 3/totale, i danni assorbiti in questo modo consumano pari soglia magica",
+        "prerequisites": "gv10:feat/specializzazione-nel-bastone"
       }
     },
     {
@@ -4984,7 +5102,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Il primo tiro di mantenimento è un successo automatico"
+        "desc": "Il primo tiro di mantenimento è un successo automatico",
+        "prerequisites": "gv10:feat/specializzazione-nel-globo"
       }
     },
     {
@@ -4995,7 +5114,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Può recuperare un incantesimo a contatto o area ravvicinata appena lanciato con recupero standard o inferiore come reazione immediata se ha colpito almeno un bersaglio"
+        "desc": "Può recuperare un incantesimo a contatto o area ravvicinata appena lanciato con recupero standard o inferiore come reazione immediata se ha colpito almeno un bersaglio",
+        "prerequisites": "gv10:feat/specializzazione-nel-pugnale"
       }
     },
     {
@@ -5006,7 +5126,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Può raddoppiare il numero di bersagli di un incantesimo a distanza, essi si devono trovare a massimo 5 quadretti di distanza tra loro ed entrambi entro la gittata del potere"
+        "desc": "Può raddoppiare il numero di bersagli di un incantesimo a distanza, essi si devono trovare a massimo 5 quadretti di distanza tra loro ed entrambi entro la gittata del potere",
+        "prerequisites": "gv10:feat/specializzazione-nella-bacchetta"
       }
     },
     {
@@ -5017,7 +5138,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 6,
-        "desc": "Può scegliere di ridurre l’area dei poteri al momento del lancio"
+        "desc": "Può scegliere di ridurre l’area dei poteri al momento del lancio",
+        "prerequisites": "gv10:feat/specializzazione-nella-verga"
       }
     },
     {
@@ -5039,7 +5161,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 6,
-        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 5 potrà scegliere talenti di metamagia di ottavo livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione"
+        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 5 potrà scegliere talenti di metamagia di ottavo livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione",
+        "prerequisites": "gv10:feat/metamagia-specializzata-v"
       }
     },
     {
@@ -5072,7 +5195,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 6,
-        "desc": "Può muoversi fino a 2 quadretti allo scoperto (senza copertura o occultamento) rimanendo nascosto"
+        "desc": "Può muoversi fino a 2 quadretti allo scoperto (senza copertura o occultamento) rimanendo nascosto",
+        "prerequisites": "gv10:feat/passo-furtivo"
       }
     },
     {
@@ -5083,7 +5207,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 6,
-        "desc": "Il personaggio ottiene resistenza 1/totale"
+        "desc": "Il personaggio ottiene resistenza 1/totale",
+        "prerequisites": "gv10:feat/pelle-dura"
       }
     },
     {
@@ -5105,7 +5230,8 @@
         "category": "class",
         "class": "gv10:class/druido",
         "minClassLevel": 6,
-        "desc": "Può eseguire preghiere in forma animale consumando il doppio dei punti di soglia divina"
+        "desc": "Può eseguire preghiere in forma animale consumando il doppio dei punti di soglia divina",
+        "prerequisites": "gv10:feat/forma-animale"
       }
     },
     {
@@ -5116,7 +5242,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 6,
-        "desc": "Il personaggio ottiene RD 2/totale e +2 alle difese per un round ogniqualvolta esegue una preghiera"
+        "desc": "Il personaggio ottiene RD 2/totale e +2 alle difese per un round ogniqualvolta esegue una preghiera",
+        "prerequisites": "gv10:feat/protezione-divina"
       }
     },
     {
@@ -5127,7 +5254,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 6,
-        "desc": "Come reazione immediata il personaggio può ridurre il danno subito fino ad un massimo di 6 spendendo altrettanti punti di soglia divina"
+        "desc": "Come reazione immediata il personaggio può ridurre il danno subito fino ad un massimo di 6 spendendo altrettanti punti di soglia divina",
+        "prerequisites": "gv10:feat/protezione-ki"
       }
     },
     {
@@ -5177,7 +5305,8 @@
         "category": "race",
         "race": "gv10:species/gigante",
         "minLevel": 6,
-        "desc": "+2 ai danni contro bersagli di taglia piccola o meno"
+        "desc": "+2 ai danni contro bersagli di taglia piccola o meno",
+        "prerequisites": "gv10:feat/calpestare-i-deboli"
       }
     },
     {
@@ -5199,7 +5328,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 6,
-        "desc": "Il seguace animale ottiene un livello. Il compagno ottiene due stili appartenenti allo stesso gruppo di livello 5 o inferiore."
+        "desc": "Il seguace animale ottiene un livello. Il compagno ottiene due stili appartenenti allo stesso gruppo di livello 5 o inferiore.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -5210,7 +5340,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 6,
-        "desc": "Gli alleati entro 10 quadretti che vedono il simbolo sacro ottengono un'ulteriore resistenza 1/totale"
+        "desc": "Gli alleati entro 10 quadretti che vedono il simbolo sacro ottengono un'ulteriore resistenza 1/totale",
+        "prerequisites": "Simbolo sacro protettivo"
       }
     },
     {
@@ -5254,7 +5385,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 6,
-        "desc": "Azione minore: emanazione ravvicinata 10, Attacco Fisico vs DV, i bersagli della razza prescelta sono impauriti continuati (tst-V) dal personaggio."
+        "desc": "Azione minore: emanazione ravvicinata 10, Attacco Fisico vs DV, i bersagli della razza prescelta sono impauriti continuati (tst-V) dal personaggio.",
+        "prerequisites": "gv10:feat/nemico-prescelto"
       }
     },
     {
@@ -5286,7 +5418,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 6,
-        "desc": "Il danno da veleno causa ora 6 danni continuati (T)"
+        "desc": "Il danno da veleno causa ora 6 danni continuati (T)",
+        "prerequisites": "Veleni potenziati"
       }
     },
     {
@@ -5297,7 +5430,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 7,
-        "desc": "Riduce di 1 la minaccia di critico, ottiene riduzione del danno 3/totale quando subisce un critico"
+        "desc": "Riduce di 1 la minaccia di critico, ottiene riduzione del danno 3/totale quando subisce un critico",
+        "prerequisites": "gv10:feat/competenza-nell-elmo"
       }
     },
     {
@@ -5308,7 +5442,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 7,
-        "desc": "Il personaggio ottiene un bonus +3 a tiro per colpire e danni quando usa l'azione ardore di sangue."
+        "desc": "Il personaggio ottiene un bonus +3 a tiro per colpire e danni quando usa l'azione ardore di sangue.",
+        "prerequisites": "gv10:feat/ardore-di-sangue"
       }
     },
     {
@@ -5336,7 +5471,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 7,
-        "desc": "Raddoppia i danni ottenuti dall'azione di attacco poderoso"
+        "desc": "Raddoppia i danni ottenuti dall'azione di attacco poderoso",
+        "prerequisites": "gv10:feat/attacco-poderoso"
       }
     },
     {
@@ -5380,7 +5516,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 7,
-        "desc": "Può alzarsi in un quadretto adiacente senza provocare attacco di opportunità"
+        "desc": "Può alzarsi in un quadretto adiacente senza provocare attacco di opportunità",
+        "prerequisites": "Colpo di reni, Fuga prona"
       }
     },
     {
@@ -5391,7 +5528,8 @@
         "category": "class",
         "class": "gv10:class/assassino",
         "minClassLevel": 7,
-        "desc": "+3d8 danni quando utilizza il colpo mortale"
+        "desc": "+3d8 danni quando utilizza il colpo mortale",
+        "prerequisites": "gv10:feat/colpo-mortale"
       }
     },
     {
@@ -5402,7 +5540,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 7,
-        "desc": "Il personaggio può ora effettuare tre attacchi con Colpo rapido, ognuno di essi prima o dopo la normale azione standard di attacco"
+        "desc": "Il personaggio può ora effettuare tre attacchi con Colpo rapido, ognuno di essi prima o dopo la normale azione standard di attacco",
+        "prerequisites": "gv10:feat/colpo-rapido-ii"
       }
     },
     {
@@ -5413,7 +5552,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 7,
-        "desc": "Se il personaggio sta per raggiungere un punteggio di punti ferita pari o inferiore a 0, raggiungerà invece 1 punto ferita e la differenza sarà causata al compagno animale se quest'ultimo non è in condizioni di morente, stabile o morto."
+        "desc": "Se il personaggio sta per raggiungere un punteggio di punti ferita pari o inferiore a 0, raggiungerà invece 1 punto ferita e la differenza sarà causata al compagno animale se quest'ultimo non è in condizioni di morente, stabile o morto.",
+        "prerequisites": "Seguace animale"
       }
     },
     {
@@ -5424,7 +5564,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 7,
-        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello"
+        "desc": "Ottiene uno slot di un livello a scelta e tutti i poteri della scuola specializzata di quel livello",
+        "prerequisites": "gv10:feat/conoscenze-specialistiche-vi"
       }
     },
     {
@@ -5435,7 +5576,8 @@
         "category": "class",
         "class": "gv10:class/barbaro",
         "minClassLevel": 7,
-        "desc": "Il personaggio non ottiene più penalità alle difese quando è in ira e non sarà frastornato quando uscirà dalla stessa, può mantenere con un'azione gratuita invece di un'azione minore."
+        "desc": "Il personaggio non ottiene più penalità alle difese quando è in ira e non sarà frastornato quando uscirà dalla stessa, può mantenere con un'azione gratuita invece di un'azione minore.",
+        "prerequisites": "gv10:feat/ira"
       }
     },
     {
@@ -5468,7 +5610,8 @@
         "category": "race",
         "race": "gv10:species/gigante",
         "minLevel": 7,
-        "desc": "Il personaggio considera tutte le creature di taglia media come se fossero di taglia piccola"
+        "desc": "Il personaggio considera tutte le creature di taglia media come se fossero di taglia piccola",
+        "prerequisites": "gv10:feat/schiacciare-i-piccoli"
       }
     },
     {
@@ -5490,7 +5633,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 7,
-        "desc": "Può effettuare un attacco in mischia come reazione immediata se un nemico adiacente effettua un attacco che non ha come bersaglio il personaggio"
+        "desc": "Può effettuare un attacco in mischia come reazione immediata se un nemico adiacente effettua un attacco che non ha come bersaglio il personaggio",
+        "prerequisites": "gv10:feat/distrarre"
       }
     },
     {
@@ -5512,7 +5656,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 7,
-        "desc": "Il paladino è considerato sempre infervorato, ottiene 10 punti di soglia divina"
+        "desc": "Il paladino è considerato sempre infervorato, ottiene 10 punti di soglia divina",
+        "prerequisites": "gv10:feat/gloria-divina"
       }
     },
     {
@@ -5557,7 +5702,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 7,
-        "desc": "+1 ai danni quando usa incantesimo potente"
+        "desc": "+1 ai danni quando usa incantesimo potente",
+        "prerequisites": "gv10:feat/incantesimo-potente"
       }
     },
     {
@@ -5574,7 +5720,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 7,
-        "desc": "+1 al tiro per colpire quando usa incantesimo preciso"
+        "desc": "+1 al tiro per colpire quando usa incantesimo preciso",
+        "prerequisites": "gv10:feat/incantesimo-preciso"
       }
     },
     {
@@ -5606,7 +5753,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 7,
-        "desc": "Estendere infondere runa fino ai poteri di 6 livello"
+        "desc": "Estendere infondere runa fino ai poteri di 6 livello",
+        "prerequisites": "gv10:feat/infondere-runa"
       }
     },
     {
@@ -5617,7 +5765,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 7,
-        "desc": "Estende infondere stelo fino ai poteri di 6 livello"
+        "desc": "Estende infondere stelo fino ai poteri di 6 livello",
+        "prerequisites": "gv10:feat/infondere-stelo"
       }
     },
     {
@@ -5671,7 +5820,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 7,
-        "desc": "+1 al tiro per colpire e danni con l’arma"
+        "desc": "+1 al tiro per colpire e danni con l’arma",
+        "prerequisites": "gv10:feat/specializzazione-nell-arma-arma"
       }
     },
     {
@@ -5682,7 +5832,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 7,
-        "desc": "+1 CA e riduzione del danno 1/totale quando indossa l’armatura"
+        "desc": "+1 CA e riduzione del danno 1/totale quando indossa l’armatura",
+        "prerequisites": "gv10:feat/specializzazione-nell-armatura-armatura"
       }
     },
     {
@@ -5726,7 +5877,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 7,
-        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 7 potrà scegliere talenti di metamagia di qualsiasi livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione"
+        "desc": "Seleziona un talento da mago pari al suo livello di specialista più i livelli da mago (es. Mago 3 Specialista 7 potrà scegliere talenti di metamagia di qualsiasi livello). Potrà applicare il talento selezionato solo ai poteri della sua scuola preferita, riducendo di 1 l'incremento azione",
+        "prerequisites": "gv10:feat/metamagia-specializzata-vi"
       }
     },
     {
@@ -5737,7 +5889,8 @@
         "category": "class",
         "class": "gv10:class/monaco",
         "minClassLevel": 7,
-        "desc": "+1 velocità"
+        "desc": "+1 velocità",
+        "prerequisites": "gv10:feat/movimento-accelerato-iii"
       }
     },
     {
@@ -5748,7 +5901,8 @@
         "category": "race",
         "race": "gv10:species/folletto",
         "minLevel": 7,
-        "desc": "Immune al terreno difficile di origine naturale"
+        "desc": "Immune al terreno difficile di origine naturale",
+        "prerequisites": "gv10:feat/vita-nei-boschi"
       }
     },
     {
@@ -5759,7 +5913,8 @@
         "category": "class",
         "class": "gv10:class/ranger",
         "minClassLevel": 7,
-        "desc": "Qualsiasi membro della razza prescelta che attacchi il personaggio sarà indebolito (solo per quell'attacco)."
+        "desc": "Qualsiasi membro della razza prescelta che attacchi il personaggio sarà indebolito (solo per quell'attacco).",
+        "prerequisites": "gv10:feat/nemico-prescelto"
       }
     },
     {
@@ -5770,7 +5925,8 @@
         "category": "race",
         "race": "gv10:species/elfo",
         "minLevel": 7,
-        "desc": "+1 alla velocità"
+        "desc": "+1 alla velocità",
+        "prerequisites": "gv10:feat/passo-elfico"
       }
     },
     {
@@ -5781,7 +5937,8 @@
         "category": "class",
         "class": "gv10:class/paladino",
         "minClassLevel": 7,
-        "desc": "Il talento Preghiera alleata può avere come bersagli fino a due alleati entro 5 dal personaggio."
+        "desc": "Il talento Preghiera alleata può avere come bersagli fino a due alleati entro 5 dal personaggio.",
+        "prerequisites": "gv10:feat/preghiera-alleata"
       }
     },
     {
@@ -5798,7 +5955,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 7,
-        "desc": "+1 ai danni quando usa preghiera potente"
+        "desc": "+1 ai danni quando usa preghiera potente",
+        "prerequisites": "gv10:feat/preghiera-potente"
       }
     },
     {
@@ -5815,7 +5973,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 7,
-        "desc": "+1 al tiro per colpire quando usa preghiera precisa"
+        "desc": "+1 al tiro per colpire quando usa preghiera precisa",
+        "prerequisites": "gv10:feat/preghiera-precisa"
       }
     },
     {
@@ -5846,7 +6005,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 7,
-        "desc": "Può effettuare un attacco come reazione immediata dopo che aver reso prono il bersaglio con l'azione di sbilanciare"
+        "desc": "Può effettuare un attacco come reazione immediata dopo che aver reso prono il bersaglio con l'azione di sbilanciare",
+        "prerequisites": "gv10:feat/sbilanciare-migliorato"
       }
     },
     {
@@ -5857,7 +6017,8 @@
         "category": "class",
         "class": "gv10:class/specialista",
         "minClassLevel": 7,
-        "desc": "Ammaliamento, può selezionare due bersagli adiacenti con i poteri della scuola; Trasmutazione, i poteri con descrittore P agiscono anche su di un alleato adiacente"
+        "desc": "Ammaliamento, può selezionare due bersagli adiacenti con i poteri della scuola; Trasmutazione, i poteri con descrittore P agiscono anche su di un alleato adiacente",
+        "prerequisites": "gv10:feat/scuola-focalizzata-migliorata"
       }
     },
     {
@@ -5921,7 +6082,8 @@
       "data": {
         "category": "general",
         "minLevel": 7,
-        "desc": "Ignora ulteriormente la penalità di -2 al tiro per colpire dato dalla presenza di nemici del bersaglio adiacenti allo stesso"
+        "desc": "Ignora ulteriormente la penalità di -2 al tiro per colpire dato dalla presenza di nemici del bersaglio adiacenti allo stesso",
+        "prerequisites": "gv10:feat/tiro-in-mischia"
       }
     },
     {
@@ -5992,7 +6154,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 8,
-        "desc": "+1 ai danni quando utilizza un potere con descrittore selezionato"
+        "desc": "+1 ai danni quando utilizza un potere con descrittore selezionato",
+        "prerequisites": "Affinità arcana potenziato"
       }
     },
     {
@@ -6020,7 +6183,8 @@
         "category": "race",
         "race": "gv10:species/nano",
         "minLevel": 8,
-        "desc": "+1 al tiro per colpire ed ai danni con asce e martelli"
+        "desc": "+1 al tiro per colpire ed ai danni con asce e martelli",
+        "prerequisites": "gv10:feat/armi-naniche-migliorate"
       }
     },
     {
@@ -6031,7 +6195,8 @@
         "category": "race",
         "race": "gv10:species/gnomo",
         "minLevel": 8,
-        "desc": "Un incantesimo di terzo livello diventa una capacità magica"
+        "desc": "Un incantesimo di terzo livello diventa una capacità magica",
+        "prerequisites": "gv10:feat/capacita-magica-ii"
       }
     },
     {
@@ -6059,7 +6224,8 @@
         "category": "race",
         "race": "gv10:species/nano",
         "minLevel": 8,
-        "desc": "2 PF, +1 Tempra, non è mai nella condizione di sanguinante"
+        "desc": "2 PF, +1 Tempra, non è mai nella condizione di sanguinante",
+        "prerequisites": "gv10:feat/sangue-nanico"
       }
     },
     {
@@ -6070,7 +6236,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 8,
-        "desc": "Aumenta la minaccia di critico di 1"
+        "desc": "Aumenta la minaccia di critico di 1",
+        "prerequisites": "Addestramento nelle armi (arma)"
       }
     },
     {
@@ -6081,7 +6248,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 8,
-        "desc": "Danno incrementato causa 2d4 danni invece di 1d4"
+        "desc": "Danno incrementato causa 2d4 danni invece di 1d4",
+        "prerequisites": "gv10:feat/danno-incrementato"
       }
     },
     {
@@ -6092,7 +6260,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 8,
-        "desc": "L'azione di deviare frecce diventa gratuita, è quindi possibile eseguirla quante volte si vuole ma non più di una volta per ogni quarantesimo"
+        "desc": "L'azione di deviare frecce diventa gratuita, è quindi possibile eseguirla quante volte si vuole ma non più di una volta per ogni quarantesimo",
+        "prerequisites": "gv10:feat/deviare-frecce"
       }
     },
     {
@@ -6120,7 +6289,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 8,
-        "desc": "+1 al tiro per colpire quando usa un potere con descrittore selezionato"
+        "desc": "+1 al tiro per colpire quando usa un potere con descrittore selezionato",
+        "prerequisites": "Focalizzazione arcana potenziato"
       }
     },
     {
@@ -6131,7 +6301,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 8,
-        "desc": "Può ridurre di 3d6 il danno del furtivo per rendere il bersaglio immobilizzato continuato (T)"
+        "desc": "Può ridurre di 3d6 il danno del furtivo per rendere il bersaglio immobilizzato continuato (T)",
+        "prerequisites": "Attacco furtivo"
       }
     },
     {
@@ -6142,7 +6313,8 @@
         "category": "race",
         "race": "gv10:species/umano",
         "minLevel": 8,
-        "desc": "Il personaggio diventa immune al descrittore selezionato con Resistenza umana"
+        "desc": "Il personaggio diventa immune al descrittore selezionato con Resistenza umana",
+        "prerequisites": "gv10:feat/resistenza-umana"
       }
     },
     {
@@ -6153,7 +6325,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 8,
-        "desc": "Gli incantesimi ad emanazione e propagazione hanno l'area incrementata di 3, gli incantesimi con area vampa hanno la lunghezza quadruplicata mentre quelli con area muro possono quadruplicare la lunghezza o l'altezza a scelta"
+        "desc": "Gli incantesimi ad emanazione e propagazione hanno l'area incrementata di 3, gli incantesimi con area vampa hanno la lunghezza quadruplicata mentre quelli con area muro possono quadruplicare la lunghezza o l'altezza a scelta",
+        "prerequisites": "gv10:feat/incantesimo-esteso-migliorato"
       }
     },
     {
@@ -6164,7 +6337,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 8,
-        "desc": "-1 ai tiri salvezza dei bersagli dei poteri"
+        "desc": "-1 ai tiri salvezza dei bersagli dei poteri",
+        "prerequisites": "gv10:feat/incantesimo-intenso-migliorato"
       }
     },
     {
@@ -6174,7 +6348,8 @@
       "data": {
         "category": "general",
         "minLevel": 8,
-        "desc": "Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 4. Mago: acquisisce un incantesimo di quarto livello come capacità magica. Sacerdote: acquisisce una preghiera di quarto livello come capacità divina. Vagabondo: acquisisce uno stile di livello 3 di qualsiasi albero o stile"
+        "desc": "Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 4. Mago: acquisisce un incantesimo di quarto livello come capacità magica. Sacerdote: acquisisce una preghiera di quarto livello come capacità divina. Vagabondo: acquisisce uno stile di livello 3 di qualsiasi albero o stile",
+        "prerequisites": "gv10:feat/infarinatura-3"
       }
     },
     {
@@ -6196,7 +6371,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 8,
-        "desc": "Può ridurre il costo di recupero di una preghiera di due azione (da standard a minore) pagando un numero di punti di soglia divina pari al livello della preghiera"
+        "desc": "Può ridurre il costo di recupero di una preghiera di due azione (da standard a minore) pagando un numero di punti di soglia divina pari al livello della preghiera",
+        "prerequisites": "gv10:feat/padronanza-delle-preghiere"
       }
     },
     {
@@ -6218,7 +6394,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 8,
-        "desc": "Le preghiere ad emanazione e propagazione hanno l'area incrementata di 3, le preghiere con area vampa hanno la lunghezza quadruplicata mentre quelli con area muro possono quadruplicare la lunghezza o l'altezza a scelta.\r\nIl costo in punti di soglia divina raddoppia."
+        "desc": "Le preghiere ad emanazione e propagazione hanno l'area incrementata di 3, le preghiere con area vampa hanno la lunghezza quadruplicata mentre quelli con area muro possono quadruplicare la lunghezza o l'altezza a scelta.\r\nIl costo in punti di soglia divina raddoppia.",
+        "prerequisites": "gv10:feat/preghiera-estesa-migliorata"
       }
     },
     {
@@ -6229,7 +6406,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 8,
-        "desc": "-3 ai tiri salvezza dei bersagli della preghiera consumando il doppio del costo in punti di soglia divina"
+        "desc": "-3 ai tiri salvezza dei bersagli della preghiera consumando il doppio del costo in punti di soglia divina",
+        "prerequisites": "gv10:feat/preghiera-intensa-migliorata"
       }
     },
     {
@@ -6240,7 +6418,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 8,
-        "desc": "Quadruplica la distanza di una preghiera consumando il doppio del costo in punti di soglia divina"
+        "desc": "Quadruplica la distanza di una preghiera consumando il doppio del costo in punti di soglia divina",
+        "prerequisites": "gv10:feat/preghiera-lontana-migliorata"
       }
     },
     {
@@ -6251,7 +6430,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 8,
-        "desc": "Il movimento effettuato con il talento rapidità è ora uno scatto"
+        "desc": "Il movimento effettuato con il talento rapidità è ora uno scatto",
+        "prerequisites": "gv10:feat/rapidita"
       }
     },
     {
@@ -6262,7 +6442,8 @@
         "category": "race",
         "race": "gv10:species/elfo",
         "minLevel": 8,
-        "desc": "Ottiene +2 a tutte le difese contro attacchi magici e RD 2/magico"
+        "desc": "Ottiene +2 a tutte le difese contro attacchi magici e RD 2/magico",
+        "prerequisites": "gv10:feat/sopportare-il-magico"
       }
     },
     {
@@ -6284,7 +6465,8 @@
         "category": "race",
         "race": "gv10:species/gigante",
         "minLevel": 8,
-        "desc": "+1 alla velocità"
+        "desc": "+1 alla velocità",
+        "prerequisites": "gv10:feat/gambalunga"
       }
     },
     {
@@ -6306,7 +6488,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 8,
-        "desc": "Incrementa di 1 il valore di VIC nelle condizioni in cui gode di Vantaggio in Combattimento"
+        "desc": "Incrementa di 1 il valore di VIC nelle condizioni in cui gode di Vantaggio in Combattimento",
+        "prerequisites": "Vantaggio migliorato"
       }
     },
     {
@@ -6328,7 +6511,8 @@
         "category": "class",
         "class": "gv10:class/magewar",
         "minClassLevel": 9,
-        "desc": "Può spendere fino a 10 punti quando utilizza l'azione di Attacco arcano o Danno arcano"
+        "desc": "Può spendere fino a 10 punti quando utilizza l'azione di Attacco arcano o Danno arcano",
+        "prerequisites": "gv10:feat/maestria-arcana"
       }
     },
     {
@@ -6387,7 +6571,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 9,
-        "desc": "Le creature evocate compaiono con un livello aggiuntivo"
+        "desc": "Le creature evocate compaiono con un livello aggiuntivo",
+        "prerequisites": "gv10:feat/evocazione-potenziata-migliorata"
       }
     },
     {
@@ -6409,7 +6594,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 9,
-        "desc": "Può ridurre di xd6 il danno da furtivo per effettuare uno scatto di x quadretti come reazione immediata (durante l’azione nel caso di furtivo da stile Reazioni immediate)."
+        "desc": "Può ridurre di xd6 il danno da furtivo per effettuare uno scatto di x quadretti come reazione immediata (durante l’azione nel caso di furtivo da stile Reazioni immediate).",
+        "prerequisites": "gv10:feat/furtivo-scattante"
       }
     },
     {
@@ -6420,7 +6606,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 9,
-        "desc": "quando esegue l’azione di incalzare può, come azione gratuita, eseguirne una seconda."
+        "desc": "quando esegue l’azione di incalzare può, come azione gratuita, eseguirne una seconda.",
+        "prerequisites": "Incalzare migliorato"
       }
     },
     {
@@ -6431,7 +6618,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 9,
-        "desc": "La gittata del potere è aumentata di quattro volte"
+        "desc": "La gittata del potere è aumentata di quattro volte",
+        "prerequisites": "gv10:feat/incantesimo-lontano-migliorato"
       }
     },
     {
@@ -6486,7 +6674,8 @@
         "category": "race",
         "race": "gv10:species/nano",
         "minLevel": 9,
-        "desc": "Ignora tutti i malus causati dall'armatura; +1 alla CA e -1 alla minaccia di critico degli attaccanti"
+        "desc": "Ignora tutti i malus causati dall'armatura; +1 alla CA e -1 alla minaccia di critico degli attaccanti",
+        "prerequisites": "gv10:feat/stirpe-armata"
       }
     },
     {
@@ -6585,7 +6774,8 @@
         "category": "race",
         "race": "gv10:species/gnomo",
         "minLevel": 9,
-        "desc": "+2 al tiro per colpire ed ai danni contro avversari di taglia Grande o superiore"
+        "desc": "+2 al tiro per colpire ed ai danni contro avversari di taglia Grande o superiore",
+        "prerequisites": "gv10:feat/attacco-contro-giganti"
       }
     },
     {
@@ -6596,7 +6786,8 @@
         "category": "race",
         "race": "gv10:species/gigante",
         "minLevel": 9,
-        "desc": "Ottiene RD 1/totale"
+        "desc": "Ottiene RD 1/totale",
+        "prerequisites": "gv10:feat/pellaccia-dura"
       }
     },
     {
@@ -6624,7 +6815,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 10,
-        "desc": "+1 ai danni quando utilizza un potere con descrittore selezionato"
+        "desc": "+1 ai danni quando utilizza un potere con descrittore selezionato",
+        "prerequisites": "Affinità arcana superiore"
       }
     },
     {
@@ -6635,7 +6827,8 @@
         "category": "race",
         "race": "gv10:species/elfo",
         "minLevel": 10,
-        "desc": "+1 a tiro per colpire e danni con archi e lame"
+        "desc": "+1 a tiro per colpire e danni con archi e lame",
+        "prerequisites": "gv10:feat/armi-elfiche-migliorate"
       }
     },
     {
@@ -6657,7 +6850,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 10,
-        "desc": "+1 al tiro per colpire e danni con l’arma"
+        "desc": "+1 al tiro per colpire e danni con l’arma",
+        "prerequisites": "gv10:feat/maestria-nell-arma-arma"
       }
     },
     {
@@ -6668,7 +6862,8 @@
         "category": "class",
         "class": "gv10:class/fighter",
         "minClassLevel": 10,
-        "desc": "+1 CA e riduzione del danno 1/totale quando indossa l’armatura"
+        "desc": "+1 CA e riduzione del danno 1/totale quando indossa l’armatura",
+        "prerequisites": "gv10:feat/maestria-nell-armatura-armatura"
       }
     },
     {
@@ -6690,7 +6885,8 @@
         "category": "race",
         "race": "gv10:species/gnomo",
         "minLevel": 10,
-        "desc": "Un incantesimo di quarto livello diventa una capacità magica"
+        "desc": "Un incantesimo di quarto livello diventa una capacità magica",
+        "prerequisites": "gv10:feat/capacita-magica-iii"
       }
     },
     {
@@ -6723,7 +6919,8 @@
         "category": "race",
         "race": "gv10:species/gnomo",
         "minLevel": 10,
-        "desc": "Il personaggio è in grado di infondere un incantesimo o una preghiera di massimo livello 8 all'interno di uno stelo o di una runa, anche se non li conosce (in questo caso dovrà trovare qualcuno che lanci il potere al posto suo); il costo in componenti materiali è pari a 25 MO per livello del potere e il tempo necessario è 4 ore per livello del potere. E' inoltre in grado di riconoscere automaticamente i poteri fino all'ottavo livello infusi in steli e rune"
+        "desc": "Il personaggio è in grado di infondere un incantesimo o una preghiera di massimo livello 8 all'interno di uno stelo o di una runa, anche se non li conosce (in questo caso dovrà trovare qualcuno che lanci il potere al posto suo); il costo in componenti materiali è pari a 25 MO per livello del potere e il tempo necessario è 4 ore per livello del potere. E' inoltre in grado di riconoscere automaticamente i poteri fino all'ottavo livello infusi in steli e rune",
+        "prerequisites": "gv10:feat/creare-oggetti-magici"
       }
     },
     {
@@ -6751,7 +6948,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 10,
-        "desc": "+1 al tiro per colpire quando utilizza un potere con descrittore selezionato"
+        "desc": "+1 al tiro per colpire quando utilizza un potere con descrittore selezionato",
+        "prerequisites": "Focalizzazione arcana superiore"
       }
     },
     {
@@ -6807,7 +7005,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 10,
-        "desc": "+1 ai danni quando usa incantesimo potente"
+        "desc": "+1 ai danni quando usa incantesimo potente",
+        "prerequisites": "gv10:feat/incantesimo-potente"
       }
     },
     {
@@ -6824,7 +7023,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 10,
-        "desc": "+1 al tiro per colpire quando usa incantesimo preciso"
+        "desc": "+1 al tiro per colpire quando usa incantesimo preciso",
+        "prerequisites": "gv10:feat/incantesimo-preciso"
       }
     },
     {
@@ -6834,7 +7034,8 @@
       "data": {
         "category": "general",
         "minLevel": 10,
-        "desc": "Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 5. Mago: acquisisce un incantesimo di quinto livello come capacità magica. Sacerdote: acquisisce una preghiera di quinto livello come capacità divina. Vagabondo: acquisisce uno stile di livello 5 di qualsiasi albero o stile"
+        "desc": "Migliora i rudimenti della classe selzionata: Guerriero: acquisisce un talento di livello 5. Mago: acquisisce un incantesimo di quinto livello come capacità magica. Sacerdote: acquisisce una preghiera di quinto livello come capacità divina. Vagabondo: acquisisce uno stile di livello 5 di qualsiasi albero o stile",
+        "prerequisites": "gv10:feat/infarinatura-4"
       }
     },
     {
@@ -6844,7 +7045,8 @@
       "data": {
         "category": "general",
         "minLevel": 10,
-        "desc": "Il personaggio ottiene un talento di primo o secondo livello della stessa classe di prestigio di cui ha preso il talento con Infarinatura di Prestigio"
+        "desc": "Il personaggio ottiene un talento di primo o secondo livello della stessa classe di prestigio di cui ha preso il talento con Infarinatura di Prestigio",
+        "prerequisites": "gv10:feat/infarinatura-di-prestigio"
       }
     },
     {
@@ -6855,7 +7057,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 10,
-        "desc": "Estendere infondere runa fino ai poteri di 9 livello"
+        "desc": "Estendere infondere runa fino ai poteri di 9 livello",
+        "prerequisites": "gv10:feat/infondere-runa-migliorato"
       }
     },
     {
@@ -6866,7 +7069,8 @@
         "category": "class",
         "class": "gv10:class/mage",
         "minClassLevel": 10,
-        "desc": "Estende infondere stelo fino a livello 9"
+        "desc": "Estende infondere stelo fino a livello 9",
+        "prerequisites": "gv10:feat/infondere-stelo-migliorata"
       }
     },
     {
@@ -6888,7 +7092,8 @@
         "category": "race",
         "race": "gv10:species/gigante",
         "minLevel": 10,
-        "desc": "Aumenta di 1 la portata"
+        "desc": "Aumenta di 1 la portata",
+        "prerequisites": "gv10:feat/portata-aumentata"
       }
     },
     {
@@ -6905,7 +7110,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 10,
-        "desc": "+1 ai danni quando usa preghiera potente"
+        "desc": "+1 ai danni quando usa preghiera potente",
+        "prerequisites": "gv10:feat/preghiera-potente"
       }
     },
     {
@@ -6922,7 +7128,8 @@
         "category": "class",
         "class": "gv10:class/priest",
         "minClassLevel": 10,
-        "desc": "+1 al tiro per colpire quando usa preghiera precisa"
+        "desc": "+1 al tiro per colpire quando usa preghiera precisa",
+        "prerequisites": "gv10:feat/preghiera-precisa"
       }
     },
     {
@@ -6944,7 +7151,8 @@
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 10,
-        "desc": "Non può essere sopraffatto"
+        "desc": "Non può essere sopraffatto",
+        "prerequisites": "gv10:feat/schivare-prodigioso-migliorato"
       }
     },
     {
@@ -6966,7 +7174,8 @@
         "category": "race",
         "race": "gv10:species/elfo",
         "minLevel": 10,
-        "desc": "Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento"
+        "desc": "Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento",
+        "prerequisites": "gv10:feat/vista-elfica"
       }
     }
   ]

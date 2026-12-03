@@ -357,6 +357,12 @@ for (const t of allTalents) {
     data.minLevel = t.level;
   }
 
+  // Prerequisiti dal testo HTML (es. "Colpo potente") — salvati grezzi,
+  // risolti a ID dopo che tutti gli entry sono stati generati
+  if (t.requisiti && t.requisiti.trim()) {
+    data._prereqRaw = t.requisiti.trim();
+  }
+
   // Se c'è un override manuale, usa quello e non ricalcola
   const override = manualOverrides[fullId];
   let effects = [];
@@ -395,6 +401,53 @@ for (const t of allTalents) {
   strings[`${slug}.desc`] = descFull;
 }
 
+// ── Secondo passaggio: risolvi i prerequisiti feat-nome a feat-ID ───────────
+// Costruisco una mappa nome→fullId solo per nomi unici (non ambigui).
+const nameToIdMap = {};
+const nameCounts = {};
+for (const e of entries) {
+  // Recupero il nome dallo slug (è la parte dopo l'ultimo - se c'è discriminante,
+  // ma più semplice: uso il nome originale che avevo salvato in _prereqRaw? No,
+  // non ho il nome originale qui. Uso lo slug originale senza discriminante.
+  // Per semplicità, uso l'id completo come chiave e provo a matchare per nome.
+  // Dato che non ho salvato il nome originale nell'entry, ricostruisco dallo slug:
+  // lo slug è slugify(nome) eventualmente con -discriminante.
+  // Per trovare il nome, cerco tra allTalents.
+  const talent = allTalents.find((t) => slugify(t.name) === e.id.split('/')[1].replace(/-\d+$/, '')) ||
+                allTalents.find((t) => `gv10:feat/${slugify(t.name)}` === e.id) ||
+                allTalents.find((t) => {
+                  const baseSlug = slugify(t.name);
+                  return e.id === `gv10:feat/${baseSlug}` ||
+                         e.id.startsWith(`gv10:feat/${baseSlug}-`);
+                });
+  if (talent) {
+    const key = talent.name;
+    nameCounts[key] = (nameCounts[key] || 0) + 1;
+    if (!nameToIdMap[key]) nameToIdMap[key] = [];
+    nameToIdMap[key].push(e.id);
+  }
+}
+
+let prereqResolved = 0;
+let prereqUnresolved = 0;
+
+for (const e of entries) {
+  const raw = e.data._prereqRaw;
+  if (!raw) continue;
+  // Cerca il prerequisito nei nomi unici
+  const candidates = nameToIdMap[raw];
+  if (candidates && candidates.length === 1) {
+    e.data.prerequisites = candidates[0];
+    delete e.data._prereqRaw;
+    prereqResolved++;
+  } else {
+    // Ambiguo o non trovato: lascia la stringa testuale
+    e.data.prerequisites = raw;
+    delete e.data._prereqRaw;
+    prereqUnresolved++;
+  }
+}
+
 const featsData = {
   manifest: {
     id: 'gv10',
@@ -425,6 +478,8 @@ out += `Per categoria: ${JSON.stringify(byCat)}\n`;
 out += `Effetti semplici compilati automaticamente: ${effectsCompiled}\n`;
 out += `Effetti da override manuale: ${effectsManual}\n`;
 out += `Semplici ma effetto non mappato (effects: []): ${effectsSimpleButUnmapped}\n`;
+out += `Prerequisiti risolti a ID feat: ${prereqResolved}\n`;
+out += `Prerequisiti lasciati come testo (non risolti): ${prereqUnresolved}\n`;
 
 if (effectsManual > 0) {
   out += `\nEffetti da override manuale (preservati, non ricalcolati):\n`;
