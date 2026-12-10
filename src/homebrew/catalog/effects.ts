@@ -63,6 +63,7 @@ export const EFFECT_META: Record<EffectType, EffectMeta> = {
   critRange: meta("combat", "advanced", "The lowest die that is a critical hit."),
   weaponAbility: meta("combat", "advanced", "Attack with another ability."),
   selfHeal: meta("combat", "advanced", "Using the feature heals the character."),
+  tempHp: meta("combat", "advanced", "Grants temporary hit points; the largest amount counts."),
   checkBoost: meta("combat", "advanced", "Add dice to a failed check."),
   grantSpell: meta("magic", "guided", "Gives a spell."),
   spellDamage: meta("magic", "advanced", "An ability modifier added to spell damage."),

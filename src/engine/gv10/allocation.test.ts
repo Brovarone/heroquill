@@ -80,7 +80,7 @@ describe("gv10 purchases", () => {
   it("works out cost and availability of a feat", () => {
     expect(featOffer(style, [], classes, 10)).toMatchObject({ cost: 4, state: "available" });
     expect(featOffer(advanced, [], classes, 10)?.state).toBe("level");
-    expect(featOffer(benefit, [], classes, 1)?.state).toBe("budget");
+    expect(featOffer(benefit, [], classes, 0)?.state).toBe("budget");
     expect(featOffer(benefit, ["hc:feat/alert"], classes, 10)?.state).toBe("owned");
     expect(featOffer(origin, [], classes, 10)).toBeUndefined(); // not a purchase
   });

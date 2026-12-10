@@ -942,7 +942,7 @@
       }
     },
     {
-      "id": "gv10:feat/strumento-arma",
+      "id": "gv10:feat/strumento-arma-magewar",
       "kind": "feat",
       "effects": [],
       "data": {
@@ -2346,7 +2346,7 @@
         "class": "gv10:class/mage",
         "minClassLevel": 3,
         "desc": "Non deve più effettuare prove di concentrazione quando lancia un potere in sella",
-        "prerequisites": "Combattere in sella"
+        "prerequisites": "gv10:feat/combattere-in-sella"
       }
     },
     {
@@ -2845,7 +2845,7 @@
         "category": "general",
         "minLevel": 3,
         "desc": "Dimezza le penalità al tiro per colpire in caso di attacco a distanza durante il combattimento in sella",
-        "prerequisites": "Combattere in sella"
+        "prerequisites": "gv10:feat/combattere-in-sella"
       }
     },
     {
@@ -3980,7 +3980,7 @@
         "class": "gv10:class/fighter",
         "minClassLevel": 5,
         "desc": "La cavalcatura ha diritto ad un'azione di movimento (se ne ha ancora a disposizione) dopo aver effettuato una carica con attacco da parte del cavaliere (vedi Combattimento in Sella nella sezione Combattimento). L'azione di movimento in questione deve esse",
-        "prerequisites": "Combattere in sella"
+        "prerequisites": "gv10:feat/combattere-in-sella"
       }
     },
     {
@@ -7176,17 +7176,6 @@
         "minLevel": 10,
         "desc": "Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento",
         "prerequisites": "gv10:feat/vista-elfica"
-      }
-    },
-    {
-      "id": "gv10:feat/seguace-animale",
-      "kind": "feat",
-      "name": "Seguace Animale",
-      "effects": [],
-      "data": {
-        "category": "benefit",
-        "minLevel": 1,
-        "desc": "Il personaggio ottiene un seguace animale che lo accompagna e lo assiste in combattimento."
       }
     }
   ]

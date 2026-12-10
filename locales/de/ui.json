@@ -674,6 +674,7 @@
   "play.damage": "Schaden",
   "play.heal": "Heilen",
   "play.tempHp": "Temp. TP",
+  "play.bloodied": "Blutend",
   "play.status.dying": "Im Sterben: Würfle Todesrettungswürfe",
   "play.status.stable": "Stabil",
   "play.status.dead": "Tot",

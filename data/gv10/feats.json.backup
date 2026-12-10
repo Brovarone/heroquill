@@ -1,0 +1,5839 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:feat/addestramento-in-un-arma-esotica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/addestramento-in-un-armatura-esotica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/azione-specializzata-azione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/combattere-alla-cieca",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/competenza-in-un-arma-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/punti-ferita-aggiuntivi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/robustezza-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/robustezza-magica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-ravvicinato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/mantenere-potere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/seguace-combattente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-lontano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-magico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/seguace-animale-in-contatto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-in-sella",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-2",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/ingaggio-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/resistere-ai-critici",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/riflessi-fulminei",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tempra-possente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-in-mischia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/volonta-di-ferro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/carisma-da-intrattenitore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/costituzione-possente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/destrezza-fulminea",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/forza-brutale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/intelligenza-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/saggezza-di-ferro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/seguace-animale-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-3",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/talento-specializzato-talento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-di-prestigio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/ingaggio-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/reazione-aggiuntiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/riflessi-felini",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/tempra-rocciosa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-in-mischia-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/volonta-d-acciaio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-4",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/difese-estreme",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-5",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/infarinatura-di-prestigio-ii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "general",
+        "minLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/intelligenza-elfica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/passo-selvatico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-elfiche",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/stirpe-magica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/passo-elfico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/riflessi-elfici",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/sensi-elfici",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/sopportare-il-magico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/agilita-elfica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/vista-elfica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-elfiche-migliorate",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/rapidita-elfica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/coraggio-elfico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/passo-elfico-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/distantelfo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-elfica-alla-magia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/caffe-elfico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/scovare-vulnerabilita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-elfiche-superiori",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/vista-elfica-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/elfo"
+      }
+    },
+    {
+      "id": "gv10:feat/destrezza-fex",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/scorza-dura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-fex",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/sfuggire",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/mente-ottusa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/rotolare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-gli-alleati",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/tempra-fex",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/posizione-prona",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/rimbalzo-fex",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-fex-migliorate",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/fisicita-fex",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/mente-inattaccabile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/sgusciante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/merdina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-fex",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/parachiappette",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/piccola-carogna",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/coniglio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/freerider",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/fex"
+      }
+    },
+    {
+      "id": "gv10:feat/saggezza-dei-boschi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/vita-nei-boschi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/divincolarsi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/propensione-agli-elementi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/affrontare-la-natura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/resilienza-al-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/rimedi-naturali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/sfuggire-ai-giganti",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/legame-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/robustezza-dei-folletti",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/interpretare-gli-elementi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/palliativo-naturale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/focalizzare-l-elemento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-libero",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/ponte-di-guarigione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/difese-naturali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/difese-elementali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/folletto"
+      }
+    },
+    {
+      "id": "gv10:feat/carismatico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenza-dell-ignoto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/propensione-alla-magia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/sfuggire-ai-giganti-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-contro-giganti",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/sfuggire-ai-giganti-2",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/capacita-magica-i",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/volonta-gnomica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/ingigantire-la-minaccia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/ottimizzare-soglia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/capacita-magica-ii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/fortuna-gnomica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/creare-oggetti-magici",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/invocare-la-sorte",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/capacita-magica-iii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/sfidare-la-sorte",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/prontezza-gnomica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/schiantare-i-giganti",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/capacita-magica-iv",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/creatore-di-oggetti-meravigliosi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/gnomo"
+      }
+    },
+    {
+      "id": "gv10:feat/forza-bestiale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/ingaggio-gigante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/portata-aumentata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-fisica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/gambalunga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/spinta-multipla",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-lungo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/pellaccia-dura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/calpestare-i-deboli",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/rabbia-gigante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/schiacciare-i-piccoli",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/spingi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/crescita-gigante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/solo-contro-tutti",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/scattante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/vendetta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/furia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/scorza-adamantina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/portata-gigante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/talento-di-decimo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/gigante"
+      }
+    },
+    {
+      "id": "gv10:feat/carico-pesante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/costituzione-nanica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-naniche",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/stirpe-armata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/posizione-stabile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/sangue-nanico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-nanica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/figlio-della-forgia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/amico-dell-oscurita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/boh",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-naniche-migliorate",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/gambe-potenti",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 6,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-statica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/forza-sicura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 7,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-naniche-superiori",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/corpo-d-acciaio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/padrone-delle-corazze",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/proteggere-i-compagni",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 9,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/compagno-nano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/inarrestabile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 10,
+        "race": "gv10:species/nano"
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-umana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/eclettico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 1,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/dote-umana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/salvezza-umana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 2,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-esotiche",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/scuotersi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 3,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/talento-eccelso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 4,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-umana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 5,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/immunita-umana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "race",
+        "minLevel": 8,
+        "race": "gv10:species/umano"
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-poderoso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/carica-poderosa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-potente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-preciso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/competenza-in-gruppo-di-armi-gruppo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/competenza-in-un-armatura-armatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/pelle-resistente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/proteggere-il-seguace-animale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/ardore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-sconsiderato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/competenza-nell-elmo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/concentrarsi-sul-nemico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incalzare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/maestria",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/sbilanciare-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/seconda-disciplina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/carica-aggressiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/critico-incalzante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-alleata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/distrarre",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/gonfiare-i-muscoli",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-alleata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/portata-avvicinante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/carica-falciante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-potente-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/deviare-frecce",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-caparbia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/furia-sanguinante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/gregario-difensivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/incalzare-sanguinante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nell-arma-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nell-armatura-armatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/bloccare-la-fuga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/carica-in-sella",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/critico-potente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/presa-della-scimmia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/carica-precisa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/critico-nell-ascia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/gregario-da-battaglia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/mazzata-scattante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/offensiva-del-martello",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/precisione-della-lama",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/puntare-la-lancia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/reazione-difensiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/addestramento-nell-elmo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-poderoso-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/carica-specializzata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/distrarre-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nell-arma-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nell-armatura-armatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/sbilanciare-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/addestramento-nelle-reazioni",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/critico-migliorato-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/deviare-frecce-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/incalzare-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/portata-con-minaccia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/arte-nell-arma-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/arte-nell-armatura-armatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/competenza-nello-strumento-strumento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/famiglio-arcano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-potente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-preciso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-arcana-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-arcano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-potere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/focalizzazione-arcana-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-esteso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-immobile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-intenso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-silenzioso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/evocazione-potenziata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-in-sella",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-lontano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-vampirico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nel-bastone",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nel-globo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nel-pugnale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nella-bacchetta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nella-verga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-arcana-migliorato-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/famiglio-canalizzatore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 4,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/focalizzazione-arcana-migliorato-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-potente-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-preciso-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-stelo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-arcano-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-potere-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-esteso-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 5,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-inarrestabile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 5,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-intenso-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 5,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/mantenimento-doppio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-arcana-potenziato-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/evocazione-potenziata-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/famiglio-magico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/focalizzazione-arcana-potenziato-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-lontano-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nel-bastone",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nel-globo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nel-pugnale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nella-bacchetta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nella-verga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/esperto-metamago",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-potente-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-preciso-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-stelo-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-arcana-superiore-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-mistiche",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/focalizzazione-arcana-superiore-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-esteso-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 8,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-intenso-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 8,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/evocazione-potenziata-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-lontano-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 9,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-arcana-supremo-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/focalizzazione-arcana-supremo-descrittore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-incontenibile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-potente-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/incantesimo-preciso-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-stelo-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/invulnerabilita-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/mage",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/compagno-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/dominio-focalizzato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/legame-con-il-simbolo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-potente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-precisa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/fervore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-estesa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-intensa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-lontana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-silenziosa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-protettivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/dono-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 3,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-infervorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-luminoso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/soglia-divina-potenziata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/compagno-in-sintonia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/dominio-preferito",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-runa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/padronanza-delle-preghiere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-leggera",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-potente-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-precisa-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-alleato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-divino-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-estesa-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-intensa-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-logorante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-lontana-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-difensivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/compagno-devoto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/dominio-fortificante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-presente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-runa-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-potente-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-precisa-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/padronanza-delle-preghiere-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-estesa-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-intensa-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-lontana-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-runa-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-potente-suprema",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-precisa-suprema",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/priest",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/correre",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/esperto-di-vita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/iniziativa-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-veloce",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/sgherro-alleato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/aggiramento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-prono",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/eludere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-azzoppante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/mobilita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/passo-furtivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/pie-veloce",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/rapidita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/schivare-prodigioso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/sete-di-sangue",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/arte-della-strada",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/correre-attento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/danno-incrementato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/diversivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-scattante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-la-copertura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/eccellere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/fuga-prona",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/mobilita-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/nascondersi-nel-buio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/schivare-prodigioso-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/sgherro-talentuoso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-nascosto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/eludere-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-veloce-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/correre-in-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/eliminare-fastidio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-emorragico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/passo-furtivo-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/sgherro-stiloso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-di-reni-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/scurovisione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-l-errore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/ultima-speranza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/anticipare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/danno-incrementato-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-immobilizzante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/rapidita-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/vantaggio-migliorato-potenziato-da-eliminare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 8
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-scattante-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-tattico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/scampare-alla-morte",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-improvviso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/scherzare-il-tempo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/schivare-prodigioso-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 10
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-mortale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/conoscere-veleni",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/studiare-il-nemico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/applicare-veleno",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/scuotersi-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/scomparso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/veleno-alternativo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-mortale-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/scatto-improvviso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/veleno-potenziati",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/sinergia-con-l-ombra",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/studiare-il-nemico-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/artista-della-fuga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-il-vantaggio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/veleni-mortali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-mortale-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/ultima-fuga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/assassino",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/ira",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-veloce-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/pelle-dura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/ira-aggressiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/schivata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/spallata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/aggressivita-esagerata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/durezza-del-corpo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/ira-inarrestabile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/ira-agile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/pelle-dura-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/scossa-di-adrenalina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 4,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-di-sangue",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/ira-sfrenata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/schivata-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/ira-rinvigorente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/pelle-dura-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/spinta-suprema",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-di-sangue-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-turbinante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 7,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/controllare-ira",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/barbaro",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-bardiche",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/conoscere-protezioni",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione-rinvigorente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/musica-difensiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/talento-bardico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/dono-bardico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione-rinvigorente-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/talento-bardico-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione-potenziata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/rinforzare-gli-alleati",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione-rinvigorente-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/talento-bardico-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/ispirazione-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/bardo",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/alleati-animali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/forma-animale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/senso-della-natura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/difendere-gli-alleati-animali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/forma-animale-acquatica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/potenziare-gli-elementi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/comandare-alleati-animali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/elemento-affine-elemento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/forma-animale-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/forma-animale-grande",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/gestire-gli-elementi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/comunione-con-gli-elementi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 5,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/forma-animale-totale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/preghiere-animali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/druido",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-arcano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-potere-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/potere-in-armatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/strumento-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/arma-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-potere-a-distanza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 2,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/danno-arcano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 3,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/difese-magiche",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/sangue-arcano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/potere-in-armatura-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/reazione-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/recupero-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-arcana-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-arcano-specializzato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-emanazione-a-distanza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 6,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/arte-arcana",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/magewar",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-i",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-i",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/scuola-focalizzata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-ii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-ii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-iii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-iii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-iv",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-iv",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/scuola-focalizzata-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-v",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-v",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-vi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-vi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/conoscenze-specialistiche-vii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/metamagia-specializzata-vii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/scuola-focalizzata-suprema",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/specialista",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-rapido-i",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 1,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/difese-ki",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-accelerato-i",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/protezione-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-preghiera",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 2,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-rintronante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/protezione-ki",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/scatto-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-rapido-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-accelerato-ii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/scatto-divino-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-ki",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-rapido-ii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/meditazione-protettiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/poderoso-ki",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preghiere-mentalizzate",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-frastornante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 5,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-accelerato-iii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/scatto-ki",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-rapido-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/protezione-divina-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/protezione-ki-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/arte-ki",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-rapido-iii",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/mantenimento-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-accelerato-iv",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/mano-fremente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 9,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/movimenti-fluidi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/occhio-della-mente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/monaco",
+        "minClassLevel": 9
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-sacro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 1,
+        "actions": "2"
+      }
+    },
+    {
+      "id": "gv10:feat/grazia-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/imposizione-delle-mani",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-protettivo-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/corpo-sacro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-della-fede",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-infervorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/punizione-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 2,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-della-luce",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/ardore-glorioso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/imposizione-rapida",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-della-liberta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/fervore-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-alleata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-furioso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/difesa-della-fede-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/gloria-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-del-fervore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/contatto-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/imposizione-delle-mani-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/simbolo-sacro-di-difesa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/estasi-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/preghiera-alleata-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/paladino",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/nemico-prescelto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/predatore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/sinergia-con-il-compagno-animale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/carapace-protettivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/conoscere-il-nemico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/sinergia-con-il-compagno-animale-2",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/movimento-nella-natura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/nemico-prescelto-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/sinergia-con-il-compagno-animale-3",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/camaleonte",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/nemesi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/sinergia-con-il-compagno-animale-4",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/nemico-prescelto-di-massa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/segugio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/sinergia-con-il-compagno-animale-5",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-elementale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 6,
+        "actions": "1"
+      }
+    },
+    {
+      "id": "gv10:feat/fusione-animale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/sverminatore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/balzo-del-predatore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/compagno-di-vita-animale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/nemico-prescelto-indebolito",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/ranger",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-furia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/maleficio-minore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/manipolare-soglia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/totem-del-malaugurio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 1
+      }
+    },
+    {
+      "id": "gv10:feat/arte-della-maledizione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/canalizzare-totem",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-nell-infusione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 2
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-protezione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/maleficio-della-debolezza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/totem-della-sfiducia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 3
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-dei-totem",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nel-maleficio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nell-infusione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 4
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-agilita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/maleficio-della-sfortuna",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/totem-dell-oscurita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 5
+      }
+    },
+    {
+      "id": "gv10:feat/arte-dei-totem",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/arte-della-maledizione-1",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/arte-dell-infusione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 6
+      }
+    },
+    {
+      "id": "gv10:feat/infondere-gloria",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/maleficio-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 7
+      }
+    },
+    {
+      "id": "gv10:feat/totem-della-purezza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "class",
+        "class": "gv10:class/sciamano",
+        "minClassLevel": 7
+      }
+    }
+  ]
+}

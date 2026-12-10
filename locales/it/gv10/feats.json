@@ -149,8 +149,8 @@
   "simbolo-sacro-protettivo.desc": "Paladino - Livello 1. Gli alleati entro 10 quadretti in grado di vedere il simbolo sacro godono di riduzione del danno 1/totale",
   "sinergia-con-il-compagno-animale.name": "Sinergia con il compagno (animale)",
   "sinergia-con-il-compagno-animale.desc": "Ranger - Livello 1. Requisiti: Seguace animale. Il personaggio ottiene un talento Seguace animale di quarto livello o inferiore di guerriero o vagabondo.",
-  "strumento-arma.name": "Strumento arma",
-  "strumento-arma.desc": "Magewar - Livello 1. Può utilizzare un’arma come strumento per lanciare gli incantesimi, ottiene +1 al tiro per colpire dei poteri quando impugna l’arma",
+  "strumento-arma-magewar.name": "Strumento arma",
+  "strumento-arma-magewar.desc": "Magewar - Livello 1. Può utilizzare un’arma come strumento per lanciare gli incantesimi, ottiene +1 al tiro per colpire dei poteri quando impugna l’arma",
   "studiare-il-nemico.name": "Studiare il nemico",
   "studiare-il-nemico.desc": "Assassino - Livello 1. Può dedicare due azioni di round completo per valutare un avversario che sta combattendo e riconoscerne i punti deboli. L’avversario deve sempre essere visibile agli occhi del personaggio e deve agire attivamente nel combattimento (è sufficiente che si difenda e che si muova in combattimento). Completato il periodo l’assassino avrà +2 al tiro per colpire, ai danni e alla minaccia di critico per un giorno contro quell’avversario.",
   "tiro-ravvicinato.name": "Tiro ravvicinato",
@@ -1164,7 +1164,5 @@
   "talento-di-decimo.name": "Talento di decimo",
   "talento-di-decimo.desc": "Gigante - Livello 10. Il personaggio può effettuare AdO sui movimenti forzati dei nemici (devono essere specificati i dettagli)",
   "vista-elfica-superiore.name": "Vista elfica superiore",
-  "vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento",
-  "seguace-animale.name": "Seguace Animale",
-  "seguace-animale.desc": "Il personaggio ottiene un seguace animale che lo accompagna e lo assiste in combattimento."
+  "vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento"
 }

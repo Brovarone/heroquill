@@ -29,6 +29,7 @@ import {
   snapshotOf,
   spellActions,
 } from "../../engine/gv10/round";
+import { armorConcentrationCd } from "../../engine/gv10/weapons";
 import { doubleDice } from "../../engine/monsterRolls";
 import {
   applyHealing,
@@ -246,7 +247,9 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           }
         : undefined,
       onCast: (option) => {
-        if (sa)
+        if (sa) {
+          const cd = armorConcentrationCd(character.value, content.value?.index, id);
+          if (cd !== undefined && !window.confirm(ui("play.concentrationArmor", { dc: cd }))) return;
           changePlay(
             (p) => {
               const r = castSpell(p, id, sa);
@@ -254,6 +257,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             },
             { undo: false },
           );
+        }
         if (option.kind !== "slot" && option.kind !== "pact") return;
         slotChoice.value = {
           ...slotChoice.value,

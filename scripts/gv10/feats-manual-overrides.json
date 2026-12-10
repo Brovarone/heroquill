@@ -9,5 +9,8 @@
     "effects": [
       { "type": "modifier", "target": "attack", "value": 1 }
     ]
+  },
+  "gv10:feat/strumento-arma": {
+    "slug": "strumento-arma-magewar"
   }
 }

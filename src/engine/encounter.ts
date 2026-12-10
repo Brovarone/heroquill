@@ -669,7 +669,12 @@ export function addEffect(c: Combatant, effect: Omit<TrackedEffect, "id">): Comb
     }),
   };
   const kept = added.concentration ? c.effects.filter((x) => !x.concentration) : c.effects;
-  return settle({ ...c, effects: [...kept, added] });
+  let next = settle({ ...c, effects: [...kept, added] });
+  // Temporary hit points do not stack: the largest amount counts, and damage hits them first.
+  for (const rule of rules) {
+    if (rule.type === "tempHp") next = giveTempHp(next, rule.value);
+  }
+  return next;
 }
 
 export const removeEffect = (c: Combatant, id: string): Combatant =>

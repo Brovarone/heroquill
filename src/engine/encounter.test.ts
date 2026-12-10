@@ -193,6 +193,28 @@ describe("hit points", () => {
     expect(giveTempHp(giveTempHp(c, 5), 8).tempHp).toBe(8);
   });
 
+  it("an effect grants temporary hit points, and the largest one wins", () => {
+    const c = make("a", undefined, 0, 10);
+    const five = addEffect(c, {
+      name: "Aid",
+      effects: [{ type: "tempHp", value: 5 }],
+    });
+    expect(five.tempHp).toBe(5);
+    const three = addEffect(five, {
+      name: "Minor",
+      effects: [{ type: "tempHp", value: 3 }],
+    });
+    expect(three.tempHp).toBe(5); // does not stack, the larger stays
+    const nine = addEffect(three, {
+      name: "Greater",
+      effects: [{ type: "tempHp", value: 9 }],
+    });
+    expect(nine.tempHp).toBe(9);
+    // damage hits temporary hit points first
+    expect(hurt(nine, 4).tempHp).toBe(5);
+    expect(hurt(nine, 4).hp).toBe(10);
+  });
+
   it("keeps hit points inside a lowered maximum", () => {
     expect(setMaxHp(make("a", undefined, 0, 10), 4)).toMatchObject({ hp: 4, maxHp: 4 });
   });

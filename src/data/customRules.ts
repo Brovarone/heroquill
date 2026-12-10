@@ -110,7 +110,7 @@ export const catalog = {
   style: { cost: 4, scope: "class", classType: "rogue" },
   discipline: { cost: 4, scope: "class", classType: "warrior" },
   domain: { cost: 4, scope: "class", classType: "priest" },
-  benefit: { cost: 2, scope: "total" },
+  benefit: { cost: 1, scope: "total" },
 } as const satisfies Record<string, CatalogEntry>;
 
 export type PurchaseCategory = keyof typeof catalog;

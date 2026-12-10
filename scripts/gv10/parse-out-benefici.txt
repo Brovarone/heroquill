@@ -1,0 +1,16 @@
+Totale benefici trovati: 70
+Entries generate: 70
+Stringhe generate: 140
+Duplicati (slug risolti con suffisso numerico): 0
+Per pannello: {"Generali":47,"Caratteristiche":23}
+Effetti semplici compilati automaticamente: 6
+Effetti da override manuale: 0
+Semplici ma effetto non mappato (effects: []): 64
+
+=== RIESUMO MOTIVI EFFETTI NON COMPILATI ===
+Totale feat senza effetti: 64
+  - senza effetto semplice riconoscibile: 58
+  - meccanica non mappata: soglia magica / divina: 2
+  - meccanica non mappata: mantenimento: 2
+  - meccanica: tiro salvezza (non mappabile automaticamente): 1
+  - meccanica non mappata: quadretti / movimento forzato: 1

@@ -1,17 +1,18 @@
 Totale talenti trovati: 583
-Entries generate: 584
-Stringhe generate: 1168
+Entries generate: 583
+Stringhe generate: 1166
 Duplicati: 8
 Per categoria: {"general":44,"class":413,"race":126}
 Effetti semplici compilati automaticamente: 86
 Effetti da override manuale: 2
 Semplici ma effetto non mappato (effects: []): 495
-Prerequisiti risolti a ID feat: 170
-Prerequisiti lasciati come testo (non risolti): 39
+Prerequisiti risolti a ID feat: 173
+Prerequisiti lasciati come testo (non risolti): 36
 
 Effetti da override manuale (preservati, non ricalcolati):
   - gv10:feat/colpo-potente → [{"type":"modifier","target":"damage","value":1}]
   - gv10:feat/colpo-preciso → [{"type":"modifier","target":"attack","value":1}]
+  - gv10:feat/strumento-arma → undefined
 
 Duplicati (risolti con classe come discriminante):
   - Movimento veloce → movimento-veloce-barbaro (class: barbaro)

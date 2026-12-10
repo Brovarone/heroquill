@@ -546,6 +546,10 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
       ),
       { level: g },
     ),
+    field("caratteristiche", { type: "list", of: { type: "text" } }, {
+      doc: "gv10: le caratteristiche (caratteristiche) a cui il beneficio si riferisce.",
+    }),
+    field("panel", text, { doc: "gv10: il pannello della pagina Benefici (Generali / Caratteristiche) a cui appartiene." }),
     field("minLevel", whole(1, 20), { doc: "gv10: the total level it asks for." }),
     field("minClassLevel", whole(1, 20), { doc: "gv10: the level in its class it asks for." }),
     field("level", whole(1, 20), { doc: "gv10: the total level it asks for (some packs write `level` instead of `minLevel`)." }),

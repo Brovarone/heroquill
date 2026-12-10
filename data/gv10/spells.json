@@ -8,6 +8,37 @@
   },
   "entries": [
     {
+      "id": "gv10:spell/sfera-di-forza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ],
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+	{
       "id": "gv10:spell/magic-missile",
       "kind": "spell",
       "effects": [],

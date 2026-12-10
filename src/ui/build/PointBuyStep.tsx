@@ -1,4 +1,5 @@
 import type { ComponentChildren } from "preact";
+import { useState } from "preact/hooks";
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import {
   PURCHASE_CATEGORIES,
@@ -24,6 +25,8 @@ import {
   togglePrepared,
 } from "../../engine/gv10/purchase";
 import { classLevelInputs } from "../../engine/gv10/sheet";
+import { AbilityBenefitRow } from "./AbilityBenefitRow";
+import { ABILITY_NAME_TO_KEY } from "./AbilityBenefitStep";
 import { inSystem } from "../../engine/rulesets";
 import { ui } from "../../i18n/ui";
 import "../gv10.css";
@@ -43,34 +46,65 @@ function reason(o: Offer): string {
 /** One thing that can be taken with Level Points: its name and cost, and the button to take it or give it back. */
 function OfferRow({
   name,
+  level,
   detail,
   offer,
   onBuy,
   onRefund,
   extra,
+  refundable,
+  abilityKey,
 }: {
   name: string;
+  /** Livello richiesto, mostrato nel titolo. */
+  level?: number;
   detail?: string;
   offer: Offer;
   onBuy: () => void;
   onRefund: () => void;
   extra?: ComponentChildren;
+  /** I benefici di caratteristica presi al livello 0 non si possono restituire. */
+  refundable?: boolean;
+  /** Chiave della caratteristica (str/dex/...) per mostrare il chip della caratteristica invece del costo. */
+  abilityKey?: string;
 }) {
   const why = reason(offer);
-  const meta = [detail, ui("gv10.cost", { n: offer.cost }), why].filter(Boolean).join(" · ");
+  const meta = [detail, why].filter(Boolean).join(" · ");
+  const nameText =
+    level !== undefined ? `${name} · ${ui("gv10.slotLevel", { n: level })}` : name;
+  const owned = offer.state === "owned";
+  const abilityBadge =
+    owned && abilityKey ? (
+      <span
+        class="gv-ability-badge"
+        data-ability={abilityKey}
+        aria-hidden="true"
+      >
+        {ABILITY_SHORT[abilityKey]}
+      </span>
+    ) : (
+      offer.cost != null ? (
+        <span class={`gv-cost-badge${owned ? " on" : ""}`} aria-hidden="true">
+          {ui("gv10.cost", { n: offer.cost })}
+        </span>
+      ) : null
+    );
   return (
     <li class="gv-item" data-state={offer.state}>
       <span>
-        <span class="gv-name">{name}</span>
+        <span class="gv-name">{nameText}</span>
         <span class="gv-meta">{meta}</span>
       </span>
       <span class="gv-actions">
+        {abilityBadge}
         {extra}
         {offer.state === "owned" ? (
-          // Giving something back is never blocked, even when no points are left.
-          <button type="button" class="secondary" onClick={onRefund}>
-            {ui("gv10.refund")}
-          </button>
+          refundable !== false ? (
+            // Giving something back is never blocked, even when no points are left.
+            <button type="button" class="secondary" onClick={onRefund}>
+              {ui("gv10.refund")}
+            </button>
+          ) : null
         ) : (
           <button type="button" disabled={offer.state !== "available"} onClick={onBuy}>
             {ui("gv10.buy")}
@@ -81,11 +115,22 @@ function OfferRow({
   );
 }
 
+/** Sigle italiane delle caratteristiche, per il chip dei benefici di caratteristica. */
+const ABILITY_SHORT: Record<string, string> = {
+  str: "FOR",
+  dex: "DES",
+  con: "COS",
+  int: "INT",
+  wis: "SAG",
+  cha: "CAR",
+};
+
 /** The step of the Level Points of a point-buy (gv10) character: what they buy, and where the free points go. */
 export function PointBuyStep() {
   const ch = character.value;
   const c = content.value;
   const g = sheet.value?.gv10;
+  const sel = ch.selections ?? {};
   if (!c || !g) return <p class="muted">{ui("gv10.noPack")}</p>;
 
   const classes = classLevelInputs(ch, c.index);
@@ -94,6 +139,22 @@ export function PointBuyStep() {
   const pb = ch.pointBuy ?? emptyPointBuy();
   const entries = [...c.index.values()].filter((e) => inSystem(e, ch));
   const byName = (a: Entry, b: Entry) => c.name(a.id).localeCompare(c.name(b.id));
+
+  // Preseleziona l'unica caratteristica per i benefici che ne hanno una sola
+  const initialCharSelection: Record<string, string> = {};
+  for (const entry of entries) {
+    if (entry.kind === "feat" && (entry.data as { panel?: string }).panel === "Caratteristiche") {
+      const chars = (entry.data as { caratteristiche?: string[] }).caratteristiche ?? [];
+      if (chars.length === 1) {
+        const charName = chars[0];
+        if (charName) {
+          const a = ABILITY_NAME_TO_KEY[charName] ?? charName.toLowerCase();
+          initialCharSelection[entry.id] = a;
+        }
+      }
+    }
+  }
+  const [charSelectionForBuy, setCharSelectionForBuy] = useState<Record<string, string>>(initialCharSelection);
 
   const totalLevel = g.totalLevel;
   const speciesId = ch.choices.species;
@@ -130,29 +191,10 @@ export function PointBuyStep() {
     entries
       .filter((e) => e.kind === "feat" && purchaseOfCategory(e.data.category) === category && isFeatAvailable(e))
       .sort((a, b) => featLevel(a) - featLevel(b) || byName(a, b));
-  const percent = g.budget > 0 ? Math.min(100, (g.spent.total / g.budget) * 100) : 0;
   const slotsUsedBy = (classId: string) => ch.spells[classId]?.prepared.length ?? 0;
 
   return (
     <>
-      <div class="gv-summary">
-        <div class="gv-row">
-          <span>{ui("gv10.totalLevel")}</span>
-          <b>{g.totalLevel}</b>
-        </div>
-        <div class="gv-row">
-          <span>{ui("gv10.pl")}</span>
-          <b>{ui("gv10.plSpent", { spent: g.spent.total, budget: g.budget })}</b>
-        </div>
-        <div class="gv-bar" aria-hidden="true">
-          <div class="gv-bar-fill" data-over={g.overspent} style={{ width: `${percent}%` }} />
-        </div>
-        <div class="gv-row">
-          <span>{ui("gv10.hp")}</span>
-          <b>{g.hp}</b>
-        </div>
-      </div>
-
       <DefensesAttacksPanel />
 
       {PURCHASE_CATEGORIES.map((category) => {
@@ -169,8 +211,8 @@ export function PointBuyStep() {
             byRace.set(raceId, list);
           }
           return (
-            <section class="gv-section" key={category}>
-              <h4>{ui(`gv10.cat.${category}`)}</h4>
+          <details class="gv-section" key={category}>
+              <summary>{ui(`gv10.cat.${category}`)}</summary>
               {[...byRace.entries()].map(([raceId, raceFeats]) => {
                 const raceSlug = raceId.split("/").pop() ?? raceId;
                 const raceName = raceSlug.charAt(0).toUpperCase() + raceSlug.slice(1);
@@ -185,6 +227,8 @@ export function PointBuyStep() {
                           <OfferRow
                             key={entry.id}
                             name={c.name(entry.id)}
+                            level={featLevel(entry)}
+                            detail={c.text(entry.id, "desc")}
                             offer={offer}
                             onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
                             onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
@@ -195,7 +239,7 @@ export function PointBuyStep() {
                   </section>
                 );
               })}
-            </section>
+            </details>
           );
         }
 
@@ -209,14 +253,13 @@ export function PointBuyStep() {
             byClass.set(classId, list);
           }
           return (
-            <section class="gv-section" key={category}>
-              <h4>{ui(`gv10.cat.${category}`)}</h4>
+          <details class="gv-section" key={category}>
+              <summary>{ui(`gv10.cat.${category}`)}</summary>
               {[...byClass.entries()].map(([classId, classFeats]) => {
-                const classSlug = classId.split("/").pop() ?? classId;
-                const className = classSlug.charAt(0).toUpperCase() + classSlug.slice(1);
+                const className = c.name(classId) ?? classId;
                 return (
-                  <section key={classId} class="gv-class-group">
-                    <h5>{className}</h5>
+                  <details key={classId} class="gv-class-group" open>
+                    <summary>{className}</summary>
                     <ul class="gv-list">
                       {classFeats.map((entry) => {
                         const offer = featOffer(entry, ch.feats, classes, g.remaining);
@@ -225,6 +268,8 @@ export function PointBuyStep() {
                           <OfferRow
                             key={entry.id}
                             name={c.name(entry.id)}
+                            level={featLevel(entry)}
+                            detail={c.text(entry.id, "desc")}
                             offer={offer}
                             onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
                             onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
@@ -232,24 +277,85 @@ export function PointBuyStep() {
                         );
                       })}
                     </ul>
-                  </section>
+                  </details>
                 );
               })}
-            </section>
+            </details>
           );
         }
 
-        return (
-          <section class="gv-section" key={category}>
-            <h4>{ui(`gv10.cat.${category}`)}</h4>
+                // I benefici si dividono per pannello come nell'HTML (Generali / Caratteristiche).
+        if (category === ("benefit" as PurchaseCategory)) {
+          const byPanel = new Map<string, Entry[]>();
+          for (const entry of feats) {
+            const panel = (entry.data.panel as string | undefined) ?? "Generali";
+            const list = byPanel.get(panel) ?? [];
+            list.push(entry);
+            byPanel.set(panel, list);
+          }
+          return (
+          <details class="gv-section" key={category}>
+              <summary>{ui(`gv10.cat.${category}`)}</summary>
+              {[...byPanel.entries()].map(([panelName, panelFeats]) => (
+                <details key={panelName} class="gv-benefit-group" open>
+                  <summary>{panelName}</summary>
+                  <ul class="gv-list">
+                    {panelFeats.map((entry) => {
+                      const offer = featOffer(entry, ch.feats, classes, g.remaining);
+                      if (!offer) return null;
+
+                      // Nella sezione Caratteristiche usa il componente dedicato.
+                      if (panelName === "Caratteristiche") {
+                        return (
+                          <AbilityBenefitRow
+                            key={entry.id}
+                            entry={entry}
+                            offer={offer}
+                            ch={ch}
+                            c={c}
+                            sel={sel}
+                            charSelectionForBuy={charSelectionForBuy}
+                            setCharSelectionForBuy={setCharSelectionForBuy}
+                          />
+                        );
+                      }
+
+                      return (
+                        <OfferRow
+                          key={entry.id}
+                          name={c.name(entry.id)}
+                          detail={c.text(entry.id, "desc")}
+                          offer={offer}
+                          onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
+                          onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
+                          refundable={panelName !== "Caratteristiche"}
+                          abilityKey={undefined}
+                        />
+                      );
+                    })}
+                  </ul>
+                </details>
+              ))}
+            </details>
+          );
+        }
+
+
+return (
+          <details class="gv-section" key={category}>
+            <summary>{ui(`gv10.cat.${category}`)}</summary>
             <ul class="gv-list">
               {feats.map((entry) => {
                 const offer = featOffer(entry, ch.feats, classes, g.remaining);
                 if (!offer) return null;
+                // I benefici sono sempre disponibili al livello 1: non mostrare il livello.
+                const showLevel = category !== "benefit";
                 return (
                   <OfferRow
                     key={entry.id}
                     name={c.name(entry.id)}
+                    level={showLevel ? featLevel(entry) : undefined}
+                    detail={c.text(entry.id, "desc")}
                     offer={offer}
                     onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
                     onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
@@ -257,15 +363,15 @@ export function PointBuyStep() {
                 );
               })}
             </ul>
-          </section>
+          </details>
         );
       })}
       {PURCHASE_CATEGORIES.every((category) => featsOf(category).length === 0) && (
         <p class="muted">{ui("gv10.empty")}</p>
       )}
 
-      <section class="gv-section">
-        <h4>{ui("gv10.book")}</h4>
+      <details class="gv-section">
+        <summary>{ui("gv10.book")}</summary>
         {mages.length === 0 ? (
           <p class="muted">{ui("gv10.noMage")}</p>
         ) : (
@@ -296,7 +402,8 @@ export function PointBuyStep() {
                   <OfferRow
                     key={entry.id}
                     name={c.name(entry.id)}
-                    detail={ui("gv10.slotLevel", { n: levelOf(entry.id) })}
+                    level={levelOf(entry.id)}
+                    detail={c.text(entry.id, "desc")}
                     offer={offer}
                     onBuy={() => updateCharacter((d) => buySpell(d, mage.classId, entry.id))}
                     onRefund={() => updateCharacter((d) => refundSpell(d, mage.classId, entry.id))}
@@ -321,11 +428,11 @@ export function PointBuyStep() {
             </ul>
           );
         })}
-      </section>
+      </details>
 
       {mages.length > 0 && (
-        <section class="gv-section">
-          <h4>{ui("gv10.slots")}</h4>
+        <details class="gv-section">
+          <summary>{ui("gv10.slots")}</summary>
           <p class="gv-note">{ui("gv10.slotsHint")}</p>
           <p class="gv-note">
             {ui("gv10.slotsFree", {
@@ -386,7 +493,7 @@ export function PointBuyStep() {
           {mages.map((mage) => (
             <SlotPreparation key={mage.classId} classId={mage.classId} showBook={false} />
           ))}
-        </section>
+        </details>
       )}
     </>
   );

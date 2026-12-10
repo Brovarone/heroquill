@@ -278,6 +278,17 @@ output.death-status {
   letter-spacing: 0.02em;
 }
 
+/* Sanguinante: a metà dei punti ferita o meno, un chip accanto al numero. */
+.hp-readout .bloodied {
+  color: var(--destructive, #b91c1c);
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--destructive, #b91c1c) 40%, transparent);
+  padding: 0 0.45rem;
+  border-radius: var(--radius, 0.4rem);
+  font-size: 0.85rem;
+  margin-inline-start: 0.5rem;
+}
+
 .play .hp-apply button:not(.pip-btn):not(.info-btn):not(.link),
 .play .hp-more > button:not(.pip-btn):not(.info-btn):not(.link) {
   height: 2.75rem;

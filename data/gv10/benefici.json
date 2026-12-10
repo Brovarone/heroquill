@@ -1,0 +1,833 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:feat/abile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/abilita-di-mano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Destrezza",
+          "Intelligenza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/acrobazia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Destrezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/addestramento-in-un-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/addestramento-in-un-armatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/addestramento-in-uno-strumento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/affinita-magica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/aggrapparsi-alla-cavalcatura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/arcano",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/arciere-lesto",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/armaiolo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/armi-non-convenzionali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/artigianato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Destrezza",
+          "Intelligenza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-secondario",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/atterraggio-plastico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/cacciatore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/carisma-del-cerbiatto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/cavalcare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Forza",
+          "Destrezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/cercare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-d-occhio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-debilitante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-di-reni",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/combattere-in-sella",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/costituzione-del-cinghiale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/destrezza-della-lince",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/diplomazia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Saggezza",
+          "Carisma"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/disturbare-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/esperto-di-incantesimi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/esperto-di-preghiere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/estrazione-rapida",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/evitare-trappole",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/forza-del-toro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/furtivita",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Destrezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/guarire",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/intelligenza-della-volpe",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/intrattenere",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Destrezza",
+          "Carisma"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/intuizione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/linguaggio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/mantenere-concentrazione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Costituzione",
+          "Intelligenza",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/mantenere-la-concentrazione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/natura",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/nuotare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Forza",
+          "Costituzione"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/percezione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/raggirare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Carisma"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/razzista-difensivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/razzista-offensivo",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/religione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Costituzione"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-freddo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-fulmine",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-fuoco",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-necrotico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-al-sacro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/resistenza-all-acido",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/riflessi-agili",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "saveReflex",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/rigenerazione-innata",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "hp",
+          "value": 4
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/saggezza-del-gufo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/scalare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Forza",
+          "Destrezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/seguace-animale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/sfondare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Forza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/sonno-armato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/sopravvivenza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Costituzione",
+          "Saggezza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/storia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza",
+          "Carisma"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/strumento-arma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/superare-il-trauma",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/tattica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Caratteristiche",
+        "caratteristiche": [
+          "Intelligenza"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tempra-forte",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "saveFortitude",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/vigore",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "hp",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    },
+    {
+      "id": "gv10:feat/volonta-ferrea",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "benefit",
+        "minLevel": 1,
+        "panel": "Generali"
+      }
+    }
+  ]
+}

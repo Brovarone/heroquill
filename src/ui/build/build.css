@@ -203,6 +203,98 @@ fieldset.card-select {
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
+.pick-list li.on input:checked {
+  accent-color: var(--accent);
+}
+
+.pick-list li.taken {
+  text-decoration: line-through;
+  color: var(--muted-foreground);
+  opacity: 0.85;
+}
+
+.pick-list li.taken input {
+  cursor: not-allowed;
+}
+
+/* Sezioni benefici collassabili (Generali / Caratteristiche) */
+details.gv-section > summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  font-weight: 600;
+  color: var(--foreground);
+  list-style: none;
+}
+details.gv-section > summary::-webkit-details-marker {
+  display: none;
+}
+details.gv-section > summary::marker {
+  content: "▸ ";
+}
+details.gv-section[open] > summary::marker {
+  content: "▾ ";
+}
+
+/* Seleziona caratteristica + compra sulla stessa riga */
+.gv-buy-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Pannelli Generali / Caratteristiche dentro la sezione Benefici */
+details.gv-benefit-group {
+  margin-left: 1.2rem;
+}
+details.gv-benefit-group > summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  font-weight: 600;
+  color: var(--foreground);
+  list-style: none;
+}
+details.gv-benefit-group > summary::-webkit-details-marker {
+  display: none;
+}
+details.gv-benefit-group > summary::marker {
+  content: "▸ ";
+}
+details.gv-benefit-group[open] > summary::marker {
+  content: "▾ ";
+}
+
+/* Pannelli classi dentro la sezione Talenti di classe */
+details.gv-class-group {
+  margin-left: 1.2rem;
+}
+details.gv-class-group > summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  font-weight: 600;
+  color: var(--foreground);
+  list-style: none;
+}
+details.gv-class-group > summary::-webkit-details-marker {
+  display: none;
+}
+details.gv-class-group > summary::marker {
+  content: "▸ ";
+}
+details.gv-class-group[open] > summary::marker {
+  content: "▾ ";
+}
+
+/* Select per scelta caratteristica */
+.gv-select {
+  min-width: auto;
+  padding: 0 0.55rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--foreground);
+}
+
 .card-select-change {
   margin-top: 0.4rem;
   min-height: 2.5rem;

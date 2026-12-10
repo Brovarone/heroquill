@@ -9,7 +9,6 @@ import {
   importFailed,
   importNotice,
   openCharacter,
-  rulesOpen,
   saveStatus,
   shareNotice,
   startNewCharacter,
@@ -37,15 +36,29 @@ export function CharacterBar() {
   /** "Elowen · Wizard 3": the name and what the character is, so unnamed ones can be told apart. */
   // With both editions in the app, the year tells two characters of the same name apart. The
   // list knows the edition only from the id of a class of the SRD; a class of a book says nothing.
+  // The homebrew point-buy system (gv10) always shows its own name, in the combo too.
   const both = editionsAvailable.value.length > 1;
-  const yearOf = (classes: { classId: string }[], ruleset?: string) => {
-    const from =
-      ruleset ?? classes.map((cl) => cl.classId.split(":")[0] ?? "").find((p) => p in YEARS);
+  const yearOf = (
+    classes: { classId: string }[],
+    ruleset?: string,
+    system?: string,
+  ) => {
+    if (system === "gv10") return ui("edition.gv10.name");
+    // I personaggi salvati prima del sistema non espongono system: lo si intuisce dal prefisso.
+    const prefix =
+      classes.map((cl) => cl.classId.split(":")[0] ?? "").find((p) => p in YEARS || p === "gv10");
+    if (prefix === "gv10") return ui("edition.gv10.name");
+    const from = ruleset ?? prefix;
     return both && from ? YEARS[from] : undefined;
   };
-  const label = (name: string, classes: { classId: string; level: number }[], ruleset?: string) => {
+  const label = (
+    name: string,
+    classes: { classId: string; level: number }[],
+    ruleset?: string,
+    system?: string,
+  ) => {
     const what = classes.map((cl) => `${c?.name(cl.classId) ?? ""} ${cl.level}`.trim()).join(" / ");
-    return [name || unnamed, what, yearOf(classes, ruleset)].filter(Boolean).join(" · ");
+    return [name || unnamed, what, yearOf(classes, ruleset, system)].filter(Boolean).join(" · ");
   };
 
   // The list is saved data; the open character may be newer, so show its live name and classes.
@@ -73,7 +86,8 @@ export function CharacterBar() {
               {label(
                 s.name,
                 s.classes,
-                s.id === current.id && !rulesOpen.value ? current.ruleset : undefined,
+                s.id === current.id ? current.ruleset : undefined,
+                s.id === current.id ? current.system : undefined,
               )}
             </option>
           ))}

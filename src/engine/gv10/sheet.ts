@@ -21,6 +21,7 @@ import {
   totalLevelOf,
   totalSlots,
 } from "../../data/customRules";
+import { ABILITIES } from "../../data/schema";
 import type { Entry } from "../../data/schema";
 import type { Character, PointBuy } from "../character";
 import type { ClassResource, ResourceRecovery } from "../resources";
@@ -58,10 +59,17 @@ export function classLevelInputs(
 
 /** What the character has bought: feats of every category (from `feats`) and the spells of the spellbook. */
 export function heldPurchases(
-  character: Pick<Character, "classes" | "feats" | "spells">,
+  character: Pick<Character, "classes" | "feats" | "spells" | "selections">,
   index: Index,
 ): { purchases: PurchaseCategory[]; bookSpells: number } {
   const purchases = (character.feats ?? []).flatMap((id) => {
+    // I benefici di caratteristica presi gratis allo step 4 (in selections["ability-benefit:<abilità>"])
+    // non decurtano i Punti Livello.
+    const isFreeAbilityBenefit = ABILITIES.some(
+      (a) =>
+        (character.selections?.[`ability-benefit:${a}`] as string[] | undefined)?.includes(id),
+    );
+    if (isFreeAbilityBenefit) return [];
     const purchase = purchaseOfCategory(index.get(id)?.data.category);
     return purchase ? [purchase] : [];
   });
@@ -164,7 +172,7 @@ export interface Gv10Sheet {
 }
 
 export interface Gv10Input {
-  character: Pick<Character, "classes" | "feats" | "spells" | "pointBuy">;
+  character: Pick<Character, "classes" | "feats" | "spells" | "pointBuy" | "selections">;
   index: Index;
   /** The bonuses that features and items give (`modifier` effects on the targets of the system). */
   bonus: Record<"baseReflex" | "baseWill" | "baseFortitude", number> &

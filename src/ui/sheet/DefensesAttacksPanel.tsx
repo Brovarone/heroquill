@@ -5,6 +5,7 @@ import { emptyPointBuy } from "../../engine/gv10/pointBuy";
 import type { Gv10Number } from "../../engine/gv10/sheet";
 import { signed, ui } from "../../i18n/ui";
 import "../gv10.css";
+import { useHoldRepeat } from "../useHoldRepeat";
 import { Panel } from "./parts";
 
 /** One defense or attack: what it is worth and the two buttons that move a free point in or out of it. */
@@ -21,6 +22,7 @@ function PointRow({
   onGive: () => void;
   onTake: () => void;
 }) {
+  const hold = useHoldRepeat();
   return (
     <li class="gv-item">
       <span>
@@ -30,21 +32,21 @@ function PointRow({
       <span class="gv-actions">
         <button
           type="button"
-          class="secondary"
+          class="hold"
           aria-label={ui("gv10.take", { name })}
           // Taking a point back is always possible while there is one to take.
           disabled={value.allocated <= 0}
-          onClick={onTake}
+          {...hold(() => onTake())}
         >
           −
         </button>
         <b class="gv-counter">{value.total}</b>
         <button
           type="button"
-          class="secondary"
+          class="hold"
           aria-label={ui("gv10.give", { name })}
           disabled={!canGive}
-          onClick={onGive}
+          {...hold(() => onGive())}
         >
           +
         </button>

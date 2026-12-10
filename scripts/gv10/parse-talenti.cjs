@@ -335,6 +335,13 @@ for (const t of allTalents) {
   let slug = slugify(t.name);
   const classSlug = t.cat === 'class' ? (classIdMap[t.tabName] || slugify(t.tabName)) : null;
 
+  // Uno slug override può ridefinire l'id (es. per evitare collisioni con benefici.json)
+  const provisionalFullId = `gv10:feat/${slug}`;
+  const slugOverride = manualOverrides[provisionalFullId];
+  if (slugOverride && slugOverride.slug) {
+    slug = slugOverride.slug;
+  }
+
   if (seenSlugs[slug] !== undefined) {
     seenSlugs[slug]++;
     const disc = classSlug ? `-${classSlug}` : `-${seenSlugs[slug]}`;
@@ -372,7 +379,7 @@ for (const t of allTalents) {
   }
 
   // Se c'è un override manuale, usa quello e non ricalcola
-  const override = manualOverrides[fullId];
+  const override = manualOverrides[fullId] || slugOverride;
   let effects = [];
   let source = 'auto';
 
@@ -442,6 +449,27 @@ for (const e of entries) {
     nameCounts[key] = (nameCounts[key] || 0) + 1;
     if (!nameToIdMap[key]) nameToIdMap[key] = [];
     nameToIdMap[key].push(e.id);
+  }
+}
+
+// ── Aggiungo i benefici già generati (da parse-benefici.cjs) alla mappa nomi ────
+// Così i prerequisiti che citano un beneficio (es. "Seguace Animale") si risolvono a id cross-pack.
+const beneficiaryPath = path.join('data', 'gv10', 'benefici.json');
+const beneficiaryLocalePath = path.join('locales', 'it', 'gv10', 'benefici.json');
+if (fs.existsSync(beneficiaryPath) && fs.existsSync(beneficiaryLocalePath)) {
+  const beneficiaryPack = JSON.parse(fs.readFileSync(beneficiaryPath, 'utf8'));
+  const beneficiaryStrings = JSON.parse(fs.readFileSync(beneficiaryLocalePath, 'utf8'));
+  for (const entry of beneficiaryPack.entries || []) {
+    const slug = entry.id.split('/').pop();
+    let name = beneficiaryStrings[`${slug}.name`];
+    if (name) {
+      // Rimuovo il suffisso tra parentesse (es. " (animale)") per il matching con i prerequisiti grezzi
+      name = name.replace(/\s*\([^)]*\)\s*$/, '');
+      const key = name.toLowerCase();
+      nameCounts[key] = (nameCounts[key] || 0) + 1;
+      if (!nameToIdMap[key]) nameToIdMap[key] = [];
+      nameToIdMap[key].push(entry.id);
+    }
   }
 }
 

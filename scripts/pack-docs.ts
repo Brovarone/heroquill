@@ -133,6 +133,8 @@ const NOTES: Record<EffectType, string> = {
     "The Attack action makes `attacks` attacks, from the class level `minLevel` if it is given. Extra Attacks do not add up: the most counts.",
   selfHeal:
     "Using the feature heals the character `dice` plus `perLevel` times the level of the class that gives it, plus the modifier of `plus` if given, at least `minimum`. `martialArts` uses the monk's Martial Arts die. Play rolls it; the uses of the feature are its `uses`.",
+  tempHp:
+    "Grants `value` temporary hit points. They do not stack: the largest amount counts, and incoming damage hits them first before the real hit points. They last until absorbed by damage or cleared by a long rest.",
   checkBoost:
     "After a failed ability check the character may add `dice` by using up one use of the feature in `spends`. If the check still fails, Play gives the use back when told so.",
   critRange:

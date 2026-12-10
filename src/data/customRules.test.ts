@@ -65,7 +65,7 @@ describe("gv10: budget, hit points, pools", () => {
       bookSpells: 4,
       slots: [3, 2, 1],
     });
-    expect(spent).toBe(5 + 4 + 2 + 4 + 6 * 3);
+    expect(spent).toBe(5 + 4 + 1 + 4 + 6 * 3);
   });
 
   it("a short rest gives a quarter, at least 1, never more than is missing", () => {

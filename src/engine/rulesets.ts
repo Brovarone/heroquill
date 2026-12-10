@@ -16,7 +16,8 @@ export const inRuleset = (entryId: string, ruleset: string): boolean =>
 /**
  * Whether an entry is offered to a character. A homebrew point-buy (gv10) character takes the classes,
  * subclasses, spells and feats of the packs people add and none of the SRD's (they are the 5e ones);
- * every other kind (species, items, words such as skills and schools) follows the edition as usual.
+ * its breeds come only from its own pack — never the SRD's, even when an SRD breed has the same name;
+ * every other kind (items, words such as skills and schools) follows the edition as usual.
  */
 export const inSystem = (
   entry: { id: string; kind: string },
@@ -26,6 +27,9 @@ export const inSystem = (
   // Everything the point-buy pack holds; of the rest, what packs people added bring for the kinds
   // that are the system's own, and the edition's words (skills, schools, damage types…) otherwise.
   if (isGv10Entry(entry.id)) return true;
+  // A gv10 character chooses a breed only among the GV breeds: the SRD's are never offered,
+  // not even one that shares a name with a GV breed.
+  if (entry.kind === "species") return false;
   return GV10_OWN_KINDS.has(entry.kind)
     ? !/^srd\d+:/.test(entry.id)
     : inRuleset(entry.id, character.ruleset);

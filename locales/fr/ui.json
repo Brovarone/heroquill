@@ -674,6 +674,7 @@
   "play.damage": "Dégâts",
   "play.heal": "Soin",
   "play.tempHp": "PV temp.",
+  "play.bloodied": "Sanglant",
   "play.status.dying": "Mourant : fais des jets de sauvegarde contre la mort",
   "play.status.stable": "Stable",
   "play.status.dead": "Mort",

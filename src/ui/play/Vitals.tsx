@@ -28,6 +28,8 @@ export function HitPoints() {
   const hp = currentHp(play, v.max);
   const n = Math.max(0, Number.parseInt(amount, 10) || 0);
   const effects = damageEffectRows();
+  /** A metà dei punti ferita o meno: il personaggio è sanguinante. */
+  const bloodied = v.max > 0 && hp <= v.max / 2;
   const apply = (change: (amount: number) => void) => {
     if (n === 0) return;
     change(n);
@@ -43,6 +45,7 @@ export function HitPoints() {
         </Roll>
         <span>{ui("play.of", { max: v.max })}</span>
         {play.tempHp > 0 && <em>{ui("play.temp", { n: play.tempHp })}</em>}
+        {bloodied && <em className="bloodied">{ui("play.bloodied")}</em>}
       </output>
       {play.wildShape && (
         <p class="muted">

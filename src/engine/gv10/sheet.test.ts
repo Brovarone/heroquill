@@ -55,8 +55,8 @@ const UNARMORED = {
 
 function character(
   over: Partial<Character> = {},
-): Pick<Character, "classes" | "feats" | "spells" | "pointBuy"> {
-  return { classes: [], feats: [], spells: {}, pointBuy: emptyPointBuy(), ...over };
+): Pick<Character, "classes" | "feats" | "spells" | "pointBuy" | "selections"> {
+  return { classes: [], feats: [], spells: {}, pointBuy: emptyPointBuy(), selections: {}, ...over };
 }
 
 describe("gv10 sheet: Fighter 1 / Rogue 2", () => {
@@ -161,6 +161,7 @@ describe("gv10 sheet: a mage of level 3 with purchases", () => {
       },
     },
     pointBuy: { ...emptyPointBuy(), spellSlots: [3, 2, 1] },
+    selections: {},
   });
 
   it("works out the points spent from what is held", () => {
@@ -175,8 +176,8 @@ describe("gv10 sheet: a mage of level 3 with purchases", () => {
       hpExtra: 0,
       armorClass: UNARMORED,
     });
-    expect(sheet.spent).toEqual({ feats: 6, spells: 4, slots: 18, total: 28 });
-    expect(sheet.remaining).toBe(60 - 28);
+    expect(sheet.spent).toEqual({ feats: 5, spells: 4, slots: 18, total: 27 });
+    expect(sheet.remaining).toBe(60 - 27);
   });
 
   it("gives 22 magic points at level 3 and checks the slots", () => {
