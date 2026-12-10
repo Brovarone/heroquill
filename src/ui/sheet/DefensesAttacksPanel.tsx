@@ -6,27 +6,41 @@ import type { Gv10Number } from "../../engine/gv10/sheet";
 import { signed, ui } from "../../i18n/ui";
 import "../gv10.css";
 import { useHoldRepeat } from "../useHoldRepeat";
+import { ExplainButton } from "../Explain";
+import type { ExplainTarget } from "../../engine/explain";
 import { Panel } from "./parts";
 
 /** One defense or attack: what it is worth and the two buttons that move a free point in or out of it. */
 function PointRow({
   name,
   value,
+  kind,
   canGive,
   onGive,
   onTake,
+  target,
 }: {
   name: string;
   value: Gv10Number;
+  kind: DefenseKey | AttackKey;
   canGive: boolean;
   onGive: () => void;
   onTake: () => void;
+  /** Tap the name to see how the number adds up. */
+  target?: ExplainTarget;
 }) {
   const hold = useHoldRepeat();
+  const nameEl = target ? (
+    <ExplainButton class="gv-name" target={target}>
+      {name}
+    </ExplainButton>
+  ) : (
+    <span class="gv-name">{name}</span>
+  );
   return (
-    <li class="gv-item">
+    <li class={`gv-item gv-${kind}`}>
       <span>
-        <span class="gv-name">{name}</span>
+        {nameEl}
         {value.bonus !== 0 && <span class="gv-meta">{signed(value.bonus)}</span>}
       </span>
       <span class="gv-actions">
@@ -105,11 +119,13 @@ export function DefensesAttacksPanel() {
           return (
             <PointRow
               key={key}
+              kind={key}
               name={name}
               value={value}
               canGive={g.free.defense.left > 0}
               onGive={() => moveDefense(key, 1)}
               onTake={() => moveDefense(key, -1)}
+              target={{ kind: "gv10Defense", defense: key }}
             />
           );
         })}
@@ -119,11 +135,13 @@ export function DefensesAttacksPanel() {
           return (
             <PointRow
               key={key}
+              kind={key}
               name={name}
               value={value}
               canGive={g.free.attack.left > 0}
               onGive={() => moveAttack(key, 1)}
               onTake={() => moveAttack(key, -1)}
+              target={{ kind: "gv10Attack", attack: key }}
             />
           );
         })}

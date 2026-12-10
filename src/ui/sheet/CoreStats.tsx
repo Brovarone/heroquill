@@ -22,12 +22,14 @@ export function Stat({
   forced = false,
   explain,
   children,
+  className,
 }: {
   label: string;
   forced?: boolean;
   /** The number takes itself apart when tapped. */
   explain?: ExplainTarget;
   children: ComponentChildren;
+  className?: string;
 }) {
   const value = useRoll<HTMLSpanElement>();
   const inside = (
@@ -40,7 +42,7 @@ export function Stat({
   );
   return (
     <div
-      class={`stat${forced ? " forced" : ""}`}
+      class={`stat${forced ? " forced" : ""} ${className ?? ""}`.trim()}
       title={forced ? ui("freeEdit.forced") : undefined}
     >
       {explain ? <ExplainButton target={explain}>{inside}</ExplainButton> : inside}
@@ -132,12 +134,22 @@ function Gv10Numbers({ gv10 }: { gv10: Gv10Sheet }) {
   return (
     <>
       {DEFENSES.map((key) => (
-        <Stat key={key} label={ui(`gv10.save.${key}` as UiKey)}>
+        <Stat
+          key={key}
+          label={ui(`gv10.save.${key}` as UiKey)}
+          className={`gv-${key}`}
+          explain={{ kind: "gv10Save", defense: key }}
+        >
           {gv10.defenses[key].save}
         </Stat>
       ))}
       {ATTACKS.map((key) => (
-        <Stat key={key} label={ui(`gv10.short.${key}`)}>
+        <Stat
+          key={key}
+          label={ui(`gv10.short.${key}`)}
+          className={`gv-${key}`}
+          explain={{ kind: "gv10Attack", attack: key }}
+        >
           {signed(gv10.attacks[key].total)}
         </Stat>
       ))}

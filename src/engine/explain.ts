@@ -1,4 +1,5 @@
 import { itemData } from "../data/items";
+import type { AttackKey, DefenseKey } from "../data/customRules";
 import type { Ability, Sense } from "../data/schema";
 import type { Character } from "./character";
 import type { DerivedSheet, PackIndex } from "./derive";
@@ -17,7 +18,14 @@ export type ExplainTarget =
   | { kind: "martialDc" }
   | { kind: "save"; ability: Ability }
   | { kind: "skill"; id: string }
-  | { kind: "attack"; itemId: string };
+  | { kind: "attack"; itemId: string }
+  | { kind: "ability"; ability: Ability }
+  /** GV10 defense against attacks (DR, DV, DT): base points plus feature bonuses. */
+  | { kind: "gv10Defense"; defense: DefenseKey }
+  /** GV10 saving throw (TSR, TSV, TST): base points, half Will, and feature bonuses. */
+  | { kind: "gv10Save"; defense: DefenseKey }
+  /** GV10 attack bonus (AF, AM, AD): allocated points plus feature bonuses. */
+  | { kind: "gv10Attack"; attack: AttackKey };
 
 /** What a line is: the sheet words it, so this module needs no texts. */
 export type ExplainPart =
@@ -25,11 +33,14 @@ export type ExplainPart =
   | "armor"
   | "shield"
   | "ability"
+  | "attackPhysical"
+  | "txc"
   | "feature"
   | "proficiency"
   | "expertise"
   | "halfProficiency"
   | "enhancement"
+  | "reflex"
   | "other";
 
 export interface ExplainLine {
@@ -64,6 +75,20 @@ export function explain(
 ): Explained | undefined {
   const pb = sheet.proficiencyBonus;
   switch (target.kind) {
+    case "ability": {
+      const ability = sheet.abilities[target.ability];
+      const lines: ExplainLine[] = [
+        { part: "base", value: ability.base },
+        { part: "feature", value: ability.bonus },
+      ];
+      const forced = ability.overridden;
+      return {
+        total: ability.score,
+        forced,
+        lines: forced ? lines : withRest(ability.score, lines),
+      };
+    }
+
     case "ac": {
       const armored = character.inventory
         .filter((i) => i.equipped)
@@ -81,6 +106,16 @@ export function explain(
         if (p.source === "feature") return { part: "feature", value: p.value, ref: p.feature };
         return { part: "base", value: p.value };
       });
+      // G.V. punto-buy: la CA è metà dei Riflessi (arrotondato per difetto) più armatura e scudo.
+      // La voce "Riflessi" spiega la differenza tra la somma delle parti e il totale.
+      if (character.system === "gv10") {
+        const reflexTotal = sheet.gv10?.defenses?.reflex?.base?.total ?? 0;
+        const reflexContribution =
+          reflexTotal >= 0 ? Math.floor(reflexTotal / 2) : reflexTotal;
+        if (reflexContribution !== 0) {
+          lines.push({ part: "reflex", value: reflexContribution });
+        }
+      }
       return { total: sheet.armorClass.value, forced: sheet.armorClass.overridden, lines };
     }
 
@@ -108,11 +143,22 @@ export function explain(
       ];
       const forced = typeof character.overrides[OVERRIDE.speed] === "number";
       const total = sheet.speed ?? 0;
+      // G.V. punto-buy: oltre alla camminata, si può correre (+2 velocità) e strisciare
+      // (rallentati 3); nuotare e scalare sono già a metà velocità in sheet.movement.
+      // Correre e strisciare si calcolano sul totale (bonus velocità inclusi), non sulla sola base.
+      let movement: Movement = sheet.movement;
+      if (character.system === "gv10") {
+        movement = {
+          ...sheet.movement,
+          run: { feet: total + 2 },
+          crawl: { feet: Math.max(0, total - 3) },
+        } as Movement;
+      }
       return {
         total,
         forced,
         lines: forced ? lines : withRest(total, lines),
-        also: { movement: sheet.movement, senses: sheet.senses },
+        also: { movement, senses: sheet.senses },
       };
     }
 
@@ -212,12 +258,52 @@ export function explain(
           : []),
         ...mods.map((m) => ({ part: "feature" as const, value: m.value, ref: m.source })),
       ];
-      const ability = attack.attackBonus - lines.reduce((sum, l) => sum + l.value, 0);
+      // The weapon's TXC (tiro per colpire) is added in deriveAttacks but is not one of the
+      // attack modifiers, so pull it out of the rest and give it its own line.
+      const txc =
+        (index.get(attack.itemId)?.data as { weapon?: { txc?: number } })?.weapon?.txc ?? 0;
+      // G.V. punto-buy: l'attacco fisico (AF) ha una voce propria, non la caratteristica.
+      const rest = attack.attackBonus - lines.reduce((sum, l) => sum + l.value, 0) - txc;
       return {
         total: attack.attackBonus,
         forced: false,
-        lines: [{ part: "ability", value: ability }, ...lines],
+        lines: [
+          ...(txc !== 0 ? [{ part: "txc" as const, value: txc, ref: attack.itemId }] : []),
+          { part: character.system === "gv10" ? "attackPhysical" : "ability", value: rest },
+          ...lines,
+        ],
       };
+    }
+
+    case "gv10Defense": {
+      const gv = sheet.gv10;
+      if (!gv) return undefined;
+      const d = gv.defenses[target.defense];
+      const lines: ExplainLine[] = [{ part: "base", value: d.base.total }];
+      const rest = d.defense - d.base.total;
+      if (rest !== 0) lines.push({ part: "feature", value: rest });
+      return { total: d.defense, forced: false, lines: withRest(d.defense, lines) };
+    }
+
+    case "gv10Save": {
+      const gv = sheet.gv10;
+      if (!gv) return undefined;
+      const d = gv.defenses[target.defense];
+      const halfWill = Math.floor(gv.defenses.will.base.total / 2);
+      const lines: ExplainLine[] = [{ part: "base", value: d.base.total }];
+      if (halfWill > 0) lines.push({ part: "base", value: halfWill, ref: "will" });
+      const rest = d.save - d.base.total - halfWill;
+      if (rest !== 0) lines.push({ part: "feature", value: rest });
+      return { total: d.save, forced: false, lines: withRest(d.save, lines) };
+    }
+
+    case "gv10Attack": {
+      const gv = sheet.gv10;
+      if (!gv) return undefined;
+      const a = gv.attacks[target.attack];
+      const lines: ExplainLine[] = [{ part: "base", value: a.allocated }];
+      if (a.bonus !== 0) lines.push({ part: "feature", value: a.bonus });
+      return { total: a.total, forced: false, lines: withRest(a.total, lines) };
     }
   }
 }

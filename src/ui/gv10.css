@@ -37,6 +37,19 @@
   background: #9a3a3a;
 }
 
+.gv-search {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 0.75rem;
+}
+
+.gv-search-input {
+  flex: 1;
+  min-height: 2.75rem;
+  font-size: 1rem;
+}
+
 .gv-section {
   margin: 1rem 0;
 }
@@ -219,3 +232,28 @@
 .gv10-not-proficient {
   opacity: 0.55;
 }
+
+/* Colori fissi per voce (DR, DV, DT, AF, AM, AD): bordo su ogni riga.
+   DR/DV/DT hanno testo scuro su chiaro e bianco su scuro; AF/AM/AD testo bianco sempre.
+   Le classi seguono le chiavi interne: reflex, will, fortitude, physical, magical, divine. */
+:root { --gv-text-soft: #111; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --gv-text-soft: #fff; }
+}
+[data-theme="dark"] { --gv-text-soft: #fff; }
+
+.gv-item.gv-reflex   { border: 2px solid #7aa082; color: var(--gv-text-soft); }
+.gv-item.gv-will     { border: 2px solid #a898c6; color: var(--gv-text-soft); }
+.gv-item.gv-fortitude{ border: 2px solid #b29070; color: var(--gv-text-soft); }
+.gv-item.gv-physical { border: 2px solid #b03a3a; color: #fff; }
+.gv-item.gv-magical  { border: 2px solid #4a6fa5; color: #fff; }
+.gv-item.gv-divine   { border: 2px solid #c9a227; color: #fff; }
+
+/* Stessa scala colore per i numeri della barra di gioco (QuickStats).
+   Bordo inferiore colorato con !important: play.css imposta border: 0 su .qs-stat. */
+.play .qs-stat.gv-reflex   { color: var(--gv-text-soft); border-bottom: 4px solid #7aa082 !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-will     { color: var(--gv-text-soft); border-bottom: 4px solid #a898c6 !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-fortitude{ color: var(--gv-text-soft); border-bottom: 4px solid #b29070 !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-physical { color: #fff; border-bottom: 4px solid #b03a3a !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-magical  { color: #fff; border-bottom: 4px solid #4a6fa5 !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-divine   { color: #fff; border-bottom: 4px solid #c9a227 !important; padding-bottom: 0.5rem; }

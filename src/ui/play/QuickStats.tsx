@@ -1,12 +1,14 @@
 import type { ComponentChildren } from "preact";
 import { rollCheck } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
+import { ATTACKS, DEFENSES } from "../../data/customRules";
 import type { ExplainTarget } from "../../engine/explain";
 import { signed, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
 import { ExplainButton } from "../Explain";
+import "../gv10.css";
 import { beastArmorClass } from "./beastArmorClass";
-import { BootIcon, EyeIcon, FocusIcon, MagicIcon, StarIcon, SwordIcon } from "./icons";
+import { BootIcon, EyeIcon, FocusIcon, MagicIcon, SaveIcon, StarIcon, SwordIcon } from "./icons";
 
 /** One number: a small icon and a short name above the value. The full name is in the tooltip. */
 function Stat({
@@ -16,6 +18,7 @@ function Stat({
   value,
   target,
   onRoll,
+  className,
 }: {
   icon: ComponentChildren;
   short: string;
@@ -23,6 +26,7 @@ function Stat({
   value: string | number;
   target?: ExplainTarget;
   onRoll?: () => void;
+  className?: string;
 }) {
   const inside = (
     <>
@@ -33,20 +37,21 @@ function Stat({
       <b>{value}</b>
     </>
   );
+  const cls = className ? `qs-stat ${className}` : "qs-stat";
   if (onRoll)
     return (
-      <button type="button" class="qs-stat qs-roll" title={full} onClick={onRoll}>
+      <button type="button" class={cls} title={full} onClick={onRoll}>
         {inside}
       </button>
     );
   if (target)
     return (
-      <ExplainButton class="qs-stat" target={target}>
+      <ExplainButton class={cls} target={target}>
         {inside}
       </ExplainButton>
     );
   return (
-    <span class="qs-stat" title={full}>
+    <span class={cls} title={full}>
       {inside}
     </span>
   );
@@ -148,6 +153,49 @@ export function QuickStats({ children }: { children?: ComponentChildren }) {
           </>
         )}
       </div>
+      {s.gv10 && (
+        <>
+          <div class="qs-group">
+            {DEFENSES.map((key) => (
+              <Stat
+                key={key}
+                icon={<SaveIcon />}
+                short={ui(`gv10.short.${key}`)}
+                full={ui(`gv10.defense.${key}`)}
+                value={s.gv10?.defenses[key].defense ?? 0}
+                className={`gv-${key}`}
+                target={{ kind: "gv10Defense", defense: key }}
+              />
+            ))}
+          </div>
+          <div class="qs-group">
+            {DEFENSES.map((key) => (
+              <Stat
+                key={`${key}-save`}
+                icon={<SaveIcon />}
+                short={ui(`gv10.save.${key}`)}
+                full={ui(`gv10.save.${key}`)}
+                value={s.gv10?.defenses[key].save ?? 0}
+                className={`gv-${key}`}
+                target={{ kind: "gv10Save", defense: key }}
+              />
+            ))}
+          </div>
+          <div class="qs-group">
+            {ATTACKS.map((key) => (
+              <Stat
+                key={key}
+                icon={<SwordIcon />}
+                short={ui(`gv10.short.${key}`)}
+                full={ui(`gv10.attack.${key}`)}
+                value={signed(s.gv10?.attacks[key].total ?? 0)}
+                className={`gv-${key}`}
+                target={{ kind: "gv10Attack", attack: key }}
+              />
+            ))}
+          </div>
+        </>
+      )}
       {/* What is not a number (the button that arranges the panels) sits at the far end. */}
       <div class="qs-tools">{children}</div>
     </div>

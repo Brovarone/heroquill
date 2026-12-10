@@ -35,6 +35,16 @@ function nameOf(target: ExplainTarget): string {
       return c.name(target.id);
     case "attack":
       return `${target.itemId === "unarmed" ? ui("play.unarmed") : c.name(target.itemId)} · ${ui("sheet.attackBonus")}`;
+    case "ability":
+      return `${c.name(`${ruleset}:ability/${target.ability}`)} · ${ui("sheet.abilities")}`;
+    case "gv10Defense":
+      return `${ui(`gv10.defense.${target.defense}`)} · ${ui("gv10.defenseVsAttack")}`;
+    case "gv10Save":
+      return `${ui(`gv10.save.${target.defense}`)} · ${ui("gv10.savingThrow")}`;
+    case "gv10Attack":
+      return `${ui(`gv10.attack.${target.attack}`)} · ${ui("gv10.attackBonus")}`;
+    default:
+      return "";
   }
 }
 
@@ -70,12 +80,13 @@ function lineLabel(line: ExplainLine): string {
   if (line.part === "ability" && line.ref) return c.name(`${ruleset}:ability/${line.ref}`);
   if ((line.part === "armor" || line.part === "shield" || line.part === "feature") && line.ref)
     return c.name(line.ref);
+  if (line.part === "txc" && line.ref) return c.name(line.ref);
   return ui(`explain.part.${line.part}` as UiKey);
 }
 
 /** The speeds other than walking and the senses, under the speed. */
 function OtherSpeeds({ also }: { also: NonNullable<Explained["also"]> }) {
-  const lines = movementLines(also.movement, also.senses);
+  const lines = movementLines(also.movement, also.senses, false, character.value.ruleset === "gv10" ? false : undefined);
   if (lines.length === 0) return null;
   return (
     <ul class="explain-lines explain-also">
