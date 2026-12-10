@@ -53,13 +53,15 @@ export function itemFacts(id: string): string | undefined {
       parts.push(`${ui("item.facts.dmg1", { value: w.dmg1 ?? "" })}`);
       return parts.join(" · ");
     }
-    const a = entry.data.armor as { ca?: number; rd?: number; dr?: number; group?: string } | undefined;
+    const a = entry.data.armor as { ca?: number; rd?: number; dr?: number; movement?: number; group?: string } | undefined;
     if (a && typeof a.ca === "number") {
       const parts: string[] = [];
       parts.push(ui(`item.tag.${a.group}` as UiKey));
       parts.push(`${ui("item.facts.ac", { value: a.ca })}`);
       parts.push(`${ui("item.facts.rd", { value: a.rd ?? 0 })}`);
       parts.push(`${ui("item.facts.dr", { value: a.dr ?? 0 })}`);
+      if (a.movement && a.movement !== 0)
+        parts.push(`${ui("item.facts.movement", { value: a.movement })}`);
       return parts.join(" · ");
     }
     // 5e weapons
