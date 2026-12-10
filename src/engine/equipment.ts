@@ -177,7 +177,13 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
   const body = bodies[0];
   if (body) {
     const { armor } = body;
-    parts.push({ source: "armor", value: armor.base });
+    // G.V. armors carry their CA bonus in `data.armor.ca` (the `base` field is a 0 placeholder
+    // required by the 5e ArmorSchema). Use it when the entry is a G.V. item.
+    const gvEntry = index.get(body.itemId);
+    const gvCa = gvEntry?.id.startsWith("gv10:")
+      ? Number((gvEntry.data as { armor?: { ca?: number } })?.armor?.ca ?? 0)
+      : undefined;
+    parts.push({ source: "armor", value: gvCa ?? armor.base });
     if (armor.dexBonus) {
       parts.push({
         source: "dex",
@@ -227,7 +233,11 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
   for (const { itemId, armor } of armors) {
     if (abilities.str.score < armor.strengthMinimum)
       warn(warnings, "strengthMinimum", { item: itemId, minimum: armor.strengthMinimum });
-    if (!isProficient(held, armor.proficiency)) warn(warnings, "notProficient", { item: itemId });
+    const notProficient =
+      ctx.character.system === "gv10"
+        ? !(ctx.character.selections?.[`proficiency:armor`] as string[] | undefined)?.includes(itemId)
+        : !isProficient(held, armor.proficiency);
+    if (notProficient) warn(warnings, "notProficient", { item: itemId });
   }
 
   const computed = parts.reduce((sum, p) => sum + p.value, 0);
@@ -237,7 +247,14 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
     value: overridden ? override : computed,
     overridden,
     stealthDisadvantage: armors.some((a) => a.armor.stealthDisadvantage),
-    untrained: armors.some((a) => !isProficient(held, a.armor.proficiency)),
+    untrained:
+      ctx.character.system === "gv10"
+        ? armors.some((a) => {
+            const sel = ctx.character.selections ?? {};
+            const ap = new Set<string>((sel["proficiency:armor"] as string[] | undefined) ?? []);
+            return !ap.has(a.itemId);
+          })
+        : armors.some((a) => !isProficient(held, a.armor.proficiency)),
     parts,
   };
 }
@@ -330,7 +347,7 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       (weapon.properties.some((p) => p.endsWith("/monk")) ||
         // 2024: Simple melee weapons and the Martial melee weapons that have the Light property.
         (character.ruleset === "srd52" &&
-          (weapon.category === "simple" || weapon.properties.some((p) => p.endsWith("/light")))));
+          (weapon.simple || weapon.properties.some((p) => p.endsWith("/light")))));
     if (monkWeapon && abilities.dex.modifier > abilities[ability].modifier) ability = "dex";
     const baseDamage =
       weapon.damage && monkWeapon && ctx.martialArts
@@ -435,7 +452,12 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       enhancement,
       ...(item.enchantment && enchanted && { enchantment: item.enchantment }),
       attackBonus:
-        modifier + enhancement + sacredBonus + (proficient ? proficiencyBonus : 0) + total(toHit),
+        modifier +
+        enhancement +
+        sacredBonus +
+        (proficient ? proficiencyBonus : 0) +
+        total(toHit) +
+        ((ctx.index.get(item.itemId)?.data as { weapon?: { txc?: number } })?.weapon?.txc ?? 0),
       proficient,
       ...(baseDamage && {
         damage: withBonus(

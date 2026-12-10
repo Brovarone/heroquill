@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { canCustomize } from "../../app/customizeItem";
-import { putOn, takeOff } from "../../app/equipment";
+import { canEquipGv10Item, putOn, takeOff } from "../../app/equipment";
 import { useItem } from "../../app/play";
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import { itemData } from "../../data/items";
@@ -23,8 +23,17 @@ import { itemFacts, itemTag } from "../ItemTag";
 import { ruleDetail } from "../rules/EntryDetail";
 import { useHoldRepeat } from "../useHoldRepeat";
 import { SlotIcon } from "./slotIcons";
+import "../gv10.css";
 
 type Mode = "sheet" | "play";
+
+/** G.V.: un personaggio non può equipaggiare un'arma o un'armatura senza competenza. */
+function canEquipGv10(itemId: string): boolean {
+  const ch = character.value;
+  const c = content.value;
+  if (ch?.system !== "gv10" || !c) return true;
+  return canEquipGv10Item(ch, c.index, itemId);
+}
 
 /** The place of the board that is being chosen for, or nothing. */
 const picking = signal<BoardSlot | undefined>(undefined);
@@ -157,24 +166,28 @@ function SlotPicker() {
           )}
           {candidates.length === 0 && !held && <p class="muted">{ui("equip.nothing")}</p>}
           <ul class="plain equip-choices">
-            {candidates.map((item) => (
-              <li key={item.itemId} class="equip-choice">
-                <div>
-                  <b>{nameOf(item)}</b>
-                  <span class="equip-detail">{detailOf(item)}</span>
-                </div>
-                <button
-                  type="button"
-                  class="card-btn card-primary"
-                  onClick={() => {
-                    putOn(item.itemId, slot);
-                    close();
-                  }}
-                >
-                  {ui("equip.put")}
-                </button>
-              </li>
-            ))}
+            {candidates.map((item) => {
+              const canEquip = canEquipGv10(item.itemId);
+              return (
+                <li key={item.itemId} class={"equip-choice " + (canEquip ? "gv10-proficient" : "gv10-not-proficient")}>
+                  <div>
+                    <b>{nameOf(item)}</b>
+                    <span class="equip-detail">{detailOf(item)}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="card-btn card-primary"
+                    disabled={!canEquip}
+                    onClick={() => {
+                      putOn(item.itemId, slot);
+                      close();
+                    }}
+                  >
+                    {canEquip ? ui("equip.put") : ui("inv.notProficient")}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
           <div class="card-actions">
             <button type="button" class="card-btn" onClick={close}>
@@ -209,7 +222,7 @@ function PackRow({ item, mode }: { item: InventoryItem; mode: Mode }) {
     });
 
   return (
-    <li class="equip-pack-row">
+    <li class={`equip-pack-row ${canEquipGv10(item.itemId) ? "gv10-proficient" : "gv10-not-proficient"}`}>
       {entry ? (
         <button
           type="button"
@@ -226,8 +239,13 @@ function PackRow({ item, mode }: { item: InventoryItem; mode: Mode }) {
       )}
       <span class="equip-pack-buttons">
         {wearable && (
-          <button type="button" class="card-btn" onClick={() => putOn(item.itemId)}>
-            {ui("equip.put")}
+          <button
+            type="button"
+            class="card-btn"
+            disabled={!canEquipGv10(item.itemId)}
+            onClick={() => putOn(item.itemId)}
+          >
+            {canEquipGv10(item.itemId) ? ui("equip.put") : ui("inv.notProficient")}
           </button>
         )}
         {mode === "play" && isUsable(kind) && itemSlot(entry) === undefined && (

@@ -405,9 +405,12 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
   // A feat may ask for minimum ability scores.
   for (const entry of chosen) {
     if (entry.kind !== "feat") continue;
-    const needs =
-      (entry.data.prerequisites as { ability: Ability; minimum: number }[] | undefined) ?? [];
-    for (const need of needs) {
+    const prerequisites = entry.data.prerequisites as
+      | { ability: Ability; minimum: number }[]
+      | undefined;
+    if (!Array.isArray(prerequisites)) continue;
+    for (const need of prerequisites) {
+      if (!need?.ability) continue;
       if (abilities[need.ability].score < need.minimum)
         warn(warnings, "featPrerequisite", {
           feat: entry.id,

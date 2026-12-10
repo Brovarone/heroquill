@@ -28,6 +28,9 @@ import { FeaturesStep } from "./FeaturesStep";
 import { FreeEditStep } from "./FreeEditStep";
 import { LevelUpButton } from "./LevelUp";
 import { PointBuyStep } from "./PointBuyStep";
+import { ProficiencyStep } from "./ProficiencyStep";
+import { AbilityBenefitStep } from "./AbilityBenefitStep";
+import { GvSummary } from "../sheet/GvSummary";
 import { RulesStep, pickedRules } from "./RulesStep";
 import { StoryStep } from "./StoryStep";
 import { BackgroundStep, EquipmentStep, SpeciesStep } from "./steps";
@@ -136,90 +139,130 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   const order = classPriority();
   const abilityName = (a: string) => (c ? c.name(`${ch.ruleset}:ability/${a}`) : a);
 
-  const basics: StepInfo[] = [
-    {
-      id: "origin",
-      title: "form.species",
-      icon: "1",
-      status: join(name(ch.choices.subspecies) || name(ch.choices.species), left(speciesLeft)),
-      done: Boolean(ch.choices.species) && speciesLeft === 0,
-      hint: ui("build.hint.origin"),
-      body: (
-        <>
-          <SpeciesStep />
-          <FillChoices origins={["species"]} />
-        </>
-      ),
-    },
-    {
-      id: "class",
-      title: "build.class",
-      icon: "2",
-      status: join(
-        ch.classes.map((cl) => `${name(cl.classId)} ${cl.level}`).join(" / "),
-        needsSubclass ? ui("build.needsSubclass") : "",
-        left(classLeft),
-      ),
-      done: Boolean(first) && !needsSubclass && classLeft === 0,
-      hint: ui("build.hint.class"),
-      body: (
-        <>
-          <ClassStep />
-          <FillChoices origins={["class"]} />
-        </>
-      ),
-    },
-    // The point-buy system: what the Level Points buy and where the free points go.
-    ...(gv
-      ? [
-          {
-            id: "pointbuy" as const,
-            title: "build.pointbuy" as const,
-            icon: "💎",
-            status: gv.overspent ? ui("gv10.overspent") : ui("gv10.plLeft", { n: gv.remaining }),
-            done: !gv.overspent && gv.free.defense.left === 0 && gv.free.attack.left === 0,
-            hint: ui("build.hint.pointbuy"),
-            body: <PointBuyStep />,
-          },
-        ]
-      : []),
-    {
-      id: "abilities",
-      title: "build.abilities",
-      icon: "3",
-      status: asiLeft > 0 ? left(asiLeft) : ui(`abilities.method.${ch.abilityMethod}` as UiKey),
-      // The scores of a new character are only placeholders until a class says what matters.
-      done: asiLeft === 0 && first !== undefined,
-      hint: first
-        ? ui("build.hint.abilities", {
-            cls: name(first.classId),
-            first: abilityName(order[0] ?? "con"),
-            second: abilityName(order[1] ?? "dex"),
-          })
-        : ui("build.hint.abilitiesNoClass"),
-      body: (
-        <>
-          <AssignAbilities />
-          <AbilityScores />
-        </>
-      ),
-    },
-    {
-      id: "background",
-      title: "form.background",
-      icon: "4",
-      status: join(name(ch.choices.background), left(backgroundLeft)),
-      done: Boolean(ch.choices.background) && backgroundLeft === 0,
-      hint: ui("build.hint.background"),
-      body: (
-        <>
-          <BackgroundStep />
-          <FillChoices origins={["background"]} />
-        </>
-      ),
-    },
-  ];
+  const basics: StepInfo[] = [];
 
+  // With both editions in the app, the rules come first: every later step depends on them.
+  if (rulesChoices.value.length > 1)
+    basics.push({
+      id: "rules",
+      title: "build.rules",
+      icon: "",
+      status: rulesOpen.value ? "" : ui(`edition.${rulesChoiceOf(ch)}.name`),
+      done: !rulesOpen.value,
+      hint: ui(rulesOpen.value ? "edition.hint" : "build.hint.rules"),
+      body: <RulesStep />,
+    });
+
+  // Punteggi di caratteristica subito dopo le regole: servono per i benefici di caratteristica.
+  basics.push({
+    id: "abilities",
+    title: "build.abilities",
+    icon: "3",
+    status: asiLeft > 0 ? left(asiLeft) : ui(`abilities.method.${ch.abilityMethod}` as UiKey),
+    // The scores of a new character are only placeholders until a class says what matters.
+    done: asiLeft === 0 && first !== undefined,
+    hint: first
+      ? ui("build.hint.abilities", {
+          cls: name(first.classId),
+          first: abilityName(order[0] ?? "con"),
+          second: abilityName(order[1] ?? "dex"),
+        })
+      : ui("build.hint.abilitiesNoClass"),
+    body: (
+      <>
+        <AssignAbilities />
+        <AbilityScores />
+      </>
+    ),
+  });
+
+  // Origine (specie) prima dei benefici di caratteristica, come richiesto.
+  basics.push({
+    id: "origin",
+    title: "form.species",
+    icon: "1",
+    status: join(name(ch.choices.subspecies) || name(ch.choices.species), left(speciesLeft)),
+    done: Boolean(ch.choices.species) && speciesLeft === 0,
+    hint: ui("build.hint.origin"),
+    body: (
+      <>
+        <SpeciesStep />
+        <FillChoices origins={["species"]} />
+      </>
+    ),
+  });
+
+  // Benefici di caratteristica: uno per ogni punto bonus di ciascuna caratteristica (solo gv10).
+  if (gv)
+    basics.push({
+      id: "abilityBenefits",
+      title: "build.abilityBenefits",
+      icon: "✦",
+      status: "",
+      done: true,
+      hint: ui("build.hint.abilityBenefits"),
+      body: <AbilityBenefitStep />,
+    });
+
+  basics.push({
+    id: "class",
+    title: "build.class",
+    icon: "2",
+    status: join(
+      ch.classes.map((cl) => `${name(cl.classId)} ${cl.level}`).join(" / "),
+      needsSubclass ? ui("build.needsSubclass") : "",
+      left(classLeft),
+    ),
+    done: Boolean(first) && !needsSubclass && classLeft === 0,
+    hint: ui("build.hint.class"),
+    body: (
+      <>
+        <ClassStep />
+        <FillChoices origins={["class"]} />
+      </>
+    ),
+  });
+
+  // The point-buy system: what the Level Points buy and where the free points go.
+  if (gv) {
+    basics.push({
+      id: "proficiency",
+      title: "build.proficiency" as const,
+      icon: "⚔",
+      status: left(pendingOf(["class"])),
+      done: pendingOf(["class"]) === 0,
+      hint: ui("build.hint.proficiency"),
+      body: (
+        <>
+          <ProficiencyStep />
+        </>
+      ),
+    } satisfies StepInfo);
+    basics.push({
+      id: "pointbuy" as const,
+      title: "build.pointbuy" as const,
+      icon: "💎",
+      status: gv.overspent ? ui("gv10.overspent") : ui("gv10.plLeft", { n: gv.remaining }),
+      done: !gv.overspent && gv.free.defense.left === 0 && gv.free.attack.left === 0,
+      hint: ui("build.hint.pointbuy"),
+      body: <PointBuyStep />,
+    });
+  }
+
+  basics.push({
+    id: "background",
+    title: "form.background",
+    icon: "4",
+    status: join(name(ch.choices.background), left(backgroundLeft)),
+    done: Boolean(ch.choices.background) && backgroundLeft === 0,
+    hint: ui("build.hint.background"),
+    body: (
+      <>
+        <BackgroundStep />
+        <FillChoices origins={["background"]} />
+      </>
+    ),
+  });
   const refine: StepInfo[] = [];
   if (otherLeft > 0 || (s?.choices.some((choice) => choice.remaining === 0) ?? false))
     refine.push({
@@ -294,22 +337,6 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     hint: ui("build.hint.freeEdit"),
     body: <FreeEditStep />,
   });
-  // With both editions in the app, the rules come first: every later step depends on them.
-  if (rulesChoices.value.length > 1)
-    basics.unshift({
-      id: "rules",
-      title: "build.rules",
-      icon: "",
-      status: rulesOpen.value ? "" : ui(`edition.${rulesChoiceOf(ch)}.name`),
-      done: !rulesOpen.value,
-      hint: ui(rulesOpen.value ? "edition.hint" : "build.hint.rules"),
-      body: <RulesStep />,
-    });
-  basics.forEach((step, i) => {
-    step.icon = String(i + 1);
-    // Nothing is done before the rules are.
-    if (rulesOpen.value) step.done = false;
-  });
   return { basics, refine };
 }
 
@@ -376,6 +403,7 @@ function Preview({ doneCount, total }: { doneCount: number; total: number }) {
             </li>
           ))}
         </ul>
+        <GvSummary />
         {basicsDone ? (
           <>
             <LevelUpButton />

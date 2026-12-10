@@ -1,4 +1,5 @@
 import { isHomebrewId } from "../app/homebrew";
+import { canEquipGv10Item } from "../app/equipment";
 import { character, content, sheet, updateCharacter } from "../app/store";
 import { itemData } from "../data/items";
 import type { InventoryItem } from "../engine/character";
@@ -13,6 +14,7 @@ import { SlotIcon } from "./equipment/slotIcons";
 import { ruleDetail } from "./rules/EntryDetail";
 import { Paragraphs } from "./sheet/parts";
 import { useHoldRepeat } from "./useHoldRepeat";
+import "./gv10.css";
 
 const GROUP_ORDER = [
   "homebrew",
@@ -72,6 +74,10 @@ function Row({ item, removable }: { item: InventoryItem; removable: boolean }) {
   } catch {
     data = undefined;
   }
+  // G.V.: non si può equipaggiare senza competenza.
+  const canEquip =
+    character.value?.system !== "gv10" ||
+    canEquipGv10Item(character.value, c.index, item.itemId);
   const perItem = item.custom?.weight ?? data?.weight;
   const cost = data?.cost;
   const hasInfo = Boolean(item.custom?.note || perItem !== undefined || cost || (!entry && desc));
@@ -85,7 +91,7 @@ function Row({ item, removable }: { item: InventoryItem; removable: boolean }) {
 
   return (
     <li
-      class="play-card inv-card"
+      class={`play-card inv-card ${canEquip ? "gv10-proficient" : "gv10-not-proficient"}`}
       data-kind={homebrew ? "homebrew" : kind}
       data-equipped={item.equipped ? "on" : undefined}
     >
@@ -117,13 +123,14 @@ function Row({ item, removable }: { item: InventoryItem; removable: boolean }) {
           type="button"
           class="card-btn card-equip"
           aria-pressed={item.equipped}
-          onClick={() =>
+          disabled={!canEquip}
+          onClick={() => {
             change((found) => {
               found.equipped = !found.equipped;
             })
-          }
+          }}
         >
-          {ui("form.equipped")}
+          {canEquip ? ui("form.equipped") : ui("inv.notProficient")}
         </button>
         <span class="qty">
           <button

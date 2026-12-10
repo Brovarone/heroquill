@@ -1,0 +1,1858 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:item/arco-lungo",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Archi",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 30,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:archi"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/arco-lungo-composito",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Archi",
+          "size": "G",
+          "txc": 1,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 30,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:archi"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/arco-corto",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Archi",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "2d6",
+          "reach": 20,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:archi"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/arco-corto-composito",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Archi",
+          "size": "M",
+          "txc": 1,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "2d6",
+          "reach": 20,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:archi"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/ascia-bipenne",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "2d4+2",
+          "dmg3": "3d4+2",
+          "dmg6": "4d4+2",
+          "dmg9": "5d4+2",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/alabarda",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "3d4",
+          "dmg3": "4d4",
+          "dmg6": "5d4",
+          "dmg9": "6d4",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/ascia-da-battaglia",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "2d4",
+          "dmg3": "3d4",
+          "dmg6": "4d4",
+          "dmg9": "5d4",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/ascia-da-guerra",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "2d4+1",
+          "dmg3": "3d4+1",
+          "dmg6": "4d4+1",
+          "dmg9": "5d4+1",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/ascia-da-lancio",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "2d4",
+          "dmg6": "2d4+2",
+          "dmg9": "3d4",
+          "reach": 6,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/accetta",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d4",
+          "dmg3": "1d4+1",
+          "dmg6": "2d4",
+          "dmg9": "3d4",
+          "reach": 4,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/tomahawk",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Asce",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d8",
+          "dmg3": "2d4+1",
+          "dmg6": "3d4",
+          "dmg9": "4d4",
+          "reach": 6,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:asce"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/balestra-pesante",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Balestre",
+          "size": "G",
+          "txc": 1,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "1d12",
+          "dmg9": "2d8",
+          "reach": 15,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:balestre"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/balestra-a-ripetizione",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Balestre",
+          "size": "G",
+          "txc": -3,
+          "dmg1": "1d4 per attacco",
+          "dmg3": "1d6",
+          "dmg6": "1d8",
+          "dmg9": "1d10",
+          "reach": 10,
+          "extraAttacks": 5,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:balestre"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/balestra-leggera",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Balestre",
+          "size": "M",
+          "txc": 1,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "1d12",
+          "reach": 10,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:balestre"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/spadone",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "G",
+          "txc": 1,
+          "dmg1": "1d10",
+          "dmg3": "1d12",
+          "dmg6": "2d8",
+          "dmg9": "3d6",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/falchion",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "1d12",
+          "dmg3": "2d8",
+          "dmg6": "2d10",
+          "dmg9": "2d12",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/pugnale",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "m",
+          "txc": 2,
+          "dmg1": "1d4",
+          "dmg3": "1d6",
+          "dmg6": "1d8",
+          "dmg9": "1d10",
+          "reach": 4,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/spada-lunga",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "M",
+          "txc": 1,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "1d12",
+          "dmg9": "2d6+2",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/spada-bastarda",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "M",
+          "txc": 1,
+          "dmg1": "1d10",
+          "dmg3": "1d12",
+          "dmg6": "2d6+2",
+          "dmg9": "2d8",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/spada-corta",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "P",
+          "txc": 1,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "1d12",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/stocco",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lame",
+          "size": "P",
+          "txc": 2,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "1d12",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lame"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/lancia-lunga",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lance",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "1d10",
+          "dmg3": "1d12",
+          "dmg6": "1d12+2",
+          "dmg9": "1d12+5",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lance"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/tridente",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lance",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "1d10",
+          "dmg3": "1d12",
+          "dmg6": "1d12+4",
+          "dmg9": "1d20",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lance"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/lancia",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lance",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "1d12",
+          "dmg9": "1d12+2",
+          "reach": 8,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lance"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/lancia-corta",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Lance",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "1d12",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lance"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/giavellotto",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Lance",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "1d12",
+          "reach": 10,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:lance"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/colpo-senz-armi",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mani nude",
+          "size": "m",
+          "txc": 0,
+          "dmg1": "1d4",
+          "dmg3": "1d6",
+          "dmg6": "1d8",
+          "dmg9": "1d10",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mani-nude"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/maglio",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Martelli",
+          "size": "G",
+          "txc": -1,
+          "dmg1": "2d6",
+          "dmg3": "2d8",
+          "dmg6": "2d10",
+          "dmg9": "2d12",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:martelli"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/martello-da-guerra",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Martelli",
+          "size": "M",
+          "txc": -1,
+          "dmg1": "1d10",
+          "dmg3": "2d6",
+          "dmg6": "2d8",
+          "dmg9": "2d10",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:martelli"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/martello-picca",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Martelli",
+          "size": "M",
+          "txc": -1,
+          "dmg1": "1d10/1d8",
+          "dmg3": "2d6/1d10",
+          "dmg6": "2d8/1d12",
+          "dmg9": "2d10/1d12+2",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:martelli"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/martello-da-lancio",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Martelli",
+          "size": "M",
+          "txc": -1,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 6,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:martelli"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/martello-leggero",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Martelli",
+          "size": "P",
+          "txc": -1,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:martelli"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/bastone",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/mazzafrusto-pesante",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "G",
+          "txc": 0,
+          "dmg1": "1d10",
+          "dmg3": "2d6",
+          "dmg6": "2d8",
+          "dmg9": "3d6",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/morning-star",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": false,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/mazzafrusto",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "1d8",
+          "dmg3": "1d10",
+          "dmg6": "2d6",
+          "dmg9": "2d8",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/randello",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "M",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "2d6",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/mazza-leggera",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d4",
+          "dmg3": "1d6",
+          "dmg6": "1d8",
+          "dmg9": "1d10",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/mazzafrusto-leggero",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "melee",
+          "group": "Mazze",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "2d6",
+          "reach": 0,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": true,
+          "simple": false
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/fionda",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "weapon",
+        "weapon": {
+          "kind": "ranged",
+          "group": "Mazze",
+          "size": "P",
+          "txc": 0,
+          "dmg1": "1d6",
+          "dmg3": "1d8",
+          "dmg6": "1d10",
+          "dmg9": "2d6",
+          "reach": 15,
+          "properties": [],
+          "range": {
+            "normal": 0
+          },
+          "proficiency": [
+            "weapon:mazze"
+          ],
+          "exotic": false,
+          "simple": true
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-imbottita",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Leggere",
+          "ca": 1,
+          "rd": 0,
+          "dr": 0,
+          "abilities": 0,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-imbottita"
+          ],
+          "exotic": false,
+          "category": "light",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-di-cuoio",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "defenseReflex",
+          "value": -1,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Leggere",
+          "ca": 2,
+          "rd": 0,
+          "dr": -1,
+          "abilities": -1,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-di-cuoio"
+          ],
+          "exotic": false,
+          "category": "light",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-di-pelle",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": -1,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Leggere",
+          "ca": 2,
+          "rd": 0,
+          "dr": 0,
+          "abilities": -2,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-di-pelle"
+          ],
+          "exotic": false,
+          "category": "light",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-di-cuoio-borchiata",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 1,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Leggere",
+          "ca": 2,
+          "rd": 1,
+          "dr": 0,
+          "abilities": -1,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-di-cuoio-borchiata"
+          ],
+          "exotic": true,
+          "category": "light",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/cotta-di-maglia",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "defenseReflex",
+          "value": -1,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": -1,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Pesanti",
+          "ca": 4,
+          "rd": 0,
+          "dr": -1,
+          "abilities": -2,
+          "powers": -10,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:cotta-di-maglia"
+          ],
+          "exotic": false,
+          "category": "heavy",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-a-strisce",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 1,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "defenseReflex",
+          "value": -2,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": -1,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Pesanti",
+          "ca": 4,
+          "rd": 1,
+          "dr": -2,
+          "abilities": -4,
+          "powers": -10,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-a-strisce"
+          ],
+          "exotic": false,
+          "category": "heavy",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-a-piastre",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "defenseReflex",
+          "value": -3,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": -1,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Pesanti",
+          "ca": 4,
+          "rd": 2,
+          "dr": -3,
+          "abilities": -4,
+          "powers": -10,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-a-piastre"
+          ],
+          "exotic": false,
+          "category": "heavy",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/armatura-completa",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 3,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "defenseReflex",
+          "value": -4,
+          "when": "wearingArmor"
+        },
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": -2,
+          "when": "wearingArmor"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Pesanti",
+          "ca": 4,
+          "rd": 3,
+          "dr": -4,
+          "abilities": -6,
+          "powers": -15,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:armatura-completa"
+          ],
+          "exotic": true,
+          "category": "heavy",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/scudo-grande",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 1,
+          "when": "wearingShield"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Scudi",
+          "ca": 0,
+          "rd": 1,
+          "dr": 0,
+          "abilities": -1,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:scudo-grande"
+          ],
+          "exotic": false,
+          "category": "shield",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/scudo-con-punta",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 1,
+          "when": "wearingShield"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Scudi",
+          "ca": 0,
+          "rd": 1,
+          "dr": 0,
+          "abilities": -1,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:scudo-con-punta"
+          ],
+          "exotic": true,
+          "category": "shield",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/scudo-piccolo",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Scudi",
+          "ca": 1,
+          "rd": 0,
+          "dr": 0,
+          "abilities": 0,
+          "powers": -3,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:scudo-piccolo"
+          ],
+          "exotic": false,
+          "category": "shield",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/scudo-buckler",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Scudi",
+          "ca": 1,
+          "rd": 0,
+          "dr": 0,
+          "abilities": 0,
+          "powers": -3,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:scudo-buckler"
+          ],
+          "exotic": true,
+          "category": "shield",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/scudo-rinforzato",
+      "kind": "item",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 1,
+          "when": "wearingShield"
+        }
+      ],
+      "data": {
+        "category": "armor",
+        "armor": {
+          "group": "Scudi",
+          "ca": 1,
+          "rd": 1,
+          "dr": 0,
+          "abilities": -1,
+          "powers": -5,
+          "dexBonus": false,
+          "strengthMinimum": 0,
+          "stealthDisadvantage": false,
+          "properties": [],
+          "proficiency": [
+            "armor:scudo-rinforzato"
+          ],
+          "exotic": true,
+          "category": "shield",
+          "base": 0
+        },
+        "cost": {
+          "amount": 0,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/torcia",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "gear",
+        "group": "Illuminazione",
+        "cost": {
+          "amount": 1,
+          "unit": "cp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/corda-di-canapa-15-mt",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "gear",
+        "group": "Varie",
+        "cost": {
+          "amount": 8,
+          "unit": "sp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/globo",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "gear",
+        "group": "Strumenti",
+        "id": "gv10:item/globo",
+        "name": "Globo",
+        "cost": {
+          "amount": 5,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/bacchetta",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "gear",
+        "group": "Strumenti",
+        "id": "gv10:item/bacchetta",
+        "name": "Bacchetta",
+        "cost": {
+          "amount": 2,
+          "unit": "gp"
+        }
+      }
+    },
+    {
+      "id": "gv10:item/verga",
+      "kind": "item",
+      "effects": [],
+      "data": {
+        "category": "gear",
+        "group": "Strumenti",
+        "id": "gv10:item/verga",
+        "name": "Verga",
+        "cost": {
+          "amount": 10,
+          "unit": "gp"
+        }
+      }
+    }
+  ]
+}

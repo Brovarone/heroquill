@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { addFreeItem, addItem, buyItem, removeSome } from "../app/addItems";
 import { isHomebrewId } from "../app/homebrew";
 import { recentItems } from "../app/recentItems";
+import { canEquipGv10Item } from "../app/equipment";
 import { character, content, sheet } from "../app/store";
 import { itemData } from "../data/items";
 import { type Coins, canPay } from "../engine/coins";
@@ -61,14 +62,17 @@ function Row({
   const tag = itemTag(option.id);
   const facts = itemFacts(option.id);
   let rarity: string | undefined;
+  let exotic: string | undefined;
   try {
     const data = entry ? itemData(entry) : undefined;
     rarity = data?.rarity ? ui(`equip.rarity.${data.rarity}` as UiKey) : undefined;
+    const armor = data?.armor as { exotic?: boolean } | undefined;
+    exotic = armor?.exotic ? ui("item.exotic") : undefined;
   } catch {
     rarity = undefined;
   }
   const isPack = entry ? packContents(entry).length > 0 : false;
-  const meta = [tag, facts, rarity].filter(Boolean).join(" · ");
+  const meta = [tag, facts, exotic, rarity].filter(Boolean).join(" · ");
   // What a potion gives back when drunk, as the book writes it: "2d4 + 2".
   const heal = healingOf(entry)?.replace(/([+-])/, " $1 ");
   const added = have - base;
@@ -174,6 +178,8 @@ export function ItemPickerDialog() {
   const [typed, setTyped] = useState("");
   const [filter, setFilter] = useState<ItemFilter>("all");
   const [onlyProficient, setOnlyProficient] = useState(false);
+  /** Mostra solo gli "oggetti puri" (equipaggiamento comune), escludendo armi e armature. */
+  const [onlyPure, setOnlyPure] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [said, setSaid] = useState("");
   /** Takes back the last purchase; gone with the next thing added. */
@@ -181,6 +187,7 @@ export function ItemPickerDialog() {
   /** What the character carried when the window opened: the minus button only takes back what was added since. */
   const base = useRef(new Map<string, number>());
   const c = content.value;
+  const isGv10 = character.value?.system === "gv10";
 
   useEffect(() => {
     const el = dialog.current;
@@ -205,31 +212,53 @@ export function ItemPickerDialog() {
     if (!c) return [];
     return [...c.index.values()]
       .filter((e) => e.kind === "item")
-      .filter((e) => e.id.startsWith("srd51:") || !/^srd\d+:/.test(e.id))
+      .filter((e) => {
+        const kind = itemKind(e);
+        if (kind === "enchantment") return false;
+        // In gv10 si vedono solo armi e armature del pack gv10, mai quelle delle srd.
+        if (isGv10 && (kind === "weapon" || kind === "armor")) return e.id.startsWith("gv10:");
+        return e.id.startsWith("srd51:") || !/^srd\d+:/.test(e.id);
+      })
       .flatMap((e) => {
         const kind = itemKind(e);
-        return kind === "enchantment"
-          ? []
-          : [{ id: e.id, name: c.name(e.id), kind, homebrew: isHomebrewId(e.id) }];
+        return [{ id: e.id, name: c.name(e.id), kind, homebrew: isHomebrewId(e.id) }];
       });
-  }, [c]);
+  }, [c, isGv10]);
 
   const held = sheet.value ? proficiencyKeys(sheet.value.proficiencies) : undefined;
+  const ch = character.value;
+  const isGv10Char = ch?.system === "gv10";
+  const gvToolSel = new Set<string>((ch?.selections?.["proficiency:tool"] as string[] | undefined) ?? []);
+
   const proficientIn = (o: ItemOption) => {
-    if (!onlyProficient || !held) return true;
+    if (!onlyProficient) return true;
     const entry = c?.index.get(o.id);
     if (!entry) return true;
+    if (isGv10Char) {
+      const kind = itemKind(entry);
+      if (kind === "weapon" || kind === "armor") return canEquipGv10Item(ch, c!.index, o.id);
+      if (kind === "gear" && entry.data.group === "Strumenti") return gvToolSel.has(o.id);
+      return true;
+    }
+    if (!held) return true;
     try {
       const data = itemData(entry);
       const keys = (data.armor ?? data.weapon)?.proficiency;
-      return keys === undefined || keys.some((k) => held.has(k));
+      return keys === undefined || keys.length === 0 || keys.some((k) => held.has(k));
     } catch {
       return true;
     }
   };
 
+  // In gv10, senza il flag si vedono solo gli oggetti propri (gear gv10); con il flag anche quelli srd.
+  const gearIn = (o: ItemOption) => {
+    if (!isGv10) return true;
+    if (!onlyPure) return o.kind !== "gear" || o.id.startsWith("gv10:");
+    return true;
+  };
+
   const { quantity, name: query } = splitQuantity(typed);
-  const found = searchItems(options, query, filter).filter(proficientIn);
+  const found = searchItems(options, query, filter).filter(proficientIn).filter(gearIn);
   // With nothing typed the last things added come first.
   const recent = typed.trim()
     ? []
@@ -349,6 +378,16 @@ export function ItemPickerDialog() {
                 onChange={(e) => setOnlyProficient(e.currentTarget.checked)}
               />
               <span>{ui("form.onlyProficient")}</span>
+            </label>
+          )}
+          {isGv10 && filter === "all" && (
+            <label class="check picker-proficient">
+              <input
+                type="checkbox"
+                checked={onlyPure}
+                onChange={(e) => setOnlyPure(e.currentTarget.checked)}
+              />
+              <span>{ui("picker.onlyPure")}</span>
             </label>
           )}
           <output class="picker-said muted">

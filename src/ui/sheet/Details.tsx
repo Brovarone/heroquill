@@ -24,14 +24,30 @@ export function Proficiencies() {
   const s = shownSheet.value;
   const ch = character.value;
   if (!c || !s) return null;
-  const list = (category: (typeof PROFICIENCY_CATEGORIES)[number]) =>
-    s.proficiencies[category]
+
+  // G.V. proficiencies live in character.selections, not in sheet.proficiencies (5e).
+  const gvProf = (key: string) => (ch.selections?.[key] as string[] | undefined) ?? [];
+
+  const list = (category: (typeof PROFICIENCY_CATEGORIES)[number]) => {
+    if (ch.system === "gv10") {
+      const selKey = `proficiency:${category}`;
+      const sel = gvProf(selKey);
+      if (sel.length === 0) return "";
+      return sel
+        .map((id) => {
+          const entry = c.index.get(id);
+          return entry ? c.name(entry.id) : id;
+        })
+        .join(", ");
+    }
+    return s.proficiencies[category]
       .map((target) =>
         category === "language"
           ? c.name(`${ch.ruleset}:language/${target}`)
           : c.name(`${ch.ruleset}:proficiency/${target}`),
       )
       .join(", ");
+  };
 
   return (
     <Panel title={ui("sheet.proficiencies")} tint="profile" icon={FlagIcon}>

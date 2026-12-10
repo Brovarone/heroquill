@@ -11,11 +11,11 @@ export function syncItemData(data: Record<string, unknown>): Record<string, unkn
   // The proficiency follows the category until someone picks others (a list of their own is kept).
   const own = (list: unknown, defaults: string[]) =>
     Array.isArray(list) && list.length > 0 && !(list.length === 1 && defaults.includes(list[0]));
-  const weapon = data.weapon as { category?: string; proficiency?: unknown } | undefined;
-  if (weapon && typeof weapon === "object" && weapon.category && !own(weapon.proficiency, WEAPON))
+  const weapon = data.weapon as { simple?: boolean; exotic?: boolean; proficiency?: unknown } | undefined;
+  if (weapon && typeof weapon === "object" && (weapon.simple || weapon.exotic) && !own(weapon.proficiency, WEAPON))
     next.weapon = {
       ...weapon,
-      proficiency: [`weapon:${weapon.category === "martial" ? "martial" : "simple"}-weapons`],
+      proficiency: [`weapon:${weapon.simple ? "simple" : "martial"}-weapons`],
     };
   const armor = data.armor as { category?: string; proficiency?: unknown } | undefined;
   if (armor && typeof armor === "object" && armor.category && !own(armor.proficiency, ARMOR))

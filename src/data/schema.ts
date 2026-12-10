@@ -82,7 +82,7 @@ export const MODIFIER_CONDITIONS = [
 export type ModifierCondition = (typeof MODIFIER_CONDITIONS)[number];
 
 /** Ways of moving besides walking. Swimming and climbing are always possible at half speed. */
-export const MOVEMENT_MODES = ["climb", "swim", "fly", "burrow"] as const;
+export const MOVEMENT_MODES = ["climb", "swim", "fly", "burrow", "walk"] as const;
 export type MovementMode = (typeof MOVEMENT_MODES)[number];
 
 /** Senses with a range in feet. */
@@ -268,7 +268,7 @@ export const PlainEffectSchema = v.variant("type", [
   v.object({
     type: v.literal("movement"),
     mode: v.picklist(MOVEMENT_MODES),
-    feet: v.union([v.pipe(v.number(), v.minValue(0)), v.literal("walk")]),
+    feet: v.union([v.number(), v.literal("walk")]),
     when: v.optional(v.picklist(MODIFIER_CONDITIONS)),
   }),
   /** A sense with a range in feet (darkvision 60); the longest one counts. */
@@ -413,6 +413,14 @@ export const PlainEffectSchema = v.variant("type", [
     plus: v.optional(AbilitySchema),
     /** The least that is healed (Wholeness of Body: 1 hit point). */
     minimum: v.optional(v.number()),
+  }),
+  /**
+   * Gives the creature temporary hit points. They do not stack: the largest amount counts, and
+   * incoming damage hits them first before the real hit points (see `hurt` / `applyDamage`).
+   */
+  v.object({
+    type: v.literal("tempHp"),
+    value: v.pipe(v.number(), v.integer(), v.minValue(0)),
   }),
   /**
    * After a failed ability check, the feature lets the character add `dice` to it by using up one use of the feature

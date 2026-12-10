@@ -5,7 +5,8 @@ const DamageSchema = v.object({ dice: v.string(), type: v.string() });
 const RangeSchema = v.object({ normal: v.number(), long: v.optional(v.number()) });
 
 const WeaponSchema = v.object({
-  category: v.picklist(["simple", "martial"]),
+  simple: v.boolean(),
+  exotic: v.boolean(),
   kind: v.picklist(["melee", "ranged"]),
   damage: v.optional(DamageSchema),
   twoHandedDamage: v.optional(DamageSchema),
@@ -26,6 +27,18 @@ const ArmorSchema = v.object({
   maxDexBonus: v.optional(v.number()),
   strengthMinimum: v.number(),
   stealthDisadvantage: v.boolean(),
+  /** G.V.: CA bonus of the armor (replaces `base` for G.V. items). */
+  ca: v.optional(v.number()),
+  /** G.V.: physical damage reduction. */
+  rd: v.optional(v.number()),
+  /** G.V.: penalty to Reflex defense. */
+  dr: v.optional(v.number()),
+  /** G.V.: feet subtracted from walking speed when wearing the armor. */
+  movement: v.optional(v.number()),
+  /** G.V.: penalty to Strength- and Dexterity-based ability checks. */
+  abilities: v.optional(v.number()),
+  /** G.V.: penalty to spell/power casting. */
+  powers: v.optional(v.number()),
   /** Properties of the armor, with a text each (the ones a person writes); they change no number. */
   properties: v.optional(v.array(EntryIdSchema)),
   proficiency: v.array(v.string()),
