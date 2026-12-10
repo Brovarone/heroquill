@@ -127,3 +127,33 @@ describe("a 5e character next to the point-buy ones", () => {
     expect(Object.keys(sheet.hitPoints.hitDice).length).toBeGreaterThan(0);
   });
 });
+
+describe("GV weapon damage per level (spada corta)", () => {
+  const withSword = (level: number) => {
+    const c = gv10([{ classId: FIGHTER, level }]);
+    c.inventory = [{ itemId: "gv10:item/spada-corta", quantity: 1, equipped: true }];
+    return deriveSheet(c, index);
+  };
+
+  it("level 1-2 uses dmg1 (1d6)", () => {
+    expect(withSword(1).attacks[0]?.damage?.dice).toBe("1d6");
+  });
+
+  it("level 3-5 uses dmg3 (1d8)", () => {
+    expect(withSword(5).attacks[0]?.damage?.dice).toBe("1d8");
+  });
+
+  it("level 6-8 uses dmg6 (1d10)", () => {
+    expect(withSword(7).attacks[0]?.damage?.dice).toBe("1d10");
+  });
+
+  it("level 9+ uses dmg9 (1d12)", () => {
+    expect(withSword(9).attacks[0]?.damage?.dice).toBe("1d12");
+  });
+
+  it("damage has no ability modifier, bonus 0, type fisico", () => {
+    const sheet = withSword(5);
+    expect(sheet.attacks[0]?.damage?.bonus).toBe(0);
+    expect(sheet.attacks[0]?.damage?.type).toBe("fisico");
+  });
+});

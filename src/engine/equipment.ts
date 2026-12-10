@@ -1,5 +1,6 @@
 import { itemData } from "../data/items";
 import type { Ability, ProficiencyCategory } from "../data/schema";
+import { weaponDamageLevel, type WeaponData } from "./gv10/weapons";
 import type { Character } from "./character";
 import type { SourcedEffect } from "./choices";
 import { coinWeight } from "./coins";
@@ -332,6 +333,11 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
     const weapon = entry && itemData(entry).weapon;
     if (!weapon) continue;
 
+    // G.V. weapons carry their own damage columns (dmg1/3/6/9) and txc in entry.data,
+    // not in the 5e WeaponSchema. Detect them here.
+    const gvWeapon = entry.data.weapon as WeaponData | undefined;
+    const isGvWeapon = gvWeapon && typeof gvWeapon.txc === "number";
+
     const finesse = weapon.properties.some((p) => p.endsWith("/finesse"));
     let ability: Ability =
       weapon.kind === "ranged"
@@ -425,6 +431,19 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
     const twoHands = appliedModifiers(ctx.sourced, "damage", grip(true));
     const offHand = item.itemId === offHandId && !keepsModifier;
     const damageModifier = offHand ? Math.min(modifier, 0) : modifier;
+
+    // G.V. danno: dadi per livello (dmg1/3/6/9), niente modificatore di caratteristica,
+    // nessun danno a due mani. Il livello è quello totale del personaggio.
+    let gvDamage: DamageResult | undefined;
+    if (isGvWeapon && gvWeapon) {
+      const totalLevel = ctx.levelOf(item.itemId);
+      gvDamage = {
+        dice: weaponDamageLevel(gvWeapon, totalLevel),
+        bonus: enhancement + total(oneHand),
+        type: "fisico",
+      };
+    }
+
     const withBonus = (
       d: { dice: string; type: string },
       extra: AppliedModifier[],
@@ -465,6 +484,7 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
           oneHand,
         ),
       }),
+      ...(!baseDamage && isGvWeapon && gvDamage && { damage: gvDamage }),
       ...(baseTwoHanded && {
         twoHandedDamage: withBonus(baseTwoHanded, twoHands),
       }),
