@@ -14,7 +14,7 @@
         { "type": "abilityBonus", "ability": "int", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 6, "size": "medium" }
     },
     {
       "id": "gv10:species/fex",
@@ -23,7 +23,7 @@
         { "type": "abilityBonus", "ability": "dex", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 6, "size": "small" }
     },
     {
       "id": "gv10:species/folletto",
@@ -32,7 +32,7 @@
         { "type": "abilityBonus", "ability": "wis", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 6, "size": "small" }
     },
     {
       "id": "gv10:species/gnomo",
@@ -41,7 +41,7 @@
         { "type": "abilityBonus", "ability": "cha", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 5, "size": "small" }
     },
     {
       "id": "gv10:species/gigante",
@@ -50,7 +50,7 @@
         { "type": "abilityBonus", "ability": "str", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 6, "size": "large" }
     },
     {
       "id": "gv10:species/mezzonano",
@@ -59,7 +59,7 @@
         { "type": "abilityBonus", "ability": "con", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 6, "size": "medium" }
     },
     {
       "id": "gv10:species/nano",
@@ -68,7 +68,7 @@
         { "type": "abilityBonus", "ability": "con", "value": 2 },
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 5, "size": "medium" }
     },
     {
       "id": "gv10:species/umano",
@@ -76,7 +76,7 @@
       "effects": [
         { "type": "proficiency", "category": "language", "target": "common" }
       ],
-      "data": { "speed": 30, "size": "medium" }
+      "data": { "speed": 6, "size": "medium" }
     }
   ]
 }

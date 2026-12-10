@@ -162,7 +162,7 @@ export function SpeciesInfo() {
       <Facts
         rows={[
           [ui("hb.f.size"), size ? (ui(`hb.o.${size}` as UiKey) ?? size) : undefined],
-          [ui("sheet.speed"), speed === undefined ? undefined : distance(speed)],
+          [ui("sheet.speed"), speed === undefined ? undefined : (species.id.startsWith("gv10:") ? String(speed) : distance(speed))],
           [ui("build.info.bonuses"), bonuses.join(", ")],
           [ui("sheet.languages"), [...proficiencies(effects, "language")].join(", ")],
           ...choiceLines(effects).map((line): [string, string] => [ui("build.info.choices"), line]),

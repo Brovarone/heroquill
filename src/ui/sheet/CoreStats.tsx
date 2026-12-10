@@ -1,5 +1,6 @@
 import type { ComponentChildren } from "preact";
 import { character, content, isForced, shownSheet, updateCharacter } from "../../app/store";
+import { canEquipGv10Item } from "../../app/equipment";
 import { ATTACKS, DEFENSES } from "../../data/customRules";
 import type { DamageResult } from "../../engine/equipment";
 import type { ExplainTarget } from "../../engine/explain";
@@ -13,6 +14,7 @@ import { damageName } from "../damageName";
 import { CombatIcon, SwordIcon } from "../play/icons";
 import { useRoll } from "../useRoll";
 import { ExtraDamageList } from "./ExtraDamage";
+import "../gv10.css";
 import { Panel } from "./parts";
 
 export function Stat({
@@ -63,7 +65,9 @@ function Bonuses() {
             {ui(`sheet.bonus.${b.target}` as UiKey, {
               value:
                 b.target === "speed"
-                  ? `${b.value > 0 ? "+" : "-"}${distance(Math.abs(b.value))}`
+                  ? s.gv10
+                    ? signed(b.value)
+                    : `${b.value > 0 ? "+" : "-"}${distance(Math.abs(b.value))}`
                   : signed(b.value),
             })}{" "}
             <span class="muted">· {c.name(b.source)}</span>
@@ -102,7 +106,7 @@ export function KeyNumbers() {
         {signed(s.initiative)}
       </Stat>
       <Stat label={ui("sheet.speed")} forced={isForced(OVERRIDE.speed)} explain={{ kind: "speed" }}>
-        {s.speed === undefined ? "—" : distance(s.speed)}
+        {s.speed === undefined ? "—" : s.gv10 ? String(s.speed) : distance(s.speed)}
       </Stat>
       {s.gv10 ? (
         // A point-buy character has no proficiency bonus and no hit dice: its Level Points and its level.
@@ -160,21 +164,27 @@ export function Attacks() {
           <p class="muted">
             {ui(carried.length > 0 ? "sheet.noAttacksCarried" : "sheet.noAttacks")}
           </p>
-          {carried.map((id) => (
-            <button
-              type="button"
-              class="secondary"
-              key={id}
-              onClick={() =>
-                updateCharacter((d) => {
-                  const found = d.inventory.find((x) => x.itemId === id);
-                  if (found) found.equipped = true;
-                })
-              }
-            >
-              {ui("sheet.equipItem", { name: c.name(id) })}
-            </button>
-          ))}
+          {carried.map((id) => {
+            // G.V.: non si può equipaggiare senza competenza.
+            const canEquip =
+              character.value.system !== "gv10" || canEquipGv10Item(character.value, c.index, id);
+            return (
+              <button
+                type="button"
+                class="secondary"
+                disabled={!canEquip}
+                key={id}
+                onClick={() =>
+                  updateCharacter((d) => {
+                    const found = d.inventory.find((x) => x.itemId === id);
+                    if (found) found.equipped = true;
+                  })
+                }
+              >
+                {canEquip ? ui("sheet.equipItem", { name: c.name(id) }) : ui("inv.notProficient")}
+              </button>
+            );
+          })}
         </>
       )}
       {s.attacksPerAction > 1 && (

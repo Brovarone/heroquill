@@ -98,7 +98,7 @@ export function speciesFact(id: string): string | undefined {
   if (!entry) return undefined;
   const size = entry.data.size as string | undefined;
   const speed = entry.data.speed as number | undefined;
-  return [size ? ui(`hb.o.${size}` as UiKey) : "", speed === undefined ? "" : distance(speed)]
+  return [size ? ui(`hb.o.${size}` as UiKey) : "", speed === undefined ? "" : (entry.id.startsWith("gv10:")) ? String(speed) : distance(speed)]
     .filter(Boolean)
     .join(" · ");
 }

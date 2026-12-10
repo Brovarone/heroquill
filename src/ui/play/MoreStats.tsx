@@ -119,7 +119,7 @@ export function MoreStatsDialog() {
             <Row name={ui("sheet.initiative")} value={signed(s.initiative)} />
             <Row
               name={ui("sheet.speed")}
-              value={s.speed === undefined ? "—" : distance(s.speed)}
+              value={s.speed === undefined ? "—" : s.gv10 ? String(s.speed) : distance(s.speed)}
               target={{ kind: "speed" }}
             />
             {senses.map(([label, value]) => (

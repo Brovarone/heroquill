@@ -210,7 +210,7 @@ export function CombatStats() {
           <span>{ui("sheet.initiative")}</span>
         </div>
         <div class="p-frame p-box">
-          <b>{s.speed === undefined ? "" : shown(distance(s.speed))}</b>
+          <b>{s.speed === undefined ? "" : shown(s.gv10 ? String(s.speed) : distance(s.speed))}</b>
           <span>{ui("sheet.speed")}</span>
         </div>
       </div>

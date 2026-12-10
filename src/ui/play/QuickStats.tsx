@@ -102,7 +102,7 @@ export function QuickStats({ children }: { children?: ComponentChildren }) {
           icon={<BootIcon />}
           short={ui("quick.speed")}
           full={ui("sheet.speed")}
-          value={s.speed === undefined ? "—" : distance(s.speed)}
+          value={s.speed === undefined ? "—" : s.gv10 ? String(s.speed) : distance(s.speed)}
           target={{ kind: "speed" }}
         />
       </div>
