@@ -298,8 +298,8 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
-  // +N alla velocità
-  const mSpeed = d.match(/^\s*\+(\d+)\s+alla\s+velocità\b/i);
+  // +N (alla/a) velocità, es. "+1 velocità", "+1 alla velocità", "+2 a velocità"
+  const mSpeed = d.match(/^\s*\+(\d+)\s+(?:a(?:lla)?\s+)?velocità/i);
   if (mSpeed) {
     const v = parseInt(mSpeed[1], 10);
     effects.push({ type: 'modifier', target: 'speed', value: v });

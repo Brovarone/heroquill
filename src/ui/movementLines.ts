@@ -1,7 +1,7 @@
 import type { Sense } from "../data/schema";
-import type { Movement } from "../engine/movement";
+import type { Movement, MovementSpeed } from "../engine/movement";
 import { type UiKey, ui } from "../i18n/ui";
-import { distance } from "../i18n/units";
+import { distance, metricUnits } from "../i18n/units";
 
 /**
  * The speeds other than walking and the senses as `[name, value]` pairs: "Climb", "30 ft (half
@@ -11,6 +11,8 @@ export function movementLines(
   movement: Movement,
   senses: Partial<Record<Sense, number>>,
   givenOnly = false,
+  /** When false, distances are shown in feet even if the user prefers metric units (G.V. point-buy). */
+  metric = metricUnits.value,
 ): [string, string][] {
   const speeds = (["climb", "swim", "fly", "burrow"] as const).flatMap((mode) => {
     const speed = movement[mode];
@@ -20,6 +22,12 @@ export function movementLines(
       [ui(`sheet.move.${mode}` as UiKey), `${distance(speed.feet)}${half}`] as [string, string],
     ];
   });
+  // G.V. punto-buy: correre (+2) e strisciare (−3) sono voci proprie, senza dimezzamento.
+  const extras = (["run", "crawl"] as const).flatMap((mode) => {
+    const speed = (movement as Record<string, MovementSpeed | undefined>)[mode];
+    if (!speed) return [];
+    return [[ui(`sheet.move.${mode}` as UiKey), distance(speed.feet)] as [string, string]];
+  });
   const sensed = (["darkvision", "blindsight", "tremorsense", "truesight"] as const).flatMap(
     (sense) => {
       const range = senses[sense];
@@ -28,5 +36,5 @@ export function movementLines(
         : [];
     },
   );
-  return [...speeds, ...sensed];
+  return [...speeds, ...extras, ...sensed];
 }
