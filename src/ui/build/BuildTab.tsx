@@ -14,6 +14,7 @@ import {
   spellsLeft,
 } from "../../app/suggestions";
 import type { PendingChoice } from "../../engine/choices";
+import { abilityModifier } from "../../engine/abilities";
 import { countOverrides } from "../../engine/overrides";
 import { classesNeedingSubclass } from "../../engine/subclass";
 import { type UiKey, signed, ui } from "../../i18n/ui";
@@ -139,6 +140,50 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   const order = classPriority();
   const abilityName = (a: string) => (c ? c.name(`${ch.ruleset}:ability/${a}`) : a);
 
+  // `done` di benefici/competenze va calcolato prima dei push: nello StepInfo il boolean
+  // è copiato per valore, quindi assegnarlo dopo lo lasciava sempre false. `picked`
+  // ignora valori sporchi non-array e deduplica con un Set, come negli step stessi.
+  const picked = (key: string) =>
+    new Set<string>(Array.isArray(ch.selections?.[key]) ? ch.selections[key] : []);
+  const benefitsDone = gv
+    ? ABILITY_ORDER.every(
+        (a) =>
+          picked(`ability-benefit:${a}`).size >=
+          Math.max(0, abilityModifier(ch.abilityBase[a] ?? 10)),
+      )
+    : false;
+  const prof = (
+    first && c
+      ? (c.index.get(first.classId)?.data as
+          | {
+              proficiency?: {
+                weaponGroups?: number;
+                weaponSingles?: number;
+                armorSingles?: number;
+                tools?: number;
+                weaponOrTool?: number;
+                allSimpleWeapons?: boolean;
+              };
+            }
+          | undefined)?.proficiency
+      : undefined
+  );
+  const wpOrTool: number = prof?.weaponOrTool ?? 0;
+  const featN = (id: string) => ch.feats.filter((f) => f === id).length;
+  const proficiencyDone =
+    Boolean(first) &&
+    (prof?.allSimpleWeapons
+      ? true
+      : wpOrTool > 0
+        ? picked("proficiency:weapon").size + picked("proficiency:tool").size >= wpOrTool
+        : picked("proficiency:weapon").size >=
+          Math.max(prof?.weaponGroups ?? 0, prof?.weaponSingles ?? 0)) &&
+    picked("proficiency:armor").size >= (prof?.armorSingles ?? 0) &&
+    (wpOrTool > 0 || picked("proficiency:tool").size >= (prof?.tools ?? 0)) &&
+    picked("benefit:weapon").size >= featN("gv10:feat/addestramento-in-un-arma") &&
+    picked("benefit:armor").size >= featN("gv10:feat/addestramento-in-un-armatura") &&
+    picked("benefit:tool").size >= featN("gv10:feat/addestramento-in-uno-strumento");
+
   const basics: StepInfo[] = [];
 
   // With both editions in the app, the rules come first: every later step depends on them.
@@ -157,7 +202,7 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   basics.push({
     id: "abilities",
     title: "build.abilities",
-    icon: "3",
+    icon: "",
     status: asiLeft > 0 ? left(asiLeft) : ui(`abilities.method.${ch.abilityMethod}` as UiKey),
     // The scores of a new character are only placeholders until a class says what matters.
     done: asiLeft === 0 && first !== undefined,
@@ -180,7 +225,7 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   basics.push({
     id: "origin",
     title: "form.species",
-    icon: "1",
+    icon: "",
     status: join(name(ch.choices.subspecies) || name(ch.choices.species), left(speciesLeft)),
     done: Boolean(ch.choices.species) && speciesLeft === 0,
     hint: ui("build.hint.origin"),
@@ -197,9 +242,9 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     basics.push({
       id: "abilityBenefits",
       title: "build.abilityBenefits",
-      icon: "✦",
+      icon: "",
       status: "",
-      done: true,
+      done: benefitsDone,
       hint: ui("build.hint.abilityBenefits"),
       body: <AbilityBenefitStep />,
     });
@@ -207,7 +252,7 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   basics.push({
     id: "class",
     title: "build.class",
-    icon: "2",
+    icon: "",
     status: join(
       ch.classes.map((cl) => `${name(cl.classId)} ${cl.level}`).join(" / "),
       needsSubclass ? ui("build.needsSubclass") : "",
@@ -223,14 +268,14 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     ),
   });
 
-  // The point-buy system: what the Level Points buy and where the free points go.
+  // Competenze
   if (gv) {
     basics.push({
       id: "proficiency",
       title: "build.proficiency" as const,
-      icon: "⚔",
-      status: left(pendingOf(["class"])),
-      done: pendingOf(["class"]) === 0,
+      icon: "",
+      status: "",
+      done: proficiencyDone,
       hint: ui("build.hint.proficiency"),
       body: (
         <>
@@ -238,10 +283,11 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
         </>
       ),
     } satisfies StepInfo);
-    basics.push({
+    // The point-buy system: what the Level Points buy and where the free points go.
+	basics.push({
       id: "pointbuy" as const,
       title: "build.pointbuy" as const,
-      icon: "💎",
+      icon: "",
       status: gv.overspent ? ui("gv10.overspent") : ui("gv10.plLeft", { n: gv.remaining }),
       done: !gv.overspent && gv.free.defense.left === 0 && gv.free.attack.left === 0,
       hint: ui("build.hint.pointbuy"),
@@ -249,10 +295,11 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     });
   }
 
+  // equipment: 🛠️ U+1F9F0 TOOLBOX (vedi: https://unicode.org/emoji/charts/full-emoji-list.html#1f9f0)
   basics.push({
     id: "background",
     title: "form.background",
-    icon: "4",
+    icon: "",
     status: join(name(ch.choices.background), left(backgroundLeft)),
     done: Boolean(ch.choices.background) && backgroundLeft === 0,
     hint: ui("build.hint.background"),
@@ -295,10 +342,11 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
         </>
       ),
     });
+  // equipment: ⚔ U+2694 CROSSED SWORDS (vedi: https://unicode.org/emoji/charts/full-emoji-list.html#2694) - icona equipaggiamento/arme (line art, stile grigio)
   refine.push({
     id: "equipment",
     title: "build.equipment",
-    icon: "⚔",
+    icon: "\u{2694}",
     status: ch.inventory.length > 0 ? ui("build.items", { n: ch.inventory.length }) : "",
     done: ch.inventory.length > 0,
     hint: ui("build.hint.equipment"),
@@ -337,6 +385,11 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     hint: ui("build.hint.freeEdit"),
     body: <FreeEditStep />,
   });
+  // Auto-number the step icons to match their position in the build flow.
+  basics.forEach((step, i) => {
+    if (!step.icon) step.icon = String(i + 1);
+  });
+
   return { basics, refine };
 }
 
