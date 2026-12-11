@@ -38,12 +38,12 @@ function PointRow({
     <span class="gv-name">{name}</span>
   );
   return (
-    <li class={`gv-item gv-${kind}`}>
-      <span>
+    <li class={`gv-item gv-${kind} gv-da-item`}>
+      <span class="gv-da-head">
         {nameEl}
         {value.bonus !== 0 && <span class="gv-meta">{signed(value.bonus)}</span>}
       </span>
-      <span class="gv-actions">
+      <span class="gv-actions gv-da-actions">
         <button
           type="button"
           class="hold"
@@ -130,7 +130,10 @@ export function DefensesAttacksPanel() {
           );
         })}
         {ATTACKS.map((key) => {
-          const name = ui(`gv10.attack.${key}`);
+          // Short label like the coins (Fisico/Magico/Divino): the full name stays in the
+          // explain dialog title; defenses keep the full base name (their short key is DR/DV/DT,
+          // which is the defense against attacks, not the base value shown here).
+          const name = ui(`gv10.short.${key}`);
           const value = g.attacks[key];
           return (
             <PointRow

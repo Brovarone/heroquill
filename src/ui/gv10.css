@@ -257,3 +257,67 @@
 .play .qs-stat.gv-physical { color: #fff; border-bottom: 4px solid #b03a3a !important; padding-bottom: 0.5rem; }
 .play .qs-stat.gv-magical  { color: #fff; border-bottom: 4px solid #4a6fa5 !important; padding-bottom: 0.5rem; }
 .play .qs-stat.gv-divine   { color: #fff; border-bottom: 4px solid #c9a227 !important; padding-bottom: 0.5rem; }
+
+/* Difese e attacchi come le monete: etichetta grande sopra, sotto - valore +. Il bordo
+   colorato resta quello di .gv-<voce> qui sopra. Font sull'intestazione: il bottone
+   dell'ExplainButton eredita da lì (font: inherit sui button). */
+.gv-da-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.gv-da-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.2rem 0.45rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.gv-da-head .gv-meta {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.gv-da-actions {
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.gv-da-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gv-da-actions .gv-counter {
+  min-width: 1.75rem;
+  font-size: 1.05rem;
+}
+
+/* Telefono: celle strette, etichetta più piccola e meno padding laterale. */
+@media (max-width: 30rem) {
+  .gv-da-item {
+    padding: 0.4rem 0.45rem;
+  }
+
+  .gv-da-head {
+    font-size: 0.9rem;
+  }
+
+  /* Una parola sola per riga: niente "Volon- tà" a metà. */
+  .gv-da-head .gv-name {
+    white-space: nowrap;
+  }
+
+  .gv-da-actions .gv-counter {
+    min-width: 1.25rem;
+    font-size: 1rem;
+  }
+}
