@@ -25,7 +25,10 @@ function spellBlock(c: Content, ruleset: string, row: SpellRow): FlowBlock {
     [ui("spells.components"), components && material ? `${components} (${material})` : components],
     [ui("spells.duration"), c.text(row.id, "duration")],
   ];
-  const facts = spellFacts(data, (index) => c.name(`${ruleset}:ability/${index}`));
+  const facts = spellFacts(data, (index) => c.name(`${ruleset}:ability/${index}`), {
+    targets: c.text(row.id, "targets"),
+    descriptors: c.text(row.id, "descriptors"),
+  });
   const tags = [
     data.concentration ? ui("spells.concentration") : undefined,
     data.ritual ? ui("spells.ritual") : undefined,

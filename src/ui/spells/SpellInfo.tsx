@@ -26,7 +26,10 @@ export function SpellInfoBody({ id, short = false }: { id: string; short?: boole
     [ui("spells.range"), c.text(id, "range")],
     [ui("spells.components"), components && material ? `${components} (${material})` : components],
     [ui("spells.duration"), c.text(id, "duration")],
-    ...spellFacts(data, (index) => c.name(`${character.value.ruleset}:ability/${index}`)),
+    ...spellFacts(data, (index) => c.name(`${character.value.ruleset}:ability/${index}`), {
+      targets: c.text(id, "targets"),
+      descriptors: c.text(id, "descriptors"),
+    }),
   ];
   const tags = [
     data.concentration ? ui("spells.concentration") : undefined,
@@ -79,6 +82,7 @@ export function SpellInfoBody({ id, short = false }: { id: string; short?: boole
 export function SpellInfoButton({ id }: { id: string }) {
   const [tip, setTip] = useState<{ left: number; bottom: number; top: number } | undefined>();
   const tipEl = useRef<HTMLDivElement>(null);
+  const school = String(content.value?.index.get(id)?.data.school ?? "");
   const name = content.value?.name(id) ?? id;
 
   // The tip lives in the top layer (popover), so no card or clipped container can cut it off.
@@ -105,6 +109,7 @@ export function SpellInfoButton({ id }: { id: string }) {
       <button
         type="button"
         class="info-btn"
+        data-school={school}
         aria-label={`${ui("spells.info")}: ${name}`}
         onPointerEnter={(e) => e.pointerType === "mouse" && showTip(e.currentTarget)}
         onPointerLeave={() => setTip(undefined)}
@@ -122,6 +127,7 @@ export function SpellInfoButton({ id }: { id: string }) {
           ref={tipEl}
           popover="manual"
           class="info-tip"
+          data-school={school}
           role="tooltip"
           style={{
             left: `${tip.left}px`,

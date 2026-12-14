@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
 import { changePlay } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
-import { ACTIONS, ACTION_SLOTS } from "../../data/customRules";
+import { ACTIONS, ACTION_SLOTS } from "../../data/gv10";
 import {
   type SpellActions,
   canPayAll,

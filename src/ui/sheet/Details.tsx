@@ -30,8 +30,9 @@ export function Proficiencies() {
 
   const list = (category: (typeof PROFICIENCY_CATEGORIES)[number]) => {
     if (ch.system === "gv10") {
-      const selKey = `proficiency:${category}`;
-      const sel = gvProf(selKey);
+      const sel = [
+        ...new Set([...gvProf(`proficiency:${category}`), ...gvProf(`benefit:${category}`)]),
+      ];
       if (sel.length === 0) return "";
       return sel
         .map((id) => {

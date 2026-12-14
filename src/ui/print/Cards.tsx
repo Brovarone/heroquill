@@ -8,6 +8,18 @@ import { FitText } from "./FitText";
 import { Sheet } from "./PageFoot";
 import { printedCharacter, printedSheet } from "./printSource";
 
+/** Map of school names to colors for the spell card diamond. */
+const SCHOOL_COLORS: Record<string, string> = {
+  evocation: "#ffa500",     /* Invocation - orange */
+  divination: "#800080",    /* Divination - purple */
+  abjuration: "#0000ff",    /* Abjuration - blue */
+  conjuration: "#00ff00",   /* Conjuration - green */
+  enchantment: "#ff00ff",   /* Enchantment - magenta */
+  illusion: "#ffff00",      /* Illusion - yellow */
+  necromancy: "#ff0000",    /* Necromancy - red */
+  transmutation: "#00ffff", /* Transmutation - cyan */
+};
+
 const SPELL_CARDS_PER_PAGE = 12;
 const FEATURE_CARDS_PER_PAGE = 15;
 
@@ -49,14 +61,18 @@ export function SpellCards() {
               const components = (data.components as string[] | undefined) ?? [];
               const dc = (data.dc as { dcType?: { index?: string } } | undefined)?.dcType?.index;
               const school = c.name(`${ch.ruleset}:school/${data.school}`);
+              const schoolKey = (data.school ?? "") as string;
+              const color = SCHOOL_COLORS[schoolKey] ?? "inherit";
+              // Contrast text color: light text on dark backgrounds, dark on light
+              const textColor = color === "#ffa500" || color === "#ffff00" || color === "#ff00ff" || color === "#ff0000" ? "#fff" : "#000";
               const material = c.text(row.id, "material");
               const desc = [c.text(row.id, "desc"), c.text(row.id, "higherLevel")]
                 .filter(Boolean)
                 .join("\n\n");
               return (
-                <article class="p-frame p-card" key={row.id}>
+                <article class="p-frame p-card" key={row.id} style={{ borderColor: color }}>
                   <div class="p-card-head">
-                    <span class="p-level">{row.level === 0 ? "C" : row.level}</span>
+                    <span class="p-level" style={{ backgroundColor: color, color: textColor }}>{row.level === 0 ? "C" : row.level}</span>
                     <h3>
                       {c.name(row.id)}
                       <small>{school}</small>

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { rollCheck } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
-import { ATTACKS, DEFENSES } from "../../data/customRules";
+import { ATTACKS, DEFENSES } from "../../data/gv10";
 import type { ExplainTarget } from "../../engine/explain";
 import { signed, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
@@ -119,12 +119,14 @@ export function QuickStats({ children }: { children?: ComponentChildren }) {
           value={s.passivePerception}
           target={{ kind: "passivePerception" }}
         />
-        <Stat
-          icon={<StarIcon />}
-          short={ui("quick.proficiency")}
-          full={ui("sheet.proficiencyBonus")}
-          value={signed(s.proficiencyBonus)}
-        />
+        {s.gv10 ? null : (
+          <Stat
+            icon={<StarIcon />}
+            short={ui("quick.proficiency")}
+            full={ui("sheet.proficiencyBonus")}
+            value={signed(s.proficiencyBonus)}
+          />
+        )}
       </div>
       <div class="qs-group">
         <Stat
@@ -182,18 +184,28 @@ export function QuickStats({ children }: { children?: ComponentChildren }) {
             ))}
           </div>
           <div class="qs-group">
-            {ATTACKS.map((key) => (
-              <Stat
-                key={key}
-                icon={<SwordIcon />}
-                short={ui(`gv10.short.${key}`)}
-                full={ui(`gv10.attack.${key}`)}
-                value={signed(s.gv10?.attacks[key].total ?? 0)}
-                className={`gv-${key}`}
-                target={{ kind: "gv10Attack", attack: key }}
-              />
-            ))}
-          </div>
+			  {ATTACKS.map((key) => {
+				// Customize icons based on attack key
+				let icon = <SwordIcon />; // default icon
+				if (key === "magical") {
+				  icon = <MagicIcon />; // custom icon for magic attacks
+				} else if (key === "divine") {
+				  icon = <MagicIcon />; // custom icon for divine attacks
+				}
+				
+				return (
+				  <Stat
+					key={key}
+					icon={icon}
+					short={ui(`gv10.short.${key}`)}
+					full={ui(`gv10.attack.${key}`)}
+					value={signed(s.gv10?.attacks[key].total ?? 0)}
+					className={`gv-${key}`}
+					target={{ kind: "gv10Attack", attack: key }}
+				  />
+				);
+			  })}
+			</div>
         </>
       )}
       {/* What is not a number (the button that arranges the panels) sits at the far end. */}

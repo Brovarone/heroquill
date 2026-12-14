@@ -45,6 +45,7 @@ import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
 import { type SpellRow, collectSpellRows } from "../spellRows";
 import { spellDetail } from "../spells/SpellInfo";
+import { spellActionLabel } from "../spells/spellFacts";
 import { announceCast, startCast } from "./CastDialog";
 import { PrepareSpellsButton, preparingCasters } from "./PrepareSpells";
 import { RoundTracker } from "./RoundTracker";
@@ -296,7 +297,13 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           {name}
         </button>
         <span class="card-meta">
-          {[school, time].filter(Boolean).join(" · ")}
+          {[
+            school,
+            time,
+            sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
           {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
           {data.ritual && <abbr title={ui("spells.ritual")}>R</abbr>}
           {row.atWill && <abbr title={ui("spells.atWill")}>∞</abbr>}

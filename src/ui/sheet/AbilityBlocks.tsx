@@ -2,34 +2,33 @@ import { character, content, shownSheet } from "../../app/store";
 import { ABILITIES } from "../../data/schema";
 import { signed, ui } from "../../i18n/ui";
 import { ExplainButton } from "../Explain";
-import { Roll } from "../Roll";
 import { ChecksIcon } from "../play/icons";
 import { Panel, Pip } from "./parts";
 
-/** The six abilities in their colours: modifier, score and the saving throw (filled when proficient). */
+/** The six abilities as a slim column: only the bonus, no saving-throw chip. */
 export function AbilityTiles() {
   const c = content.value;
   const s = shownSheet.value;
+  const ch = character.value;
   if (!c || !s) return null;
-  const ruleset = character.value.ruleset;
+  const ruleset = ch.ruleset;
   return (
-    <section class="card ability-tiles">
-      {ABILITIES.map((a) => (
-        <div class="ability-tile" data-ability={a} key={a}>
-          <span class="ability-name">{c.name(`${ruleset}:ability/${a}`)}</span>
-          <Roll class="ability-mod">{signed(s.abilities[a].modifier)}</Roll>
-          <Roll class="ability-score">{s.abilities[a].score}</Roll>
-          <ExplainButton
-            class={`ability-save${s.saves[a].proficient ? " proficient" : ""}`}
-            target={{ kind: "save", ability: a }}
-          >
-            <span title={ui("sheet.savingThrow")}>{ui("sheet.saveShort")}</span>{" "}
-            <b>{signed(s.saves[a].bonus)}</b>
-            {s.saves[a].proficient && <span class="sr-only">{ui("sheet.proficient")}</span>}
-          </ExplainButton>
-        </div>
-      ))}
-    </section>
+    <Panel title={ui("sheet.abilities")} tint="profile">
+      <ul class="ability-bonus">
+        {ABILITIES.map((a) => {
+          const derived = s.abilities[a];
+          return (
+            <li key={a} data-ability={a}>
+              <ExplainButton target={{ kind: "ability", ability: a }}>
+                <b>{derived.score}</b>
+              </ExplainButton>
+              <span>{c.text(`${ruleset}:ability/${a}`, "abbreviation")}</span>
+              <span class="ability-mod">{signed(derived.modifier)}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
   );
 }
 

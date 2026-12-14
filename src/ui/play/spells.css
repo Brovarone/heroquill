@@ -49,29 +49,45 @@
   padding: 0;
 }
 
-/* The school gives the colour of the card. */
-.spell-card[data-school="abjuration"] {
+/* The school gives the colour of the card, of its mark and of the spell hint. */
+.spell-card[data-school="abjuration"],
+.info-tip[data-school="abjuration"],
+.info-btn[data-school="abjuration"] {
   --hue: #3d6fa8;
 }
-.spell-card[data-school="conjuration"] {
+.spell-card[data-school="conjuration"],
+.info-tip[data-school="conjuration"],
+.info-btn[data-school="conjuration"] {
   --hue: #9a6322;
 }
-.spell-card[data-school="divination"] {
+.spell-card[data-school="divination"],
+.info-tip[data-school="divination"],
+.info-btn[data-school="divination"] {
   --hue: #6a52a8;
 }
-.spell-card[data-school="enchantment"] {
+.spell-card[data-school="enchantment"],
+.info-tip[data-school="enchantment"],
+.info-btn[data-school="enchantment"] {
   --hue: #b0467f;
 }
-.spell-card[data-school="evocation"] {
+.spell-card[data-school="evocation"],
+.info-tip[data-school="evocation"],
+.info-btn[data-school="evocation"] {
   --hue: #c0502a;
 }
-.spell-card[data-school="illusion"] {
+.spell-card[data-school="illusion"],
+.info-tip[data-school="illusion"],
+.info-btn[data-school="illusion"] {
   --hue: #3f8a86;
 }
-.spell-card[data-school="necromancy"] {
+.spell-card[data-school="necromancy"],
+.info-tip[data-school="necromancy"],
+.info-btn[data-school="necromancy"] {
   --hue: #52703c;
 }
-.spell-card[data-school="transmutation"] {
+.spell-card[data-school="transmutation"],
+.info-tip[data-school="transmutation"],
+.info-btn[data-school="transmutation"] {
   --hue: #8d7a1c;
 }
 

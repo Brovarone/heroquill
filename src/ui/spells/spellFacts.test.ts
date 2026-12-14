@@ -40,6 +40,18 @@ describe("what a spell does, as rows for its details", () => {
     expect(text.toLowerCase()).toContain("sphere");
   });
 
+  it("gives recovery and keeping up, with targets and descriptors", () => {
+    const rows = spellFacts({ recoveryAction: "minor", maintainAction: "standard" }, ability, {
+      targets: "Creatura",
+      descriptors: "forza, raggio",
+    });
+    const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
+    expect(text).toContain("Creatura");
+    expect(text).toContain("forza, raggio");
+    expect(text.toLowerCase()).toContain("minor");
+    expect(text).toContain("Standard");
+  });
+
   it("has no rows for a spell that does nothing of the sort", () => {
     expect(spellFacts({}, ability)).toEqual([]);
   });

@@ -34,7 +34,7 @@ function Summary() {
     [ui("play.ac"), String(s.armorClass.value), { kind: "ac" }],
     [ui("play.init"), signed(s.initiative), { kind: "initiative" }],
     [ui("sheet.speed"), s.speed === undefined ? "—" : s.gv10 ? String(s.speed) : distance(s.speed), { kind: "speed" }],
-    [ui("play.hpShort"), String(s.hitPoints.max)],
+    [ui("play.hpShort"), String(s.hitPoints.max), { kind: "hitPoints" }],
     [ui("sheet.hitDice"), hitDice || "—"],
   ];
   return (

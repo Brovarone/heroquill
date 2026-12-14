@@ -238,67 +238,41 @@
   text-decoration: underline dotted;
 }
 
-/* ---- The six abilities: one frame, six tiles in their colours ---- */
+/* ---- The six abilities as a slim column: only the bonus, no chip ---- */
 
-.ability-tiles {
+.ability-bonus {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0.6rem;
-  padding: 0.8rem;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.ability-tile {
+.ability-bonus li {
   display: grid;
   justify-items: center;
-  gap: 0.1rem;
-  min-width: 0;
-  padding: 0.55rem 0.3rem;
-  border-top: 5px solid var(--ab);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--ab) 9%, var(--surface));
-  text-align: center;
+  padding: 0.25rem 0;
+  border-top: 3px solid var(--ab, var(--accent));
+  border-radius: 4px;
+  background: var(--surface-2);
 }
 
-.ability-name {
-  max-width: 100%;
-  color: var(--muted);
+.ability-bonus b {
   font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  overflow-wrap: anywhere;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  color: color-mix(in srgb, var(--ab) 70%, var(--fg));
+}
+
+.ability-bonus span {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  color: var(--muted);
 }
 
 .ability-mod {
-  color: color-mix(in srgb, var(--ab) 70%, var(--fg));
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.ability-score {
+  font-size: 0.8rem;
   color: var(--muted);
-  font-family: var(--font-display);
-}
-
-:root[data-style] button.explain-trigger.ability-save {
-  min-height: 1.8rem;
-  margin-top: 0.25rem;
-  padding: 0 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  letter-spacing: 0;
-}
-
-/* Proficient: the pill is filled with the colour of the ability. */
-:root[data-style] button.explain-trigger.ability-save.proficient {
-  border-color: var(--ab);
-  background: color-mix(in srgb, var(--ab) 85%, #000);
-  color: #fff;
 }
 
 /* Not so wide: the key numbers have a line of their own, and the long names fit their tile. */
@@ -308,10 +282,6 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .ability-name {
-    font-size: 0.64rem;
-    letter-spacing: 0;
-  }
 }
 
 /* ---- Skills: one list, the ability as a coloured edge of the row ---- */
@@ -495,6 +465,23 @@
 .slot-level {
   min-width: 4.5rem;
   color: var(--muted);
+}
+
+/* The button to change the prepared spells, on the sheet: it has no .play scope here. */
+.sheet .card-btn:not(.pip-btn):not(.info-btn):not(.link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* ---- Class features: a row per level, the number beside its features ---- */
@@ -740,22 +727,16 @@
     min-height: 2.5rem;
   }
 
-  :root[data-style] button.explain-trigger.ability-save,
   :root[data-style] button.explain-trigger.attack-bonus {
     min-height: 2.5rem;
     min-width: 2.9rem;
   }
 
   /* The six abilities, three to a row. */
-  .ability-tiles {
+  .ability-bonus {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.4rem;
     padding: 0.6rem;
-  }
-
-  .ability-name {
-    font-size: 0.6rem;
-    letter-spacing: 0;
   }
 }
 

@@ -3,6 +3,7 @@ import type { DerivedSheet, SpellcastingResult } from "../../engine/derive";
 import { OVERRIDE } from "../../engine/overrides";
 import { signed, ui } from "../../i18n/ui";
 import { MagicIcon } from "../play/icons";
+import { PrepareSpellsButton } from "../play/PrepareSpells";
 import { Stat } from "./CoreStats";
 import { Panel, Pips } from "./parts";
 
@@ -80,6 +81,7 @@ export function SpellcastingPanel() {
           {ui("sheet.pact", { count: s.pactSlots.count, level: s.pactSlots.level })}
         </p>
       )}
+      <PrepareSpellsButton />
     </Panel>
   );
 }
