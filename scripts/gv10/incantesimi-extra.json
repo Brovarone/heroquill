@@ -1,0 +1,5 @@
+{
+  "//": "Incantesimi extra che non sono presenti nell'HTML di incantesimi.htm ma sono necessari.",
+  "//": "Ogni entry ha id, kind, effects, data e name (per le stringhe).",
+  "entries": []
+}

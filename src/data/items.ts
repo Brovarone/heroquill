@@ -5,8 +5,10 @@ const DamageSchema = v.object({ dice: v.string(), type: v.string() });
 const RangeSchema = v.object({ normal: v.number(), long: v.optional(v.number()) });
 
 const WeaponSchema = v.object({
-  simple: v.boolean(),
-  exotic: v.boolean(),
+  simple: v.optional(v.boolean()),
+  exotic: v.optional(v.boolean()),
+  /** "simple" or "martial": which proficiency category the weapon belongs to. */
+  category: v.optional(v.picklist(["simple", "martial"])),
   kind: v.picklist(["melee", "ranged"]),
   damage: v.optional(DamageSchema),
   twoHandedDamage: v.optional(DamageSchema),

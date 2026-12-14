@@ -51,8 +51,6 @@
   "conoscere-protezioni.desc": "Bardo - Livello 1. Azione movimento: il bardo può ridurre di 2 punti una difesa o una resistenza su un bersaglio entro 10",
   "conoscere-veleni.name": "Conoscere veleni",
   "conoscere-veleni.desc": "Assassino - Livello 1. Immunità al veleno, è in grado di riconoscere i veleni anche durante l’effetto, garantisce +5 ai tiri salvezza con descrittore veleno a sé stesso o a al bersaglio dell'azione aiutare",
-  "correre.name": "Correre",
-  "correre.desc": "Vagabondo - Livello 1. +1 alla velocità quando corre",
   "costituzione-nanica.name": "Costituzione nanica",
   "costituzione-nanica.desc": "Nano - Livello 1. +2 alle prove di Costituzione e 1 PF",
   "destrezza-fex.name": "Destrezza fex",
@@ -1164,5 +1162,7 @@
   "talento-di-decimo.name": "Talento di decimo",
   "talento-di-decimo.desc": "Gigante - Livello 10. Il personaggio può effettuare AdO sui movimenti forzati dei nemici (devono essere specificati i dettagli)",
   "vista-elfica-superiore.name": "Vista elfica superiore",
-  "vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento"
+  "vista-elfica-superiore.desc": "Elfo - Livello 10. Requisiti: Vista elfica. Il personaggio vede le creature in occultamento superiore entro 10 quadretti, saranno in condizione di occultamento",
+  "correre.name": "Correre",
+  "correre.desc": "Il personaggio ottiene un bonus +2 a velocit� quando corre, come effetto secondario concede VIC 2 ed ha una penalit� di -5 al tiro per colpire per due round."
 }

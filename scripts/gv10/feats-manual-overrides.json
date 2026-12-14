@@ -12,5 +12,8 @@
   },
   "gv10:feat/strumento-arma": {
     "slug": "strumento-arma-magewar"
+  },
+  "gv10:feat/combattere-alla-cieca": {
+    "effects": []
   }
 }

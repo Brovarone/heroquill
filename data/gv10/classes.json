@@ -70,9 +70,9 @@
     },
     "proficiency": {
      "weaponGroups": 0,
-     "weaponSingles": 1,
+     "weaponOrTool": 1,
      "armorSingles": 0,
-     "tools": 1,
+     "tools": 0,
      "allSimpleWeapons": false
     }
    }

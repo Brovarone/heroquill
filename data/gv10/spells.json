@@ -8,12 +8,12 @@
   },
   "entries": [
     {
-      "id": "gv10:spell/sfera-di-forza",
+      "id": "gv10:spell/addensare-l-ombra",
       "kind": "spell",
       "effects": [],
       "data": {
         "level": 1,
-        "school": "evocation",
+        "school": "conjuration",
         "components": [
           "V",
           "S"
@@ -24,27 +24,17 @@
           "gv10:class/mage"
         ],
         "minClassLevel": 1,
-        "damage": [
-          {
-            "damageType": {
-              "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d6"
-            }
-          }
-        ],
-        "castAction": "standard",
-        "recoveryAction": "minor"
+        "castAction": "minor",
+        "recoveryAction": "standard"
       }
     },
-	{
-      "id": "gv10:spell/magic-missile",
+    {
+      "id": "gv10:spell/allarme",
       "kind": "spell",
       "effects": [],
       "data": {
-        "level": 2,
-        "school": "evocation",
+        "level": 1,
+        "school": "abjuration",
         "components": [
           "V",
           "S"
@@ -54,36 +44,37 @@
         "classes": [
           "gv10:class/mage"
         ],
-        "minClassLevel": 2,
-        "damage": [
-          {
-            "damageType": {
-              "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "2": "1d4+1"
-            }
-          }
-        ],
+        "minClassLevel": 1,
         "castAction": "standard",
-        "recoveryAction": "minor"
+        "recoveryAction": "standard"
       }
     },
     {
-      "id": "gv10:spell/mage-armor",
+      "id": "gv10:spell/alleanza-blasfema",
       "kind": "spell",
-      "effects": [
-        {
-          "type": "damageReduction",
-          "value": 2,
-          "damage": [
-            "bludgeoning",
-            "piercing",
-            "slashing"
-          ],
-          "note": "fisico"
-        }
-      ],
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/armatura-magica",
+      "kind": "spell",
+      "effects": [],
       "data": {
         "level": 1,
         "school": "conjuration",
@@ -103,7 +94,133 @@
       }
     },
     {
-      "id": "gv10:spell/healing-touch",
+      "id": "gv10:spell/aura-furtiva",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/aura-imperscrutabile",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/blocca-porte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "abjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/cambiare-sembianze",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/comprensione-dei-linguaggi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/disco-fluttuante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/esplosione-rovente",
       "kind": "spell",
       "effects": [],
       "data": {
@@ -116,13 +233,6495 @@
         "ritual": false,
         "concentration": false,
         "classes": [
-          "gv10:class/priest"
+          "gv10:class/mage"
         ],
-        "healAtSlotLevel": {
-          "1": "1d6+1"
-        },
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/focus-magico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/frastornare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/incuti-paura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/individuazione-del-magico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/ipnosi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/legame-vitale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/linguasciolta",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "enchantment",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/luce",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "conjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/mano-magica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/onda-tonante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/orecchio-assoluto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "move"
+      }
+    },
+    {
+      "id": "gv10:spell/prestidigitazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/raggio-oscuro",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/riparare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sangue-acido",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/scassinare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-di-forza-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/sigillo-arcano",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/stretta-folgorante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/suono-fantasma",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/tocco-necrotico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "necromancy",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/vampa-gelida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/armatura-di-ossa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/atto-di-forza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/caduta-morbida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/charme",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/colpo-accurato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/cubo-di-forza-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/dardo-incantato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d4+1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-mostri-i",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-non-morto-i",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/getto-d-acqua",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/identificare-stelo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/legame",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/luci-danzanti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "evocation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/mani-brucianti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "2": "2d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/mistura-cromatica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/movimenti-da-ragno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/raggio-di-indebolimento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/raggio-di-stupidita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/refolo-d-aria",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/sciame-di-palle-di-neve",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/scudo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "abjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/sensore-arcano",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-annullante-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/sfocatura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sonno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/spruzzo-colorato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/stretta-caustica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/svanire",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/unto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/ventriloquio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "illusion",
+        "components": [
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/alterare-se-stesso",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/bomba-elettrica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "3": "2d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/dissacrare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/doloroso-ricordo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/eco-della-trama",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/fiamma-arcana",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/freccia-acida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/immagine-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/immagini-illusorie",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/individuazione-dei-pensieri",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/mano-spettrale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/onda-disorientante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/oscurita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/polvere-luccicante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/protezione-dalle-frecce",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/riparo-provvisorio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/risata-incontenibile",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/scudo-elementale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/serratura-arcana",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/servitore-inosservato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/stretta-ghiacciata",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/teiser",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/teletrasporto-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "move",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/timore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/tocco-del-ghoul",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "necromancy",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/trasformazione-del-camaleonte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/vampa-infuocata",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "3": "2d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/vedere-invisibilita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/verme-dello-spirito",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/anticipare-le-mosse",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/blocca-persona",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "enchantment",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/bolla-di-mana",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/calappio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/circolo-magico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/congelamento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/corpo-da-battaglia",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/difesa-estrema",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-mostri-ii",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-non-morto-ii",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/garbato-promemoria",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/indifferenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/invisibilita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/levitazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/localizzare-oggetto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/luminescenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/nube-di-nebbia",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/occultare-oggetto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/onda-di-forza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/ragnatela",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/scurovisione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-di-fuoco",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/solfatara",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/spaventare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/trama-ipnotica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/transizione-vitale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/traslocazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/zona-di-intermittenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/animare-i-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "day"
+      }
+    },
+    {
+      "id": "gv10:spell/barriera-di-suoni",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/catene-roventi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/cecita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/controfigura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "move"
+      }
+    },
+    {
+      "id": "gv10:spell/dilatazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/dissolvi-magie",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "abjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/freccia-infuocata",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "5": "2d6+3"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/fulmine",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/gelo-del-non-morto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "5": "2d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/graffio-corrosivo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/illusione-catastrofica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/immagine-maggiore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/immagine-traviante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/lentezza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/linguaggi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/nube-maleodorante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/pirotecnica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/raggi-di-gelo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "5": "5d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/respirare-sott-acqua",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/ributtante-compagnia",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/riflettere-frecce",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "abjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/rune-esplosive",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "5": "5d12"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/scolpire-pietra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/studiare-il-nemico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/suggestione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/tempesta-di-nevischio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/volare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/vortice-di-vento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/anti-individuazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/assorbimento-dell-anima-magica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/burattinaio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/chiaraudienza-chiaroveggenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/creazione-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/dardi-soporiferi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "6": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/deja-vu",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/distorsione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/distrarre",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/esitazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-mostri-iii",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-non-morto-iii",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/folata-di-vento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/forma-gassosa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/intermittenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "move"
+      }
+    },
+    {
+      "id": "gv10:spell/interrompi-potere",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "abjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/mite-ammonimento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/muro-di-ghiaccio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/nube-elettrostatica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/ossa-di-pietra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/palla-di-fuoco",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "6": "6d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-annullante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-di-forza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "6": "5d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-di-invisibilita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/soggiogare-la-folla",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/tocco-del-vampiro",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/velocita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/allucinazione-mortale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/analizzare-dweomer",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/artiglio-di-oscurita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "7": "5d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/catena-di-fulmini",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "7": "4d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/clone",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/controllare-suono",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/debilitazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/emozione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/esplosione-luminosa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/focus-magico-superiore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/fondersi-con-la-pietra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "move",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "impatto"
+            },
+            "damageAtSlotLevel": {
+              "7": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/globo-minore-di-invulnerabilita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/inviare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/nebbia-acida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/neri-tentacoli",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/oblio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/occhio-arcano",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/paura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/porta-dimensionale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "move",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/pozzo-delle-ombre",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/scossa-sismica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d12"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/scudo-di-fuoco",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/sfere-energetiche",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sguardo-del-terrore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/sonno-profondo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/spada-vivente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sudario-dei-non-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/tempesta-di-ghiaccio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "7": "5d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/trucco-della-traslocazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/turbine",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/bzzz",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "8": "3d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/confusione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/cono-di-sopraffazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/contingenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/dissoluzione-mirata",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/dominio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-mostri-iv",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-non-morto-iv",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/glifo-di-interdizione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "descrittore"
+            },
+            "damageAtSlotLevel": {
+              "8": "10d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/guardiani",
+      "kind": "spell",
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 5,
+          "damage": [
+            "totale"
+          ],
+          "note": "totale"
+        }
+      ],
+      "data": {
+        "level": 8,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/invisibilita-migliorata",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/muro-di-fuoco",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "8": "8d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/nemesi-multipla",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/onda-di-energia-negativa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/pelle-di-pietra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/pietrificazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/potenziatore-mnemonico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "transmutation",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/prigione-di-ghiaccio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "8": "6d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/ridicolizzare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "divination",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/scrutare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "day",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/scudo-di-mana",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/sfera-acida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "8": "4d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/terreno-illusorio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/trama-iridescente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/trappola-per-ladri",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/bacio-del-vampiro",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/blocca-mostri",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/combustione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "conjuration",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "9": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/congedo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/cono-di-freddo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "9": "7d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/forma-d-ombra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "illusion",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "healAtSlotLevel": {
+          "9": "1d6+1"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/involucro-acido",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "9": "2d6+2"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/legame-telepatico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/mano-d-ombra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/muro-di-forza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/nebbia-mentale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "enchantment",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/palla-fulminante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "9": "2d6+1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/regressione-mentale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "enchantment",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/riflettere-incantesimo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/sciame-di-meteore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "9": "5d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/transizione-frequente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/armatura-elementale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "10": "1d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-mostri-v",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-non-morto-v",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/fatale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/fermare-il-tempo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/filatterio-magico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/immunita-agli-elementi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "abjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/lamento-della-banshee",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/marchio-del-gelo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "10": "7d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/matrice-di-incantesimi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/nova",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "10": "7d10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/orrido-avvizzimento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "necromancy",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/permanenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/raggi-prismatici",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "10": "2d6"
+            }
+          },
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "10": "2d6"
+            }
+          },
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "10": "2d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/sembrare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "illusion",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/squarci-acidi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "conjuration",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "10": "5d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/teletrasporto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/transizione-eterea",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "transmutation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/vampa-infernale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "10": "3d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/vibrazione-versatile",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "evocation",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "10": "5d6"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/visione-del-vero",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "divination",
+        "components": [
+          "V",
+          "S"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/mage"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
       }
     }
   ]

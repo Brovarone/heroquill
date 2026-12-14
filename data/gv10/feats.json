@@ -192,13 +192,7 @@
     {
       "id": "gv10:feat/combattere-alla-cieca",
       "kind": "feat",
-      "effects": [
-        {
-          "type": "modifier",
-          "target": "attack",
-          "value": 2
-        }
-      ],
+      "effects": [],
       "data": {
         "category": "general",
         "minLevel": 1,
@@ -344,7 +338,13 @@
     {
       "id": "gv10:feat/correre",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/rogue",
@@ -656,7 +656,13 @@
     {
       "id": "gv10:feat/movimento-accelerato-i",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/monaco",
@@ -667,7 +673,13 @@
     {
       "id": "gv10:feat/movimento-veloce",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/rogue",
@@ -678,7 +690,13 @@
     {
       "id": "gv10:feat/movimento-veloce-barbaro",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/barbaro",
@@ -1607,7 +1625,7 @@
         "class": "gv10:class/rogue",
         "minClassLevel": 2,
         "desc": "Può effettuare una curva di 45° mentre corre o carica",
-        "prerequisites": "gv10:feat/correre"
+        "prerequisites": "Correre"
       }
     },
     {
@@ -2130,13 +2148,19 @@
     {
       "id": "gv10:feat/correre-attento",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/rogue",
         "minClassLevel": 3,
         "desc": "+1 alla velocità quando corre, non concede VIC a causa della corsa",
-        "prerequisites": "gv10:feat/correre"
+        "prerequisites": "Correre"
       }
     },
     {
@@ -2299,7 +2323,13 @@
     {
       "id": "gv10:feat/gambalunga",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "race",
         "race": "gv10:species/gigante",
@@ -2454,7 +2484,13 @@
     {
       "id": "gv10:feat/movimento-accelerato-ii",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/monaco",
@@ -2489,7 +2525,13 @@
     {
       "id": "gv10:feat/passo-elfico",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "race",
         "race": "gv10:species/elfo",
@@ -3261,7 +3303,13 @@
     {
       "id": "gv10:feat/ira-agile",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 2
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/barbaro",
@@ -4277,7 +4325,13 @@
     {
       "id": "gv10:feat/movimento-accelerato-iii",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/monaco",
@@ -4300,7 +4354,13 @@
     {
       "id": "gv10:feat/movimento-veloce-migliorato",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/rogue",
@@ -4847,7 +4907,7 @@
         "class": "gv10:class/rogue",
         "minClassLevel": 6,
         "desc": "La penalità al tiro per colpire in conseguenza di una corsa è ridotta a -2",
-        "prerequisites": "gv10:feat/correre"
+        "prerequisites": "Correre"
       }
     },
     {
@@ -5884,7 +5944,13 @@
     {
       "id": "gv10:feat/movimento-accelerato-iv",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "class",
         "class": "gv10:class/monaco",
@@ -5920,7 +5986,13 @@
     {
       "id": "gv10:feat/passo-elfico-migliorato",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "race",
         "race": "gv10:species/elfo",
@@ -6460,7 +6532,13 @@
     {
       "id": "gv10:feat/scattante",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "speed",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "race",
         "race": "gv10:species/gigante",

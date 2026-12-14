@@ -458,7 +458,7 @@ A text is **plain text**. A blank line (`\n\n`) starts a new paragraph. There is
 | Kind | Text fields |
 | --- | --- |
 | most kinds | `name`, `desc` |
-| `spell` | `name`, `desc`, `castingTime` (`1 action`), `range` (`60 feet`), `duration` (`Concentration, up to 1 minute`), `material` (the text in brackets of the M component), `higherLevel` (the "at higher levels" paragraph) |
+| `spell` | `name`, `desc`, `castingTime` (`1 action`), `range` (`60 feet`), `duration` (`Concentration, up to 1 minute`), `material` (the text in brackets of the M component), `higherLevel` (the "at higher levels" paragraph), `targets`, `descriptors` (shown on the spell sheet when the pack has them) |
 | `background` | `name`, `desc`, `featureName`, `featureDesc` (the background feature), and the tables below |
 | `language` | `name`, `desc`, `speakers`, `script` |
 | `monster` | `name`, `desc`, `alignment`, `vulnerabilities`, `resistances`, `immunities`, `languages` and the numbered texts of the stat block, see [Monsters](#monsters) |

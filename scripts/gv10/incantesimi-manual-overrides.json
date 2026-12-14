@@ -1,0 +1,7 @@
+{
+  "//": "Questi incantesimi sono già stati correttamente localizzati. Lo script li lascia così come sono e non sovrascrive i loro effetti o descrizioni.",
+  "//": "Chiave: gv10:spell/<slug>. 'effects' sostituisce gli effetti rilevati automaticamente. 'desc' sovrascrive la descrizione italiana. 'slug' può ridefinire lo slug.",
+  "gv10:spell/armatura-magica": {
+    "desc": "Il personaggio ottiene riduzione del danno 2/fisico."
+  }
+}
