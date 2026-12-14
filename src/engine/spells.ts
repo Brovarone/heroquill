@@ -1,4 +1,4 @@
-import { canPrepare, totalSlots } from "../data/customRules";
+import { canPrepare, totalSlots } from "../data/gv10";
 import { type ClassData, subclassData } from "../data/progression";
 import type { Entry } from "../data/schema";
 import type { ClassSpells } from "./character";
@@ -34,6 +34,8 @@ export interface SpellLists {
   prepared?: SpellPick;
   /** Granted by the subclass, always prepared and not counted against any limit. */
   alwaysPrepared: string[];
+  /** gv10 purchased+book: how many spells of the book per level (index 0 = level 1). */
+  bookSpellsPerLevel?: readonly number[];
 }
 
 interface Input {
@@ -51,6 +53,8 @@ interface Input {
   schools?: string[];
   /** gv10: the slots a mage bought, by slot level (`[3, 2, 1]`); they say how many spells can be prepared. */
   slots?: readonly number[];
+  /** gv10: how many spells of the book per level (index 0 = level 1). Limits how many can be known. */
+  bookSpellsPerLevel?: readonly number[];
   warnings: Warning[];
 }
 
@@ -212,8 +216,12 @@ export function deriveSpellLists(input: Input): SpellLists {
         return typeof min !== "number" || min <= level;
       });
       // The Level Points limit the book, not a number of spells: nothing is "still to pick".
-      const owned = picks?.known.length ?? 0;
-      lists.known = resolvePick(picks?.known ?? [], owned, reached, classId, warnings);
+      // `known.allowed` is the total spells bought in Punti Livello (bookSpellsPerLevel).
+      // Cannot drop below spells already in the book, or they are lost on reload.
+      const owned = (input.bookSpellsPerLevel ?? []).reduce((a, b) => a + b, 0);
+      const allowed = Math.max(owned, picks?.known.length ?? 0);
+      lists.known = resolvePick(picks?.known ?? [], allowed, reached, classId, warnings);
+      lists.bookSpellsPerLevel = input.bookSpellsPerLevel;
       const slots = input.slots ?? [];
       const prepared = picks?.prepared ?? [];
       lists.prepared = resolvePick(

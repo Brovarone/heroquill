@@ -236,6 +236,12 @@ const CharacterSchema = v.object({
         v.array(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99))),
         v.maxLength(9),
       ),
+      bookSpellsPerLevel: v.optional(
+        v.pipe(
+          v.array(v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(99))),
+          v.maxLength(9),
+        ),
+      ),
     }),
   ),
 });

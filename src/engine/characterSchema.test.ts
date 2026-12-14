@@ -79,6 +79,7 @@ describe("a gv10 (point-buy) character", () => {
       defense: { reflex: 0, will: 0, fortitude: 0 },
       attack: { physical: 0, magical: 0, divine: 0 },
       spellSlots: [],
+      bookSpellsPerLevel: [0, 0, 0, 0, 0, 0, 0, 0, 0],
     });
     expect(createCharacter("srd51").system).toBeUndefined();
   });

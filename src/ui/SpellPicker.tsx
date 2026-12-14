@@ -15,16 +15,33 @@ interface ListProps {
   list: ListName;
   title: string;
   pick: SpellPick;
+  /** Preparation mode: "known" | "prepared" | "spellbook" | "purchased". */
+  preparation: "known" | "prepared" | "spellbook" | "purchased";
+  /** GV10 purchased: per-level max count (index level-1). For "known" it's bookSpellsPerLevel, for "prepared" it's slots. */
+  levelLimits?: readonly number[];
   filter: string;
   c: Content;
 }
 
 const levelOf = (c: Content, id: string) => (c.index.get(id)?.data.level as number) ?? 0;
 
-export function SpellList({ classId, list, title, pick, filter, c }: ListProps) {
+export function SpellList({ classId, list, title, pick, preparation, levelLimits, filter, c }: ListProps) {
   const query = filter.trim().toLowerCase();
   const matches = pick.pool.filter((id) => !query || c.name(id).toLowerCase().includes(query));
-  const levels = [...new Set(matches.map((id) => levelOf(c, id)))];
+  // Ordina sempre per livello (poi nome): il pool di "prepared" è la lista già scelta, non ordinata.
+  matches.sort((a, b) => levelOf(c, a) - levelOf(c, b) || c.name(a).localeCompare(c.name(b)));
+  const levels = [...new Set(matches.map((id) => levelOf(c, id)))].sort((a, b) => a - b);
+  // GV10 "purchased" mode: known spells are chosen from the pool (up to per-level book limit),
+  // prepared spells are chosen from known spells (up to per-level slot limit). Nothing is pre-checked.
+  const isGV10Book = preparation === "purchased";
+  // Per-level max count: for "known" it's bookSpellsPerLevel, for "prepared" it's slots.
+  // Block checking a new spell of this level when the per-level limit is reached (GV10 only).
+  const fullFor = (level: number) => {
+    if (level === 0) return pick.chosen.length >= pick.allowed;
+    if (!isGV10Book || !levelLimits) return false;
+    const n = matches.filter((id) => levelOf(c, id) === level).filter((id) => pick.chosen.includes(id)).length;
+    return n >= (levelLimits[level - 1] ?? 0);
+  };
   const full = pick.chosen.length >= pick.allowed;
   // Limited to some schools: only a few picks may come from the others.
   const limit = pick.restriction;
@@ -39,9 +56,27 @@ export function SpellList({ classId, list, title, pick, filter, c }: ListProps) 
     updateCharacter((d) => {
       const entry = d.spells[classId] ?? { cantrips: [], known: [], prepared: [] };
       d.spells[classId] = entry;
-      entry[list] = on ? [...entry[list], spell] : entry[list].filter((s) => s !== spell);
-      // Dropping a spell from the spellbook also un-prepares it.
-      if (list === "known" && !on) entry.prepared = entry.prepared.filter((s) => s !== spell);
+      if (isGV10Book && list === "known") {
+        // Known spells: choosing adds to the book, up to per-level limit.
+        if (on) {
+          if (!entry.known.includes(spell)) entry.known = [...entry.known, spell];
+        } else {
+          entry.known = entry.known.filter((s) => s !== spell);
+          entry.prepared = entry.prepared.filter((s) => s !== spell);
+        }
+      } else if (isGV10Book && list === "prepared") {
+        // Prepared: choosing adds to prepared, only spells already in the book.
+        if (on) {
+          if (entry.known.includes(spell) && !entry.prepared.includes(spell))
+            entry.prepared = [...entry.prepared, spell];
+        } else {
+          entry.prepared = entry.prepared.filter((s) => s !== spell);
+        }
+      } else {
+        entry[list] = on ? [...entry[list], spell] : entry[list].filter((s) => s !== spell);
+        // Dropping a spell from the spellbook also un-prepares it.
+        if (list === "known" && !on) entry.prepared = entry.prepared.filter((s) => s !== spell);
+      }
     });
   };
 
@@ -62,33 +97,39 @@ export function SpellList({ classId, list, title, pick, filter, c }: ListProps) 
         </p>
       )}
       {matches.length === 0 && <p class="muted">{ui("spells.noMatches")}</p>}
-      {levels.map((level) => (
-        <details key={level} open={Boolean(query) || level <= 1}>
-          <summary>{level === 0 ? ui("spells.cantrip") : ui("spells.level", { level })}</summary>
+      {levels.map((level) => {
+        const levelSpells = matches.filter((id) => levelOf(c, id) === level);
+        const levelChosen = levelSpells.filter((id) => pick.chosen.includes(id)).length;
+        // Per-level limit shown in the summary for GV10 (book/known and prepared).
+        const levelLimit = levelLimits?.[level - 1] ?? 0;
+        const summary = levelLimit > 0
+          ? `${levelChosen}/${levelLimit}`
+          : String(levelChosen);
+        return (
+          <details key={level} open={Boolean(query) || level <= 1}>
+            <summary>{level === 0 ? ui("spells.cantrip") : `${ui("spells.level", { level })} · ${summary}`}</summary>
           <ul class="options">
-            {matches
-              .filter((id) => levelOf(c, id) === level)
-              .map((id) => {
-                const checked = pick.chosen.includes(id);
-                const blocked = !checked && (full || barred(id));
-                return (
-                  <li key={id}>
-                    <label class={blocked ? "disabled" : ""}>
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        disabled={blocked}
-                        onChange={(e) => toggle(id, e.currentTarget.checked)}
-                      />
-                      {c.name(id)}
-                    </label>
-                    <SpellInfoButton id={id} />
-                  </li>
-                );
-              })}
+            {levelSpells.map((id) => {
+              const checked = pick.chosen.includes(id);
+              const blocked = !checked && (full || fullFor(level) || barred(id));
+              return (
+                <li key={id}>
+                  <label class={blocked ? "disabled" : ""}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={blocked}
+                      onChange={(e) => toggle(id, e.currentTarget.checked)}
+                    />
+                    {c.name(id)}
+                  </label>
+                  <SpellInfoButton id={id} />
+                </li>
+              );
+            })}
           </ul>
         </details>
-      ))}
+      )})}
     </fieldset>
   );
 }
@@ -115,6 +156,7 @@ function CasterSpells({
           list="cantrips"
           title={ui("spells.cantrips")}
           pick={lists.cantrips}
+          preparation={lists.preparation}
           filter={filter}
           c={c}
         />
@@ -125,6 +167,8 @@ function CasterSpells({
           list="known"
           title={ui(lists.preparation === "spellbook" ? "spells.spellbook" : "spells.known")}
           pick={lists.known}
+          preparation={lists.preparation}
+          levelLimits={lists.bookSpellsPerLevel}
           filter={filter}
           c={c}
         />
@@ -135,6 +179,10 @@ function CasterSpells({
           list="prepared"
           title={ui("spells.prepared")}
           pick={lists.prepared}
+          preparation={lists.preparation}
+          // GV10 purchased: gli slot sono in pointBuy.spellSlots, non in caster.spellSlots (che per
+          // GV10 è sempre [0,...,0] perché le classi GV10 non hanno spellSlots nella tabella).
+          levelLimits={lists.preparation === "purchased" ? (character.value.pointBuy?.spellSlots ?? []) : caster.spellSlots}
           filter={filter}
           c={c}
         />

@@ -5,24 +5,19 @@ import {
   PURCHASE_CATEGORIES,
   type PurchaseCategory,
   SLOT_COST,
-  canPrepare,
+  SPELL_COST,
   levelInType,
   maxSlotLevel,
   purchaseOfCategory,
-  totalSlots,
-} from "../../data/customRules";
+} from "../../data/gv10";
 import type { Entry } from "../../data/schema";
 import { adjustSlot } from "../../engine/gv10/allocation";
 import { emptyPointBuy } from "../../engine/gv10/pointBuy";
 import {
   type Offer,
   buyFeat,
-  buySpell,
   featOffer,
   refundFeat,
-  refundSpell,
-  spellOffer,
-  togglePrepared,
 } from "../../engine/gv10/purchase";
 import { classLevelInputs } from "../../engine/gv10/sheet";
 import { AbilityBenefitRow } from "./AbilityBenefitRow";
@@ -31,7 +26,6 @@ import { inSystem } from "../../engine/rulesets";
 import { ui } from "../../i18n/ui";
 import "../gv10.css";
 import { DefensesAttacksPanel } from "../sheet/DefensesAttacksPanel";
-import { SlotPreparation } from "../sheet/SlotPreparation";
 
 /** Why something cannot be taken, in words; nothing when it can. */
 function reason(o: Offer): string {
@@ -191,7 +185,6 @@ export function PointBuyStep() {
     entries
       .filter((e) => e.kind === "feat" && purchaseOfCategory(e.data.category) === category && isFeatAvailable(e))
       .sort((a, b) => featLevel(a) - featLevel(b) || byName(a, b));
-  const slotsUsedBy = (classId: string) => ch.spells[classId]?.prepared.length ?? 0;
 
   return (
     <>
@@ -375,126 +368,137 @@ return (
         {mages.length === 0 ? (
           <p class="muted">{ui("gv10.noMage")}</p>
         ) : (
-          <p class="gv-note">{ui("gv10.bookHint")}</p>
+          <>
+            <p class="gv-note">{ui("gv10.bookHint")}</p>
+            {mages.map((mage) => {
+              const maxLevel = maxSlotLevel(mageLevel);
+              // bookSpellsPerLevel è solo ciò che la persona ha comprato in Punti Livello:
+              // non si deve mai derivare dalle magie scelte in Incantesimi.
+              const saved: number[] = ch.pointBuy?.bookSpellsPerLevel ?? [];
+              // Fallback visivo solo per personaggi vecchi senza il campo: conta da known,
+              // ma non salva mai automaticamente.
+              const known = ch.spells[mage.classId]?.known ?? [];
+              const knownCount = (lv: number) => known.filter((id) => {
+                const data = c.index.get(id)?.data ?? {};
+                return (data.level as number) === lv;
+              }).length;
+              return (
+                <>
+                  <h4>{c.name(mage.classId)}</h4>
+                  <div class="gv-book-levels">
+                    {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
+                      if (level > maxLevel) return null;
+                      const count = saved.length > 0 ? (saved[level - 1] ?? 0) : knownCount(level);
+                      return (
+                        <div key={level} class="gv-level-box">
+                          <span class="gv-level-label">
+                            {level === 0 ? ui("spells.cantrip") : ui("spells.level", { level })}
+                          </span>
+                          <div class="gv-number-controls">
+                            <button
+                              type="button"
+                              class="secondary"
+                              onClick={() => updateCharacter((d) => {
+                                const current = d.pointBuy ?? emptyPointBuy();
+                                const bpl = [...(current.bookSpellsPerLevel ?? Array.from({ length: 9 }, () => 0))] as number[];
+                                if ((bpl[level - 1] ?? 0) > 0) bpl[level - 1] = (bpl[level - 1] ?? 0) - 1;
+                                d.pointBuy = { ...current, bookSpellsPerLevel: bpl };
+                              })}
+                              disabled={count <= 0}
+                              aria-label={`Rimuovi incantesimo ${level}°`}>
+                              −
+                            </button>
+                            <span class="gv-counter">{count}</span>
+                            <button
+                              type="button"
+                              class="secondary"
+                              onClick={() => updateCharacter((d) => {
+                                const current = d.pointBuy ?? emptyPointBuy();
+                                const bpl = [...(current.bookSpellsPerLevel ?? Array.from({ length: 9 }, () => 0))] as number[];
+                                bpl[level - 1] = (bpl[level - 1] ?? 0) + 1;
+                                d.pointBuy = { ...current, bookSpellsPerLevel: bpl };
+                              })}
+                              disabled={g.remaining < SPELL_COST}
+                              aria-label={`Aggiungi incantesimo ${level}°`}>
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    <span class="gv-total">{saved.reduce((a, b) => a + b, 0)} totali</span>
+                  </div>
+                </>
+              );
+            })}
+          </>
         )}
-        {mages.map((mage) => {
-          const book = ch.spells[mage.classId]?.known ?? [];
-          const prepared = ch.spells[mage.classId]?.prepared ?? [];
-          const spells = entries
-            .filter(
-              (e) =>
-                e.kind === "spell" &&
-                Array.isArray(e.data.classes) &&
-                e.data.classes.includes(mage.classId),
-            )
-            .sort((a, b) => Number(a.data.level) - Number(b.data.level) || byName(a, b));
-          const levelOf = (id: string) => Number(c.index.get(id)?.data.level ?? 0);
-          return (
-            <ul class="gv-list" key={mage.classId}>
-              {spells.map((entry) => {
-                const offer = spellOffer(entry, book, classes, g.remaining);
-                const isPrepared = prepared.includes(entry.id);
-                const fits =
-                  isPrepared ||
-                  (prepared.length < totalSlots(pb.spellSlots) &&
-                    canPrepare([...prepared.map(levelOf), levelOf(entry.id)], pb.spellSlots));
-                return (
-                  <OfferRow
-                    key={entry.id}
-                    name={c.name(entry.id)}
-                    level={levelOf(entry.id)}
-                    detail={c.text(entry.id, "desc")}
-                    offer={offer}
-                    onBuy={() => updateCharacter((d) => buySpell(d, mage.classId, entry.id))}
-                    onRefund={() => updateCharacter((d) => refundSpell(d, mage.classId, entry.id))}
-                    extra={
-                      offer.state === "owned" && (
-                        <button
-                          type="button"
-                          class="secondary"
-                          disabled={!fits}
-                          title={fits ? undefined : ui("gv10.noSlot")}
-                          onClick={() =>
-                            updateCharacter((d) => togglePrepared(d, mage.classId, entry.id))
-                          }
-                        >
-                          {isPrepared ? ui("gv10.putAway") : ui("gv10.prepare")}
-                        </button>
-                      )
-                    }
-                  />
-                );
-              })}
-            </ul>
-          );
-        })}
       </details>
 
       {mages.length > 0 && (
         <details class="gv-section">
           <summary>{ui("gv10.slots")}</summary>
-          <p class="gv-note">{ui("gv10.slotsHint")}</p>
-          <p class="gv-note">
-            {ui("gv10.slotsFree", {
-              used: mages.reduce((sum, m) => sum + slotsUsedBy(m.classId), 0),
-              total: totalSlots(pb.spellSlots),
-            })}
-          </p>
-          <ul class="gv-list">
-            {Array.from({ length: maxSlotLevel(mageLevel) }, (_, i) => i + 1).map((level) => {
-              const count = pb.spellSlots[level - 1] ?? 0;
-              const canAdd = g.remaining >= SLOT_COST && adjustSlot(pb, level, 1, mageLevel) !== pb;
-              return (
-                <li class="gv-item" key={level}>
-                  <span class="gv-name">{ui("gv10.slotLevel", { n: level })}</span>
-                  <span class="gv-actions">
-                    <button
-                      type="button"
-                      class="secondary"
-                      aria-label={ui("gv10.slotRemove", { n: level })}
-                      disabled={count <= 0}
-                      onClick={() =>
-                        updateCharacter((d) => {
-                          d.pointBuy = adjustSlot(
-                            d.pointBuy ?? emptyPointBuy(),
-                            level,
-                            -1,
-                            mageLevel,
-                          );
-                        })
-                      }
-                    >
-                      −
-                    </button>
-                    <b class="gv-counter">{count}</b>
-                    <button
-                      type="button"
-                      class="secondary"
-                      aria-label={ui("gv10.slotAdd", { n: level })}
-                      disabled={!canAdd}
-                      onClick={() =>
-                        updateCharacter((d) => {
-                          d.pointBuy = adjustSlot(
-                            d.pointBuy ?? emptyPointBuy(),
-                            level,
-                            1,
-                            mageLevel,
-                          );
-                        })
-                      }
-                    >
-                      +
-                    </button>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          {mages.map((mage) => (
-            <SlotPreparation key={mage.classId} classId={mage.classId} showBook={false} />
-          ))}
+          <p class="gv-note">{ui("gv10.slotsHint")}</p>         
+          {mages.map((mage) => {
+            const maxLvl = maxSlotLevel(mageLevel);
+            return (
+              <>
+                <h4>{c.name(mage.classId)}</h4>
+                <div class="gv-slot-levels">
+                  {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
+                    if (level > maxLvl) return null;
+                    const count = pb.spellSlots[level - 1] ?? 0;
+                    const canAdd = g.remaining >= SLOT_COST && adjustSlot(pb, level, 1, mageLevel) !== pb;
+                    return (
+                      <div key={level} class="gv-level-box">
+                        <span class="gv-level-label">{ui("spells.level", { level })}</span>
+                        <div class="gv-number-controls">
+                          <button
+                            type="button"
+                            class="secondary"
+                            aria-label={ui("gv10.slotRemove", { n: level })}
+                            disabled={count <= 0}
+                            onClick={() =>
+                              updateCharacter((d) => {
+                                d.pointBuy = adjustSlot(
+                                  d.pointBuy ?? emptyPointBuy(),
+                                  level,
+                                  -1,
+                                  mageLevel,
+                                );
+                              })
+                          }>
+                            −
+                          </button>
+                          <span class="gv-counter">{count}</span>
+                          <button
+                            type="button"
+                            class="secondary"
+                            aria-label={ui("gv10.slotAdd", { n: level })}
+                            disabled={!canAdd}
+                            onClick={() =>
+                              updateCharacter((d) => {
+                                d.pointBuy = adjustSlot(
+                                  d.pointBuy ?? emptyPointBuy(),
+                                  level,
+                                  1,
+                                  mageLevel,
+                                );
+                              })
+                            }>
+                            +
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            );
+          })}
         </details>
       )}
+
     </>
   );
 }

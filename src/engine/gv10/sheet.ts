@@ -20,7 +20,7 @@ import {
   slotsWithinLevel,
   totalLevelOf,
   totalSlots,
-} from "../../data/customRules";
+} from "../../data/gv10";
 import { ABILITIES } from "../../data/schema";
 import type { Entry } from "../../data/schema";
 import type { Character, PointBuy } from "../character";
@@ -59,7 +59,7 @@ export function classLevelInputs(
 
 /** What the character has bought: feats of every category (from `feats`) and the spells of the spellbook. */
 export function heldPurchases(
-  character: Pick<Character, "classes" | "feats" | "spells" | "selections">,
+  character: Pick<Character, "classes" | "feats" | "spells" | "selections" | "pointBuy">,
   index: Index,
 ): { purchases: PurchaseCategory[]; bookSpells: number } {
   const purchases = (character.feats ?? []).flatMap((id) => {
@@ -78,8 +78,14 @@ export function heldPurchases(
     const casting = index.get(cl.classId)?.data.spellcasting as
       | { preparation?: { type?: string; mode?: string } }
       | undefined;
-    if (casting?.preparation?.type === "purchased" && casting.preparation.mode === "book")
-      bookSpells += character.spells[cl.classId]?.known.length ?? 0;
+    if (casting?.preparation?.type === "purchased" && casting.preparation.mode === "book") {
+      const bpl = character.pointBuy?.bookSpellsPerLevel ?? [];
+      // bookSpellsPerLevel è solo ciò che la persona ha comprato in Punti Livello:
+      // non si deve mai derivare dalle magie scelte in Incantesimi.
+      // Se il campo manca (personaggi vecchi), fallback sul numero di magie conosciute.
+      const bought = bpl.some((n) => n > 0) ? bpl.reduce((a, b) => a + b, 0) : character.spells[cl.classId]?.known.length ?? 0;
+      bookSpells += bought;
+    }
   }
   return { purchases, bookSpells };
 }

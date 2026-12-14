@@ -1,10 +1,9 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef, useState } from "preact/hooks";
-import { content, sheet } from "../../app/store";
+import { content, character, sheet } from "../../app/store";
 import type { DerivedSheet, SpellcastingResult } from "../../engine/derive";
 import { ui } from "../../i18n/ui";
 import { SpellList } from "../SpellPicker";
-import { SlotPreparation } from "../sheet/SlotPreparation";
 
 /** Why the window is open: asked for by the button of the spells, or the step after a long rest. */
 export const prepareAsked = signal<"button" | "rest" | undefined>(undefined);
@@ -63,10 +62,23 @@ export function PrepareSpellsDialog() {
           </label>
           {casters.map((caster) =>
             caster.lists.preparation === "purchased" ? (
-              // A point-buy mage prepares in slots of a level: they are shown here, where it matters.
+              // "Cambia preparati": si sceglie solo tra le magie già conosciute quante preparare,
+              // fino al limite per livello degli slot. La lista completa dei conosciuti si gestisce in Incantesimi.
               <section key={caster.classId} class="gv-section">
                 <h4>{casters.length > 1 ? c.name(caster.classId) : ui("gv10.slots")}</h4>
-                <SlotPreparation classId={caster.classId} showBook filter={filter} />
+                {caster.lists.prepared && (
+                  <SpellList
+                    key="prepared"
+                    classId={caster.classId}
+                    list="prepared"
+                    title={ui("spells.prepared")}
+                    pick={caster.lists.prepared}
+                    preparation={caster.lists.preparation}
+                    levelLimits={character.value.pointBuy?.spellSlots ?? []}
+                    filter={filter}
+                    c={c}
+                  />
+                )}
               </section>
             ) : caster.lists.prepared ? (
               <SpellList
@@ -75,6 +87,8 @@ export function PrepareSpellsDialog() {
                 list="prepared"
                 title={casters.length > 1 ? c.name(caster.classId) : ui("spells.prepared")}
                 pick={caster.lists.prepared}
+                preparation={caster.lists.preparation}
+                levelLimits={String(caster.lists.preparation) === "purchased" ? (character.value.pointBuy?.spellSlots ?? []) : undefined}
                 filter={filter}
                 c={c}
               />
