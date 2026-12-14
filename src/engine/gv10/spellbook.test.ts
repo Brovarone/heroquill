@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canPrepare } from "../../data/customRules";
+import { canPrepare } from "../../data/gv10";
 import { assignSlots } from "./spellbook";
 
 describe("gv10 spellbook: which slot holds which spell", () => {

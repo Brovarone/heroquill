@@ -3,7 +3,7 @@ import {
   type DefenseKey,
   MAX_SLOT_LEVEL,
   maxSlotLevel,
-} from "../../data/customRules";
+} from "../../data/gv10";
 import type { PointBuy } from "../character";
 
 /**

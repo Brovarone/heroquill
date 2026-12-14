@@ -1,5 +1,5 @@
 import { sheet, updateCharacter } from "../../app/store";
-import { ATTACKS, type AttackKey, DEFENSES, type DefenseKey } from "../../data/customRules";
+import { ATTACKS, type AttackKey, DEFENSES, type DefenseKey } from "../../data/gv10";
 import { adjustPoint } from "../../engine/gv10/allocation";
 import { emptyPointBuy } from "../../engine/gv10/pointBuy";
 import type { Gv10Number } from "../../engine/gv10/sheet";

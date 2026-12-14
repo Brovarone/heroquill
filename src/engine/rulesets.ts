@@ -1,7 +1,5 @@
-/** `isGv10Entry` lives in `customRules.ts` together with the other gv10 rules;
- * there is no separate `data/gv10` module.
- */
-import { isGv10Entry } from "../data/customRules";
+/** `isGv10Entry` lives in `data/gv10.ts` together with the other gv10 rules. */
+import { isGv10Entry } from "../data/gv10";
 
 /**
  * Which rules an entry belongs to. The SRD packs carry their edition in the id prefix (`srd51:`,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { ClassLevelInput } from "../../data/customRules";
+import type { ClassLevelInput } from "../../data/gv10";
 import type { Entry } from "../../data/schema";
 import type { PointBuy } from "../character";
 import { adjustPoint, adjustSlot } from "./allocation";

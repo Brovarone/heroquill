@@ -10,7 +10,7 @@ import {
   isCastAction,
   isRecovery,
   shortRestGain,
-} from "../../data/customRules";
+} from "../../data/gv10";
 import type { PlayState } from "../character";
 
 /**

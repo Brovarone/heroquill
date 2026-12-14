@@ -6,7 +6,7 @@ import {
   costOf,
   meetsLevelRequirement,
   purchaseOfCategory,
-} from "../../data/customRules";
+} from "../../data/gv10";
 import type { Entry } from "../../data/schema";
 import type { Character, ClassSpells } from "../character";
 

@@ -19,7 +19,7 @@ export const FREE_ATTACK_PER_LEVEL = 1;
 export const POOL_BASE = 10;
 export const POOL_STEP = 2;
 /** The highest level of a spell, and so of a slot. */
-export const MAX_SLOT_LEVEL = 9;
+export const MAX_SLOT_LEVEL = 10;
 /** A short rest gives back this fraction (1/n) of the hit points and of the pools. */
 export const SHORT_REST_DIVISOR = 4;
 
