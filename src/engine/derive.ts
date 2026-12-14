@@ -332,15 +332,16 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
       : [];
   });
   // Conditions that carry a number (rallentato-x, scosso-x…): their x applies to the sheet.
+  // The mapping target → multiplier lives in the entry's `data.x`, so adding a new “x”
+  // condition needs no code change, only a JSON entry.
   const conditionX = Object.entries(character.play.conditionValues ?? {}).flatMap(
     ([id, value]) => {
-      const slug = id.split("/")[1] ?? "";
-      if (!/-x$/.test(slug) || typeof value !== "number" || value <= 0) return [];
-      if (slug === "rallentato-x")
-        return [{ effect: { type: "modifier", target: "speed", value: -value }, source: id }];
-      if (slug === "scosso-x")
-        return [{ effect: { type: "modifier", target: "attack", value: -value }, source: id }];
-      return [];
+      const entry = index.get(id);
+      const x = entry?.data?.x as { target: string; value: number } | undefined;
+      if (!x || typeof value !== "number" || value <= 0) return [];
+      return [
+        { effect: { type: "modifier", target: x.target, value: x.value * value }, source: id },
+      ];
     },
   );
   const sourced = [
