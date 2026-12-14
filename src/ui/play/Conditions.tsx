@@ -73,21 +73,41 @@ function RoundsField({ id, name }: { id: string; name: string }) {
 
 /** The number written on a condition that carries one (the “x” in rallentato-x, scosso-x…). */
 function XField({ id, name }: { id: string; name: string }) {
+  const hold = useHoldRepeat();
   const value = character.value.play.conditionValues?.[id] ?? 0;
   const set = (n: number) =>
     changePlay((p) => setConditionValue(p, id, n), { undo: false });
+  const current = character.value.play.conditionValues?.[id] ?? 0;
   return (
-    <div class="cond-x">
+    <div class="cond-rounds">
       <span>{ui("play.conditionX")}</span>
+      <button
+        type="button"
+        class="card-btn hold"
+        aria-label={ui("play.xFewer", { name })}
+        disabled={value === 0}
+        {...hold(() => set(Math.max(0, current - 1)))}
+      >
+        −
+      </button>
       <input
         type="number"
-        min={1}
+        min={0}
+        max={MAX_ROUNDS}
         inputMode="numeric"
-        placeholder="x"
+        placeholder="—"
         aria-label={`${ui("play.conditionX")}: ${name}`}
         value={value === 0 ? "" : value}
         onInput={(e) => set(Number.parseInt(e.currentTarget.value, 10) || 0)}
       />
+      <button
+        type="button"
+        class="card-btn hold"
+        aria-label={ui("play.xMore", { name })}
+        {...hold(() => set(Math.min(MAX_ROUNDS, current + 1)))}
+      >
+        +
+      </button>
     </div>
   );
 }
