@@ -9,6 +9,11 @@ describe("the lines of speeds and senses", () => {
     fly: { feet: 60 },
   };
 
+  it("honours the metric flag over the preference", () => {
+    expect(movementLines({ fly: { feet: 60 } }, {}, false, true)).toEqual([["Fly", "18 m"]]);
+    expect(movementLines({ fly: { feet: 60 } }, {}, false, false)).toEqual([["Fly", "60 ft"]]);
+  });
+
   it("lists the speeds and the senses with their units", () => {
     expect(movementLines(movement, { darkvision: 60 })).toEqual([
       ["Climb", "15 ft (half speed)"],
@@ -24,5 +29,22 @@ describe("the lines of speeds and senses", () => {
       ["Fly", "60 ft"],
     ]);
     expect(movementLines({ climb: { feet: 15, half: true } }, {}, true)).toEqual([]);
+  });
+
+  it("shows squares for G.V. point-buy instead of feet", () => {
+    expect(
+      movementLines(
+        { climb: { feet: 3, half: true }, swim: { feet: 3 }, run: { feet: 8 }, crawl: { feet: 3 } },
+        {},
+        false,
+        false,
+        true,
+      ),
+    ).toEqual([
+      ["Climb", "3 (half speed)"],
+      ["Swim", "3"],
+      ["Run", "8"],
+      ["Crawl", "3"],
+    ]);
   });
 });

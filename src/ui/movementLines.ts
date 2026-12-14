@@ -13,26 +13,29 @@ export function movementLines(
   givenOnly = false,
   /** When false, distances are shown in feet even if the user prefers metric units (G.V. point-buy). */
   metric = metricUnits.value,
+  /** When true the values are already in squares (G.V. point-buy): shown as-is with "sq". */
+  squares = false,
 ): [string, string][] {
+  const show = (feet: number) => (squares ? `${feet}` : distance(feet, metric));
   const speeds = (["climb", "swim", "fly", "burrow"] as const).flatMap((mode) => {
     const speed = movement[mode];
     if (!speed || (givenOnly && speed.half)) return [];
     const half = speed.half ? ` (${ui("sheet.move.half")})` : "";
     return [
-      [ui(`sheet.move.${mode}` as UiKey), `${distance(speed.feet)}${half}`] as [string, string],
+      [ui(`sheet.move.${mode}` as UiKey), `${show(speed.feet)}${half}`] as [string, string],
     ];
   });
   // G.V. punto-buy: correre (+2) e strisciare (−3) sono voci proprie, senza dimezzamento.
   const extras = (["run", "crawl"] as const).flatMap((mode) => {
     const speed = (movement as Record<string, MovementSpeed | undefined>)[mode];
     if (!speed) return [];
-    return [[ui(`sheet.move.${mode}` as UiKey), distance(speed.feet)] as [string, string]];
+    return [[ui(`sheet.move.${mode}` as UiKey), show(speed.feet)] as [string, string]];
   });
   const sensed = (["darkvision", "blindsight", "tremorsense", "truesight"] as const).flatMap(
     (sense) => {
       const range = senses[sense];
       return range
-        ? [[ui(`sheet.sense.${sense}` as UiKey), distance(range)] as [string, string]]
+        ? [[ui(`sheet.sense.${sense}` as UiKey), show(range)] as [string, string]]
         : [];
     },
   );

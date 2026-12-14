@@ -37,6 +37,8 @@ function nameOf(target: ExplainTarget): string {
       return `${target.itemId === "unarmed" ? ui("play.unarmed") : c.name(target.itemId)} · ${ui("sheet.attackBonus")}`;
     case "ability":
       return `${c.name(`${ruleset}:ability/${target.ability}`)} · ${ui("sheet.abilities")}`;
+    case "hitPoints":
+      return ui("sheet.hitPoints");
     case "gv10Defense":
       return `${ui(`gv10.defense.${target.defense}`)} · ${ui("gv10.defenseVsAttack")}`;
     case "gv10Save":
@@ -74,6 +76,7 @@ export function ExplainButton({
 }
 
 function lineLabel(line: ExplainLine): string {
+  if (line.label) return line.label;
   const c = content.value;
   if (!c) return "";
   const ruleset = character.value.ruleset;
@@ -86,7 +89,13 @@ function lineLabel(line: ExplainLine): string {
 
 /** The speeds other than walking and the senses, under the speed. */
 function OtherSpeeds({ also }: { also: NonNullable<Explained["also"]> }) {
-  const lines = movementLines(also.movement, also.senses, false, character.value.ruleset === "gv10" ? false : undefined);
+  const lines = movementLines(
+    also.movement,
+    also.senses,
+    false,
+    undefined,
+    character.value.system === "gv10",
+  );
   if (lines.length === 0) return null;
   return (
     <ul class="explain-lines explain-also">
