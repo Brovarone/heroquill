@@ -23,18 +23,21 @@
 
 ## UI 
 
-- [ ] — Colorare i bordi delle caselle delle scuole di magie / domini come heroquill
-- [ ] - Tasti Difese/Attacchi: stesso aspetto delle monete, con desscrizione in mezzo ai -/+
-- [ ] - Ricerche su talenti e spell in crea
-- [ ] - tab riepiogativa sul come sono generati ( stile "Come si calcola: Classe Armatura")
-- [ ] - Difese e TS
+- [x] — Colorare i bordi delle caselle delle scuole di magie 
+- [ ] — Colorare i bordi delle caselle delle scuole di domini come heroquill
+- [x] - Tasti Difese/Attacchi: stesso aspetto delle monete, con desscrizione in mezzo ai -/+
+- [x] - Ricerche su talenti e spell in crea
+- [x] - tab riepiogativa sul come sono generati (src/engine/explain.ts) per FP
+- [x] - Difese e TS
 - [ ] - Talento "Competenza in un’arma (arma)" deve far vedere le armi
-- [ ] - Benefici comprati non c'e' il chip 1PL
+- [x] - Benefici comprati non c'e' il chip 1PL
+- [x] - Mago , spell raggruppa per livello
+- [x] - mago nascondere spell  alti
 
 ## Meccaniche
 
-- [ ] - La velocità data dal talento non viene calcolata
-- [ ] - la velocità data dalla armatura non viene tolta
+- [x] - La velocità data dal talento non viene calcolata
+- [x] - la velocità data dalla armatura non viene tolta
 - [x] - La velocità e' da mettere in quadretti
 - [ ] - Taglia sulle Armi
 - [ ] - Armi a distanza usate in mischia — c'è una penalità o non si possono usare? (Mischia è solo un flag, non dice se c'è penalità.)
@@ -44,17 +47,17 @@
 
 ## Dati
 
-- [ ] - Armi
-- [ ] - Armature
+- [x] - Armi
+- [x] - Armature
 - [ ] - benefici
 
 ## Changelog
 
-- [ ] - Prevedere sezione dedicata alla GV
+- [x] - Prevedere sezione dedicata alla GV
 
 ## Locales
 
-- [ ] - Rigenerare voci mancanti in /locales/en etc
+- [x] - Rigenerare voci mancanti in /locales/en etc al momento sono vuote
 
 ## Scheda Pdf
 
@@ -67,6 +70,10 @@
 
 
 # Errori
+
+## Beneficio
+
+- [ ] - Abile non somma caratteristica
 
 ## Talenti
 
