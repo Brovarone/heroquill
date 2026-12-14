@@ -324,8 +324,29 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
   );
   // The levels of exhaustion lower the numbers like any modifier, from the condition (so the sheet says where they come from).
   const exhaustion = exhaustionLevel(character.play);
+  // An active condition adds its effects, like a ring granting a resistance or an “in effect” spell.
+  const conditionEffects = (character.play.conditions ?? []).flatMap((id) => {
+    const entry = index.get(id);
+    return entry && entry.kind === "condition"
+      ? entry.effects.map((effect) => ({ effect, source: id }))
+      : [];
+  });
+  // Conditions that carry a number (rallentato-x, scosso-x…): their x applies to the sheet.
+  const conditionX = Object.entries(character.play.conditionValues ?? {}).flatMap(
+    ([id, value]) => {
+      const slug = id.split("/")[1] ?? "";
+      if (!/-x$/.test(slug) || typeof value !== "number" || value <= 0) return [];
+      if (slug === "rallentato-x")
+        return [{ effect: { type: "modifier", target: "speed", value: -value }, source: id }];
+      if (slug === "scosso-x")
+        return [{ effect: { type: "modifier", target: "attack", value: -value }, source: id }];
+      return [];
+    },
+  );
   const sourced = [
     ...collected,
+    ...conditionEffects,
+    ...conditionX,
     ...exhaustionModifiers(character.ruleset, exhaustion).map((effect) => ({
       effect,
       source: exhaustionId(character.ruleset),
@@ -522,6 +543,7 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
           subclass: subEntry,
           ...(subCasting && cast !== data && subCasting.schools && { schools: subCasting.schools }),
           ...(character.system === "gv10" && { slots: character.pointBuy?.spellSlots ?? [] }),
+          ...(character.system === "gv10" && { bookSpellsPerLevel: character.pointBuy?.bookSpellsPerLevel ?? [] }),
           warnings,
         }),
       });

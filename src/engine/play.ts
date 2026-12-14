@@ -401,15 +401,22 @@ function keptRounds(play: PlayState): { rounds?: Record<string, number> } {
 
 export function toggleCondition(play: PlayState, id: string): PlayState {
   if (!play.conditions.includes(id)) return { ...play, conditions: [...play.conditions, id] };
-  // A condition taken off takes its rounds with it.
-  return withoutRounds({ ...play, conditions: play.conditions.filter((c) => c !== id) }, [id]);
+  // A condition taken off takes its rounds and its value with it.
+  return withoutRounds(
+    { ...play, conditions: play.conditions.filter((c) => c !== id) },
+    [id],
+  );
 }
 
 function withoutRounds(play: PlayState, ids: string[]): PlayState {
-  if (!play.rounds) return play;
-  const left = Object.fromEntries(Object.entries(play.rounds).filter(([id]) => !ids.includes(id)));
-  const { rounds: _gone, ...rest } = play;
-  return Object.keys(left).length > 0 ? { ...rest, rounds: left } : rest;
+  if (!play.rounds && !play.conditionValues) return play;
+  const left = Object.fromEntries(Object.entries(play.rounds ?? {}).filter(([id]) => !ids.includes(id)));
+  const values = Object.fromEntries(Object.entries(play.conditionValues ?? {}).filter(([id]) => !ids.includes(id)));
+  const { rounds: _gone, conditionValues: _values, ...rest } = play;
+  const next: PlayState = rest;
+  if (Object.keys(left).length > 0) next.rounds = left;
+  if (Object.keys(values).length > 0) next.conditionValues = values;
+  return next;
 }
 
 /** The rounds left for something, or `undefined` when it has no limit. */
@@ -420,6 +427,14 @@ export function setRounds(play: PlayState, id: string, rounds: number | undefine
   const n = Math.min(MAX_ROUNDS, Math.trunc(rounds ?? 0));
   if (!(n >= 1)) return withoutRounds(play, [id]);
   return { ...play, rounds: { ...play.rounds, [id]: n } };
+}
+
+/** Sets the numeric value of a condition that carries one (the “x”). 0 or unset takes it off. */
+export function setConditionValue(play: PlayState, id: string, value: number): PlayState {
+  const values = { ...(play.conditionValues ?? {}) };
+  if (!(value >= 1)) delete values[id];
+  else values[id] = Math.trunc(value);
+  return { ...play, conditionValues: values };
 }
 
 /**

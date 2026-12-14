@@ -44,6 +44,8 @@ export interface PointBuy {
   attack: { physical: number; magical: number; divine: number };
   /** Spell slots of a mage bought, by slot level: `[3, 2, 1]` is three of 1st, two of 2nd, one of 3rd. */
   spellSlots: number[];
+  /** Spells of the book buyable per level: index 0 = level 1, etc. The person sets these counts in Punti Livello, then picks which specific spells in Incantesimi. */
+  bookSpellsPerLevel?: number[];
 }
 
 /** Who the character is, in the player's own words. All free text; empty means not written yet. */
@@ -128,6 +130,8 @@ export interface PlayState {
    * taken off.
    */
   rounds?: Record<string, number>;
+  /** The number written on a condition that carries one (the “x” in rallentato-x, scosso-x…), by condition id. */
+  conditionValues?: Record<string, number>;
   inspiration: boolean;
   /** The die of a Bardic Inspiration the character was given, to add to one d20 roll. */
   bardicDie?: number;

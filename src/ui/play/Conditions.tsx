@@ -1,6 +1,8 @@
 import { addLog, changePlay } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
 import { offerUndo } from "../../app/undo";
+import { isGv10Entry } from "../../data/gv10";
+import { tintOf } from "../../app/playStates";
 import {
   MAX_EXHAUSTION,
   exhaustionLevel,
@@ -15,6 +17,7 @@ import {
   endSacredWeapon,
   endShillelagh,
   roundsLeft,
+  setConditionValue,
   setRounds,
   toggleCondition,
 } from "../../engine/play";
@@ -64,6 +67,27 @@ function RoundsField({ id, name }: { id: string; name: string }) {
       >
         +
       </button>
+    </div>
+  );
+}
+
+/** The number written on a condition that carries one (the “x” in rallentato-x, scosso-x…). */
+function XField({ id, name }: { id: string; name: string }) {
+  const value = character.value.play.conditionValues?.[id] ?? 0;
+  const set = (n: number) =>
+    changePlay((p) => setConditionValue(p, id, n), { undo: false });
+  return (
+    <div class="cond-x">
+      <span>{ui("play.conditionX")}</span>
+      <input
+        type="number"
+        min={1}
+        inputMode="numeric"
+        placeholder="x"
+        aria-label={`${ui("play.conditionX")}: ${name}`}
+        value={value === 0 ? "" : value}
+        onInput={(e) => set(Number.parseInt(e.currentTarget.value, 10) || 0)}
+      />
     </div>
   );
 }
@@ -141,8 +165,13 @@ export function Conditions() {
   const c = content.value;
   const play = character.value.play;
   if (!c) return null;
+  const gv10 = character.value.system === "gv10";
   const conditions = [...c.index.values()]
-    .filter((e) => e.kind === "condition" && inRuleset(e.id, character.value.ruleset))
+    .filter(
+      (e) =>
+        e.kind === "condition" &&
+        (gv10 ? isGv10Entry(e.id) : inRuleset(e.id, character.value.ruleset)),
+    )
     .sort((a, b) => c.name(a.id).localeCompare(c.name(b.id)));
   // Exhaustion has its own card, which is there from the first level on; the button of the list gives that level.
   const tired = exhaustionLevel(play) > 0;
@@ -249,8 +278,15 @@ export function Conditions() {
       {tired && <Exhaustion />}
       {active.length > 0 && (
         <ul class="plain card-list">
-          {active.map((e) => (
-            <li class="play-card cond-card" data-condition={slugOf(e.id)} key={e.id}>
+          {active.map((e) => {
+            const tint = tintOf((e.data as { color?: string })?.color);
+            return (
+              <li
+                class="play-card cond-card"
+                data-condition={slugOf(e.id)}
+                key={e.id}
+                style={tint ? { "--hue": tint } : undefined}
+              >
               <span class="card-badge" aria-hidden="true">
                 <ConditionIcon />
               </span>
@@ -272,29 +308,35 @@ export function Conditions() {
                 ✕
               </button>
               <RoundsField id={e.id} name={c.name(e.id)} />
+              {/-x$/.test(slugOf(e.id)) && <XField id={e.id} name={c.name(e.id)} />}
               <details class="cond-rules">
                 <summary>{ui("play.conditionRules")}</summary>
                 <Paragraphs text={c.text(e.id, "desc")} />
               </details>
             </li>
-          ))}
+            );
+          })}
         </ul>
       )}
       <details class="add-condition" open={active.length === 0}>
         <summary>{ui("play.addCondition")}</summary>
         <div class="cond-picks">
-          {others.map((e) => (
-            <button
-              type="button"
-              key={e.id}
-              class="card-btn cond-pick"
-              data-condition={slugOf(e.id)}
-              aria-pressed={false}
-              onClick={() => toggle(e.id)}
-            >
-              {c.name(e.id)}
-            </button>
-          ))}
+          {others.map((e) => {
+            const tint = tintOf((e.data as { color?: string })?.color);
+            return (
+              <button
+                type="button"
+                key={e.id}
+                class="card-btn cond-pick"
+                data-condition={slugOf(e.id)}
+                aria-pressed={false}
+                style={tint ? { "--cond-hue": tint } : undefined}
+                onClick={() => toggle(e.id)}
+              >
+                {c.name(e.id)}
+              </button>
+            );
+          })}
         </div>
       </details>
     </Panel>

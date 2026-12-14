@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Condizioni del sistema homebrew d20 a punti"
+  },
+  "entries": [
+    { "id": "gv10:condition/accecato", "kind": "condition", "effects": [ { "type": "modifier", "target": "speed", "value": -2 } ], "data": { "color": "black" } },
+    { "id": "gv10:condition/afferrato-da-fonte", "kind": "condition", "effects": [], "data": { "color": "orange" } },
+    { "id": "gv10:condition/assordato", "kind": "condition", "effects": [], "data": { "color": "grey" } },
+    { "id": "gv10:condition/colto-alla-sprovvista", "kind": "condition", "effects": [], "data": { "color": "yellow" } },
+    { "id": "gv10:condition/confuso", "kind": "condition", "effects": [], "data": { "color": "violet" } },
+    { "id": "gv10:condition/disorientato", "kind": "condition", "effects": [], "data": { "color": "grey" } },
+    { "id": "gv10:condition/dominato-da-fonte", "kind": "condition", "effects": [], "data": { "color": "pink" } },
+    { "id": "gv10:condition/evanescente", "kind": "condition", "effects": [], "data": { "color": "violet" } },
+    { "id": "gv10:condition/frastornato", "kind": "condition", "effects": [], "data": { "color": "blue" } },
+    { "id": "gv10:condition/immobilizzato", "kind": "condition", "effects": [ { "type": "modifier", "target": "speed", "value": -2 } ], "data": { "color": "orange" } },
+    { "id": "gv10:condition/impaurito-da-fonte", "kind": "condition", "effects": [], "data": { "color": "blue" } },
+    { "id": "gv10:condition/indebolito", "kind": "condition", "effects": [], "data": { "color": "grey" } },
+    { "id": "gv10:condition/indifeso", "kind": "condition", "effects": [], "data": { "color": "red" } },
+    { "id": "gv10:condition/infervorato", "kind": "condition", "effects": [], "data": { "color": "yellow" } },
+    { "id": "gv10:condition/ipnotizzato", "kind": "condition", "effects": [], "data": { "color": "pink" } },
+    { "id": "gv10:condition/morente", "kind": "condition", "effects": [], "data": { "color": "red" } },
+    { "id": "gv10:condition/paralizzato", "kind": "condition", "effects": [], "data": { "color": "blue" } },
+    { "id": "gv10:condition/prono", "kind": "condition", "effects": [ { "type": "modifier", "target": "ac", "value": 2, "when": "ranged" }, { "type": "modifier", "target": "attack", "value": -2 } ], "data": { "color": "grey" } },
+    { "id": "gv10:condition/rallentato-x", "kind": "condition", "effects": [ { "type": "modifier", "target": "speed", "value": -2 } ], "data": { "color": "blue" } },
+    { "id": "gv10:condition/rintronato-x", "kind": "condition", "effects": [], "data": { "color": "blue" } },
+    { "id": "gv10:condition/scosso-x", "kind": "condition", "effects": [], "data": { "color": "yellow" } },
+    { "id": "gv10:condition/soffocato-x", "kind": "condition", "effects": [], "data": { "color": "grey" } },
+    { "id": "gv10:condition/sopraffatto", "kind": "condition", "effects": [], "data": { "color": "red" } },
+    { "id": "gv10:condition/stabile", "kind": "condition", "effects": [], "data": { "color": "grey" } },
+    { "id": "gv10:condition/stordito", "kind": "condition", "effects": [], "data": { "color": "blue" } },
+    { "id": "gv10:condition/svenuto", "kind": "condition", "effects": [], "data": { "color": "black" } }
+  ]
+}

@@ -108,7 +108,7 @@
   width: 0.7rem;
   height: 0.7rem;
   border-radius: 50%;
-  background: #8a52b0;
+  background: var(--cond-hue, #8a52b0);
 }
 
 :root[data-style="fantasy"] .cond-pick::before {
