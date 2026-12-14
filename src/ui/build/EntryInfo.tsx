@@ -250,6 +250,8 @@ export function ClassInfo({
   const subLevels = sub
     ? subclassDataOn(sub, classId).levels.filter((l) => l.features.length > 0)
     : [];
+  // A point-buy (gv10) character: its Level Points and hit points, from the sheet.
+  const gv = sheet.value?.gv10;
 
   return (
     <>
@@ -257,12 +259,12 @@ export function ClassInfo({
         <Paragraphs text={c.text(classId, "desc")} />
         <Facts
           rows={[
-            [ui("hb.f.hitDie"), `d${data.hitDie}`],
+            (gv ? [[ui("hb.f.hitDie"), `d${data.hitDie}`] as [string, string | undefined]] : [] as [string, string | undefined][]),
             [
               ui("sheet.spellcasting"),
               data.spellcasting ? abilityName(data.spellcasting.ability) : undefined,
             ],
-            ...(first
+            (first
               ? ([
                   [ui("hb.f.saves"), proficiencies(effects, "save").join(", ")],
                   [ui("sheet.armor"), proficiencies(effects, "armor").join(", ")],

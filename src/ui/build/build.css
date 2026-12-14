@@ -217,6 +217,38 @@ fieldset.card-select {
   cursor: not-allowed;
 }
 
+/* Tabelle competenze G.V.: su mobile scorrono dentro il riquadro, non allargano la pagina.
+   Il fieldset di default non si restringe sotto il contenuto (min-inline-size): qui sì. */
+.proficiency-step {
+  min-width: 0;
+}
+
+.prof-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.prof-table-wrap .prof-table {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Colonna del flag sempre visibile mentre si scorrono le altre colonne. */
+.prof-table th:first-child,
+.prof-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--background);
+  box-shadow: 1px 0 0 var(--border);
+}
+
+.prof-table th:first-child {
+  z-index: 2;
+}
+
 /* Sezioni benefici collassabili (Generali / Caratteristiche) */
 details.gv-section > summary {
   cursor: pointer;
@@ -351,6 +383,11 @@ details.gv-class-group[open] > summary::marker {
 .edition-text {
   display: grid;
   gap: 0.2rem;
+  overflow-wrap: break-word;
+}
+.edition-text b,
+.edition-text span {
+  overflow-wrap: break-word;
 }
 
 .edition-text b {
@@ -952,6 +989,15 @@ details.gv-class-group[open] > summary::marker {
   }
 }
 
+/* Step navigation: allow text to wrap on narrow screens */
+@media (max-width: 40rem) {
+  .bld-nav-text small {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
 /* A tick box between two fields keeps some air above and below it. */
 .step-body > .check,
 .step-body > label.check {
@@ -1112,6 +1158,7 @@ details.gv-class-group[open] > summary::marker {
 .bld-hint {
   margin: 0;
   font-size: 1.05rem;
+  overflow-wrap: break-word;
 }
 
 .bld-stepbar {
@@ -1635,9 +1682,8 @@ details.gv-class-group[open] > summary::marker {
   .bld-step-foot .primary {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   /* Only the arrow back on a phone: the room goes to "Continue". */
@@ -1648,5 +1694,63 @@ details.gv-class-group[open] > summary::marker {
   .bld-step-foot .bld-back {
     flex: none;
     min-width: 2.8rem;
+  }
+}
+
+/* ---- Libro e slot incantesimi: 9 caselle per livello (CREA) ---- */
+.gv-book-levels,
+.gv-slot-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-start;
+  margin: 0.5rem 0;
+}
+.gv-level-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  min-width: 5.5rem;
+  background: transparent;
+}
+.gv-level-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.gv-number-controls {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+.gv-number-controls button.secondary {
+  padding: 0.1rem 0.4rem;
+  font-size: 1rem;
+}
+.gv-counter {
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+/* Su schermi piccoli le caselle vanno in colonna */
+@media (max-width: 56rem) {
+  .gv-book-levels,
+  .gv-slot-levels {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gv-level-box {
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: auto;
+  }
+  .gv-number-controls {
+    margin-left: auto;
   }
 }

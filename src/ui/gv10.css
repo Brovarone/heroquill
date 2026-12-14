@@ -54,8 +54,278 @@
   margin: 1rem 0;
 }
 
+/* Mostra incantesimi fino al livello: tutto sulla stessa riga. */
+.gv-book-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.8rem;
+  flex-wrap: nowrap;
+}
+.gv-book-filter > span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.gv-book-filter input[type="number"] {
+  width: 4rem;
+}
+
+/* Scelta incantesimo dentro uno slot: si apre sotto il slot selezionato. */
+.gv-item > ul.gv-list {
+  margin-top: 0.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  padding-top: 0.4rem;
+}
+
+/* Gli slot incantesimo su 2-3 colonne, come le carte dell'inventario. */
+.gv-slot-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+@container sheet (max-width: 43.99rem) {
+  .gv-slot-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.gv-slot-columns .gv-item {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+}
+.gv-slot-columns .gv-item[data-state="empty"] {
+  background: transparent;
+  justify-content: center;
+  text-align: center;
+}
+.gv-slot-columns .gv-item[data-state="on"] {
+  border-style: solid;
+  background: var(--surface);
+}
+.gv-slot-columns .gv-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex: none;
+}
+.gv-slot-columns .gv-item > span:first-child {
+  /* occupato: badge viene prima, poi il blocco nome/meta, poi le azioni */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gv-slot-columns .gv-item[data-state="empty"] > span:first-child {
+  align-items: center;
+  text-align: center;
+}
+.gv-slot-columns .gv-item .gv-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.gv-slot-columns .gv-item .gv-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.gv-slot-columns .gv-item .gv-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+}
+.gv-slot-columns .gv-item .gv-actions button {
+  flex: none;
+  white-space: nowrap;
+}
+
 .gv-section > h4 {
   margin: 0 0 0.4rem;
+}
+
+/* ---- Slot incantesimo: card stile equip dell'inventario ---- */
+.gv-slot-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+.gv-slot-tile[data-state="empty"] {
+  border: 1px dashed var(--border);
+  background: transparent;
+  justify-content: center;
+  text-align: center;
+}
+.gv-slot-tile[data-state="on"] {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.gv-slot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex: none;
+}
+.gv-slot-tile[data-state="empty"] .gv-slot-badge {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.gv-slot-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gv-slot-tile[data-state="empty"] .gv-slot-text {
+  align-items: center;
+}
+.gv-slot-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.gv-slot-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.gv-slot-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+}
+.gv-slot-actions .gv-slot-btn {
+  flex: none;
+  min-height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.gv-slot-actions .gv-slot-btn:hover {
+  border-color: var(--accent);
+}
+.gv-slot-actions .gv-slot-btn[data-active="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
+}
+.gv-slot-pick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+}
+.gv-slot-pick-list .gv-item {
+  border: none;
+  background: transparent;
+  padding: 0.35rem 0.5rem;
+  justify-content: space-between;
+}
+.gv-slot-pick-list .gv-item .gv-slot-btn {
+  min-width: 2.2rem;
+}
+
+/* ---- Slot nella scheda (SpellcastingPanel): riga con pallini ---- */
+.slot-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+.slot-row .slot-level {
+  min-width: 4.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.slot-pips {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.slot-pip {
+  width: 0.85rem;
+  height: 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.slot-pip[data-active="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.slot-row-pact {
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  padding-top: 0.4rem;
+  margin-top: 0.4rem;
+}
+.spellcasting-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+/* ---- Libro incantesimi nella sezione slot (Crea) ---- */
+.gv-section-head {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin: 0.6rem 0 0.4rem;
+}
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.book-row {
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.5rem;
+  justify-content: space-between;
+}
+.book-row .gv-slot-btn {
+  min-width: 2.4rem;
+}
+.book-row .gv-slot-btn[data-active="true"] {
+  opacity: 1;
 }
 
 .gv-list {
@@ -68,7 +338,8 @@
 
 /* Defenses and attacks: six entries in a 2×3 grid. */
 .gv-da-grid {
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, …): columns may shrink below their content instead of blowing out on a phone. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .gv-item {
@@ -226,8 +497,7 @@
 
 /* G.V. competenza armi/armature: evidenzia giallo ciò che si può equipaggiare. */
 .gv10-proficient {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px dotted var(--accent);
 }
 .gv10-not-proficient {
   opacity: 0.55;

@@ -99,7 +99,7 @@ export function ClassStep() {
                 <p class="muted subclass-later">
                   {ui("class.subclassAt", { level: subclassAt(cl.classId) ?? 0 })}
                 </p>
-              )}
+              )}              
               {entriesOfKind("subclass", cl.classId).length > 0 &&
                 (cl.subclassId || cl.level >= (subclassAt(cl.classId) ?? 0)) && (
                   <Select
@@ -144,12 +144,12 @@ export function ClassStep() {
                 <b>{gv.totalLevel}</b>
               </div>
               <div class="gv-row">
-                <span>{ui("gv10.pl")}</span>
-                <b>{gv.budget} PL</b>
-              </div>
-              <div class="gv-row">
                 <span>{ui("gv10.hp")}</span>
                 <b>{gv.hp}</b>
+              </div>
+              <div class="gv-row">
+                <span>{ui("gv10.pl")}</span>
+                <b>{gv.budget} PL</b>
               </div>
             </div>
           )}

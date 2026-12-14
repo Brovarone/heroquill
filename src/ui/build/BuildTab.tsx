@@ -296,20 +296,22 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
   }
 
   // equipment: 🛠️ U+1F9F0 TOOLBOX (vedi: https://unicode.org/emoji/charts/full-emoji-list.html#1f9f0)
-  basics.push({
-    id: "background",
-    title: "form.background",
-    icon: "",
-    status: join(name(ch.choices.background), left(backgroundLeft)),
-    done: Boolean(ch.choices.background) && backgroundLeft === 0,
-    hint: ui("build.hint.background"),
-    body: (
-      <>
-        <BackgroundStep />
-        <FillChoices origins={["background"]} />
-      </>
-    ),
-  });
+  // Per un personaggio a punti (gv10) il background non serve: lo salto.
+  if (!gv)
+    basics.push({
+      id: "background",
+      title: "form.background",
+      icon: "",
+      status: join(name(ch.choices.background), left(backgroundLeft)),
+      done: Boolean(ch.choices.background) && backgroundLeft === 0,
+      hint: ui("build.hint.background"),
+      body: (
+        <>
+          <BackgroundStep />
+          <FillChoices origins={["background"]} />
+        </>
+      ),
+    });
   const refine: StepInfo[] = [];
   if (otherLeft > 0 || (s?.choices.some((choice) => choice.remaining === 0) ?? false))
     refine.push({
@@ -327,7 +329,7 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
       ),
     });
   // A point-buy character buys its spells in its own step.
-  if (s && s.spellcasters.length > 0 && !gv)
+  if (s && s.spellcasters.length > 0)
     refine.push({
       id: "spells",
       title: "build.spells",

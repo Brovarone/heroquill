@@ -81,17 +81,22 @@ export function AbilityBenefitRow({
       </span>
       <span class="gv-actions">
         {isOwnedFree || isOwnedBought ? (
-          // Preso (gratis allo step 4 o comprato con PL): badge con caratteristica.
-          <span
-            class="gv-ability-badge"
-            data-ability={isOwnedFree ? assignedAbilityFree! : assignedAbilityBought!}
-            aria-hidden="true"
-          >
-            {ABILITY_SHORT[isOwnedFree ? assignedAbilityFree! : assignedAbilityBought!]}
-          </span>
+          <>
+            <span
+              class="gv-ability-badge"
+              data-ability={isOwnedFree ? assignedAbilityFree! : assignedAbilityBought!}
+              aria-hidden="true"
+            >
+              {ABILITY_SHORT[isOwnedFree ? assignedAbilityFree! : assignedAbilityBought!]}
+            </span>
+            {isOwnedBought && offer && (
+              <span class="gv-cost-badge on" aria-hidden="true">
+                {ui("gv10.cost", { n: offer.cost })}
+              </span>
+            )}
+          </>
         ) : null}
         {isOwnedBought ? (
-          // Comprato nello step 7: si può restituire (rimborso PL).
           <button type="button" class="secondary" onClick={() => {
             const result = refundBoughtBenefit(ch.selections, ch.feats, entry.id, assignedAbilityBought!);
             updateCharacter((d) => {
@@ -103,7 +108,6 @@ export function AbilityBenefitRow({
           </button>
         ) : null}
         {!isOwnedFree && !isOwnedBought ? (
-          // Non ancora preso: scegli tra le caratteristiche coerenti e compra con 1 PL.
           <div class="gv-buy-row">
             <select
               class="gv-select"

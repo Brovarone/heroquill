@@ -14,12 +14,28 @@ export function ProficiencyStep() {
   const wpSingles = prof?.weaponSingles ?? 0;
   const apSingles = prof?.armorSingles ?? 0;
   const toolsN = prof?.tools ?? 0;
+  // G.V. mago: 1 scelta totale tra un'arma semplice e uno strumento, non una per sezione.
+  const wpOrTool = prof?.weaponOrTool ?? 0;
   const allSimple = prof?.allSimpleWeapons === true;
 
   const sel = ch.selections ?? {};
   const wpSel = new Set<string>((sel["proficiency:weapon"] as string[] | undefined) ?? []);
   const apSel = new Set<string>((sel["proficiency:armor"] as string[] | undefined) ?? []);
   const toolSel = new Set<string>((sel["proficiency:tool"] as string[] | undefined) ?? []);
+  // Benefici "Addestramento in ..." posseduti: ognuno concede 1 scelta nella sua tabella,
+  // salvata sotto benefit:* così non consuma il budget di classe (es. mago arma-o-strumento).
+  const benefitWpSel = new Set<string>((sel["benefit:weapon"] as string[] | undefined) ?? []);
+  const benefitApSel = new Set<string>((sel["benefit:armor"] as string[] | undefined) ?? []);
+  const benefitToolSel = new Set<string>((sel["benefit:tool"] as string[] | undefined) ?? []);
+  const benefitN = (id: string) => ch.feats.filter((f) => f === id).length;
+  const wpBenefitN = benefitN("gv10:feat/addestramento-in-un-arma");
+  const apBenefitN = benefitN("gv10:feat/addestramento-in-un-armatura");
+  const toolBenefitN = benefitN("gv10:feat/addestramento-in-uno-strumento");
+  // Le armi/armature esotiche richiedono il talento dedicato (o Conoscenze esotiche: tutte).
+  const knowsExotic = benefitN("gv10:feat/conoscenze-esotiche") > 0;
+  const canExoticWeapon = knowsExotic || benefitN("gv10:feat/addestramento-in-un-arma-esotica") > 0;
+  const canExoticArmor =
+    knowsExotic || benefitN("gv10:feat/addestramento-in-un-armatura-esotica") > 0;
 
   const setSel = (key: string, ids: string[]) => {
     updateCharacter((d) => {
@@ -57,9 +73,32 @@ export function ProficiencyStep() {
   const wpCount = wpSel.size;
   const apCount = apSel.size;
   const toolCount = toolSel.size;
-  const canPickTool = toolsN > 0 && toolCount < toolsN;
+  const sharedCount = wpCount + toolCount;
+  const canPickTool =
+    wpOrTool > 0 ? sharedCount < wpOrTool : toolsN > 0 && toolCount < toolsN;
 
   const limitWp = allSimple ? 99 : Math.max(wpGroups, wpSingles);
+  // Con budget condiviso la tabella mostra solo le armi semplici (più un'eventuale scelta legacy già fatta);
+  // le esotiche si mostrano solo con il talento dedicato (o già scelte in precedenza).
+  const singleWeaponEntries = weaponEntries.filter((e) => {
+    const w = (e.data as { weapon?: { simple?: boolean; exotic?: boolean } }).weapon;
+    if (w?.exotic === true && !canExoticWeapon && !wpSel.has(e.id)) return false;
+    return wpOrTool === 0 || w?.simple === true || wpSel.has(e.id);
+  });
+  // Stesso filtro esotici per la tabella armature di classe.
+  const classArmorEntries = armorEntries.filter(
+    (e) =>
+      (e.data as { armor?: { exotic?: boolean } }).armor?.exotic !== true ||
+      canExoticArmor ||
+      apSel.has(e.id),
+  );
+  // I benefici di addestramento scelgono tra armi/armature non esotiche.
+  const benefitWeaponEntries = weaponEntries.filter(
+    (e) => (e.data as { weapon?: { exotic?: boolean } }).weapon?.exotic !== true,
+  );
+  const benefitArmorEntries = armorEntries.filter(
+    (e) => (e.data as { armor?: { exotic?: boolean } }).armor?.exotic !== true,
+  );
 
   return (
     <fieldset class="proficiency-step">
@@ -98,14 +137,19 @@ export function ProficiencyStep() {
         </section>
       )}
 
-      {/* Armi singole (mago: 1 arma; sacerdote: 2 armi) */}
-      {wpSingles > 0 && (
+      {/* Armi singole (mago: 1 arma semplice o 1 strumento; sacerdote: 2 armi) */}
+      {(wpSingles > 0 || wpOrTool > 0) && (
         <section>
           <h4>
-            {ui("build.proficiencyWeaponSingles")}
-            <span class="muted"> ({wpCount}/{limitWp})</span>
+            {wpOrTool > 0
+              ? ui("build.proficiencyWeaponOrTool")
+              : ui("build.proficiencyWeaponSingles")}
+            <span class="muted">
+              {" "}
+              ({wpOrTool > 0 ? sharedCount : wpCount}/{wpOrTool > 0 ? wpOrTool : limitWp})
+            </span>
           </h4>
-          <table class="prof-table">
+          <div class="prof-table-wrap"><table class="prof-table">
             <thead>
               <tr>
                 <th>{ui("table.pick")}</th>
@@ -121,10 +165,15 @@ export function ProficiencyStep() {
               </tr>
             </thead>
             <tbody>
-              {weaponEntries.map((e) => {
+              {singleWeaponEntries.map((e) => {
                 const w = (e.data as { weapon?: ProfWeapon }).weapon!;
                 const on = wpSel.has(e.id);
-                const canPick = allSimple ? wpCount < 99 : wpCount < limitWp;
+                const canPick =
+                  wpOrTool > 0
+                    ? sharedCount < wpOrTool
+                    : allSimple
+                      ? wpCount < 99
+                      : wpCount < limitWp;
                 return (
                   <tr key={e.id}>
                     <td>
@@ -153,7 +202,7 @@ export function ProficiencyStep() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </section>
       )}
 
@@ -168,7 +217,7 @@ export function ProficiencyStep() {
             {ui("build.proficiencyArmors")}
             <span class="muted"> ({apCount}/{apSingles})</span>
           </h4>
-          <table class="prof-table">
+          <div class="prof-table-wrap"><table class="prof-table">
             <thead>
               <tr>
                 <th>{ui("table.pick")}</th>
@@ -184,7 +233,7 @@ export function ProficiencyStep() {
               </tr>
             </thead>
             <tbody>
-              {armorEntries.map((e) => {
+              {classArmorEntries.map((e) => {
                 const a = (e.data as { armor?: ProfArmor }).armor!;
                 const on = apSel.has(e.id);
                 const limit = apCount < apSingles;
@@ -216,40 +265,221 @@ export function ProficiencyStep() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </section>
       )}
 
-      {/* Strumenti */}
-      {toolsN > 0 && (
+      {/* Strumenti: stessa tabella delle armi (flag, poi nome). Con budget condiviso
+          il contatore sta solo nell'intestazione armi: 1 scelta in tutto, non 1 e 1. */}
+      {(toolsN > 0 || wpOrTool > 0) && (
         <section>
           <h4>
             {ui("build.proficiencyTools")}
-            <span class="muted"> ({toolCount}/{toolsN})</span>
+            {wpOrTool === 0 && (
+              <span class="muted"> ({toolCount}/{toolsN})</span>
+            )}
           </h4>
-          <ul class="pick-list">
-            {toolEntries.map((e) => {
-              const on = toolSel.has(e.id);
-              return (
-                <li key={e.id} class={on ? "on" : ""}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={on}
-                      disabled={!on && !canPickTool}
-                      onChange={() => {
-                        const next = new Set<string>(toolSel);
-                        if (on) next.delete(e.id);
-                        else next.add(e.id);
-                        setSel("proficiency:tool", Array.from(next));
-                      }}
-                    />
-                    {c.name(e.id)}
-                  </label>
-                </li>
-              );
-            })}
-          </ul>
+          <div class="prof-table-wrap"><table class="prof-table">
+            <thead>
+              <tr>
+                <th>{ui("table.pick")}</th>
+                <th>{ui("table.name")}</th>
+                <th>{ui("table.group")}</th>
+                <th>{ui("table.notes")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {toolEntries.map((e) => {
+                const on = toolSel.has(e.id);
+                return (
+                  <tr key={e.id}>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        disabled={!on && !canPickTool}
+                        onChange={() => {
+                          const next = new Set<string>(toolSel);
+                          if (on) next.delete(e.id);
+                          else next.add(e.id);
+                          setSel("proficiency:tool", Array.from(next));
+                        }}
+                      />
+                    </td>
+                    <td>{c.name(e.id)}</td>
+                    <td>{(e.data as { group?: string }).group}</td>
+                    <td>{c.text(e.id, "desc") ?? ""}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
+        </section>
+      )}
+
+      {/* Beneficio addestramento in un'arma: 1 arma non esotica a scelta */}
+      {wpBenefitN > 0 && (
+        <section>
+          <h4>
+            {c.name("gv10:feat/addestramento-in-un-arma")}
+            <span class="muted">
+              {" "}
+              ({benefitWpSel.size}/{wpBenefitN})
+            </span>
+          </h4>
+          <div class="prof-table-wrap"><table class="prof-table">
+            <thead>
+              <tr>
+                <th>{ui("table.pick")}</th>
+                <th>{ui("table.name")}</th>
+                <th>{ui("table.group")}</th>
+                <th>{ui("table.txc")}</th>
+                <th>{ui("table.dmg1")}</th>
+                <th>{ui("table.dmg3")}</th>
+                <th>{ui("table.dmg6")}</th>
+                <th>{ui("table.dmg9")}</th>
+                <th>{ui("table.notes")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {benefitWeaponEntries.map((e) => {
+                const w = (e.data as { weapon?: ProfWeapon }).weapon!;
+                const on = benefitWpSel.has(e.id);
+                return (
+                  <tr key={e.id}>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        disabled={!on && benefitWpSel.size >= wpBenefitN}
+                        onChange={() => {
+                          const next = new Set<string>(benefitWpSel);
+                          if (on) next.delete(e.id);
+                          else next.add(e.id);
+                          setSel("benefit:weapon", Array.from(next));
+                        }}
+                      />
+                    </td>
+                    <td>{c.name(e.id)}</td>
+                    <td>{w.group}</td>
+                    <td>{w.txc}</td>
+                    <td>{w.dmg1}</td>
+                    <td>{w.dmg3}</td>
+                    <td>{w.dmg6}</td>
+                    <td>{w.dmg9}</td>
+                    <td>{w.note}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
+        </section>
+      )}
+
+      {/* Beneficio addestramento in un'armatura: 1 armatura non esotica a scelta */}
+      {apBenefitN > 0 && (
+        <section>
+          <h4>
+            {c.name("gv10:feat/addestramento-in-un-armatura")}
+            <span class="muted">
+              {" "}
+              ({benefitApSel.size}/{apBenefitN})
+            </span>
+          </h4>
+          <div class="prof-table-wrap"><table class="prof-table">
+            <thead>
+              <tr>
+                <th>{ui("table.pick")}</th>
+                <th>{ui("table.name")}</th>
+                <th>{ui("table.group")}</th>
+                <th>{ui("table.ca")}</th>
+                <th>{ui("table.rd")}</th>
+                <th>{ui("table.dr")}</th>
+                <th>{ui("table.movement")}</th>
+                <th>{ui("table.abilities")}</th>
+                <th>{ui("table.powers")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {benefitArmorEntries.map((e) => {
+                const a = (e.data as { armor?: ProfArmor }).armor!;
+                const on = benefitApSel.has(e.id);
+                return (
+                  <tr key={e.id}>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        disabled={!on && benefitApSel.size >= apBenefitN}
+                        onChange={() => {
+                          const next = new Set<string>(benefitApSel);
+                          if (on) next.delete(e.id);
+                          else next.add(e.id);
+                          setSel("benefit:armor", Array.from(next));
+                        }}
+                      />
+                    </td>
+                    <td>{c.name(e.id)}</td>
+                    <td>{a.group}</td>
+                    <td>{a.ca}</td>
+                    <td>{a.rd}</td>
+                    <td>{a.dr}</td>
+                    <td>{a.movement}</td>
+                    <td>{a.abilities}</td>
+                    <td>{a.powers}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
+        </section>
+      )}
+
+      {/* Beneficio addestramento in uno strumento: 1 strumento a scelta */}
+      {toolBenefitN > 0 && (
+        <section>
+          <h4>
+            {c.name("gv10:feat/addestramento-in-uno-strumento")}
+            <span class="muted">
+              {" "}
+              ({benefitToolSel.size}/{toolBenefitN})
+            </span>
+          </h4>
+          <div class="prof-table-wrap"><table class="prof-table">
+            <thead>
+              <tr>
+                <th>{ui("table.pick")}</th>
+                <th>{ui("table.name")}</th>
+                <th>{ui("table.group")}</th>
+                <th>{ui("table.notes")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {toolEntries.map((e) => {
+                const on = benefitToolSel.has(e.id);
+                return (
+                  <tr key={e.id}>
+                    <td>
+                      <input
+                        type="checkbox"
+                        checked={on}
+                        disabled={!on && benefitToolSel.size >= toolBenefitN}
+                        onChange={() => {
+                          const next = new Set<string>(benefitToolSel);
+                          if (on) next.delete(e.id);
+                          else next.add(e.id);
+                          setSel("benefit:tool", Array.from(next));
+                        }}
+                      />
+                    </td>
+                    <td>{c.name(e.id)}</td>
+                    <td>{(e.data as { group?: string }).group}</td>
+                    <td>{c.text(e.id, "desc") ?? ""}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table></div>
         </section>
       )}
     </fieldset>
@@ -289,5 +519,7 @@ interface ProficiencyRule {
   weaponSingles: number;
   armorSingles: number;
   tools: number;
+  /** Scelte totali tra armi semplici e strumenti (es. mago G.V.: 1 in tutto). */
+  weaponOrTool?: number;
   allSimpleWeapons: boolean;
 }
