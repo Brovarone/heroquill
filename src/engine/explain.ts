@@ -1,11 +1,13 @@
 import { itemData } from "../data/items";
-import type { AttackKey, DefenseKey } from "../data/customRules";
+import { BASE_HP, type AttackKey, type DefenseKey } from "../data/gv10";
 import type { Ability, Sense } from "../data/schema";
 import type { Character } from "./character";
 import type { DerivedSheet, PackIndex } from "./derive";
 import { SACRED_WEAPON } from "./equipment";
 import type { Movement } from "./movement";
 import { OVERRIDE } from "./overrides";
+import { ownedBy } from "./rulesets";
+import { content } from "../app/store";
 
 /** A number of the sheet that can be taken apart into what it is made of. */
 export type ExplainTarget =
@@ -20,6 +22,8 @@ export type ExplainTarget =
   | { kind: "skill"; id: string }
   | { kind: "attack"; itemId: string }
   | { kind: "ability"; ability: Ability }
+  /** Hit point maximum: the hit dice with Constitution, plus what features add. */
+  | { kind: "hitPoints" }
   /** GV10 defense against attacks (DR, DV, DT): base points plus feature bonuses. */
   | { kind: "gv10Defense"; defense: DefenseKey }
   /** GV10 saving throw (TSR, TSV, TST): base points, half Will, and feature bonuses. */
@@ -41,6 +45,9 @@ export type ExplainPart =
   | "halfProficiency"
   | "enhancement"
   | "reflex"
+  | "halfWill"
+  | "fortitude"
+  | "benefit"
   | "other";
 
 export interface ExplainLine {
@@ -48,6 +55,8 @@ export interface ExplainLine {
   value: number;
   /** An entry id (armor, shield, feature) or an ability, for the words of the line. */
   ref?: string;
+  /** Optional descriptive text shown instead of/refs the entry name (e.g. "Guerriero 3° (7 pf a livello)"). */
+  label?: string;
 }
 
 export interface Explained {
@@ -86,6 +95,87 @@ export function explain(
         total: ability.score,
         forced,
         lines: forced ? lines : withRest(ability.score, lines),
+      };
+    }
+
+    case "hitPoints": {
+      const gv = sheet.gv10;
+      const lines: ExplainLine[] = [];
+      if (gv) {
+        // Point-buy: base HP (il fisso 10) più quanto ogni classe aggiunge per livello.
+        lines.push({ part: "base", value: BASE_HP });
+        character.classes.forEach((cl) => {
+          const entry = index.get(cl.classId);
+          const hpPerLevel = (entry?.data as { hpPerLevel?: number } | undefined)?.hpPerLevel;
+          if (hpPerLevel) {
+            const className = content.value?.name(cl.classId) ?? cl.classId;
+            lines.push({
+              part: "feature",
+              value: hpPerLevel * cl.level,
+              ref: cl.classId,
+              label: `${className} ${cl.level}° (${hpPerLevel} pf a livello)`,
+            });
+          }
+        });
+        // A point of base Fortitude is a hit point more.
+        if (gv.fortitudeHp !== 0) lines.push({ part: "fortitude", value: gv.fortitudeHp });
+        // Talenti: bonus hpPerLevel da talenti/feat.
+        const hpMods = sheet.bonuses.filter((b) => b.target === "hpPerLevel");
+        const talentBonus = hpMods.reduce((sum, m) => {
+          const owner = index.get(m.source)?.data.class;
+          const levels = owner
+            ? (character.classes.find((cl) => ownedBy(owner, cl.classId))?.level ?? 0)
+            : sheet.level;
+          return sum + m.value * levels;
+        }, 0);
+        // Benefici: bonus hp flat.
+        const hpFlat = sheet.bonuses.filter((b) => b.target === "hp");
+        const benefitBonus = hpFlat.reduce((sum, b) => sum + b.value, 0);
+        if (talentBonus !== 0) lines.push({ part: "feature", value: talentBonus });
+        if (benefitBonus !== 0) lines.push({ part: "benefit", value: benefitBonus });
+        // Quello che resta.
+        const classHp = character.classes.reduce((sum, cl) => {
+          const entry = index.get(cl.classId);
+          const hpPerLevel = (entry?.data as { hpPerLevel?: number } | undefined)?.hpPerLevel ?? 0;
+          return sum + cl.level * hpPerLevel;
+        }, 0);
+        const extra = gv.hp - BASE_HP - classHp - gv.fortitudeHp - talentBonus - benefitBonus;
+        if (extra !== 0) lines.push({ part: "other", value: extra });
+      } else {
+        // The hit dice as deriveSheet works them out: the full die at the first level of the
+        // first class, then the rolled value (or the average), Constitution at every level.
+        const conMod = sheet.abilities.con.modifier;
+        let dice = 0;
+        character.classes.forEach((cl, position) => {
+          const die = (index.get(cl.classId)?.data as { hitDie?: number } | undefined)?.hitDie;
+          if (!die) return;
+          for (let lvl = 1; lvl <= cl.level; lvl++) {
+            const first = position === 0 && lvl === 1;
+            const roll = first ? die : (cl.hpRolls?.[lvl - 1] ?? Math.floor(die / 2) + 1);
+            dice += Math.max(1, roll + conMod);
+          }
+        });
+        lines.push({ part: "base", value: dice });
+        // shortcut: sheet.bonuses is deduped by source, so two identical bonuses from one
+        // source count once here; withRest below absorbs any difference.
+        const added = sheet.bonuses
+          .filter((b) => b.target === "hpPerLevel" || b.target === "hp")
+          .reduce((sum, b) => {
+            if (b.target === "hp") return sum + b.value;
+            const owner = index.get(b.source)?.data.class;
+            const levels = owner
+              ? (character.classes.find((cl) => ownedBy(owner, cl.classId))?.level ?? 0)
+              : sheet.level;
+            return sum + b.value * levels;
+          }, 0);
+        if (added !== 0) lines.push({ part: "feature", value: added });
+      }
+      const forced = sheet.hitPoints.overridden;
+      // Whatever the lines miss (the 2014 exhaustion halving) joins them as "other".
+      return {
+        total: sheet.hitPoints.max,
+        forced,
+        lines: forced ? lines : withRest(sheet.hitPoints.max, lines),
       };
     }
 
@@ -183,10 +273,12 @@ export function explain(
       const caster = sheet.spellcasters[0];
       if (!caster) return undefined;
       const total = target.kind === "spellDc" ? caster.saveDc : caster.attackBonus;
+      // G.V.: il bonus di competenza non si applica ai tiri salvezza e agli attacchi di incantesimo
+      const addProficiency = character.system !== "gv10";
       const lines: ExplainLine[] = [
         ...(target.kind === "spellDc" ? [{ part: "base" as const, value: 8 }] : []),
         { part: "ability", value: sheet.abilities[caster.ability].modifier, ref: caster.ability },
-        { part: "proficiency", value: pb },
+        ...(addProficiency ? [{ part: "proficiency", value: pb }] : []),
       ];
       return { total, forced: false, lines: withRest(total, lines) };
     }
@@ -204,9 +296,11 @@ export function explain(
 
     case "save": {
       const save = sheet.saves[target.ability];
+      // G.V.: il bonus di competenza non si applica ai tiri salvezza
+      const addProficiency = character.system !== "gv10" && save.proficient;
       const lines: ExplainLine[] = [
         { part: "ability", value: sheet.abilities[target.ability].modifier, ref: target.ability },
-        ...(save.proficient ? [{ part: "proficiency" as const, value: pb }] : []),
+        ...(addProficiency ? [{ part: "proficiency" as const, value: pb }] : []),
         // What features add to every saving throw (an aura of protection).
         ...sheet.bonuses
           .filter((m) => m.target === "save")
@@ -222,7 +316,9 @@ export function explain(
       const mod = sheet.abilities[skill.ability].modifier;
       const lines: ExplainLine[] = [{ part: "ability", value: mod, ref: skill.ability }];
       const rest = skill.bonus - mod;
-      if (skill.proficient) {
+      // G.V.: il bonus di competenza non si applica alle competenze
+      const addProficiency = character.system !== "gv10" && skill.proficient;
+      if (addProficiency) {
         lines.push({ part: "proficiency", value: pb });
         if (rest === 2 * pb) lines.push({ part: "expertise", value: pb });
       } else if (rest > 0) {
@@ -291,7 +387,7 @@ export function explain(
       const d = gv.defenses[target.defense];
       const halfWill = Math.floor(gv.defenses.will.base.total / 2);
       const lines: ExplainLine[] = [{ part: "base", value: d.base.total }];
-      if (halfWill > 0) lines.push({ part: "base", value: halfWill, ref: "will" });
+      if (halfWill > 0) lines.push({ part: "halfWill", value: halfWill, ref: "will" });
       const rest = d.save - d.base.total - halfWill;
       if (rest !== 0) lines.push({ part: "feature", value: rest });
       return { total: d.save, forced: false, lines: withRest(d.save, lines) };

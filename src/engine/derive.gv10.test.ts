@@ -128,6 +128,44 @@ describe("a 5e character next to the point-buy ones", () => {
   });
 });
 
+describe("gv10 benefits: saving-throw bonuses apply when the character has them", () => {
+  const withFeat = (featId: string) => {
+    const c = gv10([{ classId: FIGHTER, level: 1 }]);
+    c.feats = [featId];
+    c.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    };
+    return deriveSheet(c, index);
+  };
+
+  it("Riflessi agili gives +1 to the Reflex save", () => {
+    expect(withFeat("gv10:feat/riflessi-agili").gv10?.defenses.reflex.save).toBe(1);
+  });
+
+  it("Tempra forte gives +1 to the Fortitude save", () => {
+    expect(withFeat("gv10:feat/tempra-forte").gv10?.defenses.fortitude.save).toBe(1);
+  });
+
+  it("Volontà ferrea gives +1 to the Will save", () => {
+    expect(withFeat("gv10:feat/volonta-ferrea").gv10?.defenses.will.save).toBe(1);
+  });
+
+  it("without the benefit the save is unchanged (0)", () => {
+    const c = gv10([{ classId: FIGHTER, level: 1 }]);
+    c.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    };
+    const sheet = deriveSheet(c, index);
+    expect(sheet.gv10?.defenses.reflex.save).toBe(0);
+    expect(sheet.gv10?.defenses.will.save).toBe(0);
+    expect(sheet.gv10?.defenses.fortitude.save).toBe(0);
+  });
+});
+
 describe("GV weapon damage per level (spada corta)", () => {
   const withSword = (level: number) => {
     const c = gv10([{ classId: FIGHTER, level }]);

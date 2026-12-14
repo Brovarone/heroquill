@@ -21,19 +21,29 @@ export function canEquipGv10Item(
   const entry = index.get(itemId);
   if (!entry || entry.kind !== "item") return true;
   const w = (entry.data as { weapon?: { group?: string; simple?: boolean; exotic?: boolean } }).weapon;
-  const a = (entry.data as { armor?: { group?: string } }).armor;
+  const a = (entry.data as { armor?: { group?: string; exotic?: boolean } }).armor;
   const sel = ch.selections ?? {};
-  const wp = new Set<string>((sel["proficiency:weapon"] as string[] | undefined) ?? []);
-  const ap = new Set<string>((sel["proficiency:armor"] as string[] | undefined) ?? []);
+  // Competenze di classe e scelte dai benefici di addestramento valgono allo stesso modo.
+  const ids = (...keys: string[]) =>
+    new Set<string>(keys.flatMap((k) => (sel[k] as string[] | undefined) ?? []));
+  const wp = ids("proficiency:weapon", "benefit:weapon");
+  const ap = ids("proficiency:armor", "benefit:armor");
   const allSimple = (ch.classes.flatMap((cl) => {
     const e = index.get(cl.classId);
     return e ? (e.data as { proficiency?: Gv10ProficiencyRule } | undefined)?.proficiency : undefined;
   }) as Gv10ProficiencyRule[]).some((p) => p?.allSimpleWeapons === true);
+  // Senza il talento dedicato un esotico non è mai equipaggiabile, né da gruppo né da scelta singola.
+  const knowsExotic = ch.feats.includes("gv10:feat/conoscenze-esotiche");
+  const canExoticWeapon =
+    knowsExotic || ch.feats.includes("gv10:feat/addestramento-in-un-arma-esotica");
+  const canExoticArmor =
+    knowsExotic || ch.feats.includes("gv10:feat/addestramento-in-un-armatura-esotica");
   if (w) {
+    if (w.exotic && !canExoticWeapon) return false;
     if (allSimple && w.simple) return true;
     return wp.has(itemId) || (w.group ? wp.has(w.group) : false);
   }
-  if (a) return ap.has(itemId);
+  if (a) return (!a.exotic || canExoticArmor) && ap.has(itemId);
   return true;
 }
 

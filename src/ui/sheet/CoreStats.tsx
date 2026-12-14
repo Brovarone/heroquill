@@ -1,7 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { character, content, isForced, shownSheet, updateCharacter } from "../../app/store";
 import { canEquipGv10Item } from "../../app/equipment";
-import { ATTACKS, DEFENSES } from "../../data/customRules";
+import { ATTACKS, DEFENSES } from "../../data/gv10";
 import type { DamageResult } from "../../engine/equipment";
 import type { ExplainTarget } from "../../engine/explain";
 import type { Gv10Sheet } from "../../engine/gv10/sheet";
@@ -97,7 +97,11 @@ export function KeyNumbers() {
       >
         {s.armorClass.value}
       </Stat>
-      <Stat label={ui("sheet.hitPoints")} forced={isForced(OVERRIDE.hitPoints)}>
+      <Stat
+        label={ui("sheet.hitPoints")}
+        forced={isForced(OVERRIDE.hitPoints)}
+        explain={{ kind: "hitPoints" }}
+      >
         {s.hitPoints.max}
       </Stat>
       <Stat

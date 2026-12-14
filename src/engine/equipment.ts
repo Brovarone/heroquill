@@ -213,7 +213,15 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
     }
   }
   const shield = shields[0];
-  if (shield) parts.push({ source: "shield", value: shield.armor.base });
+  if (shield) {
+    // G.V. shields carry their CA bonus in `data.armor.ca` (the `base` field is a 0 placeholder
+    // required by the 5e ArmorSchema). Use it when the entry is a G.V. item.
+    const gvShieldCa =
+      shield.itemId.startsWith("gv10:")
+        ? Number((index.get(shield.itemId)?.data as { armor?: { ca?: number } })?.armor?.ca ?? 0)
+        : undefined;
+    parts.push({ source: "shield", value: gvShieldCa ?? shield.armor.base });
+  }
   // An armor class that cannot be lower than a value (Barkskin): a part makes up the difference, and
   // the bonuses come on top of it.
   let floor: { value: number; source: string } | undefined;
@@ -236,7 +244,9 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
       warn(warnings, "strengthMinimum", { item: itemId, minimum: armor.strengthMinimum });
     const notProficient =
       ctx.character.system === "gv10"
-        ? !(ctx.character.selections?.[`proficiency:armor`] as string[] | undefined)?.includes(itemId)
+        ? !["proficiency:armor", "benefit:armor"].some((k) =>
+            (ctx.character.selections?.[k] as string[] | undefined)?.includes(itemId),
+          )
         : !isProficient(held, armor.proficiency);
     if (notProficient) warn(warnings, "notProficient", { item: itemId });
   }
@@ -252,7 +262,11 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
       ctx.character.system === "gv10"
         ? armors.some((a) => {
             const sel = ctx.character.selections ?? {};
-            const ap = new Set<string>((sel["proficiency:armor"] as string[] | undefined) ?? []);
+            const ap = new Set<string>(
+              ["proficiency:armor", "benefit:armor"].flatMap(
+                (k) => (sel[k] as string[] | undefined) ?? [],
+              ),
+            );
             return !ap.has(a.itemId);
           })
         : armors.some((a) => !isProficient(held, a.armor.proficiency)),
@@ -426,6 +440,12 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       weapon: { kind: weapon.kind, twoHanded, held: heldWeapons },
     });
     const alwaysTwoHanded = weapon.properties.some((p) => p.endsWith("/two-handed"));
+    // G.V. punto-buy: l'attacco fisico (AF) vale per tutte le armi, mischia e a distanza.
+    const gvAttackPhysical =
+      ctx.character.system === "gv10"
+        ? (ctx.character.pointBuy?.attack?.physical ?? 0) +
+          total(appliedModifiers(ctx.sourced, "attackPhysical", grip(alwaysTwoHanded)))
+        : 0;
     const toHit = appliedModifiers(ctx.sourced, "attack", grip(alwaysTwoHanded));
     const oneHand = appliedModifiers(ctx.sourced, "damage", grip(alwaysTwoHanded));
     const twoHands = appliedModifiers(ctx.sourced, "damage", grip(true));
@@ -470,11 +490,12 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       magical,
       enhancement,
       ...(item.enchantment && enchanted && { enchantment: item.enchantment }),
+// G.V. punto-buy: l'attacco fisico (AF) si somma all'attacco delle armi, mischia e a distanza.
       attackBonus:
-        modifier +
+        (ctx.character.system === "gv10" ? gvAttackPhysical : modifier) +
         enhancement +
         sacredBonus +
-        (proficient ? proficiencyBonus : 0) +
+        (ctx.character.system !== "gv10" && proficient ? proficiencyBonus : 0) +
         total(toHit) +
         ((ctx.index.get(item.itemId)?.data as { weapon?: { txc?: number } })?.weapon?.txc ?? 0),
       proficient,
@@ -562,6 +583,12 @@ function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
   const toHit = appliedModifiers(ctx.sourced, "attack", grip);
   const extra = appliedModifiers(ctx.sourced, "damage", grip);
   const applied = [...toHit, ...extra];
+  // G.V. punto-buy: l'attacco fisico (AF) vale anche al colpo senz'armi.
+  const gvAttackPhysical =
+    ctx.character.system === "gv10"
+      ? (ctx.character.pointBuy?.attack?.physical ?? 0) +
+        total(appliedModifiers(ctx.sourced, "attackPhysical", grip))
+      : 0;
   return {
     itemId: "unarmed",
     unarmed: true,
@@ -569,7 +596,9 @@ function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
     ranged: false,
     magical: [...ctx.seen].some((id) => KI_EMPOWERED.test(id)),
     enhancement: 0,
-    attackBonus: modifier + proficiencyBonus + total(toHit),
+    attackBonus: (ctx.character.system === "gv10" ? gvAttackPhysical : modifier) +
+      (ctx.character.system !== "gv10" ? proficiencyBonus : 0) +
+      total(toHit),
     proficient: true,
     damage: {
       dice: best?.dice ?? "1",
