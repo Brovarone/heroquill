@@ -2,11 +2,11 @@ import { aboutTab } from "../app/about";
 import { language } from "../app/language";
 import { leavePage, showView } from "../app/navigation";
 import { VERSION } from "../app/version";
-import { CHANGELOG, DISCORD_URL, ROADMAP, contributePath, newsPath, pick } from "../content/news";
+import { CHANGELOG, DISCORD_URL, GV_CHANGELOG, ROADMAP, contributePath, newsPath, pick } from "../content/news";
 import { type UiKey, ui } from "../i18n/ui";
 
 const REPO_URL = "https://github.com/Mystikal91/heroquill";
-const TABS = ["home", "roadmap", "changelog"] as const;
+const TABS = ["home", "roadmap", "changelog", "gv"] as const;
 
 const SECTIONS = ["welcome", "flow", "share", "packs", "translation"] as const;
 
@@ -112,7 +112,38 @@ function Changelog() {
   );
 }
 
-/** Home, roadmap and changelog: how the app works, what is missing, and what changed. */
+function GvChangelog() {
+  return (
+    <>
+      <p>{ui("about.gv.intro")}</p>
+      <OnTheWeb />
+      {GV_CHANGELOG.map((entry) => (
+        <section key={entry.version}>
+          <h3>
+            {ui("about.changelog.version", { version: entry.version })}{" "}
+            <small class="muted">{entry.date}</small>
+          </h3>
+          <ul class="about-list">
+            {entry.notes.map((note) => (
+              <li key={note.en}>
+                {note.kind && (
+                  <>
+                    <span class="note-kind" data-kind={note.kind}>
+                      [{ui(`about.changelog.kind.${note.kind}`)}]
+                    </span>{" "}
+                  </>
+                )}
+                {pick(note, language.value)}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
+  );
+}
+
+/** Home, roadmap, changelog and GV: how the app works, what is missing, and what changed. */
 export function AboutPage() {
   const current = aboutTab.value;
   return (
@@ -142,6 +173,7 @@ export function AboutPage() {
       {current === "home" && <Home />}
       {current === "roadmap" && <Roadmap />}
       {current === "changelog" && <Changelog />}
+      {current === "gv" && <GvChangelog />}
     </article>
   );
 }

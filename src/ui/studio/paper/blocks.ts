@@ -103,7 +103,10 @@ function spellBlocks(entry: Entry, text: Texts, words: Words): Block[] {
         : components.join(", "),
     ],
     [ui("spells.duration"), text(entry.id, "duration")],
-    ...spellFacts(data, (index) => words.word("ability", index)),
+    ...spellFacts(data, (index) => words.word("ability", index), {
+      targets: text(entry.id, "targets"),
+      descriptors: text(entry.id, "descriptors"),
+    }),
   ];
   return [
     {

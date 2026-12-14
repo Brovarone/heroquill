@@ -5,6 +5,7 @@ import { EditPencil } from "./QuickEdit";
 import { BookIcon } from "./icons";
 import { Panel, Paragraphs } from "./sheet/parts";
 import { type SpellRow, collectSpellRows } from "./spellRows";
+import { spellFacts } from "./spells/spellFacts";
 
 function SpellDetails({ c, ruleset, row }: { c: Content; ruleset: string; row: SpellRow }) {
   const data = c.index.get(row.id)?.data ?? {};
@@ -16,6 +17,10 @@ function SpellDetails({ c, ruleset, row }: { c: Content; ruleset: string; row: S
     [ui("spells.range"), c.text(row.id, "range")],
     [ui("spells.components"), components && material ? `${components} (${material})` : components],
     [ui("spells.duration"), c.text(row.id, "duration")],
+    ...spellFacts(data, (index) => c.name(`${ruleset}:ability/${index}`), {
+      targets: c.text(row.id, "targets"),
+      descriptors: c.text(row.id, "descriptors"),
+    }),
   ];
   const tags = [
     data.concentration ? ui("spells.concentration") : undefined,

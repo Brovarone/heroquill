@@ -228,7 +228,11 @@ export function ItemPickerDialog() {
   const held = sheet.value ? proficiencyKeys(sheet.value.proficiencies) : undefined;
   const ch = character.value;
   const isGv10Char = ch?.system === "gv10";
-  const gvToolSel = new Set<string>((ch?.selections?.["proficiency:tool"] as string[] | undefined) ?? []);
+  const gvToolSel = new Set<string>(
+    ["proficiency:tool", "benefit:tool"].flatMap(
+      (k) => (ch?.selections?.[k] as string[] | undefined) ?? [],
+    ),
+  );
 
   const proficientIn = (o: ItemOption) => {
     if (!onlyProficient) return true;

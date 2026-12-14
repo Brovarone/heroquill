@@ -20,6 +20,8 @@ export const monstersWanted = signal(false);
 export const rulesQuery = signal("");
 /** The kind the page is limited to; the last one is remembered. */
 export const rulesKind = signal<SearchKind | undefined>(remembered());
+/** A sub-category of the chosen kind (benefit/talent for feats, weapon/armor/item for items). */
+export const rulesSubkind = signal<string | undefined>(undefined);
 /** The edition whose rules the page shows; without a choice, the open character's. */
 export const rulesEdition = signal<"srd51" | "srd52" | "gv10" | undefined>(undefined);
 /** Raised to put the cursor in the search field (the button in the header, the slash key). */
@@ -27,12 +29,16 @@ export const rulesFocus = signal(0);
 
 monstersWanted.value = rulesKind.value === "monster";
 
-export function showRulesKind(kind: SearchKind | undefined) {
+export function showRulesKind(kind: SearchKind | undefined, subkind?: string) {
   rulesKind.value = kind;
+  rulesSubkind.value = subkind;
   if (kind === "monster") monstersWanted.value = true;
   try {
     if (kind) localStorage.setItem(KEY, kind);
-    else localStorage.removeItem(KEY);
+    else {
+      localStorage.removeItem(KEY);
+      rulesSubkind.value = undefined;
+    }
   } catch {
     // Not remembered: it still works for this visit.
   }

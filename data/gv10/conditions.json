@@ -25,7 +25,7 @@
     { "id": "gv10:condition/morente", "kind": "condition", "effects": [], "data": { "color": "red" } },
     { "id": "gv10:condition/paralizzato", "kind": "condition", "effects": [], "data": { "color": "blue" } },
     { "id": "gv10:condition/prono", "kind": "condition", "effects": [ { "type": "modifier", "target": "ac", "value": 2, "when": "ranged" }, { "type": "modifier", "target": "attack", "value": -2 } ], "data": { "color": "grey" } },
-    { "id": "gv10:condition/rallentato-x", "kind": "condition", "effects": [ { "type": "modifier", "target": "speed", "value": -2 } ], "data": { "color": "blue" } },
+    { "id": "gv10:condition/rallentato-x", "kind": "condition", "effects": [  ], "data": { "color": "blue" } },
     { "id": "gv10:condition/rintronato-x", "kind": "condition", "effects": [], "data": { "color": "blue" } },
     { "id": "gv10:condition/scosso-x", "kind": "condition", "effects": [], "data": { "color": "yellow" } },
     { "id": "gv10:condition/soffocato-x", "kind": "condition", "effects": [], "data": { "color": "grey" } },

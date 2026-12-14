@@ -2120,6 +2120,24 @@ const TOPIC_SLUGS: Record<GuideTopic, Record<LanguageCode, string>> = {
   },
 };
 
+/**
+ * What changed in the GV rules (the point-buy system), newest first. Same shape as `CHANGELOG`;
+ * add a new object first in the list for each GV release.
+ */
+export const GV_CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "1.0",
+    date: "2026-12-10",
+    notes: [
+      {
+        kind: "feature",
+        en: "The GV rules arrive: a point-buy system beside D&D 5e. Spend Level Points on class levels, gain free defense and attack points, and track magic points. Reflex, Will and Fortitude defenses replace saving throws, and physical, magical and divine attacks replace attack rolls.",
+        it: "Arrivano le regole GV: un sistema a punti accanto a D&D 5e. Si spendono Punti Livello per i livelli di classe, si ottengono punti difesa e attacco gratuiti e si tengono traccia dei punti magia. Reflex, Will e Fortitude sostituiscono i tiri salvezza, e gli attacchi fisici, magici e divini sostituiscono i tiri per colpire.",
+      },
+    ],
+  },
+];
+
 /** `/guide/` for English, `/it/guida/` for Italian; with a topic, `/guide/import-aurora/` and so on. */
 export const guidePath = (language: string, topic?: GuideTopic): string => {
   const known = language in GUIDE_SLUGS;

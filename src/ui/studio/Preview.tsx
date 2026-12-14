@@ -33,7 +33,10 @@ function SpellPreview({ record, entry }: { record: UserPackRecord; entry: Entry 
         : components.join(", "),
     ],
     [ui("spells.duration"), text("duration")],
-    ...spellFacts(data, (index) => c?.name(`srd51:ability/${index}`) ?? index),
+    ...spellFacts(data, (index) => c?.name(`srd51:ability/${index}`) ?? index, {
+      targets: text("targets"),
+      descriptors: text("descriptors"),
+    }),
   ];
   const tags = [
     data.concentration ? ui("spells.concentration") : undefined,

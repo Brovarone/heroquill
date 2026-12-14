@@ -107,26 +107,14 @@ const PAIRS: {
   needs: number;
 }[] = [
   {
-    text: [".ability-name", "color"],
-    ground: [".ability-tile", "background"],
-    with: "--ab",
-    needs: 4.5,
-  },
-  {
-    text: [".ability-score", "color"],
-    ground: [".ability-tile", "background"],
-    with: "--ab",
-    needs: 4.5,
-  },
-  {
-    text: [".ability-mod", "color"],
-    ground: [".ability-tile", "background"],
+    text: [".ability-bonus b", "color"],
+    ground: [".ability-bonus li", "background"],
     with: "--ab",
     needs: 3,
   },
   {
-    text: [":root[data-style] button.explain-trigger.ability-save.proficient", "color"],
-    ground: [":root[data-style] button.explain-trigger.ability-save.proficient", "background"],
+    text: [".ability-bonus span", "color"],
+    ground: [".ability-bonus li", "background"],
     with: "--ab",
     needs: 4.5,
   },

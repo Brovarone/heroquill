@@ -3,11 +3,12 @@ import { isHomebrewId } from "../../app/homebrew";
 import {
   rulesEdition,
   rulesFocus,
-  rulesKind,
+    rulesKind,
   rulesQuery,
+  rulesSubkind,
   showRulesKind,
 } from "../../app/rulesView";
-import { type SearchHit, browse, kindsOf, search } from "../../app/search";
+import { type SearchHit, type SearchKind, browse, kindsOf, search } from "../../app/search";
 import { GROUP_PREFIX, groupHits } from "../../app/searchGroups";
 import { character, content, editionsAvailable, gv10Available } from "../../app/store";
 import { type UiKey, ui } from "../../i18n/ui";
@@ -20,10 +21,28 @@ const STEP = 150;
 function listed(query: string, ruleset: string): { hits: SearchHit[]; searching: boolean } {
   const c = content.value;
   const kind = rulesKind.value;
+  const sub = rulesSubkind.value;
   if (!c) return { hits: [], searching: false };
-  if (query.trim().length >= 2)
-    return { hits: search(c, query, kind, 300, ruleset), searching: true };
-  return { hits: kind ? browse(c, kind, ruleset) : [], searching: false };
+  let hits: SearchHit[];
+  if (query.trim().length >= 2) {
+    hits = search(c, query, kind, 300, ruleset);
+  } else {
+    hits = kind ? browse(c, kind, ruleset) : [];
+  }
+  const catOf = (id: string) => (c.index.get(id)?.data as { category?: string }).category;
+  if (sub) {
+    hits = hits.filter((h) => catOf(h.id) === sub);
+  } else if (kind === "feat") {
+    // Il chip "Talento" esclude i benefici: hanno voce a sé.
+    hits = hits.filter((h) => catOf(h.id) !== "benefit");
+  } else if (kind === "item") {
+    // Il chip "Oggetto" esclude armi e armature: hanno voce a sé.
+    hits = hits.filter((h) => {
+      const cat = catOf(h.id);
+      return cat !== "weapon" && cat !== "armor";
+    });
+  }
+  return { hits, searching: query.trim().length >= 2 };
 }
 
 /** The rules, to look up by a word or to read through by kind: spells, items, feats, conditions... */
@@ -50,6 +69,32 @@ export function RulesPage() {
   // The monsters are a large pack: their button is there before they are loaded, and loads them.
   const kinds = present.includes("monster") ? present : [...present, "monster" as const];
   const loading = rulesKind.value === "monster" && !c.monsters;
+  const index = c.index;
+  /** One chip per readable slice: feats split into benefit and talent, items into weapon, armor and item. */
+  const kindChips = (): Array<{ label: UiKey; kind: SearchKind | undefined; sub: string | undefined }> => {
+    const chips: Array<{ label: UiKey; kind: SearchKind | undefined; sub: string | undefined }> = [
+      { label: "rules.all", kind: undefined, sub: undefined },
+    ];
+    const categoriesOf = (entryKind: "feat" | "item") =>
+      [...new Set([...index.values()]
+        .filter((e) => e.kind === entryKind && typeof e.data.category === "string")
+        .map((e) => e.data.category))];
+    for (const k of kinds) {
+      if (k === "feat") {
+        const cats = categoriesOf("feat");
+        if (cats.includes("benefit")) chips.push({ label: "search.kind.benefit", kind: "feat", sub: "benefit" });
+        if (cats.some((c) => c !== "benefit")) chips.push({ label: "search.kind.feat", kind: "feat", sub: undefined });
+      } else if (k === "item") {
+        const cats = categoriesOf("item");
+        if (cats.includes("weapon")) chips.push({ label: "search.kind.weapon", kind: "item", sub: "weapon" });
+        if (cats.includes("armor")) chips.push({ label: "search.kind.armor", kind: "item", sub: "armor" });
+        if (cats.some((c) => c !== "weapon" && c !== "armor")) chips.push({ label: "search.kind.item", kind: "item", sub: undefined });
+      } else {
+        chips.push({ label: (`search.kind.${k}` as UiKey), kind: k, sub: undefined });
+      }
+    }
+    return chips;
+  };
   const { hits, searching } = listed(query, ruleset);
   const groups = groupHits(hits);
   const visible = groups.slice(0, shown);
@@ -98,31 +143,27 @@ export function RulesPage() {
         )}
         <fieldset class="rules-kinds">
           <legend class="sr-only">{ui("rules.kinds")}</legend>
-          <button
-            type="button"
-            class={`chip${rulesKind.value ? "" : " on"}`}
-            aria-pressed={!rulesKind.value}
-            onClick={() => {
-              showRulesKind(undefined);
-              setShown(STEP);
-            }}
-          >
-            {ui("rules.all")}
-          </button>
-          {kinds.map((k) => (
-            <button
-              type="button"
-              key={k}
-              class={`chip${rulesKind.value === k ? " on" : ""}`}
-              aria-pressed={rulesKind.value === k}
-              onClick={() => {
-                showRulesKind(k);
-                setShown(STEP);
-              }}
-            >
-              {ui(`search.kind.${k}` as UiKey)}
-            </button>
-          ))}
+          {kindChips().map((chip) => {
+            const active =
+              chip.kind === undefined
+                ? !rulesKind.value
+                : rulesKind.value === chip.kind && rulesSubkind.value === chip.sub;
+            return (
+              <button
+                type="button"
+                key={chip.label}
+                class={`chip${active ? " on" : ""}`}
+                aria-pressed={active}
+                onClick={() => {
+                  showRulesKind(chip.kind, chip.sub);
+                  setShown(STEP);
+                  setPicked(undefined);
+                }}
+              >
+                {ui(chip.label)}
+              </button>
+            );
+          })}
         </fieldset>
       </div>
 

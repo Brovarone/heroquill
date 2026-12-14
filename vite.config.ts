@@ -9,6 +9,9 @@ export default defineConfig(() => {
   const name = "Heroquill";
   return {
     base,
+    server: {
+      host: true,
+    },
     build: { outDir: "dist/app", emptyOutDir: true },
     plugins: [
       preact(),
