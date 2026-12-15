@@ -8,6 +8,7 @@ import {
   type Pack,
   type ProficiencyCategory,
   type Sense,
+  type ModifierTarget,
 } from "../data/schema";
 import { abilityModifier } from "./abilities";
 import { inBeastShape, withBeastChecks } from "./beastForm";
@@ -331,23 +332,50 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
       ? entry.effects.map((effect) => ({ effect, source: id }))
       : [];
   });
-  // Conditions that carry a number (rallentato-x, scosso-x…): their x applies to the sheet.
-  // The mapping target → multiplier lives in the entry's `data.x`, so adding a new “x”
-  // condition needs no code change, only a JSON entry.
-  const conditionX = Object.entries(character.play.conditionValues ?? {}).flatMap(
-    ([id, value]) => {
-      const entry = index.get(id);
-      const x = entry?.data?.x as { target: string; value: number } | undefined;
-      if (!x || typeof value !== "number" || value <= 0) return [];
-      return [
-        { effect: { type: "modifier", target: x.target, value: x.value * value }, source: id },
-      ];
-    },
-  );
+  // Effetti derivati dalle condizioni attive:
+  // - modificatore diretto (rallentato-x, scosso-x): data.x.target + data.x.value per unità di X
+  // - delega a un’altra condizione (Assordato → Rintronato 4): data.x.conditionId
+  const conditionDirect: { effect: Effect; source: string }[] = [];
+  const conditionDelegations: { conditionId: string; value: number; source: string }[] = [];
+  for (const id of character.play.conditions ?? []) {
+    const entry = index.get(id);
+    const x = entry?.data?.x as {
+      target?: string;
+      value?: number;
+      conditionId?: string;
+      fixedValue?: number;
+    } | undefined;
+    if (!x) continue;
+    const ownValue = character.play.conditionValues?.[id];
+    if (x.conditionId) {
+      const linkValue = x.fixedValue ?? ownValue;
+      if (typeof linkValue === "number" && linkValue > 0)
+        conditionDelegations.push({ conditionId: x.conditionId, value: linkValue, source: id });
+      continue;
+    }
+    if (x.target && typeof x.value === "number" && typeof ownValue === "number" && ownValue > 0)
+      conditionDirect.push({
+        effect: { type: "modifier", target: x.target as ModifierTarget, value: x.value * ownValue },
+        source: id,
+      });
+  }
+  // Risolvi le deleghe: la condizione di destinazione applica i suoi effetti X col valore ricevuto.
+  const conditionDelegated: { effect: Effect; source: string }[] = [];
+  for (const link of conditionDelegations) {
+    const targetEntry = index.get(link.conditionId);
+    const tx = targetEntry?.data?.x as { target?: string; value?: number } | undefined;
+    const target = tx?.target;
+    if (target && typeof tx?.value === "number")
+      conditionDelegated.push({
+        effect: { type: "modifier", target: target as ModifierTarget, value: tx.value * link.value },
+        source: `${link.source} → ${link.conditionId}`,
+      });
+  }
   const sourced = [
     ...collected,
     ...conditionEffects,
-    ...conditionX,
+    ...conditionDirect,
+    ...conditionDelegated,
     ...exhaustionModifiers(character.ruleset, exhaustion).map((effect) => ({
       effect,
       source: exhaustionId(character.ruleset),
