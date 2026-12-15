@@ -732,7 +732,9 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
   );
   const plainSpeed =
     overrideNumber(character, "speed") ??
-    (typeof baseSpeed === "number" ? (baseSpeed + total(speedMods)) * speedFactor : undefined);
+    (typeof baseSpeed === "number"
+      ? Math.max(0, (baseSpeed + total(speedMods)) * speedFactor)
+      : undefined);
   // The 2014 exhaustion halves the speed and then takes it away; the 2024 one is a modifier that cannot go under 0.
   const speed =
     plainSpeed === undefined

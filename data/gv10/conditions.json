@@ -16,7 +16,7 @@
     { "id": "gv10:condition/dominato-da-fonte", "kind": "condition", "effects": [], "data": { "color": "pink" } },
     { "id": "gv10:condition/evanescente", "kind": "condition", "effects": [], "data": { "color": "violet" } },
     { "id": "gv10:condition/frastornato", "kind": "condition", "effects": [], "data": { "color": "blue" } },
-    { "id": "gv10:condition/immobilizzato", "kind": "condition", "effects": [ { "type": "modifier", "target": "speed", "value": -2 } ], "data": { "color": "orange" } },
+    { "id": "gv10:condition/immobilizzato", "kind": "condition", "effects": [ { "type": "modifier", "target": "speed", "value": -999 } ], "data": { "color": "orange" } },
     { "id": "gv10:condition/impaurito-da-fonte", "kind": "condition", "effects": [], "data": { "color": "blue" } },
     { "id": "gv10:condition/indebolito", "kind": "condition", "effects": [], "data": { "color": "grey" } },
     { "id": "gv10:condition/indifeso", "kind": "condition", "effects": [], "data": { "color": "red" } },
