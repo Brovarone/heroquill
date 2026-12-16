@@ -1,0 +1,5 @@
+{
+  "//": "Poteri extra che non sono presenti nell'HTML di poteri.htm ma sono necessari.",
+  "//": "Ogni entry ha id (gv10:potere/<slug>), kind, effects, data e name (per le stringhe).",
+  "entries": []
+}

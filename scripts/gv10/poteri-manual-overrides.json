@@ -1,0 +1,5 @@
+{
+  "//": "Questi poteri sono già stati correttamente localizzati. Lo script li lascia così come sono e non sovrascrive i loro effetti o descrizioni.",
+  "//": "Chiave: gv10:potere/<slug>. 'effects' sostituisce gli effetti rilevati automaticamente. 'desc' sovrascrive la descrizione italiana. 'slug' può ridefinire lo slug.",
+  "//": "Esempio: 'gv10:potere/cura-ferite-leggere': { 'desc': '...' }"
+}

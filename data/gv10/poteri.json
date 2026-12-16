@@ -1,0 +1,6313 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:spell/bacca-benefica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "healAtSlotLevel": {
+          "1": "1d6+1"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/contrastare-elementi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 20"
+      }
+    },
+    {
+      "id": "gv10:spell/creare-acqua",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "distanza 20"
+      }
+    },
+    {
+      "id": "gv10:spell/cura-ferite-leggere",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "1d4 punti ferita aggiuntivi",
+        "healAtSlotLevel": {
+          "1": "1d6+3"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/devastazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "-3 txc e danni",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/faro-divino",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "recupero movimento"
+      }
+    },
+    {
+      "id": "gv10:spell/fiamma-sacra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+1 al danno",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "tempHpAtSlotLevel": {
+          "1": "2"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/focus-benedetto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "ottiene un bonus aggiuntivo determinato casualmente: 1 niente, 2-3 +1 al tiro per colpire, 4-5 +1 ai danni, 6 entrambi i precedenti"
+      }
+    },
+    {
+      "id": "gv10:spell/fortuna-divina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "il punteggio può essere variato di 1"
+      }
+    },
+    {
+      "id": "gv10:spell/foschia-occultante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "l’area può essere ridotta o aumentata di 1"
+      }
+    },
+    {
+      "id": "gv10:spell/individuazione-dei-non-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/individuazione-di-animali-e-vegetali",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/infliggi-ferite-leggere",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+2 tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d8+2"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/onda-gelida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "rallentato 2",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/passare-senza-tracce",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/passo-lungo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "recupero movimento"
+      }
+    },
+    {
+      "id": "gv10:spell/santuario",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "infervorato": "l’attaccante ha anche -2 ai danni"
+      }
+    },
+    {
+      "id": "gv10:spell/scacciare-non-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "emanazione ravvicinata 10",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/scudo-della-fede",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "+1 ai tiri salvezza"
+      }
+    },
+    {
+      "id": "gv10:spell/sfortuna-divina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/soccorrere-i-morenti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "healAtSlotLevel": {
+          "1": "1d4"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/sofferenza-prosciugante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "1 punto ferita temporaneo aggiuntivo",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "healAtSlotLevel": {
+          "1": "1d4"
+        },
+        "tempHpAtSlotLevel": {
+          "1": "4"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/spinta-del-bisonte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "1d6 invece di 1d4",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/virtu",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 1,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 1,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "stabilizza un personaggio morente",
+        "tempHpAtSlotLevel": {
+          "1": "2"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/aiuto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "+2 al tiro salvezza"
+      }
+    },
+    {
+      "id": "gv10:spell/benedizione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 ai danni"
+      }
+    },
+    {
+      "id": "gv10:spell/comando",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "può selezionare entrambi gli effetti",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/distruggere-non-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "rallentato 2 per 1 round",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/dono-del-sangue-nero",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "massimo +20",
+        "healAtSlotLevel": {
+          "2": "1d4"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/esplosione-vitale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "emanazione ravvicinata 5"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-animale-i",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+      }
+    },
+    {
+      "id": "gv10:spell/favore-divino",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "se l’attacco manca può recuperare il potere come reazione immediata"
+      }
+    },
+    {
+      "id": "gv10:spell/fiamma-sacrilega",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+1 al danno",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/filamenti-dell-ombra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/getto-elementale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "1d8 invece di 1d6",
+        "damage": [
+          {
+            "damageType": {
+              "index": "descrittore"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d6"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/guscio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "rallentato 3"
+      }
+    },
+    {
+      "id": "gv10:spell/harakiri",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/intercettare-il-colpo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "il personaggio ottiene resistenza 10/totale contro l’attacco"
+      }
+    },
+    {
+      "id": "gv10:spell/intralciare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "infervorato": "terreno difficile 1",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/invisibilita-ai-non-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/maledizione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "-1 anche ai danni"
+      }
+    },
+    {
+      "id": "gv10:spell/non-ancora",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "2 punti ferita aggiuntivi",
+        "healAtSlotLevel": {
+          "2": "1d6"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/opporre-la-forza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "la fonte finisce prona se può farlo"
+      }
+    },
+    {
+      "id": "gv10:spell/rimuovi-paura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10"
+      }
+    },
+    {
+      "id": "gv10:spell/scudo-entropico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10"
+      }
+    },
+    {
+      "id": "gv10:spell/sonno-fatato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/visione-della-morte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "se è morente ottiene un bonus +4 al prossimo tiro morte"
+      }
+    },
+    {
+      "id": "gv10:spell/zanna-magica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 2,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 2,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "L'animale riceve 2 punti ferita temporanei"
+      }
+    },
+    {
+      "id": "gv10:spell/alterare-la-sorte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10"
+      }
+    },
+    {
+      "id": "gv10:spell/animale-messaggero",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/arma-spirituale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d8"
+            }
+          }
+        ],
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/arteterapia-di-gruppo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/avvolgere-nelle-tenebre",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "distanza 20"
+      }
+    },
+    {
+      "id": "gv10:spell/azione-casuale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/donare-il-tempo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "ottiene +2 velocità"
+      }
+    },
+    {
+      "id": "gv10:spell/esplosione-sacra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+1 al tiro per colpire"
+      }
+    },
+    {
+      "id": "gv10:spell/lama-celestiale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "luce normale invece di fioca",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/lingua-della-rana",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 4 e tirato 3",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/luce-diurna",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/mitigare-il-danno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "resistenza 10/totale"
+      }
+    },
+    {
+      "id": "gv10:spell/neutralizza-veleno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "2 punti ferita temporanei"
+      }
+    },
+    {
+      "id": "gv10:spell/parlare-con-gli-animali",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/protezione-dall-energia-negativa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/rimorso",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "in aggiunta ai danni il bersaglio è scosso 1 un round",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/riposo-inviolato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sacrificio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "l'incantatore non può scendere sotto 1 punto ferita per effetto del potere"
+      }
+    },
+    {
+      "id": "gv10:spell/seconda-possibilita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "bonus +1 alla difesa attaccata"
+      }
+    },
+    {
+      "id": "gv10:spell/soffio-necrotico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "propagazione ravvicinata 5",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "3": "2d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/spruzzo-acido",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "propagazione ravv. 5",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acid"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/tributo-di-sangue",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "1d8 invece di 1d6",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/velocizzare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "+3 velocità invece di +2"
+      }
+    },
+    {
+      "id": "gv10:spell/vendetta-infallibile",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 3,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 3,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "guadagna 3 punti ferita temporanei"
+      }
+    },
+    {
+      "id": "gv10:spell/alterare-il-metallo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "distanza 10",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d6"
+            }
+          },
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d4"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/bastone-del-viandante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d6"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/blocca-non-morto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "recupero movimento",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/cura-ferite-gravi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "1d6 punti ferita aggiuntivi",
+        "healAtSlotLevel": {
+          "4": "2d6+3"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/diavoletto-di-polvere",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "infervorato": "effettua un attacco nel momento in cui compare",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/difesa-della-carovana",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard",
+        "infervorato": "ulteriore +1 txc e difese",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-animale-ii",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+      }
+    },
+    {
+      "id": "gv10:spell/fortuna-di-massa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "il punteggio può essere variato di 1"
+      }
+    },
+    {
+      "id": "gv10:spell/gestire-elementi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "resistenza 6"
+      }
+    },
+    {
+      "id": "gv10:spell/infestazione-di-vermi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "se colpisce effettua un attacco su di un bersaglio adiacente al primo",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/infliggi-ferite-gravi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+2 al tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d8+4"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/modellare-terra-e-pietra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "Propagazione ravv. 6"
+      }
+    },
+    {
+      "id": "gv10:spell/nervi-reattivi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "+2 velocità"
+      }
+    },
+    {
+      "id": "gv10:spell/offerta-di-sangue",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/pelle-coriacea",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+1 CA"
+      }
+    },
+    {
+      "id": "gv10:spell/presagio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "day"
+      }
+    },
+    {
+      "id": "gv10:spell/raggio-di-luna",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "distanza 10",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "healAtSlotLevel": {
+          "4": "1d12+4"
+        },
+        "tempHpAtSlotLevel": {
+          "4": "4"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/resistere-agli-elementi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "distanza 10"
+      }
+    },
+    {
+      "id": "gv10:spell/rinvigorire",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "3d6 + 4 punti ferita temporanei",
+        "healAtSlotLevel": {
+          "4": "2d6+4"
+        },
+        "tempHpAtSlotLevel": {
+          "4": "4"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/ristorare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/scudo-su-altri",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sgambetto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "scosso un round",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/silenzio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard",
+        "infervorato": "emanazione ravvicinata 5"
+      }
+    },
+    {
+      "id": "gv10:spell/suono-dirompente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 4,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 4,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "infligge 3 danni aggiuntivi",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/armatura-oscura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Il teletrasporto è a 2 quadretti"
+      }
+    },
+    {
+      "id": "gv10:spell/balzo-della-tigre",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+1 a tiro per colpire e danni",
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/bruma-vorace",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Esegue un attacco anche quando compare",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "5": "1d12"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/camminare-sull-acqua",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/cono-confondente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "-1 ai tiri salvezza del bersaglio",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/creare-cibo-e-acqua",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/dissolvi-preghiere",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+2 al tiro per colpire",
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/dominare-animali",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/epurare-invisibilita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "I bersagli nell'area hanno -1 alle difese per un round"
+      }
+    },
+    {
+      "id": "gv10:spell/falce-oscura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 al tiro per colpire",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "healAtSlotLevel": {
+          "5": "1d6+1"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/fermare-non-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Area 3",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/frusta-mistica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "infervorato": "1d12 danni invece di 1d10",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "5": "1d10"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "1d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/gloria-lucente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "tempHpAtSlotLevel": {
+          "5": "5"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/isolamento-punitivo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Distanza 15",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/luce-incandescente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "2 danni aggiuntivi",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/maleficio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+1 al tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "5": "2d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "2d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/muro-sacro",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Distanza 20",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "5": "2d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/parlare-con-i-morti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/patto-di-sangue",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "Può lanciare il potere anche se non sanguina"
+      }
+    },
+    {
+      "id": "gv10:spell/preghiera",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 e -1 ai tiri salvezza"
+      }
+    },
+    {
+      "id": "gv10:spell/sangue-elettrico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "+2 danni",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "5": "1d8"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gv10:spell/sfortuna-di-massa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Distanza 15",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/tempo-per-lo-spazio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "emanazione ravvicinata 5"
+      }
+    },
+    {
+      "id": "gv10:spell/tutela-divina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 5,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 5,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+5 alle prove di abilità"
+      }
+    },
+    {
+      "id": "gv10:spell/aura-di-vita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "1 punto ferita aggiuntivo",
+        "healAtSlotLevel": {
+          "6": "1d6+1"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/blocca-animali",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+2 al tiro per colpire",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/bolla-d-aria",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/castigo-del-caos",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/comprarsi-l-anima",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "tempHpAtSlotLevel": {
+          "6": "8"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/corpo-del-sole",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Emanazione ravvicinata 2",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/crescita-di-spine",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Distanza 20",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/deviare-danno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Il personaggio può riestrarre il nuovo bersaglio ignorando il primo risultato"
+      }
+    },
+    {
+      "id": "gv10:spell/distorsione-d-ombra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "Teleport di 4"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-animale-iii",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+      }
+    },
+    {
+      "id": "gv10:spell/ferite-aperte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "scosso 2 invece di scosso 1",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "6": "3d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/frantuma-suolo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Terreno difficile 3",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "6": "3d10"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "3d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/mazza-di-luce",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Colpito secondario causa scosso 1 continuato (T)",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/peso-degli-anni",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Distanza 20",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "6": "2d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/pioggia-acida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "7 danni continuati",
+        "damage": [
+          {
+            "damageType": {
+              "index": "acidi"
+            },
+            "damageAtSlotLevel": {
+              "6": "6d4"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/ponte-oscuro",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/protezione-dall-energia-negativa-1",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/ribaltamento-della-sorte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Scosso 3 e rallentato 3",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/rimuovi-malattie",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "day",
+        "healAtSlotLevel": {
+          "6": "1d6+1"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/sferzata-del-castigo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "1d8 danni da forza aggiuntivi",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "6": "2d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/spazio-per-il-tempo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "fino a tre bersagli"
+      }
+    },
+    {
+      "id": "gv10:spell/tocco-del-caos",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "1d8 danni psichici",
+        "damage": [
+          {
+            "damageType": {
+              "index": "psichici"
+            },
+            "damageAtSlotLevel": {
+              "6": "1d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/urlo-di-battaglia",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "+2 ai danni per un round",
+        "tempHpAtSlotLevel": {
+          "6": "5"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/veste-magica",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 6,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 6,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/albero",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/analisi-della-morte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/ariete",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "propagazione ravvicinata 4",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "7": "8d4"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/bruma-oscura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Distanza 30",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/budello-di-serpente",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+2 al tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "7": "2d8"
+            }
+          }
+        ],
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/camminare-nell-aria",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/canto-funebre",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 al tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "7": "1d12"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/consacrare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "emanazione ravvicinata 20",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/controllare-acqua",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/cura-ferite-critiche",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "1d8 punti ferita aggiuntivi",
+        "healAtSlotLevel": {
+          "7": "3d6+3"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/immunita-minore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Il personaggio recupera 5 punti di soglia divina"
+      }
+    },
+    {
+      "id": "gv10:spell/infliggi-ferite-critiche",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+2 al tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "7": "4d8+8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/liberta-di-movimento",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 a velocità"
+      }
+    },
+    {
+      "id": "gv10:spell/metabolismo-accelerato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "Il bersaglio non perde eventuali punti ferita temporanei"
+      }
+    },
+    {
+      "id": "gv10:spell/protezione-estrema",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "resistenza 15/totale"
+      }
+    },
+    {
+      "id": "gv10:spell/punizione-divina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Emanazione ad area 2",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "7": "5d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/purificazione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "emanazione ravvicinata 15",
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/rivela-bugie",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Emanazione ravvicinata 20"
+      }
+    },
+    {
+      "id": "gv10:spell/scherzo-del-giullare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Può modificare di 1 il risultato",
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/sgambetto-multiplo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "il bersaglio è scosso 1 un round",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/tocco-di-guarigione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "2 punti ferita aggiuntivi",
+        "healAtSlotLevel": {
+          "7": "1d12"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/veleno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "-2 al tiro salvezza del bersaglio",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/vestige-degli-avi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/vista-cieca",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 7,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 7,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Emanazione ravvicinata 5"
+      }
+    },
+    {
+      "id": "gv10:spell/accecare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Emanazione ad area 2",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/bastione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "+5 a tutte le difese"
+      }
+    },
+    {
+      "id": "gv10:spell/buona-fortuna",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Il costo del potere è ridotto di 6 punti di soglia magica"
+      }
+    },
+    {
+      "id": "gv10:spell/castigo-inevitabile",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Non viene aumentato il numero di ricorrenze della condizione continuata"
+      }
+    },
+    {
+      "id": "gv10:spell/catena-del-caos",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Distanza 15",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/comando-superiore",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Può scegliere entrambi gli effetti per ogni bersaglio",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/controllare-vegetali",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/deflagrazione-di-sangue",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "2 danni aggiuntivi",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "8": "3d10"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "3d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/distruggere-viventi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+3 danni",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "8": "5d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/dono-divino",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/esplosione-di-lame",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+2 ai danni"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-animale-iv",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+      }
+    },
+    {
+      "id": "gv10:spell/grido",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Scosso 2",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "8": "3d12"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "3d12"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/interdizione-alla-morte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "Il bersaglio ritornerà a 2d6 punti ferita invece di 1"
+      }
+    },
+    {
+      "id": "gv10:spell/mente-oscura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Distanza 30",
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/nebbia-solida",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "distanza 20"
+      }
+    },
+    {
+      "id": "gv10:spell/pelle-d-ebano",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/percepire-la-vita",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/portale-di-sangue",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "move",
+        "recoveryAction": "standard",
+        "infervorato": "Il bersaglio può essere anche una creatura morta"
+      }
+    },
+    {
+      "id": "gv10:spell/protesi-aggiuntiva",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/punizione-gloriosa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "Il personaggio gode di VIC 2 verso il bersaglio"
+      }
+    },
+    {
+      "id": "gv10:spell/ristorare-di-massa",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "I bersagli ottengono 2 pf temporanei"
+      }
+    },
+    {
+      "id": "gv10:spell/ultimo-saluto",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "Massimo dei punti ferita"
+      }
+    },
+    {
+      "id": "gv10:spell/zona-di-luce-divina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 8,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 8,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Emanazione ravvicinata 25",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/battaglia-altalenante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Il personaggio può variare di 1 il tiro di dato per ogni bersaglio"
+      }
+    },
+    {
+      "id": "gv10:spell/cambiare-il-tempo-atmosferico",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/comunione-con-la-natura",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/crescita-animale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+1 a tiro per colpire"
+      }
+    },
+    {
+      "id": "gv10:spell/festino-degli-eroi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+2 anche ai tiri salvezza"
+      }
+    },
+    {
+      "id": "gv10:spell/forma-animale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/gelare-il-sangue",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "rallentato 4, rallentato 1 se mancato",
+        "damage": [
+          {
+            "damageType": {
+              "index": "cold"
+            },
+            "damageAtSlotLevel": {
+              "9": "6d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "9": "6d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/giusto-potere",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "+5 al tiro per colpire"
+      }
+    },
+    {
+      "id": "gv10:spell/guarigione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "+1 alle difese per un round"
+      }
+    },
+    {
+      "id": "gv10:spell/indirizzare-la-fortuna",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "1d10 invece di 1d8"
+      }
+    },
+    {
+      "id": "gv10:spell/invisibilita-ai-non-morti-migliorata",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/manto-d-ombra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "move",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+1 velocità"
+      }
+    },
+    {
+      "id": "gv10:spell/maschera-del-teschio",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "1d6 danni aggiuntivi",
+        "damage": [
+          {
+            "damageType": {
+              "index": "psichici"
+            },
+            "damageAtSlotLevel": {
+              "9": "6d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "wis"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/muro-di-spine",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "distanza 50",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/parola-sacra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+2 ai tiri mantenimento",
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/piaga-degli-insetti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "standard",
+        "infervorato": "1d8 invece di 1d6",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "9": "3d6"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/reazione-repentina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Recupero movimento"
+      }
+    },
+    {
+      "id": "gv10:spell/repulsione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor",
+        "infervorato": "Distanza 6"
+      }
+    },
+    {
+      "id": "gv10:spell/ritarda-morte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "Il bersaglio non è colto alla sprovvista e può agire a 20 quarantesimi dal risveglio."
+      }
+    },
+    {
+      "id": "gv10:spell/santificare",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard"
+      }
+    },
+    {
+      "id": "gv10:spell/sentenza",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "Può scegliere di ritirare il danno",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "9": "5d8+4"
+            }
+          }
+        ],
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/strappare-alla-morte",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "Il bersaglio ignora tutti i danni subiti"
+      }
+    },
+    {
+      "id": "gv10:spell/urlo-devastante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "1d4 aggiuntivo",
+        "damage": [
+          {
+            "damageType": {
+              "index": "force"
+            },
+            "damageAtSlotLevel": {
+              "9": "7d4"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "9": "7d4"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/varchi-d-ombra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 9,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 9,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "+1 al tiro per colpire",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/atto-glorioso",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Tre preghiere invece di due"
+      }
+    },
+    {
+      "id": "gv10:spell/cerchio-di-guarigione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "infervorato": "2 punti ferita aggiuntivi",
+        "healAtSlotLevel": {
+          "10": "3d8+2"
+        }
+      }
+    },
+    {
+      "id": "gv10:spell/esplosione-sacra-1",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "10": "5d8"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/evoca-animale-v",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+      }
+    },
+    {
+      "id": "gv10:spell/immortale",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/immunita-agli-elementi-1",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Distanza 10"
+      }
+    },
+    {
+      "id": "gv10:spell/inferno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "Emanazione ravvicinata 30",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "10": "3d10"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "3d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/invocare-il-fulmine",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor",
+        "maintainAction": "move",
+        "infervorato": "Nel mantenimento può spostare la zona di 8",
+        "damage": [
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "10": "12d8"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "12d8"
+            }
+          }
+        ],
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/oscurita-strisciante",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "3 a scelta se colpito",
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/pandoro",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/passare-dalle-ombre",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/piegare-il-fato",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/premiare-i-giusti",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/progenie-da-battaglia",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "maintainAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/punizione-del-destino",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "minor",
+        "infervorato": "Può scegliere il nemico su cui effettuare l'attacco",
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/quadrupedi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "guerra",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/rampicanti-velenosi",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "6 danni da veleno",
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
+      }
+    },
+    {
+      "id": "gv10:spell/reazione-divina",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "Fino a livello 7"
+      }
+    },
+    {
+      "id": "gv10:spell/resurrezione",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/sigillo",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "fato",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/spiritello",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "minor"
+      }
+    },
+    {
+      "id": "gv10:spell/stella-sacra",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "luce",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "standard",
+        "recoveryAction": "standard",
+        "maintainAction": "minor",
+        "infervorato": "+2 al tiro per colpire",
+        "damage": [
+          {
+            "damageType": {
+              "index": "sacri"
+            },
+            "damageAtSlotLevel": {
+              "10": "2d10"
+            }
+          }
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
+      }
+    },
+    {
+      "id": "gv10:spell/traslazione-arborea",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "natura",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "move",
+        "recoveryAction": "minor",
+        "infervorato": "+2 velocità"
+      }
+    },
+    {
+      "id": "gv10:spell/ultimo-regno",
+      "kind": "spell",
+      "effects": [],
+      "data": {
+        "level": 10,
+        "school": "morte",
+        "components": [
+          "V"
+        ],
+        "ritual": false,
+        "concentration": false,
+        "classes": [
+          "gv10:class/priest"
+        ],
+        "minClassLevel": 10,
+        "castAction": "minor",
+        "recoveryAction": "standard",
+        "infervorato": "il bersaglio ottiene RD/5 per un round"
+      }
+    }
+  ]
+}
