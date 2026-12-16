@@ -325,6 +325,7 @@ const validationErrors = [];
 let effectsCompiled = 0;
 let effectsManual = 0;
 let effectsSimpleButUnmapped = 0;
+let simboloMarked = 0;
 const noEffectReasons = {};
 
 function recordNoEffect(slug, reason) {
@@ -407,13 +408,18 @@ for (const t of allTalents) {
     }
   }
 
-  entries.push({ id: fullId, kind: 'feat', effects, data });
+  // Simbolo sacro: il testo/titolo cita "simbolo sacro".
+  const simbolo = /simbolo sacro/i.test(t.name) || /simbolo sacro/i.test(t.desc || '');
+  if (simbolo) {
+    data.simbolo = true;
+    simboloMarked++;
+  }
 
-  if (t.desc && t.desc.trim()) data.desc = t.desc;
+  entries.push({ id: fullId, kind: 'feat', effects, data });
 
   const descFull = `${t.tabName} - Livello ${t.level}.${t.requisiti ? ' Requisiti: ' + t.requisiti + '.' : ''} ${t.desc}`.replace(/\s+/g, ' ').trim();
   strings[`${slug}.name`] = t.name;
-  strings[`${slug}.desc`] = descFull;
+  strings[`${slug}.desc`] = t.desc;
 }
 
 // ── Aggiungo i feat extra (benefici non presenti nell'HTML) ─────────────────
@@ -522,6 +528,7 @@ out += `Duplicati: ${dupes.length}\n`;
 out += `Per categoria: ${JSON.stringify(byCat)}\n`;
 out += `Effetti semplici compilati automaticamente: ${effectsCompiled}\n`;
 out += `Effetti da override manuale: ${effectsManual}\n`;
+out += `Simbolo sacro segnati (data.simbolo): ${simboloMarked}\n`;
 out += `Semplici ma effetto non mappato (effects: []): ${effectsSimpleButUnmapped}\n`;
 out += `Prerequisiti risolti a ID feat: ${prereqResolved}\n`;
 out += `Prerequisiti lasciati come testo (non risolti): ${prereqUnresolved}\n`;
