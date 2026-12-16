@@ -24,7 +24,7 @@
 ## UI 
 
 - [x] — Colorare i bordi delle caselle delle scuole di magie 
-- [ ] — Colorare i bordi delle caselle delle scuole di domini come heroquill
+- [x] — Colorare i bordi delle caselle delle scuole di domini come heroquill
 - [x] - Tasti Difese/Attacchi: stesso aspetto delle monete, con desscrizione in mezzo ai -/+
 - [x] - Ricerche su talenti e spell in crea
 - [x] - tab riepiogativa sul come sono generati (src/engine/explain.ts) per FP
@@ -41,9 +41,11 @@
 - [x] - La velocità e' da mettere in quadretti
 - [ ] - Taglia sulle Armi
 - [ ] - Armi a distanza usate in mischia — c'è una penalità o non si possono usare? (Mischia è solo un flag, non dice se c'è penalità.)
-- [ ] - Condizioni
-- [ ] - Bonus statici Simbolo
+- [x] - Condizioni
+- [x] - Bonus statici Simbolo
 - [ ] - Compagno animale
+- [x] - VIC
+- [ ] - classi di prestigio
 
 ## Dati
 
