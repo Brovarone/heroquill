@@ -49,6 +49,13 @@
   padding: 0;
 }
 
+.power-cards {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+}
+
 /* The school gives the colour of the card, of its mark and of the spell hint. */
 .spell-card[data-school="abjuration"],
 .info-tip[data-school="abjuration"],

@@ -34,6 +34,8 @@ export interface SpellLists {
   prepared?: SpellPick;
   /** Granted by the subclass, always prepared and not counted against any limit. */
   alwaysPrepared: string[];
+  /** gv10 priest: powers of owned domains, always available to cast (not in prepared.chosen). */
+  domainPowers?: string[];
   /** gv10 purchased+book: how many spells of the book per level (index 0 = level 1). */
   bookSpellsPerLevel?: readonly number[];
 }
@@ -55,6 +57,8 @@ interface Input {
   slots?: readonly number[];
   /** gv10: how many spells of the book per level (index 0 = level 1). Limits how many can be known. */
   bookSpellsPerLevel?: readonly number[];
+  /** gv10: domains owned by a priest (domain id → level). */
+  domains?: Record<string, number>;
   warnings: Warning[];
 }
 
@@ -233,9 +237,6 @@ export function deriveSpellLists(input: Input): SpellLists {
       );
       const levels = lists.prepared.chosen.map((id) => Number(index.get(id)?.data.level ?? 0));
       if (!canPrepare(levels, slots)) warn(warnings, "spellSlotLevel", { class: classId });
-    } else {
-      // A priest has the powers of the domains always prepared (`grantSpell`): nothing to pick.
-      lists.prepared = resolvePick([], 0, leveled, classId, warnings);
     }
   } else {
     const bookSize = preparation.initial + preparation.perLevel * (level - 1);
@@ -251,5 +252,25 @@ export function deriveSpellLists(input: Input): SpellLists {
       warnings,
     );
   }
+
+  // gv10 priest: powers of owned domains are not picked, they are exposed separately via domainPowers.
+  if (input.domains) {
+    const ownedDomainIds = Object.entries(input.domains)
+      .filter(([, n]) => typeof n === "number" && n > 0)
+      .map(([id]) => id);
+    if (ownedDomainIds.length > 0) {
+      const leveledForDomains = leveled.filter((id) => {
+        const entry = index.get(id);
+        if (!entry) return false;
+        const school = entry.data.school as string | undefined;
+        if (!school) return false;
+        return ownedDomainIds.some(
+          (domainId) => school === domainId || school.startsWith(`${domainId}:`),
+        );
+      });
+      lists.domainPowers = leveledForDomains;
+    }
+  }
+
   return lists;
 }

@@ -21,6 +21,8 @@ export const GROUPS: readonly (readonly string[])[] = [
   ["attacks", "actions"],
   // Spells and the slots they take.
   ["slots", "spells"],
+  // Domain powers of a priest (PD, no slots).
+  ["powers"],
   ["companions"],
   // What do I roll.
   ["checks"],
@@ -51,6 +53,7 @@ export interface LayoutFacts {
   tiles: number;
   pack: number;
   spells: number;
+  powers: number;
   rage: boolean;
   wildShape: boolean;
   bardic: boolean;
@@ -71,6 +74,7 @@ export function estimateHeights(f: LayoutFacts): Record<string, number> {
     actions: 310 + 105 * f.actionCards + 55 * f.actionGroups,
     slots: 540,
     spells: 160 + 175 * f.spells,
+    powers: 160 + 175 * f.powers,
     companions: 195 + 150 * f.companions,
     checks: 830,
     classres: 150 + 90 * f.resources,

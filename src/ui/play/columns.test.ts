@@ -21,6 +21,7 @@ const facts = (over: Partial<LayoutFacts> = {}): LayoutFacts => ({
   tiles: 4,
   pack: 4,
   spells: 0,
+  powers: 0,
   rage: false,
   wildShape: false,
   bardic: false,

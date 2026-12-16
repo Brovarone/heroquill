@@ -39,6 +39,7 @@ import { ClassResources, PlayNotes, Slots } from "./Resources";
 import { Rests } from "./Rests";
 import { AttackRolls, CheckRolls, ModePicker } from "./Rolls";
 import { PlaySpells } from "./SpellList";
+import { PlayPowers } from "../gv10/playPowerList";
 import { GroupTabs, StatusBar } from "./StatusBar";
 import { TableStrip } from "./TableStrip";
 import { DeathSaves, HitDice, HitPoints } from "./Vitals";
@@ -83,7 +84,8 @@ type PanelKey =
   | "actions"
   | "checks"
   | "slots"
-  | "spells";
+  | "spells"
+  | "powers";
 
 interface PanelDef {
   group: PlayGroup;
@@ -122,6 +124,7 @@ const PANELS: Record<PanelKey, PanelDef> = {
   checks: { group: "checks", order: 1, render: () => <CheckRolls /> },
   slots: { group: "magic", order: 1, render: () => <Slots /> },
   spells: { group: "magic", order: 2, render: () => <PlaySpells /> },
+  powers: { group: "powers", order: 1, render: () => <PlayPowers /> },
 };
 
 /** What the character has, for the estimate of how tall each panel is (see `columns.ts`). */
@@ -144,6 +147,7 @@ function layoutFacts(
     tiles: visibleSlots(inventory, c.index).length,
     pack: inventory.filter((i) => !i.equipped).length,
     spells: collectSpellRows(c, s).length,
+    powers: s.spellcasters.reduce((n, x) => n + (x.lists.domainPowers?.length ?? 0), 0),
     rage: s.extraDamage.some((x) => x.kind === "rage"),
     wildShape: s.facts.some((f) => f.kind === "wildShape"),
     bardic: s.facts.some((f) => f.kind === "bardicDie"),
@@ -201,10 +205,15 @@ export function PlayTab() {
   );
   const room = useColumns(root, Boolean(c && s));
   if (!c || !s) return null;
-  const hasMagic = s.spellcasters.length > 0 || collectSpellRows(c, s).length > 0;
-  const groups: PlayGroup[] = hasMagic
-    ? ["combat", "checks", "magic", "resources"]
-    : ["combat", "checks", "resources"];
+  const hasMagic = collectSpellRows(c, s).length > 0;
+  const hasPowers = true;
+  const groups: PlayGroup[] = [
+    "combat",
+    "checks",
+    ...(hasMagic ? (["magic"] as const) : []),
+    ...(hasPowers ? (["powers"] as const) : []),
+    "resources",
+  ];
   // A part that is not there (no magic) opens the first one.
   const open = groups.includes(playGroup.value) ? playGroup.value : "combat";
   parts.current = { groups, open };
@@ -215,6 +224,7 @@ export function PlayTab() {
     const panel = PANELS[key as PanelKey];
     if (!panel) return false;
     if (panel.group === "magic") return hasMagic;
+    if (panel.group === "powers") return hasPowers;
     return key !== "rage" || facts.rage || facts.wildShape;
   };
   const layout = playLayout.value;
