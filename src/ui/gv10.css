@@ -54,6 +54,8 @@
   margin: 1rem 0;
 }
 
+
+
 /* Mostra incantesimi fino al livello: tutto sulla stessa riga. */
 .gv-book-filter {
   display: flex;
@@ -411,6 +413,7 @@
   color: var(--muted);
   border-color: var(--muted);
   background: var(--surface-2);
+  border-radius: 10px;
   cursor: default;
 }
 
@@ -433,6 +436,95 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+}
+
+/* Puntino colore del dominio: riprende la scuola di magia abbinata; rombo nello stile fantasy, come i rombi delle caratteristiche. */
+.gv-domain-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  flex: none;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+:root[data-style="fantasy"] .gv-domain-dot {
+  border-radius: 0;
+  transform: rotate(45deg) scale(0.9);
+}
+
+/* Colore del puntino e del badge del potere per dominio: stessa scala tenua delle magie a schermo (spells.css). */
+.gv-domain-dot[data-domain="fato"],
+.card-badge[data-domain="fato"] {
+  background-color: #6a52a8;
+}
+.gv-domain-dot[data-domain="guerra"],
+.card-badge[data-domain="guerra"] {
+  background-color: #c0502a;
+}
+.gv-domain-dot[data-domain="luce"],
+.card-badge[data-domain="luce"] {
+  background-color: #c9a227;
+}
+.gv-domain-dot[data-domain="morte"],
+.card-badge[data-domain="morte"] {
+  background-color: #a03030;
+}
+.gv-domain-dot[data-domain="natura"],
+.card-badge[data-domain="natura"] {
+  background-color: #4a7c59;
+}
+.gv-domain-dot[data-domain="oscurita"],
+.card-badge[data-domain="oscurita"] {
+  background-color: #b0467f;
+}
+
+/* Domini a griglia: una colonna sui piccoli schermi, tre sui grandi. */
+.gv-domain-grid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+  .gv-domain-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Gruppo dominio: stesso stile dei sottogruppi talenti/benefici (classi, domini, …). */
+.gv-domain-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin: 0.4rem 0;
+  background: var(--surface);
+}
+
+.gv-domain-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.gv-domain-info {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+}
+.gv-domain-name { font-weight: 600; }
+.gv-domain-divider { color: var(--muted); font-size: 0.85em; line-height: 1; }
+.gv-domain-level { color: var(--muted); font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.gv-cost-badge { margin-left: auto; flex: none; }
+
+.gv-domain-group .gv-domain-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
 }
 
 .gv-counter {
@@ -527,6 +619,9 @@
 .play .qs-stat.gv-physical { color: #fff; border-bottom: 4px solid #b03a3a !important; padding-bottom: 0.5rem; }
 .play .qs-stat.gv-magical  { color: #fff; border-bottom: 4px solid #4a6fa5 !important; padding-bottom: 0.5rem; }
 .play .qs-stat.gv-divine   { color: #fff; border-bottom: 4px solid #c9a227 !important; padding-bottom: 0.5rem; }
+
+/* Vantaggio in combattimento: barra sotto come le altre difese della barra di gioco. */
+.play .qs-stat.gv-vic   { color: var(--fg); border-bottom: 4px solid transparent  !important; padding-bottom: 0.5rem; }
 
 /* Difese e attacchi come le monete: etichetta grande sopra, sotto - valore +. Il bordo
    colorato resta quello di .gv-<voce> qui sopra. Font sull'intestazione: il bottone

@@ -119,6 +119,16 @@ const ABILITY_SHORT: Record<string, string> = {
   cha: "CAR",
 };
 
+/** I domini sacerdotali. Ogni dominio ha livelli da 1 a 10. */
+const DOMAINS = [
+  { id: "fato", name: "Fato" },
+  { id: "guerra", name: "Guerra" },
+  { id: "luce", name: "Luce" },
+  { id: "morte", name: "Morte" },
+  { id: "natura", name: "Natura" },
+  { id: "oscurita", name: "Oscurità" },
+];
+
 /** The step of the Level Points of a point-buy (gv10) character: what they buy, and where the free points go. */
 export function PointBuyStep() {
   const ch = character.value;
@@ -129,9 +139,15 @@ export function PointBuyStep() {
 
   const classes = classLevelInputs(ch, c.index);
   const mageLevel = levelInType(classes, "mage");
+  const priestLevel = levelInType(classes, "priest");
   const mages = classes.filter((cl) => cl.classType === "mage");
+  const priests = classes.filter((cl) => cl.classType === "priest");
   const pb = ch.pointBuy ?? emptyPointBuy();
-  const entries = [...c.index.values()].filter((e) => inSystem(e, ch));
+  const [filter, setFilter] = useState("");
+  const query = filter.trim().toLowerCase();
+  const entries = [...c.index.values()]
+    .filter((e) => inSystem(e, ch))
+    .filter((e) => !query || c.name(e.id).toLowerCase().includes(query));
   const byName = (a: Entry, b: Entry) => c.name(a.id).localeCompare(c.name(b.id));
 
   // Preseleziona l'unica caratteristica per i benefici che ne hanno una sola
@@ -185,10 +201,16 @@ export function PointBuyStep() {
     entries
       .filter((e) => e.kind === "feat" && purchaseOfCategory(e.data.category) === category && isFeatAvailable(e))
       .sort((a, b) => featLevel(a) - featLevel(b) || byName(a, b));
+  const nothing = PURCHASE_CATEGORIES.every((category) => featsOf(category).length === 0);
 
   return (
     <>
       <DefensesAttacksPanel />
+
+      <label class="field">
+        <span>{ui("gv10.search")}</span>
+        <input type="search" value={filter} onInput={(e) => setFilter(e.currentTarget.value)} />
+      </label>
 
       {PURCHASE_CATEGORIES.map((category) => {
         const feats = featsOf(category);
@@ -277,7 +299,7 @@ export function PointBuyStep() {
           );
         }
 
-                // I benefici si dividono per pannello come nell'HTML (Generali / Caratteristiche).
+        // I benefici si dividono per pannello come nell'HTML (Generali / Caratteristiche).
         if (category === ("benefit" as PurchaseCategory)) {
           const byPanel = new Map<string, Entry[]>();
           for (const entry of feats) {
@@ -334,7 +356,7 @@ export function PointBuyStep() {
         }
 
 
-return (
+		return (
           <details class="gv-section" key={category}>
             <summary>{ui(`gv10.cat.${category}`)}</summary>
             <ul class="gv-list">
@@ -359,32 +381,30 @@ return (
           </details>
         );
       })}
-      {PURCHASE_CATEGORIES.every((category) => featsOf(category).length === 0) && (
-        <p class="muted">{ui("gv10.empty")}</p>
+      {nothing && (
+        <p class="muted">{query ? ui("gv10.noMatches") : ui("gv10.empty")}</p>
       )}
 
-      <details class="gv-section">
-        <summary>{ui("gv10.book")}</summary>
-        {mages.length === 0 ? (
-          <p class="muted">{ui("gv10.noMage")}</p>
-        ) : (
-          <>
-            <p class="gv-note">{ui("gv10.bookHint")}</p>
-            {mages.map((mage) => {
-              const maxLevel = maxSlotLevel(mageLevel);
-              // bookSpellsPerLevel è solo ciò che la persona ha comprato in Punti Livello:
-              // non si deve mai derivare dalle magie scelte in Incantesimi.
-              const saved: number[] = ch.pointBuy?.bookSpellsPerLevel ?? [];
-              // Fallback visivo solo per personaggi vecchi senza il campo: conta da known,
-              // ma non salva mai automaticamente.
-              const known = ch.spells[mage.classId]?.known ?? [];
-              const knownCount = (lv: number) => known.filter((id) => {
-                const data = c.index.get(id)?.data ?? {};
-                return (data.level as number) === lv;
-              }).length;
-              return (
-                <>
-                  <h4>{c.name(mage.classId)}</h4>
+      {mages.length > 0 && (
+        <details class="gv-section">
+          <summary>{ui("gv10.magic")}</summary>
+          {mages.map((mage) => {
+            const maxLevel = maxSlotLevel(mageLevel);
+            // bookSpellsPerLevel è solo ciò che la persona ha comprato in Punti Livello:
+            // non si deve mai derivare dalle magie scelte in Incantesimi.
+            const saved: number[] = ch.pointBuy?.bookSpellsPerLevel ?? [];
+            // Fallback visivo solo per personaggi vecchi senza il campo: conta da known,
+            // ma non salva mai automaticamente.
+            const known = ch.spells[mage.classId]?.known ?? [];
+            const knownCount = (lv: number) => known.filter((id) => {
+              const data = c.index.get(id)?.data ?? {};
+              return (data.level as number) === lv;
+            }).length;
+            return (
+              <div key={mage.classId}>
+                <details key="book" open>
+                  <summary>{ui("gv10.book")}</summary>
+                  <p class="gv-note">{ui("gv10.bookHint")}</p>
                   <div class="gv-book-levels">
                     {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
                       if (level > maxLevel) return null;
@@ -428,74 +448,137 @@ return (
                     })}
                     <span class="gv-total">{saved.reduce((a, b) => a + b, 0)} totali</span>
                   </div>
-                </>
-              );
-            })}
-          </>
-        )}
-      </details>
-
-      {mages.length > 0 && (
-        <details class="gv-section">
-          <summary>{ui("gv10.slots")}</summary>
-          <p class="gv-note">{ui("gv10.slotsHint")}</p>         
-          {mages.map((mage) => {
-            const maxLvl = maxSlotLevel(mageLevel);
-            return (
-              <>
-                <h4>{c.name(mage.classId)}</h4>
-                <div class="gv-slot-levels">
-                  {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
-                    if (level > maxLvl) return null;
-                    const count = pb.spellSlots[level - 1] ?? 0;
-                    const canAdd = g.remaining >= SLOT_COST && adjustSlot(pb, level, 1, mageLevel) !== pb;
-                    return (
-                      <div key={level} class="gv-level-box">
-                        <span class="gv-level-label">{ui("spells.level", { level })}</span>
-                        <div class="gv-number-controls">
-                          <button
-                            type="button"
-                            class="secondary"
-                            aria-label={ui("gv10.slotRemove", { n: level })}
-                            disabled={count <= 0}
-                            onClick={() =>
-                              updateCharacter((d) => {
-                                d.pointBuy = adjustSlot(
-                                  d.pointBuy ?? emptyPointBuy(),
-                                  level,
-                                  -1,
-                                  mageLevel,
-                                );
-                              })
-                          }>
-                            −
-                          </button>
-                          <span class="gv-counter">{count}</span>
-                          <button
-                            type="button"
-                            class="secondary"
-                            aria-label={ui("gv10.slotAdd", { n: level })}
-                            disabled={!canAdd}
-                            onClick={() =>
-                              updateCharacter((d) => {
-                                d.pointBuy = adjustSlot(
-                                  d.pointBuy ?? emptyPointBuy(),
-                                  level,
-                                  1,
-                                  mageLevel,
-                                );
-                              })
+                </details>
+                <details key="slot" open>
+                  <summary>{ui("gv10.slots")}</summary>
+                  <p class="gv-note">{ui("gv10.slotsHint")}</p>
+                  <div class="gv-slot-levels">
+                    {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
+                      if (level > maxLevel) return null;
+                      const count = pb.spellSlots[level - 1] ?? 0;
+                      const canAdd = g.remaining >= SLOT_COST && adjustSlot(pb, level, 1, mageLevel) !== pb;
+                      return (
+                        <div key={level} class="gv-level-box">
+                          <span class="gv-level-label">{ui("spells.level", { level })}</span>
+                          <div class="gv-number-controls">
+                            <button
+                              type="button"
+                              class="secondary"
+                              aria-label={ui("gv10.slotRemove", { n: level })}
+                              disabled={count <= 0}
+                              onClick={() =>
+                                updateCharacter((d) => {
+                                  d.pointBuy = adjustSlot(
+                                    d.pointBuy ?? emptyPointBuy(),
+                                    level,
+                                    -1,
+                                    mageLevel,
+                                  );
+                                })
                             }>
-                            +
-                          </button>
+                              −
+                            </button>
+                            <span class="gv-counter">{count}</span>
+                            <button
+                              type="button"
+                              class="secondary"
+                              aria-label={ui("gv10.slotAdd", { n: level })}
+                              disabled={!canAdd}
+                              onClick={() =>
+                                updateCharacter((d) => {
+                                  d.pointBuy = adjustSlot(
+                                    d.pointBuy ?? emptyPointBuy(),
+                                    level,
+                                    1,
+                                    mageLevel,
+                                  );
+                                })
+                            }>
+                              +
+                            </button>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </>
+                      );
+                    })}
+                  </div>
+                </details>
+              </div>
             );
           })}
+        </details>
+      )}
+
+      {priests.length > 0 && (
+        <details class="gv-section">
+          <summary>{ui("gv10.cat.domain")}</summary>
+          <p class="gv-note">{ui("gv10.domainHint")}</p>
+          <div class="gv-domain-grid">
+            {DOMAINS.map((domain) => {
+            const domainsMap = pb.domains ?? {};
+            const level = domainsMap[domain.id] ?? 0;
+            // Elenco dei domini aperti in ordine alfabetico: il primo costa 3, il secondo 5, ecc.
+            const openDomainIds = Object.entries(domainsMap)
+              .filter(([, n]) => typeof n === "number" && n > 0)
+              .map(([id]) => id)
+              .sort();
+            const openDomains = openDomainIds.length;
+            // Costo base di questo dominio: se già aperto, è 3 + 2 × (posizione alfabetica).
+            // Se nuovo, è 3 + 2 × openDomains (costo del prossimo dominio da aprire).
+            const alphaIndex = openDomainIds.indexOf(domain.id);
+            const baseCost = level > 0 ? 3 + 2 * alphaIndex : 3 + 2 * openDomains;
+            const canAdd = level < 10 && level < priestLevel && g.remaining >= baseCost;
+            return (
+              <details key={domain.id} class="gv-domain-group" open>
+                <summary class="gv-domain-summary">
+                  <span class="gv-domain-dot" data-domain={domain.id} aria-hidden="true" />
+                  <div class="gv-domain-info">
+                    <span class="gv-domain-name">{domain.name}</span>
+                    <span class="gv-domain-divider">·</span>
+                    <span class="gv-domain-level">{ui("gv10.domainLevel", { n: level })}</span>
+                  </div>
+                  <span class="gv-cost-badge">{ui("gv10.cost", { n: baseCost })}</span>
+                </summary>
+                <div class="gv-domain-controls">
+                  <button
+                    type="button"
+                    class="secondary"
+                    disabled={!canAdd}
+                    onClick={() =>
+                      updateCharacter((draft) => {
+                        const pbDraft = draft.pointBuy ?? emptyPointBuy();
+                        draft.pointBuy = {
+                          ...pbDraft,
+                          domains: { ...pbDraft.domains, [domain.id]: level + 1 },
+                        };
+                      })
+                    }
+                    aria-label={ui("gv10.domainAdd", { n: domain.name })}>
+                    +
+                  </button>
+                  <span class="gv-counter">{level}</span>
+                  <button
+                    type="button"
+                    class="secondary"
+                    disabled={level <= 0}
+                    onClick={() =>
+                      updateCharacter((draft) => {
+                        const pbDraft = draft.pointBuy ?? emptyPointBuy();
+                        const nextDomains = { ...pbDraft.domains };
+                        if ((nextDomains[domain.id] ?? 0) > 0) nextDomains[domain.id] = (nextDomains[domain.id] ?? 0) - 1;
+                        draft.pointBuy = {
+                          ...pbDraft,
+                          domains: nextDomains,
+                        };
+                      })
+                    }
+                    aria-label={ui("gv10.domainRemove", { n: domain.name })}>
+                    −
+                  </button>
+                </div>
+              </details>
+            );
+          })}
+          </div>
         </details>
       )}
 

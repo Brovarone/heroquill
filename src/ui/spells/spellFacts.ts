@@ -74,7 +74,7 @@ export function spellFacts(
     const table = part.damageAtSlotLevel ?? part.damageAtCharacterLevel;
     if (!table) continue;
     const type = part.damageType?.index;
-    const typeName = type ? ui(`hb.o.${type}` as UiKey).toLowerCase() : "";
+    const typeName = type ? (ui(`hb.o.${type}` as UiKey) ?? type).toLowerCase() : "";
     rows.push([
       ui("spells.damage"),
       `${scaled(table, !part.damageAtSlotLevel).replaceAll("MOD", ui("spells.mod"))}${typeName ? ` ${typeName}` : ""}`,
