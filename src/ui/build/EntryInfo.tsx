@@ -259,13 +259,13 @@ export function ClassInfo({
         <Paragraphs text={c.text(classId, "desc")} />
         <Facts
           rows={[
-            (gv ? [[ui("hb.f.hitDie"), `d${data.hitDie}`] as [string, string | undefined]] : [] as [string, string | undefined][]),
+            gv ? [ui("hb.f.hitDie"), `d${data.hitDie}`] : undefined,
             [
               ui("sheet.spellcasting"),
               data.spellcasting ? abilityName(data.spellcasting.ability) : undefined,
             ],
-            (first
-              ? ([
+            ...(first
+              ? [
                   [ui("hb.f.saves"), proficiencies(effects, "save").join(", ")],
                   [ui("sheet.armor"), proficiencies(effects, "armor").join(", ")],
                   [ui("sheet.weapons"), proficiencies(effects, "weapon").join(", ")],
@@ -274,9 +274,9 @@ export function ClassInfo({
                     ui("build.info.choices"),
                     line,
                   ]),
-                ] as [string, string | undefined][])
+                ]
               : []),
-          ]}
+          ].filter((row): row is [string, string | undefined] => row != null)}
         />
         {levelOne.length > 0 && (
           <div class="entry-info-list">

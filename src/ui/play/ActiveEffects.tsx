@@ -13,6 +13,7 @@ import {
   setCustomEffectOn,
   setInspiration,
   setSpellActive,
+  setVic,
 } from "../../engine/play";
 import { inRuleset } from "../../engine/rulesets";
 import { EFFECT_TYPES } from "../../homebrew/catalog";
@@ -21,6 +22,7 @@ import { damageName } from "../damageName";
 import { EffectList, summarize } from "../studio/Effects";
 import { optionLabel } from "../studio/labels";
 import { ConditionIcon, NoteIcon, StarIcon } from "./icons";
+import { VicAdjust } from "../gv10/QuickStatsGv10";
 
 /** Whether the window that adds an effect is open. */
 export const addEffectOpen = signal(false);
@@ -70,6 +72,8 @@ export function effectLine(effect: Effect): string {
   }
 }
 
+/** Whether the window that adds an effect is open. */
+
 /** The button of the panel: it opens the window to add an effect. */
 export function AddEffectButton() {
   return (
@@ -96,10 +100,36 @@ export function ActiveEffectsList() {
   const bardic = play.bardicDie;
   // The 2024 rules call it Heroic Inspiration, and it rolls any die again, not only the d20.
   const heroic = character.value.ruleset === "srd52";
-  if (spells.length === 0 && custom.length === 0 && !play.inspiration && bardic === undefined)
+  if (
+    spells.length === 0 &&
+    custom.length === 0 &&
+    !play.inspiration &&
+    bardic === undefined &&
+    !(play.vic && play.vic > 0)
+  )
     return null;
   return (
     <ul class="plain card-list">
+      {play.vic && play.vic > 0 && (
+        <li class="play-card cond-card effect-card" data-kind="vic">
+          <span class="card-badge" aria-hidden="true">
+            <ConditionIcon />
+          </span>
+          <div class="card-head">
+            <b class="feat-name">{ui("gv10.vic")}</b>
+            <VicAdjust />
+          </div>
+          <button
+            type="button"
+            class="card-btn cond-remove"
+            aria-label={`${ui("play.effectRemove")}: VIC`}
+            title={ui("play.effectRemove")}
+            onClick={() => changePlay((p) => setVic(p, undefined))}
+          >
+            ✕
+          </button>
+        </li>
+      )}
       {play.inspiration && (
         <li
           class="play-card cond-card effect-card insp-card"
@@ -294,6 +324,9 @@ export function AddEffectDialog() {
           </button>
           <h3 id="add-effect-title">{ui("play.effectTitle")}</h3>
           <p class="muted">{ui("play.effectHint")}</p>
+
+          <h4>{ui("gv10.vicName")}</h4>
+          <VicAdjust />
 
           <h4>{ui("play.inspiration")}</h4>
           <div class="cond-picks">

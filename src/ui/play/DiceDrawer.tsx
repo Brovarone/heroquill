@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import { diceOpen } from "../../app/playView";
 import { ui } from "../../i18n/ui";
+import { DiceIcon } from "./DiceIcon";
 import { DiceTray, RollHistory } from "./Rolls";
 
 const close = () => {
@@ -20,7 +21,7 @@ export function DiceButton({ inHead }: { inHead?: boolean }) {
         diceOpen.value = true;
       }}
     >
-      d20
+      <DiceIcon />
     </button>
   );
 }

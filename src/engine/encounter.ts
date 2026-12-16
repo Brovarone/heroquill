@@ -81,6 +81,8 @@ export interface Combatant {
   lair?: boolean;
   /** Damage it resists, is immune to or is vulnerable to, when it has them of its own (a character's, from its sheet). */
   defenses?: Partial<Record<"resistance" | "immunity" | "vulnerability", string[]>>;
+  /** Vantaggio in combattimento: bonus che gli avversari ottengono attaccando questo bersaglio. Assente = 0. */
+  vic?: number;
   notes: string;
 }
 
@@ -501,7 +503,7 @@ export function resetFight(encounter: Encounter): Encounter {
 
 /** A combatant as it is before a fight: see `resetFight`. The effects of the lair stay, at their full length. */
 export function freshCombatant(c: Combatant): Combatant {
-  const { initiative: _initiative, rank: _rank, uses: _uses, legendary, ...kept } = c;
+  const { initiative: _initiative, rank: _rank, uses: _uses, legendary, vic: _vic, ...kept } = c;
   return {
     ...kept,
     ...(legendary && { legendary: { ...legendary, used: 0 } }),
@@ -631,6 +633,15 @@ export function setConditionRounds(
   return { ...c, rounds: n >= 1 ? { ...rest, [id]: n } : rest };
 }
 
+/** Il vantaggio in combattimento che gli avversari ottengono attaccando `c`: assente = 0. */
+export const vicOf = (c: Combatant): number => c.vic ?? 0;
+
+/** Imposta il vantaggio in combattimento di `c`; `undefined` o 0 lo toglie. */
+export function setVic(c: Combatant, value: number | undefined): Combatant {
+  const n = value === undefined ? undefined : Math.max(0, whole(value));
+  return n === undefined ? { ...c, vic: undefined } : { ...c, vic: n };
+}
+
 // ---- Effects ----
 
 /** Hit points never stay above a maximum that an effect raised and that has ended. */
@@ -716,6 +727,7 @@ export const withoutEffects = (c: Combatant): Combatant => ({
   ...c,
   conditions: [],
   rounds: {},
+  vic: undefined,
   effects: [],
 });
 
@@ -809,6 +821,8 @@ function readCombatant(raw: unknown): Combatant | undefined {
       }
     }
   }
+  const vic =
+    typeof r.vic === "number" && Number.isFinite(r.vic) ? clamp(Math.trunc(r.vic), 0, MAX_ROUNDS) : undefined;
   const uses: Record<string, number> = {};
   if (r.uses && typeof r.uses === "object")
     for (const [key, n] of Object.entries(r.uses)) {
@@ -839,6 +853,7 @@ function readCombatant(raw: unknown): Combatant | undefined {
     rounds,
     effects,
     ...(hasDefenses(defenses) && { defenses }),
+    ...(vic !== undefined && { vic }),
     ...(Object.keys(uses).length > 0 && { uses }),
     ...(lg && { legendary: { max: legendaryMax, used: clamp(whole(lg.used), 0, legendaryMax) } }),
     ...(r.surprised === true && { surprised: true }),

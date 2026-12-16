@@ -68,6 +68,7 @@ describe("a gv10 (point-buy) character", () => {
       defense: { reflex: 1, will: 2, fortitude: 0 },
       attack: { physical: 0, magical: 3, divine: 0 },
       spellSlots: [3, 2, 1],
+      domains: {},
     };
     return c;
   };
@@ -80,6 +81,7 @@ describe("a gv10 (point-buy) character", () => {
       attack: { physical: 0, magical: 0, divine: 0 },
       spellSlots: [],
       bookSpellsPerLevel: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      domains: {},
     });
     expect(createCharacter("srd51").system).toBeUndefined();
   });
@@ -106,5 +108,20 @@ describe("a gv10 (point-buy) character", () => {
     const raw = JSON.parse(JSON.stringify(gv10())) as { play: Record<string, unknown> };
     raw.play.actions = { standard: "busy" };
     expect(() => parseCharacter(raw)).toThrow(CharacterParseError);
+  });
+
+  it("accepts domains in pointBuy", () => {
+    // Use the existing createCharacter flow to get a valid base structure
+    const c = createCharacter("srd51", "gv10");
+    c.name = "Test";
+    c.classes = [{ classId: "gv10:class/priest", level: 3 }];
+    c.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+      domains: { fato: 2, guerra: 1, luce: 1 },
+    };
+    const result = parseCharacter(JSON.parse(JSON.stringify(c)));
+    expect(result.pointBuy?.domains).toEqual({ fato: 2, guerra: 1, luce: 1 });
   });
 });

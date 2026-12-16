@@ -573,6 +573,7 @@ function deriveForm(character: Character, index: PackIndex): DerivedSheet {
           ...(subCasting && cast !== data && subCasting.schools && { schools: subCasting.schools }),
           ...(character.system === "gv10" && { slots: character.pointBuy?.spellSlots ?? [] }),
           ...(character.system === "gv10" && { bookSpellsPerLevel: character.pointBuy?.bookSpellsPerLevel ?? [] }),
+          ...(character.system === "gv10" && { domains: character.pointBuy?.domains ?? {} }),
           warnings,
         }),
       });

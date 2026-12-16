@@ -35,12 +35,13 @@ import { GvSummary } from "../sheet/GvSummary";
 import { RulesStep, pickedRules } from "./RulesStep";
 import { StoryStep } from "./StoryStep";
 import { BackgroundStep, EquipmentStep, SpeciesStep } from "./steps";
+import { BookmarkletIcon } from "../play/icons";
 
 interface StepInfo {
   id: StepId;
   title: UiKey;
-  /** A sign for the step: its number among the basics, an icon among the rest. */
-  icon: string;
+  /** A sign for the step: its number among the basics, an icon (text or icon component) among the rest. */
+  icon: string | ComponentChildren;
   /** Short state shown next to the title, e.g. "Wizard 5" or "2 left". */
   status: string;
   /** True when there is nothing left to do in this step. */
@@ -333,7 +334,7 @@ function buildPlan(): { basics: StepInfo[]; refine: StepInfo[] } {
     refine.push({
       id: "spells",
       title: "build.spells",
-      icon: "✦",
+      icon: <BookmarkletIcon />,
       status: left(spells),
       done: spells === 0,
       hint: ui("build.hint.spells"),

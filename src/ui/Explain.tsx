@@ -45,6 +45,8 @@ function nameOf(target: ExplainTarget): string {
       return `${ui(`gv10.save.${target.defense}`)} · ${ui("gv10.savingThrow")}`;
     case "gv10Attack":
       return `${ui(`gv10.attack.${target.attack}`)} · ${ui("gv10.attackBonus")}`;
+    case "vic":
+      return ui("gv10.vic");
     default:
       return "";
   }
@@ -157,17 +159,51 @@ export function ExplainDialog() {
           </button>
           <h3>{ui("explain.title", { what: nameOf(target) })}</h3>
           {explained.forced && <p class="note">{ui("explain.forced")}</p>}
-          <ul class="explain-lines">
-            {explained.lines.map((line, i) => (
-              <li key={`${line.part}-${line.ref ?? ""}-${i}`}>
-                <span>{lineLabel(line)}</span>
-                <b>{line.part === "base" ? line.value : signed(line.value)}</b>
+          <ul
+            class="explain-lines"
+            style={{
+              gridTemplateColumns:
+                target.kind === "holySymbol" ? "1fr" : undefined,
+            }}
+          >
+            {explained.lines.map((line, i) => {
+              if (target.kind === "holySymbol" && line.ref) {
+                const raw = c?.index.get(line.ref)?.data as
+                  | { category?: string; class?: string; minClassLevel?: number; minLevel?: number }
+                  | undefined;
+                const cat = raw?.category === "class" ? String(raw?.class ?? "") : "";
+                const livello = raw?.minClassLevel ?? raw?.minLevel;
+                const nome = content.value?.name(line.ref) ?? line.ref;
+                const desc = content.value?.text(line.ref, "desc") ?? "";
+                const classeLabel = cat ? content.value?.name(cat) ?? cat : "";
+                return (
+                  <li key={`${line.part}-${line.ref}-${i}`}>
+                    <span>
+                      <strong>{nome}</strong>
+                      {classeLabel && livello !== undefined ? (
+                        <small> - {classeLabel} - Livello {livello}</small>
+                      ) : null}
+                      <br />
+                      {desc}
+                    </span>
+                  </li>
+                );
+              }
+              return (
+                <li key={`${line.part}-${line.ref ?? ""}-${i}`}>
+                  <span>{lineLabel(line)}</span>
+                  {line.value !== 0 && (
+                    <b>{line.part === "base" ? line.value : signed(line.value)}</b>
+                  )}
+                </li>
+              );
+            })}
+            {target.kind !== "holySymbol" && (
+              <li class="explain-total">
+                <span>{ui("explain.total")}</span>
+                <b>{shown}</b>
               </li>
-            ))}
-            <li class="explain-total">
-              <span>{ui("explain.total")}</span>
-              <b>{shown}</b>
-            </li>
+            )}
           </ul>
           {explained.also && <OtherSpeeds also={explained.also} />}
         </div>

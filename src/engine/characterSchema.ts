@@ -242,6 +242,7 @@ const CharacterSchema = v.object({
           v.maxLength(9),
         ),
       ),
+      domains: v.optional(v.record(v.string(), v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(10)))),
     }),
   ),
 });

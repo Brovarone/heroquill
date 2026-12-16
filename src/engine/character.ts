@@ -46,6 +46,8 @@ export interface PointBuy {
   spellSlots: number[];
   /** Spells of the book buyable per level: index 0 = level 1, etc. The person sets these counts in Punti Livello, then picks which specific spells in Incantesimi. */
   bookSpellsPerLevel?: number[];
+  /** Domains of a priest: domain id → level (1..10). */
+  domains?: Record<string, number>;
 }
 
 /** Who the character is, in the player's own words. All free text; empty means not written yet. */
@@ -132,6 +134,8 @@ export interface PlayState {
   rounds?: Record<string, number>;
   /** The number written on a condition that carries one (the “x” in rallentato-x, scosso-x…), by condition id. */
   conditionValues?: Record<string, number>;
+  /** Vantaggio in combattimento: il bonus che gli avversari ottengono attaccando questo bersaglio. Assente = 0. */
+  vic?: number;
   inspiration: boolean;
   /** The die of a Bardic Inspiration the character was given, to add to one d20 roll. */
   bardicDie?: number;

@@ -8,6 +8,7 @@ import type { Movement } from "./movement";
 import { OVERRIDE } from "./overrides";
 import { ownedBy } from "./rulesets";
 import { content } from "../app/store";
+import { ui } from "../i18n/ui";
 
 /** A number of the sheet that can be taken apart into what it is made of. */
 export type ExplainTarget =
@@ -29,7 +30,11 @@ export type ExplainTarget =
   /** GV10 saving throw (TSR, TSV, TST): base points, half Will, and feature bonuses. */
   | { kind: "gv10Save"; defense: DefenseKey }
   /** GV10 attack bonus (AF, AM, AD): allocated points plus feature bonuses. */
-  | { kind: "gv10Attack"; attack: AttackKey };
+  | { kind: "gv10Attack"; attack: AttackKey }
+  /** Vantaggio in combattimento: il bonus che gli avversari ottengono attaccando questo bersaglio. */
+  | { kind: "vic" }
+  /** I talenti simbolo sacro del sacerdote: quali bonus dà agli alleati entro 10 quadretti. */
+  | { kind: "holySymbol" };
 
 /** What a line is: the sheet words it, so this module needs no texts. */
 export type ExplainPart =
@@ -48,7 +53,9 @@ export type ExplainPart =
   | "halfWill"
   | "fortitude"
   | "benefit"
-  | "other";
+  | "other"
+  /** The written-in combat advantage value. */
+  | "vic";
 
 export interface ExplainLine {
   part: ExplainPart;
@@ -277,8 +284,8 @@ export function explain(
       const addProficiency = character.system !== "gv10";
       const lines: ExplainLine[] = [
         ...(target.kind === "spellDc" ? [{ part: "base" as const, value: 8 }] : []),
-        { part: "ability", value: sheet.abilities[caster.ability].modifier, ref: caster.ability },
-        ...(addProficiency ? [{ part: "proficiency", value: pb }] : []),
+        { part: "ability" as const, value: sheet.abilities[caster.ability].modifier, ref: caster.ability },
+        ...(addProficiency ? [{ part: "proficiency" as const, value: pb }] : []),
       ];
       return { total, forced: false, lines: withRest(total, lines) };
     }
@@ -401,5 +408,52 @@ export function explain(
       if (a.bonus !== 0) lines.push({ part: "feature", value: a.bonus });
       return { total: a.total, forced: false, lines: withRest(a.total, lines) };
     }
+
+    case "vic": {
+      const play = character.play;
+      const value = play.vic ?? 0;
+      const lines: ExplainLine[] = [
+        { part: "vic" as const, value, label: ui("gv10.vic") },
+      ];
+      // Le condizioni attive che concedono vantaggio in combattimento verso questo personaggio.
+      for (const id of play.conditions) {
+        const granted = vicGrantedBy(id);
+        if (granted !== undefined) {
+          lines.push({
+            part: "feature" as const,
+            value: granted,
+            ref: id,
+            label: content.value?.name(id) ?? id,
+          });
+        }
+      }
+      return { total: value, forced: false, lines };
+    }
+
+    case "holySymbol": {
+      const allIds = [...new Set([...(sheet.features ?? []), ...(character.feats ?? [])])];
+      const symbols = allIds.filter((id) =>
+        id.includes("simbolo-sacro") || id.includes("symbol")
+      );
+      const lines: ExplainLine[] = symbols.map((id) => {
+        const name = content.value?.name(id) ?? id;
+        const desc = content.value?.text(id, "desc");
+        const label = desc ? `${name} — ${desc}` : name;
+        return {
+          part: "feature" as const,
+          value: 0,
+          ref: id,
+          label,
+        };
+      });
+      return { total: 0, forced: false, lines };
+    }
   }
+}
+
+/** The combat advantage a condition in force grants toward whoever has it: `2` for the standard ones. */
+function vicGrantedBy(id: string): number | undefined {
+  const slug = id.split("/").pop() ?? "";
+  if (slug === "prone" || slug === "stunned") return 2;
+  return undefined;
 }

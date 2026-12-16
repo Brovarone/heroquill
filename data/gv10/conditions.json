@@ -167,12 +167,6 @@
 					"type": "modifier",
 					"target": "attack",
 					"value": -2
-				},
-				{
-					"type": "modifier",
-					"target": "defenseReflex",
-					"value": 2,
-					"when": "ranged"
 				}
 			],
 			"data": {

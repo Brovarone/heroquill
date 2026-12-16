@@ -14,9 +14,10 @@ import type { ExhaustionRoll } from "../../engine/exhaustion";
 import { type UiKey, signed, ui } from "../../i18n/ui";
 import { Panel } from "../sheet/parts";
 import { AttackCards, ExtraCards } from "./AttackCards";
+import { DieIcon, type DieSides } from "./DieIcon";
 
 const MODES: D20Mode[] = ["normal", "advantage", "disadvantage"];
-const DICE = [4, 6, 8, 10, 12, 20, 100];
+const DICE: DieSides[] = [4, 6, 8, 10, 12, 20, 100];
 
 function RollButton({
   label,
@@ -172,9 +173,10 @@ export function DiceTray() {
             type="button"
             class="die"
             key={sides}
+            aria-label={`d${sides}`}
             onClick={() => rollDiceText(`d${sides}`, `d${sides}`)}
           >
-            d{sides}
+            <DieIcon sides={sides} />
           </button>
         ))}
       </div>

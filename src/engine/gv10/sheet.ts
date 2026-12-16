@@ -203,7 +203,22 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
   const feats = calculatePLSpent({ purchases: held.purchases, bookSpells: 0, slots: [] });
   const spells = calculatePLSpent({ purchases: [], bookSpells: held.bookSpells, slots: [] });
   const slots = calculatePLSpent({ purchases: [], bookSpells: 0, slots: pointBuy.spellSlots });
-  const total = feats + spells + slots;
+
+  // I domini del sacerdote: il primo livello di un dominio costa 3, 5, 7… (3 + 2 × altri aperti).
+  // I livelli successivi di un dominio già aperto costano lo stesso del primo livello.
+  // L'ordine di apertura si deduce dall'ordine alfabetico degli ID di dominio: il primo dominio
+  // alfabeticamente costa 3, il secondo 5, il terzo 7, ecc. Deterministico, non richiede dati salvati.
+  const domainSelections = character.pointBuy?.domains ?? {};
+  const domainLevels = Object.entries(domainSelections)
+    .filter(([, n]) => typeof n === "number" && n > 0)
+    .sort(([a], [b]) => a.localeCompare(b)) as [string, number][];
+  let domainSpent = 0;
+  domainLevels.forEach(([, level], index) => {
+    const baseCost = 3 + 2 * index;
+    domainSpent += baseCost * level;
+  });
+
+  const total = feats + spells + slots + domainSpent;
 
   const defenseBase = calculateBaseDefenses(character);
   const attackBase = calculateBaseAttacks(character);

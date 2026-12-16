@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from "vitest";
 import { movementLines } from "./movementLines";
+import type { Movement } from "../engine/movement";
 
 describe("the lines of speeds and senses", () => {
   const movement = {
@@ -34,7 +35,12 @@ describe("the lines of speeds and senses", () => {
   it("shows squares for G.V. point-buy instead of feet", () => {
     expect(
       movementLines(
-        { climb: { feet: 3, half: true }, swim: { feet: 3 }, run: { feet: 8 }, crawl: { feet: 3 } },
+        {
+          climb: { feet: 3, half: true },
+          swim: { feet: 3 },
+          run: { feet: 8 },
+          crawl: { feet: 3 },
+        } as Movement,
         {},
         false,
         false,

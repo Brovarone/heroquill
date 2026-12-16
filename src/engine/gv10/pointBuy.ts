@@ -6,4 +6,5 @@ export const emptyPointBuy = (): PointBuy => ({
   attack: { physical: 0, magical: 0, divine: 0 },
   spellSlots: [],
   bookSpellsPerLevel: Array.from({ length: 9 }, () => 0),
+  domains: {},
 });

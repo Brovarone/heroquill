@@ -167,6 +167,19 @@ function Details({ c }: { c: Combatant }) {
                   }
                 />
               </div>
+              <div class="field">
+                <span>VIC</span>
+                <NumberField
+                  label="VIC"
+                  min={0}
+                  max={99}
+                  value={c.vic ?? undefined}
+                  onChange={(n) =>
+                    n !== undefined &&
+                    editCombatant(c.id, (x) => ({ ...x, vic: n === 0 ? undefined : n }))
+                  }
+                />
+              </div>
             </div>
           )}
           {!c.lair && (

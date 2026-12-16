@@ -1,7 +1,7 @@
 import { signal } from "@preact/signals";
 
 /** The parts the play screen is split into on a phone. */
-export const PLAY_GROUPS = ["combat", "checks", "magic", "resources"] as const;
+export const PLAY_GROUPS = ["combat", "checks", "magic", "powers", "resources"] as const;
 export type PlayGroup = (typeof PLAY_GROUPS)[number];
 
 const KEY = "playGroup";

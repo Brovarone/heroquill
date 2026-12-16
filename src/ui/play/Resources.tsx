@@ -11,9 +11,12 @@ import { ResourcesIcon } from "./icons";
 
 /** Spell slots as gems to tap: a filled one is available, a hollow one is spent. */
 export function Slots() {
+  const characterSystem = character.value.system;
   const s = sheet.value;
   const play = character.value.play;
-  if (!s || s.spellcasters.length === 0) return null;
+  // For GV10: neither mage nor priest uses regular spell slots in the play interface.
+  // Hide this section for GV10 characters.
+  if (!s || s.spellcasters.length === 0 || characterSystem === "gv10") return null;
   const levels = s.spellSlots
     .map((total, i) => ({ level: i + 1, total }))
     .filter((x) => x.total > 0);

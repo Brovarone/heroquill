@@ -9,12 +9,13 @@ import { ExplainButton } from "../Explain";
 import { useHoldRepeat } from "../useHoldRepeat";
 import { MoreButton } from "./MoreStats";
 import { beastArmorClass } from "./beastArmorClass";
-import { ChecksIcon, CombatIcon, MagicIcon, ResourcesIcon } from "./icons";
+import { ChecksIcon, CombatIcon, FlameIcon, MagicIcon, ResourcesIcon } from "./icons";
 
 const ICONS: Record<PlayGroup, () => preact.JSX.Element> = {
   combat: CombatIcon,
   checks: ChecksIcon,
   magic: MagicIcon,
+  powers: FlameIcon,
   resources: ResourcesIcon,
 };
 

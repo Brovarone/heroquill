@@ -437,6 +437,13 @@ export function setConditionValue(play: PlayState, id: string, value: number): P
   return { ...play, conditionValues: values };
 }
 
+/** Sets the combat advantage of the character: what attackers add to their to-hit roll against it.
+ * `undefined` or 0 takes it off. */
+export function setVic(play: PlayState, value: number | undefined): PlayState {
+  const n = value === undefined ? undefined : Math.max(0, Math.trunc(value));
+  return n === undefined ? { ...play, vic: undefined } : { ...play, vic: n };
+}
+
 /**
  * Passes a round: one round less for everything that has a limit, and what has none left ends (a
  * condition is taken off). Gives the new state and the ids of what ended.
