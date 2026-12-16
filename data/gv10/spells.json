@@ -246,8 +246,23 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -295,7 +310,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -322,7 +338,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -370,7 +387,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -482,8 +500,23 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -549,12 +582,23 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d4"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -605,8 +649,23 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -657,8 +716,23 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -708,8 +782,23 @@
             "damageAtSlotLevel": {
               "1": "1d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -750,12 +839,23 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d4"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -785,8 +885,23 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "1": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -808,7 +923,10 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor"
+        "maintainAction": "minor",
+        "tempHpAtSlotLevel": {
+          "2": "12"
+        }
       }
     },
     {
@@ -838,8 +956,23 @@
             "damageAtSlotLevel": {
               "2": "1d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -886,7 +1019,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1032,8 +1166,23 @@
             "damageAtSlotLevel": {
               "2": "1d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1125,8 +1274,23 @@
             "damageAtSlotLevel": {
               "2": "2d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "2": "2d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1196,7 +1360,8 @@
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1218,12 +1383,23 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "psichici"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d6"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1250,7 +1426,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1280,8 +1457,23 @@
             "damageAtSlotLevel": {
               "2": "1d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1392,7 +1584,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1419,7 +1612,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1449,8 +1643,23 @@
             "damageAtSlotLevel": {
               "2": "1d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "2": "1d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1497,7 +1706,8 @@
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1570,8 +1780,23 @@
             "damageAtSlotLevel": {
               "3": "2d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "3": "2d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1619,7 +1844,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1646,7 +1872,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1689,12 +1916,23 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "e"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d8"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1764,7 +2002,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -1787,12 +2026,23 @@
         "castAction": "minor",
         "recoveryAction": "standard",
         "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "3": "2d6"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1819,7 +2069,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1867,7 +2118,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -1936,7 +2188,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2027,7 +2280,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2049,12 +2303,23 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "elettrici"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d12"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2102,7 +2367,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2123,12 +2389,23 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "3": "1d10"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2180,8 +2457,23 @@
             "damageAtSlotLevel": {
               "3": "2d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "3": "2d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2229,7 +2521,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2256,7 +2549,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2282,7 +2576,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2330,7 +2625,8 @@
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2353,12 +2649,23 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "psichici"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d12"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2388,8 +2695,23 @@
             "damageAtSlotLevel": {
               "4": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "4": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2502,7 +2824,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2614,7 +2937,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2683,7 +3007,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2714,7 +3039,14 @@
               "4": "2d4"
             }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2767,8 +3099,31 @@
             "damageAtSlotLevel": {
               "4": "2d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "fire"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d4"
+            }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -2798,8 +3153,23 @@
             "damageAtSlotLevel": {
               "4": "2d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "4": "2d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2826,7 +3196,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2854,7 +3225,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2969,8 +3341,23 @@
             "damageAtSlotLevel": {
               "5": "3d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -2997,7 +3384,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3024,7 +3412,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3073,7 +3462,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3093,7 +3483,8 @@
         ],
         "minClassLevel": 5,
         "castAction": "standard",
-        "recoveryAction": "standard"
+        "recoveryAction": "standard",
+        "attackType": "ranged"
       }
     },
     {
@@ -3124,8 +3515,23 @@
             "damageAtSlotLevel": {
               "5": "2d6+3"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "2d6+3"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3155,8 +3561,23 @@
             "damageAtSlotLevel": {
               "5": "3d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3217,8 +3638,23 @@
             "damageAtSlotLevel": {
               "5": "3d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "3d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3245,7 +3681,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3314,7 +3751,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3364,7 +3802,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3415,8 +3854,23 @@
             "damageAtSlotLevel": {
               "5": "5d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "5d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3460,12 +3914,23 @@
         "castAction": "standard",
         "recoveryAction": "minor",
         "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "5": "1d12"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3485,7 +3950,8 @@
         ],
         "minClassLevel": 5,
         "castAction": "minor",
-        "recoveryAction": "standard"
+        "recoveryAction": "standard",
+        "attackType": "melee"
       }
     },
     {
@@ -3515,8 +3981,23 @@
             "damageAtSlotLevel": {
               "5": "5d12"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "5": "5d12"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3586,7 +4067,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3614,7 +4096,8 @@
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3664,7 +4147,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3713,7 +4197,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3741,7 +4226,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3814,8 +4300,23 @@
             "damageAtSlotLevel": {
               "6": "1d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "1d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3863,7 +4364,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -3890,7 +4392,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3917,7 +4420,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -3987,7 +4491,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4056,7 +4561,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4083,7 +4589,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4114,8 +4621,23 @@
             "damageAtSlotLevel": {
               "6": "4d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4146,8 +4668,23 @@
             "damageAtSlotLevel": {
               "6": "4d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4198,8 +4735,23 @@
             "damageAtSlotLevel": {
               "6": "6d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "6d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4250,8 +4802,23 @@
             "damageAtSlotLevel": {
               "6": "5d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "6": "5d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4300,7 +4867,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4322,12 +4890,23 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "6": "4d8"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4369,12 +4948,23 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "psichici"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d6"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4424,8 +5014,23 @@
             "damageAtSlotLevel": {
               "7": "5d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "7": "5d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4455,8 +5060,23 @@
             "damageAtSlotLevel": {
               "7": "4d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "7": "4d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4505,7 +5125,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4527,12 +5148,23 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "7": "4d6"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4559,7 +5191,11 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "tempHpAtSlotLevel": {
+          "7": "5"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4586,7 +5222,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4713,8 +5350,23 @@
             "damageAtSlotLevel": {
               "7": "3d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4742,7 +5394,8 @@
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4769,7 +5422,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4817,7 +5471,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4864,7 +5519,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -4894,8 +5550,23 @@
             "damageAtSlotLevel": {
               "7": "3d12"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d12"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -4949,7 +5620,8 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor"
+        "maintainAction": "minor",
+        "attackType": "melee"
       }
     },
     {
@@ -4976,7 +5648,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5003,7 +5676,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5025,7 +5699,18 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor"
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "7": "3d8"
+            }
+          }
+        ],
+        "attackType": "ranged"
       }
     },
     {
@@ -5077,8 +5762,23 @@
             "damageAtSlotLevel": {
               "7": "5d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "7": "5d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5106,7 +5806,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5133,7 +5834,8 @@
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5163,8 +5865,23 @@
             "damageAtSlotLevel": {
               "8": "3d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "3d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5191,7 +5908,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5218,7 +5936,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5287,7 +6006,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5360,8 +6080,23 @@
             "damageAtSlotLevel": {
               "8": "10d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "10d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5392,7 +6127,18 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor"
+        "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "fisici"
+            },
+            "damageAtSlotLevel": {
+              "8": "2d8+8"
+            }
+          }
+        ],
+        "attackType": "melee"
       }
     },
     {
@@ -5445,8 +6191,23 @@
             "damageAtSlotLevel": {
               "8": "8d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "8d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5473,7 +6234,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5495,12 +6257,23 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "8": "6d8"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5549,7 +6322,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5599,8 +6373,23 @@
             "damageAtSlotLevel": {
               "8": "6d4"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "6d4"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5620,7 +6409,8 @@
         ],
         "minClassLevel": 8,
         "castAction": "standard",
-        "recoveryAction": "minor"
+        "recoveryAction": "minor",
+        "attackType": "ranged"
       }
     },
     {
@@ -5693,8 +6483,23 @@
             "damageAtSlotLevel": {
               "8": "4d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "8": "4d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5743,7 +6548,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5770,7 +6576,8 @@
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5818,7 +6625,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5847,8 +6655,23 @@
             "damageAtSlotLevel": {
               "9": "5d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "9": "5d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -5899,8 +6722,23 @@
             "damageAtSlotLevel": {
               "9": "7d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "9": "7d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -5999,12 +6837,23 @@
         "castAction": "standard",
         "recoveryAction": "minor",
         "maintainAction": "minor",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "9": "3d6+4"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "dex"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -6076,8 +6925,23 @@
             "damageAtSlotLevel": {
               "9": "2d6+1"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "9": "2d6+1"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -6103,7 +6967,8 @@
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6124,7 +6989,8 @@
         ],
         "minClassLevel": 9,
         "castAction": "minor",
-        "recoveryAction": "standard"
+        "recoveryAction": "standard",
+        "attackType": "melee"
       }
     },
     {
@@ -6154,8 +7020,23 @@
             "damageAtSlotLevel": {
               "9": "5d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "9": "5d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6357,12 +7238,23 @@
         "minClassLevel": 10,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "psichici"
+            },
+            "damageAtSlotLevel": {
+              "10": "4d10"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "wis"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6392,8 +7284,23 @@
             "damageAtSlotLevel": {
               "10": "7d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "7d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -6444,8 +7351,23 @@
             "damageAtSlotLevel": {
               "10": "7d10"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "7d10"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6467,12 +7389,23 @@
         "minClassLevel": 10,
         "castAction": "standard",
         "recoveryAction": "standard",
+        "damage": [
+          {
+            "damageType": {
+              "index": "necrotici"
+            },
+            "damageAtSlotLevel": {
+              "10": "8d8"
+            }
+          }
+        ],
         "dc": {
           "dcType": {
             "index": "con"
           },
           "dcSuccess": "none"
-        }
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6539,8 +7472,23 @@
             "damageAtSlotLevel": {
               "10": "2d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "2d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "ranged"
       }
     },
     {
@@ -6592,8 +7540,23 @@
             "damageAtSlotLevel": {
               "10": "5d8"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "5d8"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6666,8 +7629,23 @@
             "damageAtSlotLevel": {
               "10": "3d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "3d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "dex"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {
@@ -6698,8 +7676,23 @@
             "damageAtSlotLevel": {
               "10": "5d6"
             }
+          },
+          {
+            "damageType": {
+              "index": "da"
+            },
+            "damageAtSlotLevel": {
+              "10": "5d6"
+            }
           }
-        ]
+        ],
+        "dc": {
+          "dcType": {
+            "index": "con"
+          },
+          "dcSuccess": "none"
+        },
+        "attackType": "melee"
       }
     },
     {

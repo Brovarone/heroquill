@@ -1,6 +1,6 @@
 # Report incantesimi complessi - conversione da CLAUDE/Sito/incantesimi.htm
 
-Generato: 2026-12-14T08:38:06.299Z
+Generato: 2026-12-16T16:31:13.619Z
 
 ## Riepilogo
 
@@ -35,9 +35,9 @@ Generato: 2026-12-14T08:38:06.299Z
 - necromancy: 33
 - transmutation: 48
 
-## Semplici (danno/dc/effetto numerico): 136
+## Semplici (danno/dc/effetto numerico): 138
 
-## Complessi (solo testo, richiedono revisione manuale): 132
+## Complessi (solo testo, richiedono revisione manuale): 130
 
 ### Elenco incantesimi complessi
 
@@ -249,12 +249,6 @@ Generato: 2026-12-14T08:38:06.299Z
 - ID: gv10:spell/luci-danzanti
 - Livello: 2
 - Scuola: evocation
-- Motivo: nessun danno/dc/effetto numerico rilevato (solo testo)
-
-#### Armatura di ossa
-- ID: gv10:spell/armatura-di-ossa
-- Livello: 2
-- Scuola: necromancy
 - Motivo: nessun danno/dc/effetto numerico rilevato (solo testo)
 
 #### Evoca non morto I
@@ -615,12 +609,6 @@ Generato: 2026-12-14T08:38:06.299Z
 - ID: gv10:spell/occhio-arcano
 - Livello: 7
 - Scuola: divination
-- Motivo: nessun danno/dc/effetto numerico rilevato (solo testo)
-
-#### Spada vivente
-- ID: gv10:spell/spada-vivente
-- Livello: 7
-- Scuola: conjuration
 - Motivo: nessun danno/dc/effetto numerico rilevato (solo testo)
 
 #### Sfere energetiche

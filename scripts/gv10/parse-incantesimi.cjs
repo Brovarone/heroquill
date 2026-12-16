@@ -110,6 +110,33 @@ function parseDamages(text) {
   return out;
 }
 
+// "colpito: 1d6 danni sacri" (attacco con danno al colpo, senza "da")
+function parseHitDamages(text) {
+  const out = [];
+  const re = /colpito:\s*(\d+d\d+(?:\s*\+\s*\d+)?)\s*danni\s+([a-zàèéìòù]+)/gi;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    out.push({ dice: m[1].replace(/\s+/g, ''), typeIt: m[2].toLowerCase() });
+  }
+  return out;
+}
+
+// "2 pf temporanei" / "3 punti ferita temporanei"
+function parseTempHp(text) {
+  const m = /(\d+)\s*(?:pf\s+temporanei|punti\s+ferita\s+temporanei)/i.exec(text);
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+function parseHealings(text) {
+  const out = [];
+  const re = /(\d+d\d+(?:\s*\+\s*(?:\d+|MOD))?)\s*(?:punti\s+ferita|PF|guarigione|punti\s+ferita\s+aggiuntivi)/gi;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    out.push(m[1].replace(/\s+/g, ''));
+  }
+  return out;
+}
+
 // ── 1. Tab (livello) ─────────────────────────────────────────
 const tabs = [];
 let pos = 0;
@@ -203,6 +230,11 @@ for (const panel of panels) {
     const effettoRaw = effettoText(block);
     const effetto = stripTags(effettoRaw);
     const card = cardText(block);
+    // La scheda grigia "Attacco" (es. "attacco: +0 / difesa: riflessi / colpito: 1d6 danni sacri")
+    // segnala che l'incantesimo sferra un attacco: ranged se l'area è a distanza, melee altrimenti.
+    const attackType = /attacco/i.test(card)
+      ? (/distanza/i.test(areaRaw ?? '') ? 'ranged' : 'melee')
+      : undefined;
 
     const azKey = azioniRaw.toLowerCase().replace(/\([^)]*\)/g, '').trim();
     let castAction = actionMap[azKey] || 'standard';
@@ -244,26 +276,27 @@ for (const panel of panels) {
       source = 'manual';
       report.overrides.push({ id, name, level: livello, school });
     } else {
-      // danni da card o effetto
+      // testo pieno su cui cercare (effetto + scheda grigia)
+      const fullText = (effetto + ' ' + card).replace(/\s+/g, ' ');
+
+      // danni da card o effetto (incluso "colpito: X danni Y")
       let damages = [];
-      const cardDmg = parseDamages(card);
-      if (cardDmg.length) damages = cardDmg;
-      else damages = parseDamages(effetto);
+      damages = damages.concat(parseDamages(fullText), parseHitDamages(fullText));
       damages.forEach((d) => {
         const type = damageTypeMap[d.typeIt] || d.typeIt;
         data.damage = data.damage || [];
         data.damage.push({ damageType: { index: type }, damageAtSlotLevel: { [String(livello)]: d.dice } });
       });
 
-      // salva da difesa
-      const defRe = /difesa:\s*([a-zàèéìòù]+)/i.exec(card || effetto);
-      if (defRe && !data.damage) {
+      // salva da difesa (può coesistere con danno, come inflict-wounds)
+      const defRe = /difesa:\s*([a-zàèéìòù]+)/i.exec(fullText);
+      if (defRe) {
         const st = saveMap[defRe[1].toLowerCase()];
         if (st) data.dc = { dcType: { index: st }, dcSuccess: 'none' };
       }
 
       // riduzione danno
-      const rdRe = /riduzione del danno\s+(\d+)\/([a-z, ]+)/i.exec(effetto);
+      const rdRe = /riduzione del danno\s+(\d+)\/([a-z, ]+)/i.exec(fullText);
       if (rdRe) {
         const value = parseInt(rdRe[1], 10);
         const dmgList = rdRe[2].split(',').map((s) => s.trim()).filter(Boolean);
@@ -271,13 +304,25 @@ for (const panel of panels) {
       }
 
       // heal
-      if (/cura|guarigione/i.test(effetto)) {
+      const healings = parseHealings(fullText);
+      if (healings.length) {
+        data.healAtSlotLevel = { [String(livello)]: healings[0] };
+        if (data.damage) delete data.damage;
+      } else if (/cura|guarigione/i.test(fullText)) {
         data.healAtSlotLevel = { [String(livello)]: '1d6+1' };
         if (data.damage) delete data.damage;
       }
+
+      // punti ferita temporanei
+      const tempHp = parseTempHp(fullText);
+      if (tempHp > 0) {
+        data.tempHpAtSlotLevel = { [String(livello)]: String(tempHp) };
+      }
+
+      if (attackType) data.attackType = attackType;
     }
 
-    if (data.damage || data.dc || effects.length > 0 || data.healAtSlotLevel) {
+    if (data.damage || data.dc || effects.length > 0 || data.healAtSlotLevel || data.tempHpAtSlotLevel) {
       report.simple.push({ id, name, level: livello, school });
     } else {
       report.complex.push({ id, name, level: livello, school, reason: 'nessun danno/dc/effetto numerico rilevato (solo testo)' });
