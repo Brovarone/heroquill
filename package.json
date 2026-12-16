@@ -24,6 +24,7 @@
     "site:sheets": "tsx scripts/print-check/blankSheets.ts",
     "export:print-characters": "tsx scripts/print-check/export.ts",
     "icons": "node scripts/make-icons.mjs",
+  "docs:icons": "node scripts/make-html-icons.mjs",
     "data:srd51": "tsx scripts/srd51/build.ts",
     "data:srd52": "tsx scripts/srd52/build.ts",
     "docs:pack": "tsx scripts/pack-docs.ts"
