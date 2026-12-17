@@ -356,35 +356,45 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           {name}
         </button>
         <span class="card-meta">
-          {[
-            !s.gv10 && school,
-            time,
-            sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-          {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
-          {data.ritual && <abbr title={ui("spells.ritual")}>R</abbr>}
-          {row.atWill && <abbr title={ui("spells.atWill")}>∞</abbr>}
+          {s.gv10 ? (
+            <>
+              {caster?.reserve && (
+                <>
+                  <span class="stone-action-icon"><WizardStaffIcon /></span>
+                  <StoneBadge
+                    kind="standard"
+                    state="intact"
+                    label={ui("gv10.action.standard")}
+                    className="stone-badge--compact"
+                  />
+                </>
+              )}
+              {caster?.reserve && sa?.recovery && <span class="stone-gap" />}
+              {sa?.recovery && (
+                <>
+                  <span class="stone-action-icon"><RapidshareArrowIcon /></span>
+                  <StoneBadge
+                    kind="minor"
+                    state="intact"
+                    label={ui("spells.recovery")}
+                    className="stone-badge--compact"
+                  />
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              {[school, time, sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`]
+                .filter(Boolean)
+                .join(" · ")}
+              {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
+              {data.ritual && <abbr title={ui("spells.ritual")}>R</abbr>}
+              {row.atWill && <abbr title={ui("spells.atWill")}>∞</abbr>}
+            </>
+          )}
         </span>
       </div>
 
-      {caster?.reserve && (
-        <StoneBadge
-          kind="standard"
-          state="intact"
-          icon={WizardStaffIcon}
-          label={ui("gv10.action.standard")}
-        />
-      )}
-      {sa?.recovery && (
-        <StoneBadge
-          kind="minor"
-          state="intact"
-          icon={RapidshareArrowIcon}
-          label={ui("spells.recovery")}
-        />
-      )}
       {caster?.reserve && (
         <span
           class="money-bag"

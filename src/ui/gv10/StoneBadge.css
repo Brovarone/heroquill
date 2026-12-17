@@ -54,6 +54,36 @@
   line-height: 1;
 }
 
+/* Badge compatto per la testata delle carte: più piccolo, icona visibile. */
+.stone-badge--compact {
+  font-size: 0.72rem;
+  padding: 0.12rem 0.5rem;
+  gap: 0.3em;
+  border-radius: var(--radius-sm);
+}
+.stone-badge--compact .stone-badge__icon {
+  width: 1rem;
+  height: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icona standalone accanto al badge (senza essere dentro StoneBadge). */
+.stone-action-icon {
+  width: 1rem;
+  height: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Spazio tra badge cast e badge recupero. */
+.stone-gap {
+  display: inline-block;
+  width: 0.5rem;
+}
+
 /* La crepa appare solo nello stato cracked */
 .stone-badge::after,
 .stone-badge--intact::after {

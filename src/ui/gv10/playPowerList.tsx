@@ -39,7 +39,6 @@ import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
 import type { SpellRow } from "../spellRows";
 import { spellDetail } from "../spells/SpellInfo";
-import { spellActionLabel } from "../spells/spellFacts";
 
 /** The powers whose last attack was a critical hit: its damage rolls the dice twice, once. */
 const criticalPower = signal<string | undefined>(undefined);
@@ -131,7 +130,6 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const critical = criticalPower.value === id;
   // Il potere porta la scuola = id del dominio (es. "natura" o "natura:sottoscuola"): ne riprende il colore a schermo.
   const domainId = (data.school ?? "").split(":")[0];
-  const time = c.text(id, "castingTime")?.split(",")[0];
 
   const hasEffects = (c.index.get(id)?.effects.length ?? 0) > 0;
   const active = (play.activeSpells ?? []).includes(id);
@@ -235,35 +233,32 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           {name}
         </button>
         <span class="card-meta">
-          {[
-            time,
-            sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`,
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-          {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
-          {infervorato && c.text(id, "infervorato") && (
-            <span class="infervorato-row">{c.text(id, "infervorato")}</span>
+          {pdReserve && (
+            <>
+              <span class="stone-action-icon"><RodOfAsclepiusIcon /></span>
+              <StoneBadge
+                kind="standard"
+                state="intact"
+                label={ui("gv10.action.standard")}
+                className="stone-badge--compact"
+              />
+            </>
+          )}
+          {pdReserve && sa?.recovery && <span class="stone-gap" />}
+          {sa?.recovery && (
+            <>
+              <span class="stone-action-icon"><RapidshareArrowIcon /></span>
+              <StoneBadge
+                kind="minor"
+                state="intact"
+                label={ui("spells.recovery")}
+                className="stone-badge--compact"
+              />
+            </>
           )}
         </span>
       </div>
 
-      {pdReserve && (
-        <StoneBadge
-          kind="standard"
-          state="intact"
-          icon={RodOfAsclepiusIcon}
-          label={ui("gv10.action.standard")}
-        />
-      )}
-      {sa?.recovery && (
-        <StoneBadge
-          kind="minor"
-          state="intact"
-          icon={RapidshareArrowIcon}
-          label={ui("spells.recovery")}
-        />
-      )}
       {pdReserve && (
         <span
           class={`money-bag${infervorato ? " infervorato" : ""}`}
