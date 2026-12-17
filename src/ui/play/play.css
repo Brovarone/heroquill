@@ -719,6 +719,7 @@ fieldset.segmented {
   .play[data-group="combat"] .pg[data-g="combat"],
   .play[data-group="checks"] .pg[data-g="checks"],
   .play[data-group="magic"] .pg[data-g="magic"],
+  .play[data-group="powers"] .pg[data-g="powers"],
   .play[data-group="resources"] .pg[data-g="resources"] {
     display: block;
   }

@@ -55,7 +55,7 @@ function damageUsedSignal(id: string): Signal<boolean> {
 }
 
 /** The powers of a priest: the domain powers of a priest caster, always available. */
-function priestPowers(s: DerivedSheet): SpellRow[] {
+export function priestPowers(s: DerivedSheet): SpellRow[] {
   const rows: SpellRow[] = [];
   const seen = new Set<string>();
   for (const caster of s.spellcasters) {

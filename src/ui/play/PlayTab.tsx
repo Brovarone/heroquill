@@ -39,7 +39,7 @@ import { ClassResources, PlayNotes, Slots } from "./Resources";
 import { Rests } from "./Rests";
 import { AttackRolls, CheckRolls, ModePicker } from "./Rolls";
 import { PlaySpells } from "./SpellList";
-import { PlayPowers } from "../gv10/playPowerList";
+import { PlayPowers, priestPowers } from "../gv10/playPowerList";
 import { GroupTabs, StatusBar } from "./StatusBar";
 import { TableStrip } from "./TableStrip";
 import { DeathSaves, HitDice, HitPoints } from "./Vitals";
@@ -206,7 +206,10 @@ export function PlayTab() {
   const room = useColumns(root, Boolean(c && s));
   if (!c || !s) return null;
   const hasMagic = collectSpellRows(c, s).length > 0;
-  const hasPowers = true;
+
+  // The panels the character has and the person has not hidden, in the columns they asked for.
+  const facts = layoutFacts(c, s);
+  const hasPowers = priestPowers(s).length > 0;
   const groups: PlayGroup[] = [
     "combat",
     "checks",
@@ -217,9 +220,6 @@ export function PlayTab() {
   // A part that is not there (no magic) opens the first one.
   const open = groups.includes(playGroup.value) ? playGroup.value : "combat";
   parts.current = { groups, open };
-
-  // The panels the character has and the person has not hidden, in the columns they asked for.
-  const facts = layoutFacts(c, s);
   const present = (key: string) => {
     const panel = PANELS[key as PanelKey];
     if (!panel) return false;
