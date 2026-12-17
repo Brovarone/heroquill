@@ -368,6 +368,17 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
         </span>
       </div>
 
+      {caster?.reserve && (
+        <span
+          class="money-bag"
+          data-reserve={caster.reserve}
+          title={reserveName(caster.reserve)}
+          aria-label={`${reserveName(caster.reserve)} ${pointCost}`}
+        >
+          {pointCost}
+        </span>
+      )}
+
       {choosing && (
         <div class="spell-slot-pick">
           <small>{ui("play.spellAtSlot")}</small>
@@ -473,15 +484,6 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                       : ui(slots.length > 0 ? "play.noSlotShort" : "play.noUseShort")}
                   </button>
                 )}
-                {caster?.reserve && (
-                  <span
-                    class="gv-cost-badge"
-                    title={reserveName(caster?.reserve ?? "")}
-                    aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
-                  >
-                    {pointCost}
-                  </span>
-                )}
               </>
             ) : (
               <>
@@ -495,15 +497,6 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                     ? ui("play.cast")
                     : ui(slots.length > 0 ? "play.noSlotShort" : "play.noUseShort")}
                 </button>
-                {caster?.reserve && (
-                  <span
-                    class="gv-cost-badge"
-                    title={reserveName(caster?.reserve ?? "")}
-                    aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
-                  >
-                    {pointCost}
-                  </span>
-                )}
               </>
             ))}
           {reserveProblem && <small class="card-warn">{reserveProblem}</small>}

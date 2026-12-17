@@ -441,6 +441,71 @@
   border-color: var(--accent);
 }
 
+/* ---- Badge costo a forma di sacchetto (money bag) ----
+   Stessa sfumatura di gv-magical / gv-divine (blu magia, giallo divino). */
+.money-bag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.35rem;
+  margin-top: 0.15rem;
+  background: var(--gv-color-magical);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1;
+  border-radius: 45% 45% 50% 50% / 30% 30% 65% 65%;
+  box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.12);
+  cursor: default;
+}
+
+.money-bag[data-reserve="pd"] {
+  background: var(--gv-color-divine);
+}
+
+/* Gathered top / ruffle */
+.money-bag::before {
+  content: "";
+  position: absolute;
+  top: -0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.2rem;
+  height: 0.5rem;
+  background: color-mix(in srgb, var(--gv-color-magical) 70%, #000);
+  border-radius: 50% 50% 25% 25%;
+}
+
+.money-bag[data-reserve="pd"]::before {
+  background: color-mix(in srgb, var(--gv-color-divine) 70%, #000);
+}
+
+/* Drawstring tie */
+.money-bag::after {
+  content: "";
+  position: absolute;
+  top: -0.05rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1rem;
+  height: 0.2rem;
+  background: color-mix(in srgb, var(--gv-color-magical) 50%, #000);
+  border-radius: 999px;
+}
+
+.money-bag[data-reserve="pd"]::after {
+  background: color-mix(in srgb, var(--gv-color-divine) 50%, #000);
+}
+
+/* Quando il costo è già di proprietà: accent del tema */
+.money-bag.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.12);
+}
+
 /* Chip della caratteristica per i benefici di caratteristica già presi. Usa --ab già definito su [data-ability] in rolls.css. */
 .gv-ability-badge[data-ability] {
   min-width: auto;

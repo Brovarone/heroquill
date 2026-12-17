@@ -249,6 +249,17 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
         </span>
       </div>
 
+      {pdReserve && (
+        <span
+          class="money-bag"
+          data-reserve={caster?.reserve ?? ""}
+          title={reserveName(caster?.reserve ?? "")}
+          aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
+        >
+          {pointCost}
+        </span>
+      )}
+
       <div class="card-actions">
         {canLaunch && (
           <>
@@ -320,15 +331,6 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               >
                 {ui("play.cast")}
               </button>
-            )}
-            {pdReserve && (
-              <span
-                class="gv-cost-badge"
-                title={reserveName(caster?.reserve ?? "")}
-                aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
-              >
-                {pointCost}
-              </span>
             )}
           </>
         )}
