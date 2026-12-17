@@ -234,7 +234,7 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
         </button>
         <span class="card-meta">
           {pdReserve && (
-            <>
+            <span class="stone-action-line">
               <span class="stone-action-icon"><RodOfAsclepiusIcon /></span>
               <StoneBadge
                 kind="standard"
@@ -242,11 +242,11 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                 label={ui("gv10.action.standard")}
                 className="stone-badge--compact"
               />
-            </>
+            </span>
           )}
           {pdReserve && sa?.recovery && <span class="stone-gap" />}
           {sa?.recovery && (
-            <>
+            <span class="stone-action-line">
               <span class="stone-action-icon"><RapidshareArrowIcon /></span>
               <StoneBadge
                 kind="minor"
@@ -254,7 +254,7 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                 label={ui("spells.recovery")}
                 className="stone-badge--compact"
               />
-            </>
+            </span>
           )}
         </span>
       </div>

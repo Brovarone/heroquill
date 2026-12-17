@@ -78,6 +78,13 @@
   justify-content: center;
 }
 
+/* Coppia icona + badge, allineata al centro rispetto all'icona. */
+.stone-action-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
 /* Spazio tra badge cast e badge recupero. */
 .stone-gap {
   display: inline-block;

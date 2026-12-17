@@ -359,7 +359,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           {s.gv10 ? (
             <>
               {caster?.reserve && (
-                <>
+                <span class="stone-action-line">
                   <span class="stone-action-icon"><WizardStaffIcon /></span>
                   <StoneBadge
                     kind="standard"
@@ -367,11 +367,11 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                     label={ui("gv10.action.standard")}
                     className="stone-badge--compact"
                   />
-                </>
+                </span>
               )}
               {caster?.reserve && sa?.recovery && <span class="stone-gap" />}
               {sa?.recovery && (
-                <>
+                <span class="stone-action-line">
                   <span class="stone-action-icon"><RapidshareArrowIcon /></span>
                   <StoneBadge
                     kind="minor"
@@ -379,7 +379,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                     label={ui("spells.recovery")}
                     className="stone-badge--compact"
                   />
-                </>
+                </span>
               )}
             </>
           ) : (
