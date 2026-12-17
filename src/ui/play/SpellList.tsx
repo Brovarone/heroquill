@@ -356,7 +356,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
         </button>
         <span class="card-meta">
           {[
-            school,
+            !s.gv10 && school,
             time,
             sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`,
           ]
