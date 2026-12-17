@@ -27,10 +27,15 @@ import { distance } from "../../i18n/units";
 import { Panel, Paragraphs } from "../sheet/parts";
 import { useHoldRepeat } from "../useHoldRepeat";
 import { ActiveEffectsList, AddEffectButton } from "./ActiveEffects";
-import { ConditionIcon } from "./icons";
+import { ConditionIcon, ResourcesIcon } from "./icons";
 
 /** The slug of a condition: `srd51:condition/blinded` is `blinded`. */
 const slugOf = (id: string) => id.split("/")[1] ?? "";
+
+/** Nome dell'icona (scritto in conditions.json nel campo `data.icon`) → componente React. */
+const ICON_BY_NAME: Record<string, typeof ConditionIcon> = {
+  resources: ResourcesIcon,
+};
 
 /** How many rounds a condition has left: a number to type, with buttons to change it; nothing is no limit. */
 function RoundsField({ id, name }: { id: string; name: string }) {
@@ -177,6 +182,41 @@ function Exhaustion() {
   );
 }
 
+/** Infervorato: entra in vigore da solo quando il sacerdote ha i Punti Divini a metà o meno,
+   come il sanguinante. Non si toglie a mano: sparisce da solo quando si risale sopra la metà. */
+function Infervorato() {
+  const c = content.value;
+  const play = character.value.play;
+  const s = sheet.value;
+  if (!c || !play || !s) return null;
+  const pd = s.resources.find((r) => r.id === "reserve:pd");
+  if (!pd) return null;
+  const left = Math.max(0, pd.max - (play.resourcesUsed?.[pd.id] ?? 0));
+  if (left > Math.floor(pd.max / 2)) return null;
+  const name = c.name("gv10:condition/infervorato");
+  const desc = c.text("gv10:condition/infervorato", "desc");
+  const entry = c.index.get("gv10:condition/infervorato");
+  const icon = typeof entry?.data?.icon === "string" ? entry.data.icon : undefined;
+  const Icon = icon ? (ICON_BY_NAME[icon] ?? ConditionIcon) : ConditionIcon;
+  return (
+    <ul class="plain card-list">
+      <li class="play-card cond-card" data-condition="infervorato">
+        <span class="card-badge" aria-hidden="true">
+          <Icon />
+        </span>
+        <div class="card-head">
+          <b class="feat-name">{name}</b>
+          <span class="card-meta">{ui("play.conditionActive")}</span>
+        </div>
+        <details class="cond-rules">
+          <summary>{ui("play.conditionRules")}</summary>
+          <Paragraphs text={desc} />
+        </details>
+      </li>
+    </ul>
+  );
+}
+
 /**
  * The conditions of the rules: the ones in force first, as cards with their rules and a button that
  * removes them; the list of all of them stays folded until a new one is wanted.
@@ -186,6 +226,10 @@ export function Conditions() {
   const play = character.value.play;
   if (!c) return null;
   const gv10 = character.value.system === "gv10";
+  // Per gv10 il contatore dei round di una condizione attiva si vede solo se la
+  // condizione lo dichiara con `data.countdown: true` in conditions.json.
+  const countsRounds = (e: { data?: Record<string, unknown> }) =>
+    !gv10 || (e.data as { countdown?: boolean })?.countdown !== false;
   const conditions = [...c.index.values()]
     .filter(
       (e) =>
@@ -199,7 +243,10 @@ export function Conditions() {
     (e) => play.conditions.includes(e.id) && !isExhaustionCondition(e.id),
   );
   const others = conditions.filter(
-    (e) => !active.includes(e) && !(isExhaustionCondition(e.id) && tired),
+    (e) =>
+      !active.includes(e) &&
+      !(isExhaustionCondition(e.id) && tired) &&
+      e.id !== "gv10:condition/infervorato",
   );
   const toggle = (id: string) =>
     changePlay((p) => (isExhaustionCondition(id) ? setExhaustion(p, 1) : toggleCondition(p, id)));
@@ -296,6 +343,7 @@ export function Conditions() {
         </ul>
       )}
       {tired && <Exhaustion />}
+      <Infervorato />
       {active.length > 0 && (
         <ul class="plain card-list">
           {active.map((e) => {
@@ -314,7 +362,7 @@ export function Conditions() {
                 <b class="feat-name">{c.name(e.id)}</b>
                 <span class="card-meta">
                   {ui("play.conditionActive")}
-                  {roundsLeft(play, e.id) !== undefined &&
+                  {countsRounds(e) && roundsLeft(play, e.id) !== undefined &&
                     ` · ${ui(roundsLeft(play, e.id) === 1 ? "play.roundsLeftOne" : "play.roundsLeft", { n: roundsLeft(play, e.id) ?? 0 })}`}
                 </span>
               </div>
@@ -327,7 +375,7 @@ export function Conditions() {
               >
                 ✕
               </button>
-              <RoundsField id={e.id} name={c.name(e.id)} />
+              {countsRounds(e) && <RoundsField id={e.id} name={c.name(e.id)} />}
               {/-x$/.test(slugOf(e.id)) && <XField id={e.id} name={c.name(e.id)} />}
               <details class="cond-rules">
                 <summary>{ui("play.conditionRules")}</summary>
