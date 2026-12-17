@@ -34,7 +34,14 @@ const ACTION_LABEL: Record<string, UiKey> = {
   standard: "gv10.action.standard",
   move: "gv10.action.move",
   minor: "gv10.action.minor",
+  extended: "gv10.action.extended",
+  maxStandard: "gv10.action.maxStandard",
+  fullRound: "gv10.action.fullRound",
+  free: "gv10.action.free",
+  turn: "gv10.action.turn",
   day: "gv10.action.day",
+  immediateReaction: "gv10.action.immediateReaction",
+  immediateInterrupt: "gv10.action.immediateInterrupt",
 };
 
 /** The words for an action of the round (`standard`, `minor`, `move`, `day`): undefined for anything else. */

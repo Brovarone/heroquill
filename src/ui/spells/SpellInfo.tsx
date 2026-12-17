@@ -21,6 +21,7 @@ export function SpellInfoBody({ id, short = false }: { id: string; short?: boole
   const level = data.level as number;
   const components = (data.components as string[] | undefined)?.join(", ");
   const material = c.text(id, "material");
+
   const rows: [string, string | undefined][] = [
     [ui("spells.castingTime"), c.text(id, "castingTime")],
     [ui("spells.range"), c.text(id, "range")],
@@ -70,6 +71,9 @@ export function SpellInfoBody({ id, short = false }: { id: string; short?: boole
         <p>
           <strong>{ui("spells.higherLevel")}.</strong> {c.text(id, "higherLevel")}
         </p>
+      )}
+      {character.value.system === "gv10" && c.text(id, "infervorato") && (
+        <p class="spell-infervorato">{ui("gv10.infervorato.label")}: {c.text(id, "infervorato")}</p>
       )}
     </>
   );
