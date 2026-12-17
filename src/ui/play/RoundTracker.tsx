@@ -13,6 +13,7 @@ import {
   toggleAction,
 } from "../../engine/gv10/round";
 import { ui } from "../../i18n/ui";
+import { StoneBadge } from "./StoneBadge";
 import "../gv10.css";
 
 /** The spells the person is choosing to keep up at the start of a round, when the actions cannot pay for all. */
@@ -43,18 +44,18 @@ export function RoundTracker() {
       <div class="gv-round-actions">
         {ACTIONS.map((action) => {
           const state = play.actions?.[action] ?? "free";
+          const stoneState = state === "free" ? "intact" : "cracked";
           return (
-            <button
+            <StoneBadge
               key={action}
-              type="button"
-              class="secondary"
-              data-state={state}
-              aria-pressed={state !== "free"}
+              kind={action}
+              state={stoneState}
               disabled={state === "reserved"}
+              ariaPressed={state !== "free"}
               onClick={() => changePlay((p) => toggleAction(p, action), { undo: false })}
             >
               {ui(`gv10.action.${action}`)} · {ui(`gv10.state.${state}`)}
-            </button>
+            </StoneBadge>
           );
         })}
         <button type="button" onClick={newRound}>
