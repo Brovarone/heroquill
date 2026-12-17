@@ -32,7 +32,7 @@ import {
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
 import { startCast } from "../play/CastDialog";
-import { ChecksIcon, FocusIcon, HealIcon, RodOfAsclepiusIcon, SaveIcon } from "../play/icons";
+import { ChecksIcon, FocusIcon, HealIcon, RapidshareArrowIcon, RodOfAsclepiusIcon, SaveIcon } from "../play/icons";
 import { reserveName } from "../reserveName";
 import { StoneBadge } from "./StoneBadge";
 import { damageLabel } from "../rules/ActionButtons";
@@ -254,6 +254,14 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           state="intact"
           icon={RodOfAsclepiusIcon}
           label={ui("gv10.action.standard")}
+        />
+      )}
+      {sa?.recovery && (
+        <StoneBadge
+          kind="minor"
+          state="intact"
+          icon={RapidshareArrowIcon}
+          label={ui("spells.recovery")}
         />
       )}
       {pdReserve && (

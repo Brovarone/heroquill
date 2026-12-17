@@ -46,7 +46,7 @@ import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
 import { reserveName } from "../reserveName";
 import { StoneBadge } from "../gv10/StoneBadge";
-import { WizardStaffIcon } from "./icons";
+import { WizardStaffIcon, RapidshareArrowIcon } from "./icons";
 import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
 import { type SpellRow, collectSpellRows } from "../spellRows";
@@ -375,6 +375,14 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           state="intact"
           icon={WizardStaffIcon}
           label={ui("gv10.action.standard")}
+        />
+      )}
+      {sa?.recovery && (
+        <StoneBadge
+          kind="minor"
+          state="intact"
+          icon={RapidshareArrowIcon}
+          label={ui("spells.recovery")}
         />
       )}
       {caster?.reserve && (
