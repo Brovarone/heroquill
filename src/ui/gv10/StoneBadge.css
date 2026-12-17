@@ -1,7 +1,8 @@
 /* Badge "pietra" per le azioni del round: Standard, Move, Minore.
    Stati: intact (intero) / cracked (rotti, esauriti).
    Si possono affiancare icone a sinistra o destra del testo.
-   Tutti su toni di pietra grigia, diversi solo per calore. */
+   Tutti su toni di pietra grigia, nettamente diversi tra loro
+   (chiaro / medio / scuro) per distinguersi su sfondo scuro. */
 
 .stone-badge {
   --crack: #1a1a1a;
@@ -30,18 +31,18 @@
   cursor: not-allowed;
 }
 
-/* Sfumature di pietra: tutte grigie/pietrose, solo calore diverso */
+/* Sfumature di pietra: grigie, differenziate per luminosità */
 .stone-badge--standard {
-  --stone: linear-gradient(135deg, #b9b6ae, #8d8a83 55%, #a7a49c);
+  --stone: linear-gradient(135deg, #d4cfc4, #b9b3a8 55%, #c9c4ba);
   color: #2b2b2b;
 }
 .stone-badge--move {
-  --stone: linear-gradient(135deg, #9ba4b0, #7b838e 55%, #929aa6);
-  color: #2b3038;
+  --stone: linear-gradient(135deg, #8d96a1, #6f767f 55%, #848c95);
+  color: #1f2a33;
 }
 .stone-badge--minor {
-  --stone: linear-gradient(135deg, #a8a69e, #88867f 55%, #9c9a92);
-  color: #32312c;
+  --stone: linear-gradient(135deg, #7f826e, #5e6051 55%, #707360);
+  color: #2a2c21;
 }
 
 .stone-badge {
