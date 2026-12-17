@@ -117,6 +117,10 @@
     "classType": "rogue",
     "primaryAbility": [
      "dex"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/rogue"
     ]
    }
   },
@@ -130,6 +134,10 @@
     "classType": "warrior",
     "primaryAbility": [
      "str"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/fighter"
     ]
    }
   },
@@ -143,6 +151,11 @@
     "classType": "custom",
     "primaryAbility": [
      "cha"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/mage",
+     "gv10:class/rogue"
     ]
    }
   },
@@ -153,9 +166,13 @@
    "data": {
     "hitDie": 8,
     "hpPerLevel": 5,
-    "classType": "custom",
+    "classType": "priest",
     "primaryAbility": [
      "wis"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/priest"
     ]
    }
   },
@@ -169,6 +186,11 @@
     "classType": "custom",
     "primaryAbility": [
      "str"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/fighter",
+     "gv10:class/mage"
     ]
    }
   },
@@ -182,6 +204,11 @@
     "classType": "custom",
     "primaryAbility": [
      "wis"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/priest",
+     "gv10:class/rogue"
     ]
    }
   },
@@ -195,6 +222,11 @@
     "classType": "custom",
     "primaryAbility": [
      "str"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/fighter",
+     "gv10:class/priest"
     ]
    }
   },
@@ -208,6 +240,11 @@
     "classType": "custom",
     "primaryAbility": [
      "dex"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/fighter",
+     "gv10:class/rogue"
     ]
    }
   },
@@ -221,6 +258,11 @@
     "classType": "custom",
     "primaryAbility": [
      "wis"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/mage",
+     "gv10:class/priest"
     ]
    }
   },
@@ -234,6 +276,10 @@
     "classType": "custom",
     "primaryAbility": [
      "int"
+    ],
+    "prestige": true,
+    "baseClasses": [
+     "gv10:class/mage"
     ]
    }
   }

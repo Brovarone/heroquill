@@ -45,56 +45,58 @@ export function ClassStep() {
       )}
 
       {classes.map((cl, i) => (
-        <fieldset class="class-row" key={cl.classId}>
+        <fieldset class={`class-row${gv?.prestigeClosed?.includes(cl.classId) ? " prestige-closed" : ""}`} key={cl.classId}>
           {i > 0 && <legend>{ui("class.another")}</legend>}
           <div class="step-split">
             <div class="step-fields">
-              <Select
-                label={ui("form.class")}
-                value={cl.classId}
-                options={entriesOfKind("class").filter(
-                  (o) => o.id === cl.classId || !taken.has(o.id),
-                )}
-                onChange={(id) =>
-                  updateCharacter((d) => {
-                    const row = d.classes[i];
-                    if (!row) return;
-                    if (!id) {
-                      if (i > 0) d.classes.splice(i, 1);
-                      return;
-                    }
-                    if (id !== row.classId) {
-                      row.classId = id;
-                      row.subclassId = undefined;
-                      row.hpRolls = undefined;
-                    }
-                  })
-                }
-              />
-              <label class="field">
-                <span>{ui("form.level")}</span>
-                <input
-                  type="number"
-                  min={1}
-                  max={MAX_LEVEL - (total - cl.level)}
-                  value={cl.level}
-                  onBlur={(e) => {
-                    e.currentTarget.value = String(cl.level);
-                  }}
-                  onInput={(e) => {
-                    if (e.currentTarget.value === "") return;
-                    const others = total - cl.level;
-                    const level = Math.min(
-                      MAX_LEVEL - others,
-                      Math.max(1, parseWhole(e.currentTarget.value, 1)),
-                    );
+              <div class="class-pick-row">
+                <Select
+                  label={ui("form.class")}
+                  value={cl.classId}
+                  options={entriesOfKind("class").filter(
+                    (o) => o.id === cl.classId || !taken.has(o.id),
+                  )}
+                  onChange={(id) =>
                     updateCharacter((d) => {
                       const row = d.classes[i];
-                      if (row) row.level = level;
-                    });
-                  }}
+                      if (!row) return;
+                      if (!id) {
+                        if (i > 0) d.classes.splice(i, 1);
+                        return;
+                      }
+                      if (id !== row.classId) {
+                        row.classId = id;
+                        row.subclassId = undefined;
+                        row.hpRolls = undefined;
+                      }
+                    })
+                  }
                 />
-              </label>
+                <label class="field">
+                  <span>{ui("form.level")}</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={MAX_LEVEL - (total - cl.level)}
+                    value={cl.level}
+                    onBlur={(e) => {
+                      e.currentTarget.value = String(cl.level);
+                    }}
+                    onInput={(e) => {
+                      if (e.currentTarget.value === "") return;
+                      const others = total - cl.level;
+                      const level = Math.min(
+                        MAX_LEVEL - others,
+                        Math.max(1, parseWhole(e.currentTarget.value, 1)),
+                      );
+                      updateCharacter((d) => {
+                        const row = d.classes[i];
+                        if (row) row.level = level;
+                      });
+                    }}
+                  />
+                </label>
+              </div>
               {!cl.subclassId && cl.level < (subclassAt(cl.classId) ?? 0) && (
                 <p class="muted subclass-later">
                   {ui("class.subclassAt", { level: subclassAt(cl.classId) ?? 0 })}
@@ -137,21 +139,23 @@ export function ClassStep() {
 
       {classes.length > 0 && (
         <>
-          {gv && (
-            <div class="gv-summary">
-              <div class="gv-row">
-                <span>{ui("gv10.totalLevel")}</span>
-                <b>{gv.totalLevel}</b>
-              </div>
-              <div class="gv-row">
-                <span>{ui("gv10.hp")}</span>
-                <b>{gv.hp}</b>
-              </div>
-              <div class="gv-row">
-                <span>{ui("gv10.pl")}</span>
-                <b>{gv.budget} PL</b>
-              </div>
-            </div>
+          {gv && gv.prestigeClosed.length > 0 && (
+            <ul class="warnings">
+              {gv.prestigeClosed.map((classId) => {
+                const entry = index?.get(classId);
+                const bases = (entry?.data as { baseClasses?: string[] } | undefined)
+                  ?.baseClasses;
+                const baseNames = (bases ?? [])
+                  .map((b) => content.value?.name(b) ?? b)
+                  .join(", ");
+                return (
+                  <li key={classId}>
+                    {content.value?.name(classId) ?? classId} richiede almeno 3 livelli nelle
+                    classi base{baseNames ? ": " + baseNames : ""}.
+                  </li>
+                );
+              })}
+            </ul>
           )}
           <Choices only="class" />
           <p class="muted">{ui("class.total", { level: total })}</p>

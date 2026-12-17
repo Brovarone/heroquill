@@ -83,6 +83,10 @@ export const ClassDataSchema = v.object({
   ),
   // gv10: levels optional for point-buy classes (features come from catalog purchases, not level table)
   levels: v.optional(v.array(LevelRowSchema), []),
+  // gv10: prestige class - names the base classes it asks levels in (>= 3 to open), and the
+  // class types its levels count as for powers, disciplines, styles and pools.
+  prestige: v.optional(v.boolean()),
+  baseClasses: v.optional(v.array(v.string())),
 });
 export type ClassData = v.InferOutput<typeof ClassDataSchema>;
 

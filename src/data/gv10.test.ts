@@ -25,8 +25,10 @@ import {
   freeAttackPoints,
   freeDefensePoints,
   isValidSlotProfile,
+  levelInType,
   maxSlotLevel,
   meetsLevelRequirement,
+  prestigeOpen,
   purchaseOfCategory,
   shortRestGain,
   slotsWithinLevel,
@@ -320,6 +322,65 @@ describe("gv10: class and race data", () => {
         expect(classIdSet.has(d.class as string)).toBe(true);
       }
     }
+  });
+
+  it("prestige class opens when base-class levels sum to 3 or more", () => {
+    const barbaro = {
+      classId: "gv10:class/barbaro",
+      prestige: true,
+      requires: ["gv10:class/fighter"],
+      level: 1,
+      hpPerLevel: 7,
+    } as ClassLevelInput;
+    const fighter2: ClassLevelInput = {
+      classId: "gv10:class/fighter",
+      classType: "warrior",
+      level: 2,
+      hpPerLevel: 7,
+    };
+    const fighter3: ClassLevelInput = {
+      classId: "gv10:class/fighter",
+      classType: "warrior",
+      level: 3,
+      hpPerLevel: 7,
+    };
+    const fighter1: ClassLevelInput = {
+      classId: "gv10:class/fighter",
+      classType: "warrior",
+      level: 1,
+      hpPerLevel: 7,
+    };
+    const rogue2: ClassLevelInput = {
+      classId: "gv10:class/rogue",
+      classType: "rogue",
+      level: 2,
+      hpPerLevel: 5,
+    };
+    expect(prestigeOpen(barbaro, [fighter2])).toBe(false);
+    expect(prestigeOpen(barbaro, [fighter3])).toBe(true);
+    expect(prestigeOpen(barbaro, [fighter1, rogue2])).toBe(false);
+  });
+
+  it("prestige class levels count for the base types they advance", () => {
+    const bardo = {
+      classId: "gv10:class/bardo",
+      classType: "custom",
+      level: 1,
+      hpPerLevel: 5,
+      prestige: true,
+      baseClasses: ["gv10:class/mage", "gv10:class/rogue"],
+      advances: ["mage", "rogue"],
+    } as ClassLevelInput;
+    const mage2: ClassLevelInput = {
+      classId: "gv10:class/mage",
+      classType: "mage",
+      level: 2,
+      hpPerLevel: 4,
+    };
+    const classes: ClassLevelInput[] = [mage2, bardo];
+    expect(levelInType(classes, "mage")).toBe(3);
+    expect(levelInType(classes, "rogue")).toBe(1);
+    expect(levelInType(classes, "warrior")).toBe(0);
   });
 });
 
