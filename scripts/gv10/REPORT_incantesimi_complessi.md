@@ -1,6 +1,6 @@
 # Report incantesimi complessi - conversione da CLAUDE/Sito/incantesimi.htm
 
-Generato: 2026-12-17T16:42:28.645Z
+Generato: 2026-12-17T18:13:57.806Z
 
 ## Riepilogo
 

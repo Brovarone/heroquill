@@ -351,7 +351,7 @@ for (const panel of panels) {
     const desc = descParts.join(' ').replace(/\s+/g, ' ').trim();
 
     strings[`${fullSlug}.name`] = name;
-    strings[`${fullSlug}.desc`] = descOverride || (desc || effectFallback(name));
+    strings[`${fullSlug}.desc`] = descOverride || desc;
     strings[`${fullSlug}.castingTime`] = castActionLabel(castAction);
     strings[`${fullSlug}.range`] = areaRaw ? rangeLabel(areaRaw) : '';
     strings[`${fullSlug}.duration`] = durationLabel(durataRaw);
@@ -453,6 +453,6 @@ function castActionLabel(a) { const m = { standard: 'Azione standard', minor: 'A
 function rangeLabel(r) { return r; }
 function durationLabel(d) {
   if (/istantanea/i.test(d)) return 'Istantanea';
-  if (/mantenere/i.test(d)) return `Mantenere (${d})`;
+  if (/mantenere/i.test(d)) return 'Mantenere';
   return d;
 }
