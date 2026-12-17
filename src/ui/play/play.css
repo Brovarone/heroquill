@@ -50,7 +50,7 @@
 }
 
 /* Buttons on the play screen are comfortable to hit with a thumb. */
-.play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge) {
+.play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge):not(.dice-fab) {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--border);
@@ -70,7 +70,7 @@
   cursor: not-allowed;
 }
 
-:root[data-style="fantasy"] .play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge) {
+:root[data-style="fantasy"] .play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge):not(.dice-fab) {
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.04em;

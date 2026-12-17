@@ -107,12 +107,30 @@ const EXTRA_FACTS = new Set(["rageDamage", "sneakAttack", "martialArts"]);
 export function ClassResources() {
   const c = content.value;
   const s = sheet.value;
+  const play = character.value.play;
   if (!c || !s) return null;
   // What the extra damage panel of the rolls covers is not listed twice.
   const facts = s.facts.filter((f) => !EXTRA_FACTS.has(f.kind));
   const listed = new Set(Object.values(shownFeatures(c, s)).flat());
   const resources = s.resources.filter((r) => !(r.entry && listed.has(r.entry)));
   if (resources.length === 0 && facts.length === 0) return null;
+
+  /** Fuoco che sale quando il sacerdote è infervorato (soglia divina a metà o meno). */
+  function InfervoratoParticles() {
+    const parts = 50;
+    return (
+      <span class="infervorato-badge" aria-hidden="true">
+        {Array.from({ length: parts }, (_, i) => {
+          const p = i + 1;
+          const delay = Math.random() * 1;
+          const left = ((p - 1) / (parts - 1)) * 100;
+          return (
+            <span key={i} class="particle" style={{ left: `${left}%`, animationDelay: `${delay}s` }} />
+          );
+        })}
+      </span>
+    );
+  }
 
   return (
     <Panel title={ui("play.classResources")} className="resources-panel">
@@ -125,22 +143,28 @@ export function ClassResources() {
       )}
       {resources.length > 0 && <p class="muted">{ui("play.resourcesHint")}</p>}
       <ul class="plain card-list">
-        {resources.map((r) => (
-          <li class="play-card res-card" key={r.id}>
-            <span class="card-badge" aria-hidden="true" data-domain={resourceDomain(r)}>
-              <ResourcesIcon />
-            </span>
-            <div class="card-head">
-              <b class="feat-name">{resourceLabel(r)}</b>
-              <span class="feat-tags">
-                <span class="card-tag">{recoveryLabel(r)}</span>
+        {resources.map((r) => {
+          const isDivine = r.reserve === "pd";
+          const pdLeft = isDivine && play ? r.max - (play.resourcesUsed?.[r.id] ?? 0) : 0;
+          const infervorato = isDivine && pdLeft <= Math.floor(r.max / 2);
+          return (
+            <li class="play-card res-card" key={r.id}>
+              <span class="card-badge" aria-hidden="true" data-domain={resourceDomain(r)}>
+                <ResourcesIcon />
               </span>
-            </div>
-            <div class="feat-uses">
-              <ResourceControl r={r} />
-            </div>
-          </li>
-        ))}
+              <div class="card-head card-head-res">
+                <b class="feat-name">{resourceLabel(r)}</b>
+                <span class="feat-tags">
+                  <span class="card-tag">{recoveryLabel(r)}</span>
+                </span>
+                {infervorato && <InfervoratoParticles />}
+              </div>
+              <div class="feat-uses">
+                <ResourceControl r={r} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </Panel>
   );
