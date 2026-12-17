@@ -45,6 +45,48 @@
   color: #2a2c21;
 }
 
+/* Extended: grigio chiaro caldo */
+.stone-badge--extended {
+  --stone: linear-gradient(135deg, #c9c2b8, #a8a298 55%, #b8b0a6);
+  color: #3a3530;
+}
+
+/* MaxStandard: grigio medio caldo */
+.stone-badge--maxStandard {
+  --stone: linear-gradient(135deg, #a89f94, #8a8278 55%, #9a9086);
+  color: #3a332e;
+}
+
+/* FullRound: grigio scuro caldo */
+.stone-badge--fullRound {
+  --stone: linear-gradient(135deg, #8a7e70, #6e665c 55%, #7c7266);
+  color: #352f2a;
+}
+
+/* Free: grigio molto chiaro, quasi bianco */
+.stone-badge--free {
+  --stone: linear-gradient(135deg, #e4ded6, #d4cfc4 55%, #e4ded6);
+  color: #4a443e;
+}
+
+/* Turn: grigio bluastro chiaro */
+.stone-badge--turn {
+  --stone: linear-gradient(135deg, #b8c0c6, #9aa3a8 55%, #a8b0b6);
+  color: #2d343a;
+}
+
+/* ImmediateReaction: terracotta */
+.stone-badge--immediateReaction {
+  --stone: linear-gradient(135deg, #d8a88c, #c08a6a 55%, #c8987c);
+  color: #4a3226;
+}
+
+/* ImmediateInterrupt: rosso pietra */
+.stone-badge--immediateInterrupt {
+  --stone: linear-gradient(135deg, #c88a8a, #b06a6a 55%, #c07a7a);
+  color: #4a2e2e;
+}
+
 .stone-badge {
   background: var(--stone);
 }

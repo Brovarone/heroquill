@@ -1,7 +1,7 @@
 import type { ComponentChildren, ComponentType } from "preact";
 import "./StoneBadge.css";
 
-export type StoneKind = "standard" | "move" | "minor";
+export type StoneKind = "standard" | "move" | "minor" | "extended" | "maxStandard" | "fullRound" | "free" | "turn" | "day" | "immediateReaction" | "immediateInterrupt";
 export type StoneState = "intact" | "cracked";
 
 export interface StoneBadgeProps {
