@@ -1,4 +1,4 @@
-import { effect, signal } from "@preact/signals";
+import { type Signal, effect, signal } from "@preact/signals";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import {
   addLog,
@@ -9,16 +9,20 @@ import {
   vitals,
 } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
+import { offerUndo } from "../../app/undo";
 import {
   type CastSources,
   type SlotMark,
   canCastAsRitual,
   castOptions,
   isRitualOnly,
+  payCast,
   planCast,
+  refundCast,
   slotMark,
   slotsCameBack,
 } from "../../engine/casting";
+import type { PlayState } from "../../engine/character";
 import type { DerivedSheet } from "../../engine/derive";
 import { durationRounds } from "../../engine/durations";
 import {
@@ -71,6 +75,17 @@ effect(() => {
 
 /** The spell whose last attack was a critical hit: its damage rolls the dice twice, once. */
 const criticalSpell = signal<string | undefined>(undefined);
+
+/** Per spell (gv10 a punti): il danno è già stato usato questo ciclo (si resetta al recupero). */
+const damageUsed = new Map<string, Signal<boolean>>();
+function damageUsedSignal(id: string): Signal<boolean> {
+  let s = damageUsed.get(id);
+  if (!s) {
+    s = signal(false);
+    damageUsed.set(id, s);
+  }
+  return s;
+}
 
 const levelId = (level: number) => `spells-level-${level}`;
 
@@ -152,6 +167,10 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const name = c.name(id);
   const caster = s.spellcasters.find((x) => data.classes?.includes(x.classId)) ?? s.spellcasters[0];
   const modifier = caster ? s.abilities[caster.ability].modifier : 0;
+  // Un incantesimo del sacerdote tira con l'attacco divino, quello del mago con l'attacco magico.
+  const attackLabel: string = caster?.classId?.includes("priest")
+    ? ui("play.spellAttackDivine")
+    : ui("play.spellAttack");
 
   // A class without slots pays for its spells from a reserve of points, up to a limit for each spell.
   const reserveCounter = caster?.reserve
@@ -229,10 +248,48 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const sa = s.gv10 ? spellActions(c.index.get(id)?.data) : undefined;
   const gate = sa ? castSpell(play, id, sa) : undefined;
   const blocked = gate && "refused" in gate ? gate.refused : undefined;
-  const toRecover = sa !== undefined && (play.toRecover ?? []).includes(id);
+  const isGv10 = sa !== undefined;
+  const hasAttack = rolls.attack && caster;
+  const hasHeal = rolls.heal;
+  const hasDamage = rolls.damage.length > 0;
+  // L'incantesimo è già stato lanciato questo ciclo (in attesa di recupero, solo gv10 a punti).
+  const toRecover = isGv10 && (play.toRecover ?? []).includes(id);
+  // Si può lanciare solo se non è già in recupero e si possono pagare i PM/PD.
+  const canLaunch = !toRecover && canCast && options.length > 0;
+  // Il danno si tira solo dopo aver lanciato, poi si disattiva fino al recupero (solo gv10).
+  const damageDisabled = isGv10 ? !toRecover || damageUsedSignal(id).value || !hasDamage : false;
+  const castDisabled = blocked !== undefined || plan.type !== "spend";
   const recovery = sa && toRecover ? recoverSpell(play, id, sa) : undefined;
   const recoverRefusal = recovery && "refused" in recovery ? recovery.refused : undefined;
   const actionsOf = (spell: string) => spellActions(c.index.get(spell)?.data);
+
+  // Spende i PM/PD, mette l'incantesimo in recupero, poi esegue l'atto (attacco / cura / nulla).
+  // Dopo il lancio il danno si può tirare finché non viene usato.
+  const castAndAct = (act: () => void) => {
+    if (blocked !== undefined) return;
+    if (plan.type !== "spend") return;
+    if (sa) {
+      const cd = armorConcentrationCd(character.value, content.value?.index, id);
+      if (cd !== undefined && !window.confirm(ui("play.concentrationArmor", { dc: cd }))) return;
+    }
+    const p = character.value.play;
+    const paid = payCast(p, plan.option);
+    if (paid === p) return;
+    let next: PlayState = paid;
+    if (sa) {
+      const r = castSpell(paid, id, sa);
+      if ("refused" in r) return;
+      next = r.play;
+    }
+    const before = snapshotOf(p);
+    changePlay(() => next, { undo: false });
+    offerUndo(`${name}: ${ui("play.cast")}`, () => {
+      changePlay((pp) => refundCast(restoreCast(pp, before), plan.option), { undo: false });
+    });
+    damageUsedSignal(id).value = false;
+    act();
+  };
+
   const before = snapshotOf(play);
   const cast = () =>
     startCast({
@@ -250,7 +307,8 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
       onCast: (option) => {
         if (sa) {
           const cd = armorConcentrationCd(character.value, content.value?.index, id);
-          if (cd !== undefined && !window.confirm(ui("play.concentrationArmor", { dc: cd }))) return;
+          if (cd !== undefined && !window.confirm(ui("play.concentrationArmor", { dc: cd })))
+            return;
           changePlay(
             (p) => {
               const r = castSpell(p, id, sa);
@@ -339,21 +397,115 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             if (el) el.inert = s.armorClass.untrained;
           }}
         >
-          {canCast && options.length > 0 && (
-            <button
-              type="button"
-              class="card-btn card-primary"
-              disabled={plan.type === "none" || blocked !== undefined}
-              onClick={cast}
-            >
-              {plan.type !== "none" || caster?.reserve
-                ? ui("play.cast")
-                : ui(slots.length > 0 ? "play.noSlotShort" : "play.noUseShort")}
-              {caster?.reserve && options.every((o) => o.kind === "points" || o.left === 0) && (
-                <small> −{pointCost}</small>
-              )}
-            </button>
-          )}
+          {canLaunch &&
+            (isGv10 ? (
+              <>
+                {hasAttack ? (
+                  <button
+                    type="button"
+                    class="card-btn card-primary card-roll card-attack"
+                    disabled={castDisabled}
+                    onClick={() => {
+                      castAndAct(() => {
+                        const roll = rollCheck(
+                          `${name} - ${attackLabel}`,
+                          caster.attackBonus,
+                          undefined,
+                          undefined,
+                          "attack",
+                        );
+                        criticalSpell.value = roll.critical ? id : undefined;
+                      });
+                    }}
+                  >
+                    <ChecksIcon />
+                    <span>{attackLabel}</span>
+                    <b>{signed(caster.attackBonus)}</b>
+                  </button>
+                ) : hasHeal ? (
+                  <button
+                    type="button"
+                    class="card-btn card-primary card-roll card-heal"
+                    disabled={castDisabled}
+                    onClick={() => {
+                      castAndAct(() => {
+                        const label = `${name} - ${ui("play.spellHeal")}`;
+                        let total: number | undefined;
+                        if (rolls.healFixed !== undefined) {
+                          total = rolls.healFixed;
+                          addLog({ label, detail: rolls.heal ?? "", total });
+                        } else if (rolls.heal) {
+                          const roll = rollDiceText(label, rolls.heal);
+                          total = roll?.total;
+                        }
+                        if (total !== undefined) {
+                          const v = vitals();
+                          if (v) changePlay((p) => applyHealing(p, v.max, total));
+                        }
+                      });
+                    }}
+                  >
+                    <HealIcon />
+                    <span>
+                      {ui("play.spellHealDice", {
+                        dice: String(rolls.healFixed ?? rolls.heal ?? ""),
+                      })}
+                    </span>
+                  </button>
+                ) : hasDamage ? (
+                  <button
+                    type="button"
+                    class="card-btn card-primary"
+                    disabled={castDisabled}
+                    onClick={() => castAndAct(() => {})}
+                  >
+                    {ui("play.cast")}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    class="card-btn card-primary"
+                    disabled={castDisabled}
+                    onClick={cast}
+                  >
+                    {plan.type !== "none" || caster?.reserve
+                      ? ui("play.cast")
+                      : ui(slots.length > 0 ? "play.noSlotShort" : "play.noUseShort")}
+                  </button>
+                )}
+                {caster?.reserve && (
+                  <span
+                    class="gv-cost-badge"
+                    title={reserveName(caster?.reserve ?? "")}
+                    aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
+                  >
+                    {pointCost}
+                  </span>
+                )}
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  class="card-btn card-primary"
+                  disabled={castDisabled}
+                  onClick={cast}
+                >
+                  {plan.type !== "none" || caster?.reserve
+                    ? ui("play.cast")
+                    : ui(slots.length > 0 ? "play.noSlotShort" : "play.noUseShort")}
+                </button>
+                {caster?.reserve && (
+                  <span
+                    class="gv-cost-badge"
+                    title={reserveName(caster?.reserve ?? "")}
+                    aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
+                  >
+                    {pointCost}
+                  </span>
+                )}
+              </>
+            ))}
           {reserveProblem && <small class="card-warn">{reserveProblem}</small>}
           {blocked && (
             <small class="card-warn">
@@ -372,15 +524,13 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                     ? ui("gv10.noAction")
                     : undefined
               }
-              onClick={() =>
-                changePlay(
-                  (p) => {
-                    const r = sa ? recoverSpell(p, id, sa) : undefined;
-                    return r && "play" in r ? r.play : p;
-                  },
-                  { undo: false },
-                )
-              }
+              onClick={() => {
+                const r = sa ? recoverSpell(play, id, sa) : undefined;
+                if (r && "play" in r) {
+                  changePlay((_) => r.play, { undo: false });
+                  damageUsedSignal(id).value = false;
+                }
+              }}
             >
               {ui("gv10.recover")}
             </button>
@@ -404,13 +554,13 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               {ui("play.castRitual")}
             </button>
           )}
-          {rolls.attack && caster && (
+          {!isGv10 && rolls.attack && caster && (
             <button
               type="button"
               class="card-btn card-roll card-attack"
               onClick={() => {
                 const roll = rollCheck(
-                  `${name} - ${ui("play.spellAttack")}`,
+                  `${name} - ${attackLabel}`,
                   caster.attackBonus,
                   undefined,
                   undefined,
@@ -420,37 +570,48 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               }}
             >
               <ChecksIcon />
-              <span>{ui("play.spellAttack")}</span>
+              <span>{attackLabel}</span>
               <b>{signed(caster.attackBonus)}</b>
             </button>
           )}
           {rolls.damage.map((part) => {
             const dice = critical ? doubleDice(part.dice) : part.dice;
+            // Il danno si tira solo dopo aver lanciato l'incantesimo (gv10 a punti), poi si disattiva fino al recupero.
             return (
               <button
                 key={`${part.type}${part.dice}`}
                 type="button"
                 class="card-btn card-roll card-damage"
                 data-damage={part.type}
+                disabled={damageDisabled}
                 onClick={() => {
                   rollDiceText(`${name} (${damageLabel(part, dice)})`, dice);
                   criticalSpell.value = undefined;
+                  if (isGv10) damageUsedSignal(id).value = true;
                 }}
               >
                 {damageLabel(part, dice)}
               </button>
             );
           })}
-          {rolls.heal && (
+          {!isGv10 && rolls.heal && (
             <button
               type="button"
               class="card-btn card-roll card-heal"
               onClick={() => {
                 const label = `${name} - ${ui("play.spellHeal")}`;
-                // The highest number on every die: nothing to roll, the total goes to the log.
-                if (rolls.healFixed !== undefined)
-                  addLog({ label, detail: rolls.heal ?? "", total: rolls.healFixed });
-                else if (rolls.heal) rollDiceText(label, rolls.heal);
+                let total: number | undefined;
+                if (rolls.healFixed !== undefined) {
+                  total = rolls.healFixed;
+                  addLog({ label, detail: rolls.heal ?? "", total });
+                } else if (rolls.heal) {
+                  const roll = rollDiceText(label, rolls.heal);
+                  total = roll?.total;
+                }
+                if (total !== undefined) {
+                  const v = vitals();
+                  if (v) changePlay((p) => applyHealing(p, v.max, total));
+                }
               }}
             >
               <HealIcon />

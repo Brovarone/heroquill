@@ -168,7 +168,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "1": "1d6"
@@ -718,7 +718,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "2": "1d8"
@@ -1434,7 +1434,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "3": "1d10"
@@ -2894,7 +2894,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "5": "3d8"
@@ -2979,7 +2979,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "5": "2d6"
@@ -3511,7 +3511,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "6": "4d6"
@@ -4075,7 +4075,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "7": "3d8"
@@ -4281,7 +4281,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "7": "5d8"
@@ -5779,7 +5779,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "10": "5d8"
@@ -6251,7 +6251,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "sacri"
+              "index": "radiant"
             },
             "damageAtSlotLevel": {
               "10": "2d10"

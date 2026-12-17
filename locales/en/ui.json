@@ -1337,6 +1337,7 @@
   "weapon.enchantment": "Enchantment",
   "play.cast": "Cast",
   "play.spellAttack": "Spell attack",
+  "play.spellAttackDivine": "Divine attack",
   "play.spellHeal": "Healing",
   "play.spellHealDice": "Heal {dice}",
   "play.spellSave": "Save DC {dc} ({ability})",

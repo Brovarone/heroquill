@@ -1,4 +1,4 @@
-import { signal } from "@preact/signals";
+import { type Signal, signal } from "@preact/signals";
 import {
   addLog,
   changePlay,
@@ -8,10 +8,11 @@ import {
   vitals,
 } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
-import { type CastSources, castOptions, planCast } from "../../engine/casting";
-import { durationRounds } from "../../engine/durations";
-import type { DerivedSheet } from "../../engine/derive";
+import { offerUndo } from "../../app/undo";
+import { type CastSources, castOptions, payCast, planCast, refundCast } from "../../engine/casting";
 import type { PlayState } from "../../engine/character";
+import type { DerivedSheet } from "../../engine/derive";
+import { durationRounds } from "../../engine/durations";
 import {
   castSpell,
   dropMaintenance,
@@ -30,16 +31,28 @@ import {
 } from "../../engine/play";
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
-import { Panel } from "../sheet/parts";
-import { type SpellRow } from "../spellRows";
-import { spellDetail } from "../spells/SpellInfo";
-import { damageLabel } from "../rules/ActionButtons";
-import { spellActionLabel } from "../spells/spellFacts";
 import { startCast } from "../play/CastDialog";
 import { ChecksIcon, FocusIcon, HealIcon, SaveIcon } from "../play/icons";
+import { reserveName } from "../reserveName";
+import { damageLabel } from "../rules/ActionButtons";
+import { Panel } from "../sheet/parts";
+import type { SpellRow } from "../spellRows";
+import { spellDetail } from "../spells/SpellInfo";
+import { spellActionLabel } from "../spells/spellFacts";
 
 /** The powers whose last attack was a critical hit: its damage rolls the dice twice, once. */
 const criticalPower = signal<string | undefined>(undefined);
+
+/** Per power: has the damage already been spent this cast cycle (reset at recovery). */
+const damageUsed = new Map<string, Signal<boolean>>();
+function damageUsedSignal(id: string): Signal<boolean> {
+  let s = damageUsed.get(id);
+  if (!s) {
+    s = signal(false);
+    damageUsed.set(id, s);
+  }
+  return s;
+}
 
 /** The powers of a priest: the domain powers of a priest caster, always available. */
 function priestPowers(s: DerivedSheet): SpellRow[] {
@@ -57,7 +70,11 @@ function priestPowers(s: DerivedSheet): SpellRow[] {
       rows.push({ id, level, alwaysPrepared: false, atWill: false });
     }
   }
-  return rows.sort((a, b) => a.level - b.level || (content.value?.name(a.id)?.localeCompare(content.value?.name(b.id)) ?? 0));
+  return rows.sort(
+    (a, b) =>
+      a.level - b.level ||
+      (content.value?.name(a.id)?.localeCompare(content.value?.name(b.id)) ?? 0),
+  );
 }
 
 /** One power: name, PD cost, buttons to cast it and roll it. */
@@ -76,6 +93,10 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const name = c.name(id);
   const caster = s.spellcasters.find((x) => data.classes?.includes(x.classId)) ?? s.spellcasters[0];
   const modifier = caster ? s.abilities[caster.ability].modifier : 0;
+  // Un potere del sacerdote tira con l'attacco divino, quello del mago con l'attacco magico.
+  const attackLabel: string = caster?.classId?.includes("priest")
+    ? ui("play.spellAttackDivine")
+    : ui("play.spellAttack");
 
   const reserveCounter = caster?.reserve
     ? s.resources.find((r) => r.id === `reserve:${caster.reserve}`)
@@ -127,6 +148,13 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const sa = s.gv10 ? spellActions(c.index.get(id)?.data) : undefined;
   const gate = sa ? castSpell(play, id, sa) : undefined;
   const blocked = gate && "refused" in gate ? gate.refused : undefined;
+  const hasAttack = rolls.attack && caster;
+  const hasHeal = rolls.heal;
+  const hasDamage = rolls.damage.length > 0;
+  // Si può lanciare solo se non è già in recupero e si possono pagare i PD.
+  const canLaunch = !toRecover && canCast && options.length > 0;
+  const damageDisabled = !toRecover || damageUsedSignal(id).value || !hasDamage;
+  const castDisabled = blocked !== undefined || plan.type !== "spend";
 
   const before = snapshotOf(play);
   const cast = () => {
@@ -140,10 +168,13 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
       sources,
       onCast: () => {
         if (sa) {
-          changePlay((_) => {
-            const r = castSpell(_, id, sa);
-            return "refused" in r ? _ : r.play;
-          }, { undo: false });
+          changePlay(
+            (_) => {
+              const r = castSpell(_, id, sa);
+              return "refused" in r ? _ : r.play;
+            },
+            { undo: false },
+          );
         }
       },
       onUndo: () => {
@@ -154,18 +185,44 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
 
   const recover = () => {
     const r = sa ? recoverSpell(play, id, sa) : undefined;
-    if (r && "play" in r) changePlay((_) => r.play, { undo: false });
+    if (r && "play" in r) {
+      changePlay((_) => r.play, { undo: false });
+      damageUsedSignal(id).value = false;
+    }
+  };
+
+  // Spende i PD, mette il potere in recupero, poi esegue l'atto (attacco / cura / nulla).
+  // Dopo il lancio il danno si può tirare finché non viene usato.
+  const castAndAct = (act: () => void) => {
+    if (blocked !== undefined) return;
+    if (plan.type !== "spend") return;
+    if (sa) {
+      const cd = armorConcentrationCd(character.value, content.value?.index, id);
+      if (cd !== undefined && !window.confirm(ui("play.concentrationArmor", { dc: cd }))) return;
+    }
+    const p = character.value.play;
+    const paid = payCast(p, plan.option);
+    if (paid === p) return;
+    let next: PlayState = paid;
+    if (sa) {
+      const r = castSpell(paid, id, sa);
+      if ("refused" in r) return;
+      next = r.play;
+    }
+    const before = snapshotOf(p);
+    changePlay(() => next, { undo: false });
+    offerUndo(`${name}: ${ui("play.cast")}`, () => {
+      changePlay((pp) => refundCast(restoreCast(pp, before), plan.option), { undo: false });
+    });
+    damageUsedSignal(id).value = false;
+    act();
   };
 
   const actionsOf = (spell: string) => spellActions(c.index.get(spell)?.data);
 
   return (
     <li class="play-card power-card" data-focus={concentrating ? "on" : undefined}>
-      <span
-        class="card-badge"
-        aria-hidden="true"
-        data-domain={domainId || undefined}
-      >
+      <span class="card-badge" aria-hidden="true" data-domain={domainId || undefined}>
         {level === 0 ? "✦" : level}
       </span>
       <div class="card-head">
@@ -180,7 +237,11 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
           {name}
         </button>
         <span class="card-meta">
-          {[school, time, sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`]
+          {[
+            school,
+            time,
+            sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`,
+          ]
             .filter(Boolean)
             .join(" · ")}
           {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
@@ -189,25 +250,92 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
       </div>
 
       <div class="card-actions">
-        {canCast && options.length > 0 && (
-          <button
-            type="button"
-            class="card-btn card-primary"
-            disabled={blocked !== undefined}
-            onClick={cast}
-          >
-            {ui("play.cast")}
-            {pdReserve && <small> −{pointCost}</small>}
-          </button>
+        {canLaunch && (
+          <>
+            {hasAttack ? (
+              <button
+                type="button"
+                class="card-btn card-primary card-roll card-attack"
+                disabled={castDisabled}
+                onClick={() => {
+                  castAndAct(() => {
+                    const roll = rollCheck(
+                      `${name} - ${attackLabel}`,
+                      caster.attackBonus,
+                      undefined,
+                      undefined,
+                      "attack",
+                    );
+                    criticalPower.value = roll.critical ? id : undefined;
+                  });
+                }}
+              >
+                <ChecksIcon />
+                <span>{attackLabel}</span>
+                <b>{signed(caster.attackBonus)}</b>
+              </button>
+            ) : hasHeal ? (
+              <button
+                type="button"
+                class="card-btn card-primary card-roll card-heal"
+                disabled={castDisabled}
+                onClick={() => {
+                  castAndAct(() => {
+                    const label = `${name} - ${ui("play.spellHeal")}`;
+                    let total: number | undefined;
+                    if (rolls.healFixed !== undefined) {
+                      total = rolls.healFixed;
+                      addLog({ label, detail: rolls.heal ?? "", total });
+                    } else if (rolls.heal) {
+                      const roll = rollDiceText(label, rolls.heal);
+                      total = roll?.total;
+                    }
+                    if (total !== undefined) {
+                      const v = vitals();
+                      if (v) changePlay((p) => applyHealing(p, v.max, total));
+                    }
+                  });
+                }}
+              >
+                <HealIcon />
+                <span>
+                  {ui("play.spellHealDice", { dice: String(rolls.healFixed ?? rolls.heal ?? "") })}
+                </span>
+              </button>
+            ) : hasDamage ? (
+              <button
+                type="button"
+                class="card-btn card-primary"
+                disabled={castDisabled}
+                onClick={() => castAndAct(() => {})}
+              >
+                {ui("play.cast")}
+              </button>
+            ) : (
+              <button
+                type="button"
+                class="card-btn card-primary"
+                disabled={castDisabled}
+                onClick={cast}
+              >
+                {ui("play.cast")}
+              </button>
+            )}
+            {pdReserve && (
+              <span
+                class="gv-cost-badge"
+                title={reserveName(caster?.reserve ?? "")}
+                aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
+              >
+                {pointCost}
+              </span>
+            )}
+          </>
         )}
         {blocked === "toRecover" && <small class="card-warn">{ui("gv10.toRecover")}</small>}
         {blocked === "noAction" && <small class="card-warn">{ui("gv10.noAction")}</small>}
         {toRecover && (
-          <button
-            type="button"
-            class="card-btn"
-            onClick={recover}
-          >
+          <button type="button" class="card-btn" onClick={recover}>
             {ui("gv10.recover")}
           </button>
         )}
@@ -220,58 +348,26 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             {ui("gv10.drop")}
           </button>
         )}
-        {rolls.attack && caster && (
-          <button
-            type="button"
-            class="card-btn card-roll card-attack"
-            onClick={() => {
-              const roll = rollCheck(
-                `${name} - ${ui("play.spellAttack")}`,
-                caster.attackBonus,
-                undefined,
-                undefined,
-                "attack",
-              );
-              criticalPower.value = roll.critical ? id : undefined;
-            }}
-          >
-            <ChecksIcon />
-            <span>{ui("play.spellAttack")}</span>
-            <b>{signed(caster.attackBonus)}</b>
-          </button>
-        )}
         {rolls.damage.map((part) => {
           const dice = critical ? doubleDice(part.dice) : part.dice;
+          // Il danno si tira solo dopo aver lanciato il potere, poi si disattiva fino al recupero.
           return (
             <button
               key={`${part.type}${part.dice}`}
               type="button"
               class="card-btn card-roll card-damage"
               data-damage={part.type}
+              disabled={damageDisabled}
               onClick={() => {
                 rollDiceText(`${name} (${damageLabel(part, dice)})`, dice);
                 criticalPower.value = undefined;
+                damageUsedSignal(id).value = true;
               }}
             >
               {damageLabel(part, dice)}
             </button>
           );
         })}
-        {rolls.heal && (
-          <button
-            type="button"
-            class="card-btn card-roll card-heal"
-            onClick={() => {
-              const label = `${name} - ${ui("play.spellHeal")}`;
-              if (rolls.healFixed !== undefined)
-                addLog({ label, detail: rolls.heal ?? "", total: rolls.healFixed });
-              else if (rolls.heal) rollDiceText(label, rolls.heal);
-            }}
-          >
-            <HealIcon />
-            <span>{ui("play.spellHealDice", { dice: String(rolls.healFixed ?? rolls.heal ?? "") })}</span>
-          </button>
-        )}
         {rolls.selfHeal !== undefined && (
           <button
             type="button"

@@ -1337,6 +1337,7 @@
   "weapon.enchantment": "Incantamento",
   "play.cast": "Lancia",
   "play.spellAttack": "Attacco magico",
+  "play.spellAttackDivine": "Attacco divino",
   "play.spellHeal": "Guarigione",
   "play.spellHealDice": "Cura {dice}",
   "play.spellSave": "CD {dc} ({ability})",

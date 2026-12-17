@@ -54,7 +54,7 @@ const recoveryMap = {
 const damageTypeMap = {
   fuoco: 'fire', freddo: 'cold', acido: 'acid', forza: 'force',
   necrotico: 'necrotic', psichico: 'psychic', fulmine: 'lightning',
-  tonante: 'thunder',
+  tonante: 'thunder', sacri: 'radiant', sacro: 'radiant',
 };
 
 // Difesa (salvezza) → caratteristica
