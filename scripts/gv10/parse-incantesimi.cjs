@@ -53,8 +53,12 @@ const recoveryMap = {
 // Damage type Italian → index
 const damageTypeMap = {
   fuoco: 'fire', freddo: 'cold', acido: 'acid', forza: 'force',
-  necrotico: 'necrotic', psichico: 'psychic', fulmine: 'lightning',
-  tonante: 'thunder', sacri: 'radiant', sacro: 'radiant',
+  necrotico: 'necrotic', necrotici: 'necrotic',
+  psichico: 'psychic', psichici: 'psychic',
+  fulmine: 'lightning', elettrico: 'lightning', elettrici: 'lightning',
+  tonante: 'thunder',
+  sacro: 'radiant', sacri: 'radiant',
+  veleno: 'poison',
 };
 
 // Difesa (save) → ability index
@@ -89,15 +93,14 @@ function effettoText(block) {
   return decode(block.slice(ei + 4, ej)).trim();
 }
 
-function cardText(block) {
-  const ci = block.indexOf('class="card gray-bg"');
-  if (ci === -1) return '';
-  // arretra fino all'apertura del tag così stripTags lo rimuove completamente
-  let tagStart = block.lastIndexOf('<', ci);
-  if (tagStart === -1) tagStart = ci;
-  const cj = block.indexOf('</div>', block.indexOf('</div>', ci + 1) + 1);
-  const card = block.slice(tagStart, cj === -1 ? block.length : cj + 6);
-  return stripTags(decode(card));
+function cardsText(block) {
+  const out = [];
+  const re = /<div class="card gray-bg">[\s\S]*?<\/div>\s*<\/div>/g;
+  let m;
+  while ((m = re.exec(block)) !== null) {
+    out.push(stripTags(decode(m[0])));
+  }
+  return out;
 }
 
 function parseDamages(text) {
@@ -110,10 +113,10 @@ function parseDamages(text) {
   return out;
 }
 
-// "colpito: 1d6 danni sacri" (attacco con danno al colpo, senza "da")
+// "colpito: 1d6 danni sacri" o "colpito: 1d6 danni da fuoco" (attacco con danno al colpo)
 function parseHitDamages(text) {
   const out = [];
-  const re = /colpito:\s*(\d+d\d+(?:\s*\+\s*\d+)?)\s*danni\s+([a-zàèéìòù]+)/gi;
+  const re = /colpito:\s*(\d+d\d+(?:\s*\+\s*\d+)?)\s*danni\s+(?:da\s+)?([a-zàèéìòù]+)/gi;
   let m;
   while ((m = re.exec(text)) !== null) {
     out.push({ dice: m[1].replace(/\s+/g, ''), typeIt: m[2].toLowerCase() });
@@ -229,7 +232,10 @@ for (const panel of panels) {
     const descrittoriRaw = fieldValue(block, 'Descrittori:');
     const effettoRaw = effettoText(block);
     const effetto = stripTags(effettoRaw);
-    const card = cardText(block);
+    // Tutte le card "Attacco" (es. attacco primario, secondario, terziario...): il testo serve
+    // a ricavare danni/difesa/tipo di attacco, ma non finisce nella descrizione scenica.
+    const cards = cardsText(block);
+    const card = cards.join(' ');
     // La scheda grigia "Attacco" (es. "attacco: +0 / difesa: riflessi / colpito: 1d6 danni sacri")
     // segnala che l'incantesimo sferra un attacco: ranged se l'area è a distanza, melee altrimenti.
     const attackType = /attacco/i.test(card)
@@ -282,6 +288,15 @@ for (const panel of panels) {
       // danni da card o effetto (incluso "colpito: X danni Y")
       let damages = [];
       damages = damages.concat(parseDamages(fullText), parseHitDamages(fullText));
+      // parseDamages e parseHitDamages possono matchare lo stesso testo ("colpito: X danni da Y"):
+      // tiene solo la prima occorrenza per (dadi, tipo).
+      const dmgSeen = new Set();
+      damages = damages.filter((d) => {
+        const key = d.dice + '|' + d.typeIt;
+        if (dmgSeen.has(key)) return false;
+        dmgSeen.add(key);
+        return true;
+      });
       damages.forEach((d) => {
         const type = damageTypeMap[d.typeIt] || d.typeIt;
         data.damage = data.damage || [];
@@ -331,8 +346,8 @@ for (const panel of panels) {
     entries.push({ id, kind: 'spell', effects, data });
 
     const descParts = [];
+    // La descrizione è solo l'effetto scenico: la parte di attacco vive nei dati (danno/dc/attackType).
     if (effetto) descParts.push(effetto);
-    if (card) descParts.push(card);
     const desc = descParts.join(' ').replace(/\s+/g, ' ').trim();
 
     strings[`${fullSlug}.name`] = name;

@@ -50,7 +50,7 @@
 }
 
 /* Buttons on the play screen are comfortable to hit with a thumb. */
-.play button:not(.pip-btn):not(.info-btn):not(.link) {
+.play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge) {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--border);
@@ -61,7 +61,7 @@
   cursor: pointer;
 }
 
-.play button:not(.pip-btn):not(.info-btn):not(.link):hover:not(:disabled) {
+.play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge):hover:not(:disabled) {
   border-color: var(--accent);
 }
 
@@ -70,7 +70,7 @@
   cursor: not-allowed;
 }
 
-:root[data-style="fantasy"] .play button:not(.pip-btn):not(.info-btn):not(.link) {
+:root[data-style="fantasy"] .play button:not(.pip-btn):not(.info-btn):not(.link):not(.stone-badge) {
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.04em;
@@ -1524,7 +1524,7 @@ fieldset.segmented {
 
 /* The edges take the colour of the strongest thing going on: the later rules win. */
 .play-aura::after {
-  box-shadow: inset 0 0 110px 22px var(--aura, transparent);
+  box-shadow: inset 0 0 70px 14px var(--aura, transparent);
 }
 
 .play-aura:is([data-focus], [data-dying], [data-conditions])::after {

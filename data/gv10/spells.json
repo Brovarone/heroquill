@@ -246,14 +246,6 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d6"
-            }
           }
         ],
         "dc": {
@@ -500,14 +492,6 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d6"
-            }
           }
         ],
         "dc": {
@@ -585,7 +569,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "1": "1d4"
@@ -649,14 +633,6 @@
             "damageAtSlotLevel": {
               "1": "1d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d6"
-            }
           }
         ],
         "dc": {
@@ -712,14 +688,6 @@
           {
             "damageType": {
               "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d6"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "1": "1d6"
@@ -782,14 +750,6 @@
             "damageAtSlotLevel": {
               "1": "1d8"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d8"
-            }
           }
         ],
         "dc": {
@@ -842,7 +802,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "1": "1d4"
@@ -881,14 +841,6 @@
           {
             "damageType": {
               "index": "cold"
-            },
-            "damageAtSlotLevel": {
-              "1": "1d6"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "1": "1d6"
@@ -952,14 +904,6 @@
           {
             "damageType": {
               "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "2": "1d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "2": "1d8"
@@ -1166,14 +1110,6 @@
             "damageAtSlotLevel": {
               "2": "1d4"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "2": "1d4"
-            }
           }
         ],
         "dc": {
@@ -1270,14 +1206,6 @@
           {
             "damageType": {
               "index": "fire"
-            },
-            "damageAtSlotLevel": {
-              "2": "2d6"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "2": "2d6"
@@ -1386,7 +1314,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "psichici"
+              "index": "psychic"
             },
             "damageAtSlotLevel": {
               "2": "1d6"
@@ -1453,14 +1381,6 @@
           {
             "damageType": {
               "index": "cold"
-            },
-            "damageAtSlotLevel": {
-              "2": "1d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "2": "1d8"
@@ -1643,14 +1563,6 @@
             "damageAtSlotLevel": {
               "2": "1d10"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "2": "1d10"
-            }
           }
         ],
         "dc": {
@@ -1776,14 +1688,6 @@
           {
             "damageType": {
               "index": "lightning"
-            },
-            "damageAtSlotLevel": {
-              "3": "2d10"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "3": "2d10"
@@ -2029,7 +1933,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "3": "2d6"
@@ -2306,7 +2210,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "elettrici"
+              "index": "lightning"
             },
             "damageAtSlotLevel": {
               "3": "1d12"
@@ -2392,7 +2296,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "3": "1d10"
@@ -2453,14 +2357,6 @@
           {
             "damageType": {
               "index": "fire"
-            },
-            "damageAtSlotLevel": {
-              "3": "2d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "3": "2d8"
@@ -2652,7 +2548,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "psichici"
+              "index": "psychic"
             },
             "damageAtSlotLevel": {
               "4": "1d12"
@@ -2698,10 +2594,10 @@
           },
           {
             "damageType": {
-              "index": "da"
+              "index": "cold"
             },
             "damageAtSlotLevel": {
-              "4": "1d6"
+              "4": "2d12"
             }
           }
         ],
@@ -3105,15 +3001,7 @@
               "index": "fire"
             },
             "damageAtSlotLevel": {
-              "4": "2d4"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "4": "2d4"
+              "4": "2d8"
             }
           }
         ],
@@ -3149,14 +3037,6 @@
           {
             "damageType": {
               "index": "acid"
-            },
-            "damageAtSlotLevel": {
-              "4": "2d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "4": "2d8"
@@ -3341,14 +3221,6 @@
             "damageAtSlotLevel": {
               "5": "3d4"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "5": "3d4"
-            }
           }
         ],
         "dc": {
@@ -3515,14 +3387,6 @@
             "damageAtSlotLevel": {
               "5": "2d6+3"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "5": "2d6+3"
-            }
           }
         ],
         "dc": {
@@ -3557,14 +3421,6 @@
           {
             "damageType": {
               "index": "lightning"
-            },
-            "damageAtSlotLevel": {
-              "5": "3d10"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "5": "3d10"
@@ -3634,14 +3490,6 @@
           {
             "damageType": {
               "index": "acid"
-            },
-            "damageAtSlotLevel": {
-              "5": "3d4"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "5": "3d4"
@@ -3854,14 +3702,6 @@
             "damageAtSlotLevel": {
               "5": "5d4"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "5": "5d4"
-            }
           }
         ],
         "dc": {
@@ -3917,7 +3757,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "5": "1d12"
@@ -3977,14 +3817,6 @@
           {
             "damageType": {
               "index": "fire"
-            },
-            "damageAtSlotLevel": {
-              "5": "5d12"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "5": "5d12"
@@ -4296,14 +4128,6 @@
           {
             "damageType": {
               "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "6": "1d6"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "6": "1d6"
@@ -4621,14 +4445,6 @@
             "damageAtSlotLevel": {
               "6": "4d8"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "6": "4d8"
-            }
           }
         ],
         "dc": {
@@ -4664,14 +4480,6 @@
           {
             "damageType": {
               "index": "lightning"
-            },
-            "damageAtSlotLevel": {
-              "6": "4d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "6": "4d8"
@@ -4735,14 +4543,6 @@
             "damageAtSlotLevel": {
               "6": "6d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "6": "6d6"
-            }
           }
         ],
         "dc": {
@@ -4798,14 +4598,6 @@
           {
             "damageType": {
               "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "6": "5d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "6": "5d8"
@@ -4893,7 +4685,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "6": "4d8"
@@ -4951,7 +4743,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "psichici"
+              "index": "psychic"
             },
             "damageAtSlotLevel": {
               "7": "3d6"
@@ -5014,14 +4806,6 @@
             "damageAtSlotLevel": {
               "7": "5d4"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "7": "5d4"
-            }
           }
         ],
         "dc": {
@@ -5063,10 +4847,26 @@
           },
           {
             "damageType": {
-              "index": "da"
+              "index": "lightning"
             },
             "damageAtSlotLevel": {
-              "7": "4d10"
+              "7": "3d10"
+            }
+          },
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "7": "2d10"
+            }
+          },
+          {
+            "damageType": {
+              "index": "lightning"
+            },
+            "damageAtSlotLevel": {
+              "7": "1d10"
             }
           }
         ],
@@ -5151,7 +4951,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "7": "4d6"
@@ -5350,14 +5150,6 @@
             "damageAtSlotLevel": {
               "7": "3d10"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "7": "3d10"
-            }
           }
         ],
         "dc": {
@@ -5546,14 +5338,6 @@
           {
             "damageType": {
               "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "7": "3d12"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "7": "3d12"
@@ -5762,14 +5546,6 @@
             "damageAtSlotLevel": {
               "7": "5d8"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "7": "5d8"
-            }
           }
         ],
         "dc": {
@@ -5861,14 +5637,6 @@
           {
             "damageType": {
               "index": "lightning"
-            },
-            "damageAtSlotLevel": {
-              "8": "3d10"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "8": "3d10"
@@ -6080,14 +5848,6 @@
             "damageAtSlotLevel": {
               "8": "10d8"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "8": "10d8"
-            }
           }
         ],
         "dc": {
@@ -6191,14 +5951,6 @@
             "damageAtSlotLevel": {
               "8": "8d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "8": "8d6"
-            }
           }
         ],
         "dc": {
@@ -6260,7 +6012,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "8": "6d8"
@@ -6373,14 +6125,6 @@
             "damageAtSlotLevel": {
               "8": "6d4"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "8": "6d4"
-            }
           }
         ],
         "dc": {
@@ -6479,14 +6223,6 @@
           {
             "damageType": {
               "index": "acid"
-            },
-            "damageAtSlotLevel": {
-              "8": "4d10"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "8": "4d10"
@@ -6655,14 +6391,6 @@
             "damageAtSlotLevel": {
               "9": "5d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "9": "5d6"
-            }
           }
         ],
         "dc": {
@@ -6718,14 +6446,6 @@
           {
             "damageType": {
               "index": "cold"
-            },
-            "damageAtSlotLevel": {
-              "9": "7d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "9": "7d8"
@@ -6840,7 +6560,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "9": "3d6+4"
@@ -6921,14 +6641,6 @@
           {
             "damageType": {
               "index": "lightning"
-            },
-            "damageAtSlotLevel": {
-              "9": "2d6+1"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "9": "2d6+1"
@@ -7016,14 +6728,6 @@
           {
             "damageType": {
               "index": "fire"
-            },
-            "damageAtSlotLevel": {
-              "9": "5d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "9": "5d8"
@@ -7241,7 +6945,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "psichici"
+              "index": "psychic"
             },
             "damageAtSlotLevel": {
               "10": "4d10"
@@ -7280,14 +6984,6 @@
           {
             "damageType": {
               "index": "cold"
-            },
-            "damageAtSlotLevel": {
-              "10": "7d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "10": "7d8"
@@ -7351,14 +7047,6 @@
             "damageAtSlotLevel": {
               "10": "7d10"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "10": "7d10"
-            }
           }
         ],
         "dc": {
@@ -7392,7 +7080,7 @@
         "damage": [
           {
             "damageType": {
-              "index": "necrotici"
+              "index": "necrotic"
             },
             "damageAtSlotLevel": {
               "10": "8d8"
@@ -7472,14 +7160,6 @@
             "damageAtSlotLevel": {
               "10": "2d6"
             }
-          },
-          {
-            "damageType": {
-              "index": "da"
-            },
-            "damageAtSlotLevel": {
-              "10": "2d6"
-            }
           }
         ],
         "dc": {
@@ -7536,14 +7216,6 @@
           {
             "damageType": {
               "index": "acid"
-            },
-            "damageAtSlotLevel": {
-              "10": "5d8"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "10": "5d8"
@@ -7632,10 +7304,10 @@
           },
           {
             "damageType": {
-              "index": "da"
+              "index": "fire"
             },
             "damageAtSlotLevel": {
-              "10": "3d6"
+              "10": "3d8"
             }
           }
         ],
@@ -7672,14 +7344,6 @@
           {
             "damageType": {
               "index": "force"
-            },
-            "damageAtSlotLevel": {
-              "10": "5d6"
-            }
-          },
-          {
-            "damageType": {
-              "index": "da"
             },
             "damageAtSlotLevel": {
               "10": "5d6"

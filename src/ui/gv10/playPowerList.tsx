@@ -128,7 +128,6 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const rolls = rollsAt(level);
   const concentrating = play.concentration === id;
   const critical = criticalPower.value === id;
-  const school = data.school ? c.name(`${character.value.ruleset}:school/${data.school}`) : "";
   // Il potere porta la scuola = id del dominio (es. "natura" o "natura:sottoscuola"): ne riprende il colore a schermo.
   const domainId = (data.school ?? "").split(":")[0];
   const time = c.text(id, "castingTime")?.split(",")[0];
@@ -136,12 +135,10 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const hasEffects = (c.index.get(id)?.effects.length ?? 0) > 0;
   const active = (play.activeSpells ?? []).includes(id);
 
-  // Infervorato: divine points at or below half max before spending.
+  // Infervorato: Punti Divini a metà o meno; entra ed esce automaticamente al varcare la soglia, come il sanguinante.
   const pdReserve = sources.points;
   const pdLeft = pdReserve ? resourceLeftNow(play, pdReserve.id, pdReserve.max) : 0;
-  const infervorato = Boolean(
-    pdReserve && pdLeft <= Math.floor(pdReserve.max / 2) && pdLeft >= pdReserve.cost,
-  );
+  const infervorato = Boolean(pdReserve && pdLeft <= Math.floor(pdReserve.max / 2));
 
   const canCast = plan.type !== "none" && pdLeft >= pointCost;
   const toRecover = (play.toRecover ?? []).includes(id);
@@ -238,20 +235,21 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
         </button>
         <span class="card-meta">
           {[
-            school,
             time,
             sa?.recovery && `${ui("spells.recovery")} ${spellActionLabel(sa.recovery)}`,
           ]
             .filter(Boolean)
             .join(" · ")}
           {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
-          {infervorato && <abbr title={ui("gv10.infervorato")}>✦</abbr>}
+          {infervorato && (
+            <span class="infervorato-row">{c.text(id, "infervorato")}</span>
+          )}
         </span>
       </div>
 
       {pdReserve && (
         <span
-          class="money-bag"
+          class={`money-bag${infervorato ? " infervorato" : ""}`}
           data-reserve={caster?.reserve ?? ""}
           title={reserveName(caster?.reserve ?? "")}
           aria-label={`${reserveName(caster?.reserve ?? "")} ${pointCost}`}
@@ -398,7 +396,7 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               ability: c.name(`${character.value.ruleset}:ability/${rolls.save}`),
             })}
           </span>
-        )}
+        )}      
         {data.concentration === true && (
           <button
             type="button"

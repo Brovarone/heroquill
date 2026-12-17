@@ -1,6 +1,6 @@
 # Report poteri complessi - conversione da CLAUDE/Sito/poteri.htm
 
-Generato: 2026-12-16T16:50:07.225Z
+Generato: 2026-12-17T16:42:24.513Z
 
 ## Riepilogo
 
@@ -32,9 +32,9 @@ Generato: 2026-12-16T16:50:07.225Z
 - morte: 50
 - natura: 80
 
-## Semplici (danno/dc/effetto numerico): 104
+## Semplici (danno/dc/effetto numerico): 105
 
-## Complessi (solo testo, richiedono revisione manuale): 136
+## Complessi (solo testo, richiedono revisione manuale): 135
 
 ### Elenco poteri complessi
 
@@ -402,12 +402,6 @@ Generato: 2026-12-16T16:50:07.225Z
 - ID: gv10:spell/parlare-con-i-morti
 - Livello: 5
 - Dominio: morte
-- Motivo: nessun danno/dc/effetto numerico rilevato (solo testo)
-
-#### Balzo della tigre
-- ID: gv10:spell/balzo-della-tigre
-- Livello: 5
-- Dominio: natura
 - Motivo: nessun danno/dc/effetto numerico rilevato (solo testo)
 
 #### Camminare sull'acqua
