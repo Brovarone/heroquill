@@ -1,6 +1,7 @@
 import { changePlay } from "../../app/play";
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import { pactLeft, setPactUsed, setSlotsUsed, slotsLeft } from "../../engine/play";
+import type { ClassResource } from "../../engine/resources";
 import { type UiKey, ui } from "../../i18n/ui";
 import { SpellcastingStats } from "../sheet/SpellcastingPanel";
 import { Panel } from "../sheet/parts";
@@ -126,7 +127,7 @@ export function ClassResources() {
       <ul class="plain card-list">
         {resources.map((r) => (
           <li class="play-card res-card" key={r.id}>
-            <span class="card-badge" aria-hidden="true">
+            <span class="card-badge" aria-hidden="true" data-domain={resourceDomain(r)}>
               <ResourcesIcon />
             </span>
             <div class="card-head">
@@ -144,6 +145,10 @@ export function ClassResources() {
     </Panel>
   );
 }
+
+/** Il dominio della riserva per il colore del badge: magia blu come gv-magical, divino giallo come gv-divine. */
+const resourceDomain = (r: ClassResource) =>
+  r.reserve === "pm" ? "magic" : r.reserve === "pd" ? "divine" : undefined;
 
 /** The session notes: the same notes as the Story step, written while playing. */
 export function PlayNotes() {

@@ -1,5 +1,10 @@
 /* ---- Point-buy (gv10): Level Points, allocation, purchases ---- */
 
+:root {
+  --gv-color-magical: #4a6fa5;
+  --gv-color-divine: #c9a227;
+}
+
 .gv-summary {
   display: grid;
   gap: 0.25rem;
@@ -408,13 +413,26 @@
 /* Badge del costo in PL: grigio quando non è ancora preso, si accende quando è di proprietà. */
 .gv-cost-badge {
   min-width: auto;
-  padding: 0 0.55rem;
+  padding: 0 0.6rem;
   font-size: 0.85rem;
   color: var(--muted);
-  border-color: var(--muted);
+  border: 1px solid var(--border);
   background: var(--surface-2);
-  border-radius: 10px;
+  border-radius: 1rem;
   cursor: default;
+}
+
+/* Costo in punti di un incantesimo/potere a riserva (gv10): stessa pillola per magia e divino,
+   stessa sfumatura del bordo inferiore di gv-magical / gv-divine (blu / giallo), testo bianco. */
+.gv-cost-badge[data-reserve="pm"] {
+  color: #fff;
+  border-color: var(--gv-color-magical);
+  background: var(--gv-color-magical);
+}
+.gv-cost-badge[data-reserve="pd"] {
+  color: #fff;
+  border-color: var(--gv-color-divine);
+  background: var(--gv-color-divine);
 }
 
 .gv-cost-badge.on {
@@ -463,7 +481,7 @@
 }
 .gv-domain-dot[data-domain="luce"],
 .card-badge[data-domain="luce"] {
-  background-color: #c9a227;
+  background-color: var(--gv-color-divine);
 }
 .gv-domain-dot[data-domain="morte"],
 .card-badge[data-domain="morte"] {
@@ -476,6 +494,14 @@
 .gv-domain-dot[data-domain="oscurita"],
 .card-badge[data-domain="oscurita"] {
   background-color: #b0467f;
+}
+
+/* Badge delle riserve di classe: blu per i punti magia (come gv-magical), giallo per i punti divini (come gv-divine). */
+.card-badge[data-domain="magic"] {
+  background-color: var(--gv-color-magical);
+}
+.card-badge[data-domain="divine"] {
+  background-color: var(--gv-color-divine);
 }
 
 /* Domini a griglia: una colonna sui piccoli schermi, tre sui grandi. */
@@ -608,8 +634,8 @@
 .gv-item.gv-will     { border: 2px solid #a898c6; color: var(--gv-text-soft); }
 .gv-item.gv-fortitude{ border: 2px solid #b29070; color: var(--gv-text-soft); }
 .gv-item.gv-physical { border: 2px solid #b03a3a; color: #fff; }
-.gv-item.gv-magical  { border: 2px solid #4a6fa5; color: #fff; }
-.gv-item.gv-divine   { border: 2px solid #c9a227; color: #fff; }
+.gv-item.gv-magical  { border: 2px solid var(--gv-color-magical); color: #fff; }
+.gv-item.gv-divine   { border: 2px solid var(--gv-color-divine); color: #fff; }
 
 /* Stessa scala colore per i numeri della barra di gioco (QuickStats).
    Bordo inferiore colorato con !important: play.css imposta border: 0 su .qs-stat. */
@@ -617,8 +643,8 @@
 .play .qs-stat.gv-will     { color: var(--gv-text-soft); border-bottom: 4px solid #a898c6 !important; padding-bottom: 0.5rem; }
 .play .qs-stat.gv-fortitude{ color: var(--gv-text-soft); border-bottom: 4px solid #b29070 !important; padding-bottom: 0.5rem; }
 .play .qs-stat.gv-physical { color: #fff; border-bottom: 4px solid #b03a3a !important; padding-bottom: 0.5rem; }
-.play .qs-stat.gv-magical  { color: #fff; border-bottom: 4px solid #4a6fa5 !important; padding-bottom: 0.5rem; }
-.play .qs-stat.gv-divine   { color: #fff; border-bottom: 4px solid #c9a227 !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-magical  { color: #fff; border-bottom: 4px solid var(--gv-color-magical) !important; padding-bottom: 0.5rem; }
+.play .qs-stat.gv-divine   { color: #fff; border-bottom: 4px solid var(--gv-color-divine) !important; padding-bottom: 0.5rem; }
 
 /* Vantaggio in combattimento: barra sotto come le altre difese della barra di gioco. */
 .play .qs-stat.gv-vic   { color: var(--fg); border-bottom: 4px solid transparent  !important; padding-bottom: 0.5rem; }
