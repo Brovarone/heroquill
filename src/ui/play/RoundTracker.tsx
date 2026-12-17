@@ -13,7 +13,7 @@ import {
   toggleAction,
 } from "../../engine/gv10/round";
 import { ui } from "../../i18n/ui";
-import { StoneBadge } from "./StoneBadge";
+import { StoneBadge } from "../gv10/StoneBadge";
 import "../gv10.css";
 
 /** The spells the person is choosing to keep up at the start of a round, when the actions cannot pay for all. */
