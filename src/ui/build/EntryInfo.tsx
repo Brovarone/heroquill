@@ -259,7 +259,7 @@ export function ClassInfo({
         <Paragraphs text={c.text(classId, "desc")} />
         <Facts
           rows={[
-            gv ? [ui("hb.f.hitDie"), `d${data.hitDie}`] : undefined,
+            gv ? [ui("hb.o.hpPerLevel"), String(data.hpPerLevel)] : undefined,
             [
               ui("sheet.spellcasting"),
               data.spellcasting ? abilityName(data.spellcasting.ability) : undefined,
