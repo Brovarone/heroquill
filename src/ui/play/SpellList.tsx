@@ -52,7 +52,6 @@ import { spellDetail } from "../spells/SpellInfo";
 import { spellActionLabel } from "../spells/spellFacts";
 import { announceCast, startCast } from "./CastDialog";
 import { PrepareSpellsButton, preparingCasters } from "./PrepareSpells";
-import { RoundTracker } from "./RoundTracker";
 import { ChecksIcon, FocusIcon, HealIcon, SaveIcon } from "./icons";
 
 /**
@@ -735,7 +734,6 @@ export function PlaySpells() {
   return (
     <Panel title={ui("play.spells")} className="spells-panel">
       {s.armorClass.untrained && <p class="note">{ui("armor.untrained")}</p>}
-      <RoundTracker />
       {concentrating && <ConcentrationBanner spell={concentrating} />}
       <SpellToolbar levels={levels} />
       {levels.map((level) => (

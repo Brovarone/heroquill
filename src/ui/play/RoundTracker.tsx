@@ -40,7 +40,6 @@ export function RoundTracker() {
 
   return (
     <section class="gv-round" aria-label={ui("gv10.round")}>
-      <h4>{ui("gv10.round")}</h4>
       <div class="gv-round-actions">
         {ACTIONS.map((action) => {
           const state = play.actions?.[action] ?? "free";

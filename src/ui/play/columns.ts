@@ -16,7 +16,7 @@ import { type Columns, type Count, type PlayLayout, canHide } from "../../app/pl
 /** The groups, in the order they are read. A panel that is missing for the character leaves its group. */
 export const GROUPS: readonly (readonly string[])[] = [
   // How am I: hit points, dying, conditions, rage and shapes.
-  ["hp", "death", "conditions", "rage"],
+  ["hp", "death", "conditions", "rage", "round"],
   // What do I do: attacks and the things done with an action.
   ["attacks", "actions"],
   // Spells and the slots they take.
@@ -70,6 +70,7 @@ export function estimateHeights(f: LayoutFacts): Record<string, number> {
     // The active effects and the inspiration cards, then the conditions.
     conditions: 560 + 340 + (f.bardic ? 150 : 0),
     rage: (f.rage ? 130 : 0) + (f.wildShape ? 200 : 0),
+    round: 220,
     attacks: 150 + 150 * f.attacks + 100 * f.extraDamage,
     actions: 310 + 105 * f.actionCards + 55 * f.actionGroups,
     slots: 540,

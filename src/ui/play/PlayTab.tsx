@@ -36,7 +36,9 @@ import { PrepareSpellsDialog } from "./PrepareSpells";
 import { QuickStats } from "./QuickStats";
 import { Rage, RageStrip } from "./Rage";
 import { ClassResources, PlayNotes, Slots } from "./Resources";
+import { Panel } from "../sheet/parts";
 import { Rests } from "./Rests";
+import { RoundTracker } from "./RoundTracker";
 import { AttackRolls, CheckRolls, ModePicker } from "./Rolls";
 import { PlaySpells } from "./SpellList";
 import { PlayPowers, priestPowers } from "../gv10/playPowerList";
@@ -82,6 +84,7 @@ type PanelKey =
   | "notes"
   | "attacks"
   | "actions"
+  | "round"
   | "checks"
   | "slots"
   | "spells"
@@ -121,6 +124,7 @@ const PANELS: Record<PanelKey, PanelDef> = {
   notes: { group: "resources", order: 7, render: () => <PlayNotes /> },
   attacks: { group: "combat", order: 6, render: () => <AttackRolls /> },
   actions: { group: "combat", order: 7, render: () => <ActionsPanel /> },
+  round: { group: "combat", order: 5, render: () => <Panel title={ui("gv10.round")}><RoundTracker /></Panel> },
   checks: { group: "checks", order: 1, render: () => <CheckRolls /> },
   slots: { group: "magic", order: 1, render: () => <Slots /> },
   spells: { group: "magic", order: 2, render: () => <PlaySpells /> },
@@ -225,6 +229,7 @@ export function PlayTab() {
     if (!panel) return false;
     if (panel.group === "magic") return hasMagic;
     if (panel.group === "powers") return hasPowers;
+    if (key === "round") return Boolean(s.gv10);
     return key !== "rage" || facts.rage || facts.wildShape;
   };
   const layout = playLayout.value;

@@ -846,6 +846,7 @@
   "play.panel.hp": "Puntos de golpe",
   "play.panel.death": "Salvaciones de muerte",
   "play.panel.rage": "Furia y formas",
+  "play.panel.round": "Ronda",
   "play.panel.inspiration": "Inspiración",
   "play.panel.hitdice": "Dados de golpe",
   "play.panel.rests": "Descansos",
@@ -3161,6 +3162,7 @@
   "gv10.showUpTo": "Show spells up to level",
   "gv10.levelMax": "Max level",
   "gv10.infervorato": "Infervorate: divine threshold at half or less.",
+  "gv10.infervorato.label": "Infervorate",
   "gv10.defenseVsAttack": "Defense vs attacks",
   "gv10.savingThrow": "Saving throw",
   "gv10.attackBonus": "Attack bonus"

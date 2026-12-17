@@ -846,6 +846,7 @@
   "play.panel.hp": "Points de vie",
   "play.panel.death": "Jets contre la mort",
   "play.panel.rage": "Rage et formes",
+  "play.panel.round": "Round",
   "play.panel.inspiration": "Inspiration",
   "play.panel.hitdice": "Dés de vie",
   "play.panel.rests": "Repos",
@@ -3161,6 +3162,7 @@
   "gv10.showUpTo": "Show spells up to level",
   "gv10.levelMax": "Max level",
   "gv10.infervorato": "Infervorate: divine threshold at half or less.",
+  "gv10.infervorato.label": "Infervorate",
   "gv10.defenseVsAttack": "Defense vs attacks",
   "gv10.savingThrow": "Saving throw",
   "gv10.attackBonus": "Attack bonus"
