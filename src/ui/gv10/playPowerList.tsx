@@ -32,7 +32,7 @@ import {
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
 import { startCast } from "../play/CastDialog";
-import { ChecksIcon, FocusIcon, HealIcon, RapidshareArrowIcon, RodOfAsclepiusIcon, SaveIcon } from "../play/icons";
+import { ChecksIcon, FocusIcon, HealIcon, MagicSwirlIcon, RapidshareArrowIcon, RodOfAsclepiusIcon, SaveIcon } from "../play/icons";
 import { reserveName } from "../reserveName";
 import { StoneBadge, type StoneKind } from "./StoneBadge";
 import { damageLabel } from "../rules/ActionButtons";
@@ -90,7 +90,9 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
     concentration?: boolean;
     ritual?: boolean;
     pointCost?: number;
+    castAction?: string;
     recoveryAction?: string;
+    maintainAction?: string;
   };
   const name = c.name(id);
   const caster = s.spellcasters.find((x) => data.classes?.includes(x.classId)) ?? s.spellcasters[0];
@@ -239,9 +241,9 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             <span class="stone-action-line">
               <span class="stone-action-icon"><RodOfAsclepiusIcon /></span>
               <StoneBadge
-                kind="standard"
+                kind={(data.castAction ?? "standard") as StoneKind}
                 state="intact"
-                label={ui("gv10.action.standard")}
+                label={spellActionLabel(data.castAction ?? "standard")}
                 className="stone-badge--compact"
               />
             </span>
@@ -254,6 +256,18 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                 kind={data.recoveryAction as StoneKind}
                 state="intact"
                 label={spellActionLabel(data.recoveryAction)}
+                className="stone-badge--compact"
+              />
+            </span>
+          )}
+          {data.recoveryAction && data.maintainAction && <span class="stone-gap" />}
+          {data.maintainAction && (
+            <span class="stone-action-line">
+              <span class="stone-action-icon"><MagicSwirlIcon /></span>
+              <StoneBadge
+                kind={data.maintainAction as StoneKind}
+                state="intact"
+                label={spellActionLabel(data.maintainAction)}
                 className="stone-badge--compact"
               />
             </span>
