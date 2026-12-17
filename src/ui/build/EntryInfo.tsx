@@ -1,5 +1,6 @@
 import { type ComponentChildren, Fragment } from "preact";
 import { character, content, sheet } from "../../app/store";
+import { calculatePool } from "../../data/gv10";
 import { classData } from "../../data/progression";
 import type { Effect } from "../../data/schema";
 import { heldBy, plainEffects } from "../../engine/requirements";
@@ -64,6 +65,32 @@ function choiceLines(effects: Effect[]): string[] {
         }),
       ];
     });
+}
+
+/** `data.proficiency` of a gv10 class: not in `ClassDataSchema` (it is not parsed), so it is read
+ * straight from the entry. It is what makes weapon / armor / tool training work mechanically. */
+type Gv10Proficiency = {
+  weaponGroups?: number;
+  weaponSingles?: number;
+  weaponOrTool?: number;
+  armorSingles?: number;
+  tools?: number;
+  allSimpleWeapons?: boolean;
+};
+
+function gv10Weapons(p: Gv10Proficiency): string {
+  if (p.allSimpleWeapons) return ui("gv10.f.wSimple");
+  if (p.weaponOrTool) return ui("gv10.f.wOrTool");
+  const g = p.weaponGroups ?? 0;
+  const s = p.weaponSingles ?? 0;
+  if (g && s) return `${ui("gv10.f.wGroups", { n: g })}${ui("gv10.f.wAnd")}${ui("gv10.f.wSingles", { n: s })}`;
+  if (g) return ui("gv10.f.wGroups", { n: g });
+  if (s) return ui("gv10.f.wSingles", { n: s });
+  return ui("gv10.f.wNone");
+}
+function gv10Armor(p: Gv10Proficiency): string {
+  const n = p.armorSingles ?? 0;
+  return n ? ui("gv10.f.aN", { n: n }) : ui("gv10.f.aNone");
 }
 
 function Facts({ rows }: { rows: [string, string | undefined][] }) {
@@ -252,6 +279,12 @@ export function ClassInfo({
     : [];
   // A point-buy (gv10) character: its Level Points and hit points, from the sheet.
   const gv = sheet.value?.gv10;
+  // `data.proficiency` is not parsed by `ClassDataSchema`; read it straight from the entry so the
+  // training that works mechanically also appears as text.
+  const prof = (entry.data as { proficiency?: Gv10Proficiency } | undefined)?.proficiency ?? {};
+  const pool = gv && data.spellcasting
+    ? calculatePool(character.value.classes.find((c) => c.classId === classId)?.level ?? 1)
+    : 0;
 
   return (
     <>
@@ -264,18 +297,36 @@ export function ClassInfo({
               ui("sheet.spellcasting"),
               data.spellcasting ? abilityName(data.spellcasting.ability) : undefined,
             ],
-            ...(first
+            ...(gv
               ? [
-                  [ui("hb.f.saves"), proficiencies(effects, "save").join(", ")],
-                  [ui("sheet.armor"), proficiencies(effects, "armor").join(", ")],
-                  [ui("sheet.weapons"), proficiencies(effects, "weapon").join(", ")],
-                  [ui("sheet.tools"), proficiencies(effects, "tool").join(", ")],
-                  ...choiceLines(effects).map((line): [string, string] => [
-                    ui("build.info.choices"),
-                    line,
-                  ]),
+                  [ui("sheet.weapons"), gv10Weapons(prof)],
+                  [ui("sheet.armor"), gv10Armor(prof)],
+                  ...(data.spellcasting?.reserve
+                    ? [
+                        [
+                          ui(
+                            data.spellcasting.reserve === "pm" ? "gv10.pm" : "gv10.pd",
+                          ),
+                          ui(
+                            data.spellcasting.reserve === "pm" ? "gv10.pmFmt" : "gv10.pdFmt",
+                            { value: pool },
+                          ),
+                        ],
+                      ]
+                    : []),
                 ]
-              : []),
+              : first
+                ? [
+                    [ui("hb.f.saves"), proficiencies(effects, "save").join(", ")],
+                    [ui("sheet.armor"), proficiencies(effects, "armor").join(", ")],
+                    [ui("sheet.weapons"), proficiencies(effects, "weapon").join(", ")],
+                    [ui("sheet.tools"), proficiencies(effects, "tool").join(", ")],
+                    ...choiceLines(effects).map((line): [string, string] => [
+                      ui("build.info.choices"),
+                      line,
+                    ]),
+                  ]
+                : []),
           ].filter((row): row is [string, string | undefined] => row != null)}
         />
         {levelOne.length > 0 && (
