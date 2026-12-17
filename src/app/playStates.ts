@@ -46,6 +46,7 @@ export function playStates(play: PlayState, max: number): PlayStates {
 export const CONDITION_TINTS: Record<string, string> = {
   red: "rgba(214, 70, 60, 0.55)",
   orange: "rgba(235, 135, 40, 0.55)",
+  brown: "rgba(150, 100, 50, 0.55)",
   yellow: "rgba(230, 200, 60, 0.5)",
   green: "rgba(80, 180, 90, 0.5)",
   teal: "rgba(50, 175, 170, 0.5)",

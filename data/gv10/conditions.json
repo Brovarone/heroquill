@@ -132,7 +132,9 @@
 			"kind": "condition",
 			"effects": [],
 			"data": {
-				"color": "yellow"
+				"color": "",
+				"countdown": false,
+				"icon": "resources"
 			}
 		},
 		{
@@ -170,7 +172,8 @@
 				}
 			],
 			"data": {
-				"color": "grey"
+				"color": "brown",
+				"countdown": false
 			}
 		},
 		{
