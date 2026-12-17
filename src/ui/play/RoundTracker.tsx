@@ -54,7 +54,7 @@ export function RoundTracker() {
               ariaPressed={state !== "free"}
               onClick={() => changePlay((p) => toggleAction(p, action), { undo: false })}
             >
-              {ui(`gv10.action.${action}`)} · {ui(`gv10.state.${state}`)}
+              {ui(`gv10.action.${action}`)}
             </StoneBadge>
           );
         })}
