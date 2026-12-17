@@ -45,7 +45,7 @@ import {
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
 import { reserveName } from "../reserveName";
-import { StoneBadge } from "../gv10/StoneBadge";
+import { StoneBadge, type StoneKind } from "../gv10/StoneBadge";
 import { WizardStaffIcon, RapidshareArrowIcon } from "./icons";
 import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
@@ -164,6 +164,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
     concentration?: boolean;
     ritual?: boolean;
     pointCost?: number;
+    recoveryAction?: string;
   };
   const name = c.name(id);
   const caster = s.spellcasters.find((x) => data.classes?.includes(x.classId)) ?? s.spellcasters[0];
@@ -369,14 +370,14 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                   />
                 </span>
               )}
-              {caster?.reserve && sa?.recovery && <span class="stone-gap" />}
-              {sa?.recovery && (
+              {caster?.reserve && data.recoveryAction && <span class="stone-gap" />}
+              {data.recoveryAction && (
                 <span class="stone-action-line">
                   <span class="stone-action-icon"><RapidshareArrowIcon /></span>
                   <StoneBadge
-                    kind="minor"
+                    kind={data.recoveryAction as StoneKind}
                     state="intact"
-                    label={ui("spells.recovery")}
+                    label={spellActionLabel(data.recoveryAction)}
                     className="stone-badge--compact"
                   />
                 </span>

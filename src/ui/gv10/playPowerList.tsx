@@ -34,11 +34,12 @@ import { signed, ui } from "../../i18n/ui";
 import { startCast } from "../play/CastDialog";
 import { ChecksIcon, FocusIcon, HealIcon, RapidshareArrowIcon, RodOfAsclepiusIcon, SaveIcon } from "../play/icons";
 import { reserveName } from "../reserveName";
-import { StoneBadge } from "./StoneBadge";
+import { StoneBadge, type StoneKind } from "./StoneBadge";
 import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
 import type { SpellRow } from "../spellRows";
 import { spellDetail } from "../spells/SpellInfo";
+import { spellActionLabel } from "../spells/spellFacts";
 
 /** The powers whose last attack was a critical hit: its damage rolls the dice twice, once. */
 const criticalPower = signal<string | undefined>(undefined);
@@ -89,6 +90,7 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
     concentration?: boolean;
     ritual?: boolean;
     pointCost?: number;
+    recoveryAction?: string;
   };
   const name = c.name(id);
   const caster = s.spellcasters.find((x) => data.classes?.includes(x.classId)) ?? s.spellcasters[0];
@@ -244,14 +246,14 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               />
             </span>
           )}
-          {pdReserve && sa?.recovery && <span class="stone-gap" />}
-          {sa?.recovery && (
+          {pdReserve && data.recoveryAction && <span class="stone-gap" />}
+          {data.recoveryAction && (
             <span class="stone-action-line">
               <span class="stone-action-icon"><RapidshareArrowIcon /></span>
               <StoneBadge
-                kind="minor"
+                kind={data.recoveryAction as StoneKind}
                 state="intact"
-                label={ui("spells.recovery")}
+                label={spellActionLabel(data.recoveryAction)}
                 className="stone-badge--compact"
               />
             </span>
