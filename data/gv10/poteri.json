@@ -24,7 +24,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "standard",
-        "recoveryAction": "minor",
+        "recoveryAction": "day",
         "healAtSlotLevel": {
           "1": "1d6+1"
         }
@@ -2610,7 +2610,7 @@
         ],
         "minClassLevel": 5,
         "castAction": "standard",
-        "recoveryAction": "minor"
+        "recoveryAction": "day"
       }
     },
     {

@@ -48,6 +48,7 @@ const recoveryMap = {
   gratuita: 'minor',
   giorno: 'day',
   riposo: 'day',
+  sonno: 'day',
 };
 
 // Damage type Italian → index

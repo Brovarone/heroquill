@@ -1,6 +1,6 @@
 # Report poteri complessi - conversione da CLAUDE/Sito/poteri.htm
 
-Generato: 2026-12-17T18:13:49.852Z
+Generato: 2026-12-17T18:20:45.405Z
 
 ## Riepilogo
 
