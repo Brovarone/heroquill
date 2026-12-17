@@ -45,6 +45,8 @@ import {
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
 import { reserveName } from "../reserveName";
+import { StoneBadge } from "../gv10/StoneBadge";
+import { WizardStaffIcon } from "./icons";
 import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
 import { type SpellRow, collectSpellRows } from "../spellRows";
@@ -367,6 +369,14 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
         </span>
       </div>
 
+      {caster?.reserve && (
+        <StoneBadge
+          kind="standard"
+          state="intact"
+          icon={WizardStaffIcon}
+          label={ui("gv10.action.standard")}
+        />
+      )}
       {caster?.reserve && (
         <span
           class="money-bag"

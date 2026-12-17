@@ -506,6 +506,84 @@
   box-shadow: inset -3px -4px 0 rgba(0, 0, 0, 0.12);
 }
 
+/* Bordo rosso sul sacchetto costo quando il sacerdote è infervorato. */
+.money-bag.infervorato {
+  box-shadow: 0 0 0 3px #c92a2a;
+}
+
+/* Badge dedicato con fuoco quando il sacerdote è infervorato (soglia divina a metà o meno). */
+.card-head-res {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.infervorato-badge {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+}
+.infervorato-badge .particle {
+  animation: rise 1s ease-in infinite;
+  background-image: radial-gradient(rgb(255, 80, 0) 20%, rgba(255, 80, 0, 0) 70%);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  position: absolute;
+  bottom: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3rem) scale(0);
+  }
+}
+
+/* ---- Badge d'azione: Standard / Movimento / Minore ----
+   Ogni badge ha una versione "cast" (sfondo pieno, testo bianco) e una
+   "recupero" (solo bordo, testo colorato, sfondo tenue).
+   I colori riprendono quelli già usati nel progetto. */
+.action-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.action-badge--standard { color: #4a6fa5; border-color: #4a6fa5; }
+.action-badge--move     { color: #4a7c59; border-color: #4a7c59; }
+.action-badge--minor    { color: #c9a227; border-color: #c9a227; }
+
+.action-badge--cast {
+  background: currentcolor;
+  color: #fff;
+  border-color: currentcolor;
+}
+
+.action-badge--recover {
+  background: color-mix(in srgb, currentcolor 12%, var(--surface));
+}
+
 /* Chip della caratteristica per i benefici di caratteristica già presi. Usa --ab già definito su [data-ability] in rolls.css. */
 .gv-ability-badge[data-ability] {
   min-width: auto;
@@ -567,6 +645,34 @@
 }
 .card-badge[data-domain="divine"] {
   background-color: var(--gv-color-divine);
+}
+
+/* Effetto infervorato: riga dedicata dentro la card-head (grid), formato leggermente diverso. */
+.infervorato-row {
+  display: block;
+  margin-top: 0.1rem;
+  margin-left: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gv-color-divine, #c92a2a);
+}
+.infervorato-row::before {
+  content: "•";
+  margin-right: 0.2rem;
+}
+
+/* Effetto infervorato: riga dedicata finale nel dettaglio del potere (dialogo). */
+.spell-infervorato {
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gv-color-divine, #c92a2a);
 }
 
 /* Domini a griglia: una colonna sui piccoli schermi, tre sui grandi. */

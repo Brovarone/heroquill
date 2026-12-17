@@ -32,8 +32,9 @@ import {
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import { signed, ui } from "../../i18n/ui";
 import { startCast } from "../play/CastDialog";
-import { ChecksIcon, FocusIcon, HealIcon, SaveIcon } from "../play/icons";
+import { ChecksIcon, FocusIcon, HealIcon, RodOfAsclepiusIcon, SaveIcon } from "../play/icons";
 import { reserveName } from "../reserveName";
+import { StoneBadge } from "./StoneBadge";
 import { damageLabel } from "../rules/ActionButtons";
 import { Panel } from "../sheet/parts";
 import type { SpellRow } from "../spellRows";
@@ -241,12 +242,20 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             .filter(Boolean)
             .join(" · ")}
           {data.concentration && <abbr title={ui("spells.concentration")}>C</abbr>}
-          {infervorato && (
+          {infervorato && c.text(id, "infervorato") && (
             <span class="infervorato-row">{c.text(id, "infervorato")}</span>
           )}
         </span>
       </div>
 
+      {pdReserve && (
+        <StoneBadge
+          kind="standard"
+          state="intact"
+          icon={RodOfAsclepiusIcon}
+          label={ui("gv10.action.standard")}
+        />
+      )}
       {pdReserve && (
         <span
           class={`money-bag${infervorato ? " infervorato" : ""}`}
