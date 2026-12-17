@@ -33,9 +33,9 @@
 - [x] - Benefici comprati non c'e' il chip 1PL
 - [x] - Mago , spell raggruppa per livello
 - [x] - mago nascondere spell  alti
-- [ ] - i btn dei danni devono attivarsi solo dopo il cast e riattivarsi solo con il recupero.
-- [ ] - Infervorato
-- [ ] - Mobile, poteri non ci sono ??
+- [x] - i btn dei danni devono attivarsi solo dopo il cast e riattivarsi solo con il recupero.
+- [x] - Infervorato 
+- [x] - Mobile, poteri non ci sono ??
 
 ## Meccaniche
 
@@ -48,7 +48,7 @@
 - [x] - Bonus statici Simbolo
 - [ ] - Compagno animale
 - [x] - VIC
-- [ ] - classi di prestigio
+- [x] - classi di prestigio
 - [ ] - MERGE !!!!
 - [ ] - stili
 - [ ] - discipline
