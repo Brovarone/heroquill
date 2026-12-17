@@ -50,7 +50,7 @@ describe("warnings about an entry", () => {
     const bad = spell({ level: 12 });
     const record = addEntry(empty(), bad, { name: "Glow", desc: "x" });
     expect(warningsFor(record, bad, around)).toEqual([
-      { severity: "error", code: "problem", text: "level: must be at most 9" },
+      { severity: "error", code: "problem", text: "level: must be at most 10" },
     ]);
   });
 

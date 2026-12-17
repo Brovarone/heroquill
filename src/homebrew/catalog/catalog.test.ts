@@ -144,7 +144,7 @@ describe("the catalog against the rules that ship with the app", () => {
         concentration: false,
         classes: [],
       }),
-    ).toEqual(["level: must be at most 9"]);
+    ).toEqual(["level: must be at most 10"]);
     expect(checkData("species", { speed: 30, size: "medium", wings: true })).toEqual([
       "wings: unknown field",
     ]);

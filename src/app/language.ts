@@ -16,8 +16,11 @@ function readInitial(): LanguageCode {
 export const language = signal<LanguageCode>(readInitial());
 
 // Apply to the page and remember the choice. Storage is a convenience: it may be refused.
+// `document` does not exist outside a browser (e.g. in the Node test environment).
 effect(() => {
-  document.documentElement.lang = language.value;
+  if (typeof document !== "undefined") {
+    document.documentElement.lang = language.value;
+  }
   try {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language.value);
   } catch {

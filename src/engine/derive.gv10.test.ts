@@ -9,8 +9,8 @@ const index = indexPacks(...srd51Packs, ...homebrewPacks);
 const FIGHTER = "gv10:class/fighter";
 const ROGUE = "gv10:class/rogue";
 const MAGE = "gv10:class/mage";
-const DART = "gv10:spell/magic-missile"; // level 2
-const ARMOR = "gv10:spell/mage-armor"; // level 1
+const DART = "gv10:spell/dardo-incantato"; // level 2, min class level 2
+const ARMOR = "gv10:spell/armatura-magica"; // level 1, min class level 1
 
 const gv10 = (classes: Character["classes"]): Character => {
   const c = createCharacter("srd51", "gv10");

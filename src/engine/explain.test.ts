@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ABILITIES } from "../data/schema";
 import { CLASSES, build, complete } from "../test/characters";
 import { homebrewPacks } from "../test/gv10";
+import { BASE_HP } from "../data/gv10";
 import { srd51Index as index, srd51Packs } from "../test/srd51";
 import { createCharacter } from "./character";
 import { deriveSheet, indexPacks } from "./derive";
@@ -124,7 +125,7 @@ describe("explaining hit points", () => {
     const gv10Index = indexPacks(...srd51Packs, ...homebrewPacks);
     const sheet = deriveSheet(character, gv10Index);
     const explained = explain({ kind: "hitPoints" }, sheet, character, gv10Index);
-    expect(explained?.lines).toContainEqual({ part: "base", value: sheet.gv10?.baseHp });
+    expect(explained?.lines).toContainEqual({ part: "base", value: BASE_HP });
     expect(explained?.lines).toContainEqual({ part: "fortitude", value: 3 });
     expect(sum(explained?.lines ?? [])).toBe(explained?.total);
   });

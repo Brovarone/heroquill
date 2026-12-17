@@ -1120,6 +1120,15 @@ it by hand. Run `npm run docs:pack` to update it.
 | `startingWealth` | object { dice, multiplier } | no |  |
 | `startingWealth.dice` | dice (`1d8`, `2d6+3`) | **yes** |  |
 | `startingWealth.multiplier` | number | **yes** |  |
+| `proficiency` | object { weaponGroups?, weaponSingles?, armorSingles?, tools?, allSimpleWeapons?, weaponOrTool? } | no | gv10: weapon and armor proficiencies of a point-buy class. |
+| `proficiency.weaponGroups` | number | no |  |
+| `proficiency.weaponSingles` | number | no |  |
+| `proficiency.armorSingles` | number | no |  |
+| `proficiency.tools` | number | no |  |
+| `proficiency.allSimpleWeapons` | boolean | no |  |
+| `proficiency.weaponOrTool` | number | no |  |
+| `prestige` | boolean | no | gv10: a prestige class, open only after levels in its base classes. |
+| `baseClasses` | list of entry id (class) | no | gv10: the base classes a prestige class asks levels in. |
 
 #### `subclass`
 
@@ -1185,7 +1194,7 @@ it by hand. Run `npm run docs:pack` to update it.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `level` | number (integer, min 0, max 9) | **yes** |  |
+| `level` | number (integer, min 0, max 10) | **yes** |  |
 | `school` | slug of a school | **yes** |  |
 | `components` | list of text | **yes** | V, S, M, or a component code the pack declares. |
 | `ritual` | boolean | **yes** |  |
@@ -1208,6 +1217,8 @@ it by hand. Run `npm run docs:pack` to update it.
 | `dc.dcSuccess` | text | no |  |
 | `dc.desc` | text | no |  |
 | `healAtSlotLevel` | record of dice (`1d8`, `2d6+3`) by spell slot level (1-9) | no |  |
+| `tempHpAtSlotLevel` | record of text by key | no | gv10: punti ferita temporanei per livello di incantesimo. |
+| `infervorato` | text | no | gv10: testo dell'effetto infervorato di un incantesimo. |
 | `areaOfEffect` | object { type?, size? } | no |  |
 | `areaOfEffect.type` | text | no |  |
 | `areaOfEffect.size` | number | no |  |
@@ -1217,6 +1228,9 @@ it by hand. Run `npm run docs:pack` to update it.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `category` | `weapon` or `armor` or `adventuring-gear` or `tools` or `mounts-and-vehicles` or `magic-items` (a menu) | **yes** |  |
+| `group` | text | no | gv10: il gruppo dell'equipaggiamento (es. Strumenti, Mazze). |
+| `id` | text | no | gv10: l'id dell'oggetto, ripetuto nei dati per gli equipaggi G.V. |
+| `name` | text | no | gv10: il nome dell'oggetto, ripetuto nei dati per gli equipaggi G.V. |
 | `cost` | object { amount, unit } | **yes** |  |
 | `cost.amount` | number | **yes** |  |
 | `cost.unit` | `cp` or `sp` or `gp` | **yes** |  |
@@ -1230,7 +1244,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `use` | object { heal? } | no | What using the item does when it can be worked out. |
 | `use.heal` | dice (`1d8`, `2d6+3`) | no |  |
 | `enchants` | boolean | no | An enchantment put on a weapon of the inventory, not carried by itself. |
-| `weapon` | object { category, kind, damage?, twoHandedDamage?, properties, range, throwRange?, mastery?, proficiency } | no |  |
+| `weapon` | object { category, kind, damage?, twoHandedDamage?, properties, range, throwRange?, mastery?, proficiency, group?, size?, txc?, dmg1?, dmg3?, dmg6?, dmg9?, reach?, extraAttacks?, exotic?, simple? } | no |  |
 | `weapon.category` | `simple` or `martial` | **yes** |  |
 | `weapon.kind` | `melee` or `ranged` | **yes** |  |
 | `weapon.damage` | object { dice, type } | no |  |
@@ -1248,7 +1262,18 @@ it by hand. Run `npm run docs:pack` to update it.
 | `weapon.throwRange.long` | number (min 0, feet) | no |  |
 | `weapon.mastery` | entry id (property) | no |  |
 | `weapon.proficiency` | list of text (picked: weaponProf) | **yes** |  |
-| `armor` | object { category, base, dexBonus, maxDexBonus?, strengthMinimum, stealthDisadvantage, properties?, proficiency } | no |  |
+| `weapon.group` | text | no | gv10: il gruppo di armi (es. Mazze, Balestre). |
+| `weapon.size` | `P` or `G` (a menu) | no | gv10: la taglia dell'arma. |
+| `weapon.txc` | number | no | gv10: indice di colpaccio (threshold). |
+| `weapon.dmg1` | dice (`1d8`, `2d6+3`) | no | gv10: danno al livello 1. |
+| `weapon.dmg3` | dice (`1d8`, `2d6+3`) | no | gv10: danno al livello 3. |
+| `weapon.dmg6` | dice (`1d8`, `2d6+3`) | no | gv10: danno al livello 6. |
+| `weapon.dmg9` | dice (`1d8`, `2d6+3`) | no | gv10: danno al livello 9. |
+| `weapon.reach` | number (min 0, feet) | no | gv10: portata in piedi. |
+| `weapon.extraAttacks` | number (integer, min 0, max 8) | no | gv10: attacchi extra dell'arma. |
+| `weapon.exotic` | boolean | no | gv10: arma esotica. |
+| `weapon.simple` | boolean | no | gv10: arma semplice. |
+| `armor` | object { category, base, dexBonus, maxDexBonus?, strengthMinimum, stealthDisadvantage, properties?, proficiency, group?, exotic?, ca?, rd?, dr?, movement?, abilities?, powers? } | no |  |
 | `armor.category` | `light` or `medium` or `heavy` or `shield` | **yes** |  |
 | `armor.base` | number | **yes** |  |
 | `armor.dexBonus` | boolean | **yes** |  |
@@ -1257,6 +1282,14 @@ it by hand. Run `npm run docs:pack` to update it.
 | `armor.stealthDisadvantage` | boolean | **yes** |  |
 | `armor.properties` | list of entry id (property) | no |  |
 | `armor.proficiency` | list of text (picked: armorProf) | **yes** |  |
+| `armor.group` | text | no | gv10: il gruppo di armature (es. Scudi, Pesanti). |
+| `armor.exotic` | boolean | no | gv10: armatura esotica. |
+| `armor.ca` | number | no | gv10: bonus di CA dell'armatura. |
+| `armor.rd` | number | no | gv10: riduzione del danno fisico. |
+| `armor.dr` | number | no | gv10: penalità alla difesa Riflessi. |
+| `armor.movement` | number | no | gv10: piedi tolti alla camminata. |
+| `armor.abilities` | number | no | gv10: penalità alle prove di Forza e Destrezza. |
+| `armor.powers` | number | no | gv10: penalità al lancio di incantesimi. |
 | `gear` | object { category?, bundleSize?, contents? } | no |  |
 | `gear.category` | `standard-gear` or `kits` or `equipment-packs` or `ammunition` or `arcane-foci` or `druidic-foci` or `holy-symbols` or `poisons` (a menu) | no |  |
 | `gear.bundleSize` | number | no |  |
@@ -1306,11 +1339,18 @@ No fields: the entry is its name and its text.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `category` | `origin` or `general` or `fighting-style` or `epic-boon` or `race` or `class` or `style` or `discipline` or `domain` or `benefit` (a menu) | no |  |
+| `caratteristiche` | list of text | no | gv10: le caratteristiche (caratteristiche) a cui il beneficio si riferisce. |
+| `panel` | text | no | gv10: il pannello della pagina Benefici (Generali / Caratteristiche) a cui appartiene. |
 | `minLevel` | number (integer, min 1, max 20) | no | gv10: the total level it asks for. |
 | `minClassLevel` | number (integer, min 1, max 20) | no | gv10: the level in its class it asks for. |
+| `level` | number (integer, min 1, max 20) | no | gv10: the total level it asks for (some packs write `level` instead of `minLevel`). |
 | `class` | entry id (class) | no | gv10: the class a class feat belongs to. |
+| `race` | entry id (species) | no | gv10: the species a race feat belongs to. |
+| `actions` | text | no | gv10: the action cost of the feat, written as text. |
+| `desc` | text | no | gv10: testo del talento (origine HTML), usato per derivare gli effetti. |
 | `builtIn` | boolean | no |  |
-| `prerequisites` | list of object { type, level } or object { type, feature } or object { type, spell } or object { ability, minimum } | no |  |
+| `simbolo` | boolean | no | gv10: se il beneficio prevede un simbolo sacro. |
+| `prerequisites` | list of object { type, level } or object { type, feature } or object { type, spell } or object { ability, minimum } or text | no |  |
 | `requires` | text | no |  |
 | `requirements` | text | no |  |
 | `featureNamed` | any JSON | no |  |
@@ -1331,6 +1371,11 @@ No fields: the entry is its name and its text.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `color` | text (picked: color) | no | The glow at the edges of the play screen while the condition lasts: a colour name or #rrggbb. |
+| `x` | object { conditionId?, fixedValue?, target?, value? } | no | gv10: la condizione a cui si lega e i valori che modifica. |
+| `x.conditionId` | text | no |  |
+| `x.fixedValue` | number | no |  |
+| `x.target` | text | no |  |
+| `x.value` | number | no |  |
 
 #### `alignment`
 
@@ -1464,7 +1509,7 @@ No fields: the entry is its name and its text.
 
 ### Effects
 
-37 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
+38 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
 
 #### `flag`
 
@@ -1583,7 +1628,7 @@ A flat bonus to a number of the sheet. `target` is `ac`, `speed`, `initiative`, 
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `target` | `ac` or `speed` or `initiative` or `attack` or `damage` or `hpPerLevel` or `hp` or `save` or `skill` or `spellAttack` or `spellDc` or `defReflex` or `defWill` or `defFortitude` or `attackPhysical` or `attackMagical` or `attackDivine` | **yes** |  |
+| `target` | `ac` or `speed` or `initiative` or `attack` or `damage` or `hpPerLevel` or `hp` or `save` or `skill` or `spellAttack` or `spellDc` or `baseReflex` or `baseWill` or `baseFortitude` or `defenseReflex` or `defenseWill` or `defenseFortitude` or `saveReflex` or `saveWill` or `saveFortitude` or `attackPhysical` or `attackMagical` or `attackDivine` | **yes** |  |
 | `value` | number | **yes** |  |
 | `plus` | `str` or `dex` or `con` or `int` or `wis` or `cha` or `"proficiency"` | no |  |
 | `skill` | slug of a skill | no |  |
@@ -1597,8 +1642,8 @@ A climbing, swimming, flying or burrowing speed in feet, or `"walk"` for one equ
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `mode` | `climb` or `swim` or `fly` or `burrow` | **yes** |  |
-| `feet` | number (min 0) or `"walk"` | **yes** |  |
+| `mode` | `climb` or `swim` or `fly` or `burrow` or `walk` | **yes** |  |
+| `feet` | number or `"walk"` | **yes** |  |
 | `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `unarmoredNoShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
 
 #### `sense`
@@ -1768,6 +1813,14 @@ Using the feature heals the character `dice` plus `perLevel` times the level of 
 | `martialArts` | boolean | no |  |
 | `plus` | `str` or `dex` or `con` or `int` or `wis` or `cha` | no |  |
 | `minimum` | number | no |  |
+
+#### `tempHp`
+
+Grants `value` temporary hit points. They do not stack: the largest amount counts, and incoming damage hits them first before the real hit points. They last until absorbed by damage or cleared by a long rest.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `value` | number (integer, min 0) | **yes** |  |
 
 #### `checkBoost`
 

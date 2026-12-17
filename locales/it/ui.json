@@ -1009,6 +1009,18 @@
   "build.proficiencyArmors": "Armature",
   "build.proficiencyTools": "Strumenti",
   "build.proficiencyWeaponOrTool": "Scegli 1 tra un'arma semplice e uno strumento",
+  "gv10.f.wSimple": "Tutte le armi semplici",
+  "gv10.f.wOrTool": "1 arma semplice o 1 strumento",
+  "gv10.f.wGroups": "{n} gruppi di armi",
+  "gv10.f.wSingles": "{n} armi singole",
+  "gv10.f.wAnd": " e ",
+  "gv10.f.wNone": "nessuna",
+  "gv10.f.aN": "{n} armature",
+  "gv10.f.aNone": "nessuna",
+  "gv10.f.tN": "{n} strumenti",
+  "gv10.f.tNone": "nessuno",
+  "gv10.pmFmt": "{value} punti magici",
+  "gv10.pdFmt": "{value} punti divini",
   "proficiency.allSimpleWeapons": "Tutte le armi semplici sono già incluse nella classe.",
   "proficiency.exotic": "Esotica",
   "table.name": "Nome",
@@ -3162,4 +3174,6 @@
   "gv10.defenseVsAttack": "Difesa contro attacchi",
   "gv10.savingThrow": "Tiro salvezza",
   "gv10.attackBonus": "Bonus attacco"
+,
+  "gv10.slotsFree": "{used} of {total} slots in use"
 }
