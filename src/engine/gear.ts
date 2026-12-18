@@ -38,13 +38,13 @@ export function itemKind(entry: Entry): ItemKind {
 }
 
 /**
- * How many of an item a starting equipment line puts in the inventory. The rules count pieces
- * ("20 arrows") and the items are the bundles the book sells ("Arrow (20)", one line of 20), so a
- * count of ammunition becomes that many bundles; anything else is taken as it is.
+ * How many pieces the book sells together, at the price and weight of the item: 20 arrows for 1 gp, 1 for anything
+ * not sold in bundles. The inventory counts pieces (a line of 20 arrows, one used at a time), so buying one of the
+ * item adds a whole bundle and a piece weighs the bundle's weight divided by this.
  */
-export function startingQuantity(entry: Entry | undefined, quantity: number): number {
+export function bundleSizeOf(entry: Entry | undefined): number {
   const size = (entry?.data as { gear?: { bundleSize?: unknown } } | undefined)?.gear?.bundleSize;
-  return typeof size === "number" && size > 1 ? Math.max(1, Math.round(quantity / size)) : quantity;
+  return typeof size === "number" && Number.isInteger(size) && size > 1 ? size : 1;
 }
 
 /** Adds what an entry hands out without a choice; a pack adds everything it holds instead of itself. */
@@ -55,8 +55,7 @@ export function addStartingItems(
 ): void {
   for (const { item, quantity } of items) {
     const contents = packContents(index.get(item) ?? ({ data: {} } as Entry));
-    if (contents.length === 0)
-      addToInventory(inventory, item, startingQuantity(index.get(item), quantity));
+    if (contents.length === 0) addToInventory(inventory, item, quantity);
     else
       for (const part of contents) addToInventory(inventory, part.item, part.quantity * quantity);
   }
@@ -103,7 +102,9 @@ export function newCustomItemId(): string {
 
 /** Puts `quantity` of an item in the inventory, adding to what is already there. */
 export function addToInventory(inventory: InventoryItem[], itemId: string, quantity = 1): void {
+  // The contents of a homebrew can say half an item, or none.
+  const pieces = Math.max(1, Math.floor(quantity) || 1);
   const existing = inventory.find((i) => i.itemId === itemId);
-  if (existing) existing.quantity += quantity;
-  else inventory.push({ itemId, quantity, equipped: false });
+  if (existing) existing.quantity += pieces;
+  else inventory.push({ itemId, quantity: pieces, equipped: false });
 }

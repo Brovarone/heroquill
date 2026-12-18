@@ -1,4 +1,6 @@
-import { parseCharacter } from "../engine/characterSchema";
+import { readCharacter } from "../engine/characterSchema";
+import { packUnderId } from "../homebrew/pack";
+import { ui } from "../i18n/ui";
 import {
   type Bundle,
   type PackLink,
@@ -11,10 +13,13 @@ import {
   transferFileName,
 } from "../storage/bundle";
 import { listCampaigns } from "../storage/campaigns";
-import { dbEntries, dbPut } from "../storage/db";
+import { dbEntries, dbGet, dbPut } from "../storage/db";
 import { loadSavedEffects } from "../storage/dmEffects";
 import { listEncounters } from "../storage/encounters";
+import { loadDraft } from "../storage/packDrafts";
+import { loadPackTimes } from "../storage/packTimes";
 import { type UserPackRecord, parseUserPack } from "../storage/packs";
+import { sameContent } from "../storage/sameContent";
 import {
   autoSettings,
   cachedCount,
@@ -37,6 +42,7 @@ import {
   importAuroraAddresses,
   keepEditions,
   packFromAddress,
+  replaceUserPack,
   userPacks,
 } from "./userPacks";
 
@@ -55,6 +61,11 @@ export async function currentSources(): Promise<Sources> {
     campaigns: await listCampaigns(),
     dmEffects: await loadSavedEffects(),
     packs: userPacks.value,
+    packTimes: Object.fromEntries(
+      Object.entries(await loadPackTimes()).filter(([id]) =>
+        userPacks.value.some((p) => p.id === id && p.origin === "homebrew"),
+      ),
+    ),
     settings: {
       language: language.value,
       theme: theme.value,
@@ -102,6 +113,8 @@ export interface TransferReport {
   characters?: { added: number; skipped: number; replaced: number };
   encounters?: { added: number; skipped: number; replaced: number };
   packs?: number;
+  /** Homebrew packs of the file that were left out, for the ones here. */
+  packsKept?: number;
   edits?: number;
   settings?: boolean;
   deeplKey?: boolean;
@@ -123,11 +136,71 @@ async function pack(
   }
 }
 
+/** What a pack says, without what is only about this device. */
+const contentOf = ({ addedAt: _added, formatVersion: _format, ...rest }: UserPackRecord) => rest;
+
+const samePack = (a: UserPackRecord, b: UserPackRecord) => sameContent(contentOf(a), contentOf(b));
+
+const packHere = (id: string) => userPacks.value.find((p) => p.id === id);
+
+/** How many homebrew packs of the file are already here with other content. */
+export async function countPackConflicts(bundle: Bundle): Promise<number> {
+  let n = 0;
+  for (const raw of bundle.homebrew ?? []) {
+    const record = await pack(raw, "homebrew");
+    const here = record && packHere(record.id);
+    if (here && !samePack(here, record)) n += 1;
+  }
+  return n;
+}
+
+/** Puts a homebrew pack of a file beside the one here that has its id. False when that was done before. */
+async function addPackCopy(record: UserPackRecord): Promise<boolean> {
+  const name = ui("bar.copyName", { name: record.name });
+  const there = userPacks.value.some(
+    (p) =>
+      p.origin === "homebrew" &&
+      p.name === name &&
+      samePack({ ...packUnderId(p, record.id), name: record.name }, record),
+  );
+  if (there) return false;
+  let stamp = Date.now();
+  while (packHere(`hb${stamp.toString(36)}`)) stamp += 1;
+  await addUserPack({ ...packUnderId(record, `hb${stamp.toString(36)}`), name, addedAt: stamp });
+  return true;
+}
+
+/**
+ * Puts a homebrew pack of a file in the app. One that is here with other content is, as chosen, left as it is,
+ * replaced by the newer one, or kept beside the one that comes in. Where nothing tells which is newer both are kept:
+ * a date is missing (a pack last changed before the app kept them), or there is work in the Studio not yet written.
+ */
+async function restorePack(
+  record: UserPackRecord,
+  policy: ConflictPolicy,
+  theirs: number | undefined,
+  mine: number | undefined,
+): Promise<boolean> {
+  const here = packHere(record.id);
+  if (!here) {
+    // One that this version of the app cannot read: it is not to be lost.
+    if (await dbGet("packs", record.id)) return addPackCopy(record);
+    await replaceUserPack(record, { at: theirs });
+    return true;
+  }
+  if (samePack(here, record) || policy === "keep") return false;
+  if (policy === "copy" || theirs === undefined || mine === undefined) return addPackCopy(record);
+  if (theirs <= mine) return false;
+  if (await loadDraft(here)) return addPackCopy(record);
+  await replaceUserPack({ ...record, addedAt: here.addedAt }, { at: theirs });
+  return true;
+}
+
 /** Puts the chosen parts of a transfer file into the app. Nothing is downloaded yet. */
 export async function applyTransfer(
   bundle: Bundle,
   include: ReadonlySet<Section>,
-  /** What to do with a character that is here with other content. */
+  /** What to do with a character, a fight or a homebrew pack that is here with other content. */
   conflicts: ConflictPolicy = "copy",
 ): Promise<TransferReport> {
   const chosen = onlySections(bundle, include);
@@ -136,7 +209,7 @@ export async function applyTransfer(
   if (chosen.characters) {
     const list = chosen.characters.flatMap((raw) => {
       try {
-        return [parseCharacter(raw)];
+        return [readCharacter(raw)];
       } catch {
         report.unreadable += 1;
         return [];
@@ -155,17 +228,21 @@ export async function applyTransfer(
 
   if (chosen.homebrew) {
     let done = 0;
+    let kept = 0;
+    const mine = await loadPackTimes();
     for (const raw of chosen.homebrew) {
       const record = await pack(raw, "homebrew");
       if (!record) {
         report.unreadable += 1;
         continue;
       }
-      const here = userPacks.value.find((p) => p.id === record.id);
-      await addUserPack({ ...record, addedAt: here?.addedAt ?? record.addedAt });
-      done += 1;
+      const theirs = chosen.packTimes?.[record.id];
+      const date = typeof theirs === "number" ? theirs : undefined;
+      if (await restorePack(record, conflicts, date, mine[record.id])) done += 1;
+      else kept += 1;
     }
     report.packs = done;
+    report.packsKept = kept;
   }
 
   if (chosen.edits) {
@@ -177,10 +254,13 @@ export async function applyTransfer(
         continue;
       }
       const here = userPacks.value.find((p) => p.id === record.id);
-      // The texts of both devices are kept; where both rewrote one, the file wins.
+      // The texts of both devices are kept; where both rewrote one, the file wins unless what is here is to stay.
       await addUserPack({
         ...record,
-        strings: { ...here?.strings, ...record.strings },
+        strings:
+          conflicts === "keep"
+            ? { ...record.strings, ...here?.strings }
+            : { ...here?.strings, ...record.strings },
         addedAt: here?.addedAt ?? record.addedAt,
       });
       done += 1;

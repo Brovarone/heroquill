@@ -28,7 +28,7 @@
         },
         {
           "type": "trait",
-          "id": "srd52:feat/magic-initiate"
+          "id": "srd52:feat/magic-initiate-cleric"
         },
         {
           "type": "choice",
@@ -47,7 +47,6 @@
           "wis",
           "cha"
         ],
-        "feat": "srd52:feat/magic-initiate",
         "startingChoices": [
           {
             "options": [
@@ -130,7 +129,6 @@
           "con",
           "int"
         ],
-        "feat": "srd52:feat/alert",
         "startingChoices": [
           {
             "options": [
@@ -194,7 +192,7 @@
         },
         {
           "type": "trait",
-          "id": "srd52:feat/magic-initiate"
+          "id": "srd52:feat/magic-initiate-wizard"
         },
         {
           "type": "choice",
@@ -213,7 +211,6 @@
           "int",
           "wis"
         ],
-        "feat": "srd52:feat/magic-initiate",
         "startingChoices": [
           {
             "options": [
@@ -303,7 +300,6 @@
           "dex",
           "con"
         ],
-        "feat": "srd52:feat/savage-attacker",
         "startingChoices": [
           {
             "options": [

@@ -3,7 +3,7 @@ import { type ClassData, subclassData } from "../data/progression";
 import type { Entry } from "../data/schema";
 import type { ClassSpells } from "./character";
 import type { PackIndex } from "./derive";
-import { spellFor2024 } from "./rulesets";
+import { spellFor2024, srdEditionOf, writtenForOther } from "./rulesets";
 import { subclassDataOn, subclassReached } from "./subclass";
 import { type Warning, warn } from "./warnings";
 
@@ -18,6 +18,11 @@ export interface SpellPick {
    * spells of other schools may be at most `free` of the picks.
    */
   restriction?: { schools: string[]; free: number };
+  /**
+   * Only on a spellbook with free spells of some schools (`spellbookSchool`): `allowed` counts them, and the
+   * `restriction` keeps the spells of other schools to the size the book has without them.
+   */
+  bonus?: number;
 }
 
 /** The class levels at which a third caster may learn a spell of any school. */
@@ -40,8 +45,26 @@ export interface SpellLists {
   bookSpellsPerLevel?: readonly number[];
 }
 
+/** What the `spellList` effects in force add to the list of a class (see `Effect` `spellList`). */
+export interface SpellListAdd {
+  spells: string[];
+  fromClasses: string[];
+  noCantrips?: boolean;
+}
+
+/** What the `spellList` effects in force add to the list of a class (see `Effect` `spellList`). */
+export interface SpellListAdd {
+  spells: string[];
+  fromClasses: string[];
+  noCantrips?: boolean;
+}
+
 interface Input {
+  /** The spells that effects (a feature, a trait) offer on top of the class's list. */
+  added?: SpellListAdd[];
   classId: string;
+  /** The character's edition: of a spell a book has in both, the version it is offered. */
+  ruleset?: string;
   /** The class the character has, when `classId` is only the list its subclass picks from. */
   ownerId?: string;
   data: ClassData;
@@ -53,6 +76,10 @@ interface Input {
   subclass: Entry | undefined;
   /** Schools the spells known are limited to (see `SpellPick.restriction`). */
   schools?: string[];
+  /** How many of the spells known are picked elsewhere (the bard's Magical Secrets). */
+  knownElsewhere?: number;
+  /** Free spells of a school in the spellbook, from the `spellbookSchool` effects in force at this level. */
+  bookSchools?: { school: string; count: number }[];
   /** gv10: the slots a mage bought, by slot level (`[3, 2, 1]`); they say how many spells can be prepared. */
   slots?: readonly number[];
   /** gv10: how many spells of the book per level (index 0 = level 1). Limits how many can be known. */
@@ -64,12 +91,24 @@ interface Input {
 
 const spellLevel = (entry: Entry) => entry.data.level as number;
 
-/** Spell ids on a class's list with a level in [min, max], sorted by level then id. */
-function classSpellPool(index: PackIndex, classId: string, min: number, max: number): string[] {
+/**
+ * Spell ids on a class's list with a level in [min, max], sorted by level then id. Of a spell that a book has in both
+ * editions, the version of the character's edition (`edition`), else of the class's own.
+ */
+function classSpellPool(
+  index: PackIndex,
+  classId: string,
+  min: number,
+  max: number,
+  edition = srdEditionOf(classId),
+  picked: ReadonlySet<string> = new Set(),
+): string[] {
   const found: Entry[] = [];
   for (const entry of index.values()) {
     if (entry.kind !== "spell") continue;
     if (!(entry.data.classes as string[]).includes(classId)) continue;
+    // A spell picked before stays, so a re-imported pack does not take a character's spells away.
+    if (edition && writtenForOther(entry, edition) && !picked.has(entry.id)) continue;
     if (spellLevel(entry) >= min && spellLevel(entry) <= max) found.push(entry);
   }
   return found
@@ -92,6 +131,28 @@ function expandedPool(
     const level = index.get(id)?.data.level;
     return typeof level === "number" && level >= min && level <= max;
   });
+}
+
+/** The spells that `spellList` effects add to the list, within the levels the class can cast. */
+function addedPool(
+  index: PackIndex,
+  added: SpellListAdd[],
+  min: number,
+  max: number,
+  twin = false,
+  edition?: string,
+  picked?: ReadonlySet<string>,
+): string[] {
+  const ids = added.flatMap((a) => [
+    ...a.spells,
+    ...a.fromClasses.flatMap((c) => classSpellPool(index, c, min, max, edition, picked)),
+  ]);
+  return ids
+    .map((id) => (twin ? spellFor2024(id, index) : id))
+    .filter((id) => {
+      const level = index.get(id)?.data.level;
+      return typeof level === "number" && level >= min && level <= max;
+    });
 }
 
 /** Keeps the valid picks, warning about invalid and surplus ones. */
@@ -146,10 +207,16 @@ export function highestSpellLevel(data: ClassData, level: number): number {
 /** The spell lists of one casting class at its current level (call only once it can cast). */
 export function deriveSpellLists(input: Input): SpellLists {
   const { classId, data, level, abilityModifier, picks, index, subclass, warnings } = input;
+  const added = input.added ?? [];
   const casting = data.spellcasting;
   if (!casting) throw new Error(`${classId} is not a spellcasting class`);
   // The spells the subclass of a book names are those of the 2014 SRD: a 2024 class takes the 2024 spells.
-  const twin = (input.ownerId ?? classId).startsWith("srd52:");
+  const twin = srdEditionOf(input.ownerId ?? classId) === "srd52";
+  const held = new Set([
+    ...(picks?.cantrips ?? []),
+    ...(picks?.known ?? []),
+    ...(picks?.prepared ?? []),
+  ]);
   const row = data.levels.find((l) => l.level === level);
   const maxSpellLevel = highestSpellLevel(data, level);
 
@@ -178,7 +245,21 @@ export function deriveSpellLists(input: Input): SpellLists {
     lists.cantrips = resolvePick(
       free(picks?.cantrips),
       row.cantripsKnown,
-      free([...classSpellPool(index, classId, 0, 0), ...expandedPool(index, adding, 0, 0, twin)]),
+      free([
+        ...new Set([
+          ...classSpellPool(index, classId, 0, 0, input.ruleset, held),
+          ...expandedPool(index, adding, 0, 0, twin),
+          ...addedPool(
+            index,
+            added.filter((a) => !a.noCantrips),
+            0,
+            0,
+            twin,
+            input.ruleset,
+            held,
+          ),
+        ]),
+      ]),
       classId,
       warnings,
     );
@@ -186,8 +267,9 @@ export function deriveSpellLists(input: Input): SpellLists {
 
   const leveled = [
     ...new Set([
-      ...classSpellPool(index, classId, 1, maxSpellLevel),
+      ...classSpellPool(index, classId, 1, maxSpellLevel, input.ruleset, held),
       ...expandedPool(index, adding, 1, maxSpellLevel, twin),
+      ...addedPool(index, added, 1, maxSpellLevel, twin, input.ruleset, held),
     ]),
   ];
   const preparation = casting.preparation;
@@ -195,7 +277,7 @@ export function deriveSpellLists(input: Input): SpellLists {
     const schools = input.schools ?? [];
     lists.known = resolvePick(
       free(picks?.known),
-      row?.spellsKnown ?? 0,
+      Math.max(0, (row?.spellsKnown ?? 0) - (input.knownElsewhere ?? 0)),
       free(leveled),
       classId,
       warnings,
@@ -240,7 +322,23 @@ export function deriveSpellLists(input: Input): SpellLists {
     }
   } else {
     const bookSize = preparation.initial + preparation.perLevel * (level - 1);
-    lists.known = resolvePick(picks?.known ?? [], bookSize, leveled, classId, warnings);
+    // Free spells of a school (a Savant): the book holds more, and the others stay as many as before.
+    const extra = (input.bookSchools ?? []).reduce((sum, b) => sum + Math.max(0, b.count), 0);
+    const bonusSchools = [...new Set((input.bookSchools ?? []).map((b) => b.school))];
+    lists.known = resolvePick(
+      picks?.known ?? [],
+      bookSize + extra,
+      leveled,
+      classId,
+      warnings,
+      extra > 0
+        ? {
+            restriction: { schools: bonusSchools, free: bookSize },
+            schoolOf: (spell) => String(index.get(spell)?.data.school ?? ""),
+          }
+        : undefined,
+    );
+    if (extra > 0) lists.known.bonus = extra;
     const count = preparation.fromTable
       ? (row?.spellsKnown ?? 0)
       : Math.max(1, abilityModifier + level);

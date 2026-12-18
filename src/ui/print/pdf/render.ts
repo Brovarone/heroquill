@@ -2,6 +2,7 @@ import {
   type PDFDocument,
   type PDFFont,
   type PDFForm,
+  PDFName,
   type PDFOperator,
   type PDFPage,
   TextAlignment,
@@ -26,7 +27,8 @@ import {
   setFontAndSize,
   showText,
 } from "pdf-lib";
-import { type FacePart, type Faces, embedFaces } from "./fonts";
+import type { PdfScript } from "../../../app/printSettings.logic";
+import { type FacePart, type Faces, embedFaces, unwritable } from "./fonts";
 import type { Box, FaceKey, Op, Rgb } from "./ops";
 
 /**
@@ -217,6 +219,11 @@ interface FieldPlace {
   form: PDFForm;
   name: () => string;
   faces: Faces;
+  /**
+   * The font a reader writes a changed value in, when the person added a language: the value shows in
+   * the sheet's fonts, and what is typed in that language's font (it has Latin letters too).
+   */
+  edit?: FacePart | undefined;
 }
 
 /**
@@ -262,9 +269,15 @@ function wordsAppearance(
 function textField(p: Place, op: Extract<Op, { t: "field"; kind: "text" }>, f: FieldPlace) {
   const parts = f.faces.get(op.face);
   if (!parts?.[0]) return;
-  // A field writes its value in one font: the part that has every character of it.
-  const cps = [...op.value].map((ch) => ch.codePointAt(0) ?? 0);
-  const part = parts.find((each) => cps.every((cp) => each.has(cp))) ?? parts[0];
+  // A field writes its value in one font: the first part that has every character of it (the last
+  // part, the whole EB Garamond, has Latin too, so a value that mixes scripts gets it). Line breaks and
+  // other marks no font draws do not count (issue #8: a value of several lines fell back to the Latin
+  // part and lost its Cyrillic); when no part has every letter, the one that has the most.
+  const cps = [...op.value]
+    .filter((ch) => !/[\p{C}\p{Z}]/u.test(ch))
+    .map((ch) => ch.codePointAt(0) ?? 0);
+  const count = (each: FacePart) => cps.filter((cp) => each.has(cp)).length;
+  const part = parts.reduce((best, each) => (count(each) > count(best) ? each : best), parts[0]);
   const font: PDFFont = part.font;
   const field = f.form.createTextField(f.name());
   if (op.multiline) field.enableMultiline();
@@ -288,7 +301,8 @@ function textField(p: Place, op: Extract<Op, { t: "field"; kind: "text" }>, f: F
     backgroundColor: undefined,
     borderColor: undefined,
     borderWidth: 0,
-    font,
+    // The font of the field's default appearance, which a reader uses once the value is changed.
+    font: f.edit?.font ?? font,
   });
   // The size a reader writes a changed value in; a long note in a big frame stays at the size of the text.
   // 0 is "fit to the box" for a reader.
@@ -449,14 +463,49 @@ export interface Paper {
   margin: number;
 }
 
-/** Draws the pages on a new PDF: one sheet of paper for each, with its fields. */
-export async function renderPages(doc: PDFDocument, pages: Op[][], paper: Paper): Promise<void> {
-  const faces = await embedFaces(doc, needs(pages));
+/**
+ * Draws the pages on a new PDF: one sheet of paper for each, with its fields, and the fonts of the
+ * languages asked for. Gives back the characters no font of the PDF has, which are left out.
+ */
+export async function renderPages(
+  doc: PDFDocument,
+  pages: Op[][],
+  paper: Paper,
+  scripts: readonly PdfScript[] = [],
+): Promise<string[]> {
+  const wanted = needs(pages);
+  const { faces, extra } = await embedFaces(doc, wanted, scripts);
+  const missing = new Set<string>();
+  for (const [face, codePoints] of wanted) {
+    const parts = faces.get(face) ?? [];
+    for (const ch of unwritable(String.fromCodePoint(...codePoints), parts)) {
+      if (!SHAPES[ch] && drawable(ch, parts) === ch) missing.add(ch);
+    }
+  }
   const form = doc.getForm();
   pages.forEach((ops, index) => {
     const page = doc.addPage([paper.width, paper.height]);
     let n = 0;
-    const fields: FieldPlace = { form, faces, name: () => `p${index + 1}-f${++n}` };
+    const fields: FieldPlace = {
+      form,
+      faces,
+      edit: extra[0],
+      name: () => `p${index + 1}-f${++n}`,
+    };
     draw({ page, left: paper.margin, top: paper.margin, height: paper.height }, ops, faces, fields);
   });
+  // The form's own list of fonts: the readers look up there the font of a field the person edits.
+  // The parts of a face share a name (EB Garamond, Latin or whole): the later part, which writes more,
+  // is set last, so that a field typed in Cyrillic finds the whole font under that name.
+  const fonts = doc.context.obj({});
+  const lists = [...faces.values()];
+  const depth = Math.max(0, ...lists.map((parts) => parts.length));
+  for (let i = 0; i < depth; i++) {
+    for (const parts of lists) {
+      const part = parts[i];
+      if (part) fonts.set(PDFName.of(part.font.name), part.font.ref);
+    }
+  }
+  form.acroForm.dict.set(PDFName.of("DR"), doc.context.obj({ Font: fonts }));
+  return [...missing];
 }

@@ -1,9 +1,10 @@
-import { itemData } from "../data/items";
+import { readItemData } from "../data/items";
 import { BASE_HP, type AttackKey, type DefenseKey } from "../data/gv10";
 import type { Ability, Sense } from "../data/schema";
+import { beastBase } from "./beastForm";
 import type { Character } from "./character";
 import type { DerivedSheet, PackIndex } from "./derive";
-import { SACRED_WEAPON } from "./equipment";
+import { SACRED_WEAPON, allAttacks } from "./equipment";
 import type { Movement } from "./movement";
 import { OVERRIDE } from "./overrides";
 import { ownedBy } from "./rulesets";
@@ -191,7 +192,7 @@ export function explain(
         .filter((i) => i.equipped)
         .flatMap((i) => {
           const entry = index.get(i.itemId);
-          const armor = entry && itemData(entry).armor;
+          const armor = readItemData(entry)?.armor;
           return armor ? [{ id: i.itemId, shield: armor.category === "shield" }] : [];
         });
       const body = armored.find((a) => !a.shield)?.id;
@@ -232,13 +233,15 @@ export function explain(
     }
 
     case "speed": {
-      const base = index.get(character.choices.species ?? "")?.data.speed;
+      const beast = index.get(character.play.wildShape?.monster ?? "");
+      const walk = beast && beastBase(beast).walk;
+      const base = sheet.baseSpeed;
       const bonuses = sheet.bonuses.filter((b) => b.target === "speed");
       const lines: ExplainLine[] = [
         { part: "base", value: typeof base === "number" ? base : 0 },
         ...bonuses.map((b) => ({ part: "feature" as const, value: b.value, ref: b.source })),
       ];
-      const forced = typeof character.overrides[OVERRIDE.speed] === "number";
+      const forced = walk === undefined && typeof character.overrides[OVERRIDE.speed] === "number";
       const total = sheet.speed ?? 0;
       // G.V. punto-buy: oltre alla camminata, si può correre (+2 velocità) e strisciare
       // (rallentati 3); nuotare e scalare sono già a metà velocità in sheet.movement.
@@ -337,9 +340,7 @@ export function explain(
     }
 
     case "attack": {
-      const attack = [...sheet.attacks, ...(sheet.unarmed ? [sheet.unarmed] : [])].find(
-        (a) => a.itemId === target.itemId,
-      );
+      const attack = allAttacks(sheet).find((a) => a.itemId === target.itemId);
       if (!attack) return undefined;
       const mods = (attack.modifiers ?? []).filter((m) => m.target === "attack");
       const lines: ExplainLine[] = [

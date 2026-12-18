@@ -12,9 +12,10 @@ import {
   InspirationBox,
   ProficienciesPanel,
   SpellcastingPanel,
-  spellListOnFront,
+  hasFrontSpellList,
   useFitFront,
 } from "./frontParts";
+import { usePagePart } from "./pagePart";
 import { blank } from "./printSource";
 import { printedSheet } from "./printSource";
 
@@ -25,14 +26,15 @@ import { printedSheet } from "./printSource";
  */
 export function FrontPage() {
   const page = useFitFront();
+  const part = usePagePart();
   const s = printedSheet.value;
   if (!s) return null;
-  // With nothing to list, the weapons take the room that is left; a caster's numbers take it when the
-  // spells are on their pages.
-  const caster = Boolean(s.spellcasting) || blank.value;
+  // With nothing to list, the weapons take the room that is left; a caster's numbers take it when
+  // there are no spells to list below them.
+  const caster = Boolean(s.spellcasting) || s.grantedCasting.length > 0 || blank.value;
 
   return (
-    <section class="p-page p-front" data-edition="2014" ref={page}>
+    <section class="p-page p-front" data-edition="2014" data-part={part} ref={page}>
       <FrontHead />
 
       <div class="p-cols">
@@ -45,7 +47,7 @@ export function FrontPage() {
           <CombatStats />
           <InspirationBox />
           <AttacksPanel grow={!caster} />
-          <SpellcastingPanel grow={!spellListOnFront()} />
+          <SpellcastingPanel grow={!hasFrontSpellList()} />
           <FrontSpellList />
         </div>
 

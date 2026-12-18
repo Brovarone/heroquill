@@ -30,13 +30,25 @@ const SKILLS = [
   "survival",
 ];
 
+const pickSpell = (
+  id: string,
+  choose: number,
+  where: Partial<Extract<Effect, { type: "choice" }>>,
+): Effect => ({ type: "choice", id, choose, grants: "spell", from: [], ...where });
+const arcanum = (level: number): Effect =>
+  pickSpell(`arcanum-${level}`, 1, {
+    spellLevel: level,
+    spellClass: "srd52:class/warlock",
+    free: true,
+  });
+
 export const FEATURE_EFFECTS: Record<string, Effect[]> = {
-  // Two uses at level 1, three at 4, four at 10 (the Fighter Features table).
+  // Two uses at level 1, three at 4, four at 10 (the Fighter Features table): a short rest gives back one.
   // Using it heals 1d10 plus the Fighter level.
   "fighter-second-wind": [
-    { type: "uses", term: 2, recharge: "short", minLevel: 1 },
-    { type: "uses", term: 3, recharge: "short", minLevel: 4 },
-    { type: "uses", term: 4, recharge: "short", minLevel: 10 },
+    { type: "uses", term: 2, recharge: "long", shortRegain: 1, minLevel: 1 },
+    { type: "uses", term: 3, recharge: "long", shortRegain: 1, minLevel: 4 },
+    { type: "uses", term: 4, recharge: "long", shortRegain: 1, minLevel: 10 },
     { type: "selfHeal", dice: "1d10", perLevel: 1 },
   ],
   // After a failed ability check: add 1d10 by using up one use of Second Wind (not spent if the check still fails).
@@ -75,7 +87,13 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
     { type: "abilityBonus", ability: "con", value: 4, max: 25 },
   ],
   // Intimidating Presence: once per Long Rest (or by spending a use of Rage, which is for the person to do).
-  "path-of-the-berserker-intimidating-presence": [{ type: "uses", term: 1, recharge: "long" }],
+  // The save DC is 8 plus the Strength modifier and the Proficiency Bonus.
+  "path-of-the-berserker-intimidating-presence": [
+    { type: "uses", term: 1, recharge: "long" },
+    { type: "featureValue", name: "dc", term: 8 },
+    { type: "featureValue", name: "dc", term: { mod: "str" } },
+    { type: "featureValue", name: "dc", term: { of: "proficiency" } },
+  ],
 
   // ---- Monk. The Martial Arts die and the Focus Points come from the class table.
   "monk-unarmored-defense": [{ type: "unarmoredDefense", base: 10, add: ["wis"], shield: false }],
@@ -155,7 +173,12 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
   ],
   "oath-of-devotion-sacred-weapon": [{ type: "spends", pool: "channelDivinity" }],
   "oath-of-devotion-aura-of-devotion": [{ type: "conditionImmunity", condition: "charmed" }],
-  "oath-of-devotion-holy-nimbus": [{ type: "uses", term: 1, recharge: "long" }],
+  // Radiant damage to an enemy that starts its turn in the aura: the Charisma modifier plus the Proficiency Bonus.
+  "oath-of-devotion-holy-nimbus": [
+    { type: "uses", term: 1, recharge: "long" },
+    { type: "featureValue", name: "damage", term: { mod: "cha" } },
+    { type: "featureValue", name: "damage", term: { of: "proficiency" } },
+  ],
 
   // ---- Ranger. Favored Enemy: Hunter's Mark always prepared, cast free twice, up to six times.
   "ranger-favored-enemy": [
@@ -193,7 +216,47 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
       ],
     },
   ],
-  "bard-jack-of-all-trades": [{ type: "halfProficiency", round: "down" }],
+  "bard-jack-of-all-trades": [{ type: "halfProficiency", round: "down", skillsOnly: true }],
+  // The prepared spells, not the cantrips, can come from these lists too.
+  "bard-magical-secrets": [
+    {
+      type: "spellList",
+      spells: [],
+      classes: ["srd52:class/bard"],
+      fromClasses: ["srd52:class/cleric", "srd52:class/druid", "srd52:class/wizard"],
+      noCantrips: true,
+    },
+  ],
+  // One spell of each level from 6 to 9, cast once between Long Rests without a slot.
+  "warlock-mystic-arcanum": [
+    arcanum(6),
+    ...(
+      [
+        [7, 13],
+        [8, 15],
+        [9, 17],
+      ] as const
+    ).map(
+      ([level, from]): Effect => ({
+        type: "when",
+        requires: `[level:warlock:${from}]`,
+        effects: [arcanum(level)],
+      }),
+    ),
+  ],
+  // At will, at their lowest level. That they are in the spellbook and take an action is for the person to see.
+  "wizard-spell-mastery": [
+    pickSpell("first", 1, { spellLevel: 1, spellClass: "srd52:class/wizard", atWill: true }),
+    pickSpell("second", 1, { spellLevel: 2, spellClass: "srd52:class/wizard", atWill: true }),
+  ],
+  "wizard-signature-spells": [
+    pickSpell("signature", 2, {
+      spellLevel: 3,
+      spellClass: "srd52:class/wizard",
+      free: true,
+      rest: "short",
+    }),
+  ],
   // Always prepared, and the two words of life and death.
   "bard-words-of-creation": [
     { type: "grantSpell", spell: "srd52:spell/power-word-heal" },
@@ -214,7 +277,18 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
   // ---- Cleric. Channel Divinity comes from the class table (`channel_divinity_charges`).
   "cleric-divine-intervention": [{ type: "uses", term: 1, recharge: "long" }],
   "life-domain-disciple-of-life": [{ type: "spellHealing", plusSlotLevel: 2 }],
-  "life-domain-preserve-life": [{ type: "spends", pool: "channelDivinity" }],
+  // Hit Points to divide: five times the Cleric level (the terms add up, there is no product).
+  "life-domain-preserve-life": [
+    { type: "spends", pool: "channelDivinity" },
+    ...Array.from(
+      { length: 5 },
+      (): Effect => ({
+        type: "featureValue",
+        name: "hp",
+        term: { classLevel: "cleric" },
+      }),
+    ),
+  ],
   "life-domain-blessed-healer": [{ type: "spellHealing", selfPlusSlotLevel: 2 }],
   "life-domain-supreme-healing": [{ type: "spellHealing", maxDice: true }],
 
@@ -222,7 +296,14 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
   "druid-druidic": [{ type: "grantSpell", spell: "srd52:spell/speak-with-animals" }],
   // Immunity to Poisoned; the Resistance of the land is in the trait of the land picked with Circle Spells.
   "circle-of-the-land-natures-ward": [{ type: "conditionImmunity", condition: "poisoned" }],
-  "circle-of-the-land-lands-aid": [{ type: "spends", pool: "wildShape" }],
+  // The damage and the healing: 2d6, 3d6 at Druid level 10, 4d6 at 14. The first text that applies is shown,
+  // so the highest level comes first.
+  "circle-of-the-land-lands-aid": [
+    { type: "spends", pool: "wildShape" },
+    { type: "featureValue", name: "dice", term: { text: "4d6" }, minLevel: 14 },
+    { type: "featureValue", name: "dice", term: { text: "3d6" }, minLevel: 10 },
+    { type: "featureValue", name: "dice", term: { text: "2d6" } },
+  ],
   "circle-of-the-land-natural-recovery": [{ type: "uses", term: 1, recharge: "long" }],
   "circle-of-the-land-natures-sanctuary": [{ type: "spends", pool: "wildShape" }],
 
@@ -246,6 +327,11 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
     { type: "grantSpell", spell: "srd52:spell/contact-other-plane" },
     { type: "uses", term: 1, recharge: "long" },
   ],
+  // Temporary Hit Points: the Charisma modifier plus the Warlock level (the book's minimum of 1 is not shown).
+  "fiend-patron-dark-ones-blessing": [
+    { type: "featureValue", name: "tempHp", term: { mod: "cha" } },
+    { type: "featureValue", name: "tempHp", term: { classLevel: "warlock" } },
+  ],
   "fiend-patron-dark-ones-own-luck": [
     { type: "uses", term: { mod: "cha" }, recharge: "long", min: 1 },
   ],
@@ -265,12 +351,31 @@ export const FEATURE_EFFECTS: Record<string, Effect[]> = {
   "evoker-empowered-evocation": [
     { type: "spellDamage", plus: "int", school: "evocation", once: true },
   ],
+  // Two Evocation spells of up to level 2 at once, then one more at each new level of slots (levels 5, 7, ... 17).
+  "evoker-evocation-savant": [
+    { type: "spellbookSchool", school: "evocation", count: 2 },
+    ...[5, 7, 9, 11, 13, 15, 17].map(
+      (level): Effect => ({ type: "spellbookSchool", school: "evocation", count: 1, level }),
+    ),
+  ],
+};
+
+/**
+ * What a 2024 feat asks for when the source leaves part of it out (it gives Grappler only its level), by feat slug: the
+ * expression the picker and the sheet read (`data.requires`, in place of the list) and the book's words for it.
+ * Commas mean "and" and bind tighter than `||`, so an "or" goes in brackets.
+ */
+export const FEAT_REQUIRES: Record<string, { requires: string; prerequisite: string }> = {
+  grappler: {
+    requires: "[level:4],([str:13]||[dex:13])",
+    prerequisite: "Level 4+, Strength or Dexterity 13+",
+  },
 };
 
 /**
  * Effects of the 2024 feats, by feat slug. The Fighting Style feats are the 2014 styles, now feats
  * a class feature lets the person pick. A feat that is not here is text only (Savage Attacker, the
- * Epic Boons, Magic Initiate, which wait for the spells of the 2024 list).
+ * Epic Boons). Magic Initiate and Skilled get their choices in `convertFeats`.
  */
 export const FEAT_EFFECTS: Record<string, Effect[]> = {
   archery: [{ type: "modifier", target: "attack", value: 2, when: "ranged" }],
@@ -348,11 +453,24 @@ export const ACTIVATION: Record<string, "action" | "bonus" | "reaction"> = {
 
 // ---- Species. The database has the text of the traits, not what they do; these are written from the book.
 const PB_LONG: Effect = { type: "uses", term: { of: "proficiency" }, recharge: "long" };
+/** "Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait". */
+const CAST_WITH: Effect = {
+  type: "choice",
+  id: "spellcasting-ability",
+  choose: 1,
+  grants: "spellAbility",
+  from: ["int", "wis", "cha"],
+};
 const spellOf = (slug: string, minLevel?: number): Effect => ({
   type: "grantSpell",
   spell: `srd52:spell/${slug}`,
   ...(minLevel !== undefined && { minLevel, free: true }),
 });
+/**
+ * What every Fiendish Legacy adds: the ability pick, and Thaumaturgy of the tiefling's Otherworldly Presence,
+ * which "uses the same spellcasting ability you use for your Fiendish Legacy trait".
+ */
+const LEGACY_CAST: Effect[] = [spellOf("thaumaturgy"), CAST_WITH];
 const resists = (damage: string): Effect => ({ type: "defense", kind: "resistance", damage });
 const darkvision = (range: number): Effect => ({ type: "sense", sense: "darkvision", range });
 
@@ -360,6 +478,8 @@ const darkvision = (range: number): Effect => ({ type: "sense", sense: "darkvisi
 export const TRAIT_EFFECTS: Record<string, Effect[]> = {
   "darkvision-60": [darkvision(60)],
   "darkvision-120": [darkvision(120)],
+  // "You also count as one size larger when determining your carrying capacity."
+  "powerful-build": [{ type: "carryingCapacity", value: 2 }],
   "draconic-flight": [{ type: "uses", term: 1, recharge: "long", minLevel: 5 }],
   "dwarven-resilience": [resists("poison")],
   // +1 hit point, and +1 more at every level.
@@ -368,7 +488,8 @@ export const TRAIT_EFFECTS: Record<string, Effect[]> = {
   "adrenaline-rush": [{ type: "uses", term: { of: "proficiency" }, recharge: "short" }],
   "relentless-endurance": [{ type: "uses", term: 1, recharge: "long" }],
   "large-form": [{ type: "uses", term: 1, recharge: "long", minLevel: 5 }],
-  "otherworldly-presence": [spellOf("thaumaturgy")],
+  // Otherworldly Presence: Thaumaturgy is cast with the ability of the Fiendish Legacy, so each legacy gives it
+  // (see SUBSPECIES_EFFECTS), where that ability is picked.
 };
 
 /** How a trait of a species is used. */
@@ -409,25 +530,29 @@ export const SUBSPECIES_EFFECTS: Record<string, Effect[]> = {
     spellOf("dancing-lights"),
     spellOf("faerie-fire", 3),
     spellOf("darkness", 5),
+    CAST_WITH,
   ],
   "elven-lineage-high-elf": [
     spellOf("prestidigitation"),
     spellOf("detect-magic", 3),
     spellOf("misty-step", 5),
+    CAST_WITH,
   ],
   "elven-lineage-wood-elf": [
     { type: "modifier", target: "speed", value: 5 },
     spellOf("druidcraft"),
     spellOf("longstrider", 3),
     spellOf("pass-without-trace", 5),
+    CAST_WITH,
   ],
   // Speak with Animals: a number of times equal to the proficiency bonus, between long rests.
   "gnomish-lineage-forest-gnome": [
     spellOf("minor-illusion"),
     spellOf("speak-with-animals"),
     PB_LONG,
+    CAST_WITH,
   ],
-  "gnomish-lineage-rock-gnome": [spellOf("mending"), spellOf("prestidigitation")],
+  "gnomish-lineage-rock-gnome": [spellOf("mending"), spellOf("prestidigitation"), CAST_WITH],
   "giant-ancestry-clouds-jaunt": [PB_LONG],
   "giant-ancestry-fires-burn": [PB_LONG],
   "giant-ancestry-frosts-chill": [PB_LONG],
@@ -439,18 +564,21 @@ export const SUBSPECIES_EFFECTS: Record<string, Effect[]> = {
     spellOf("poison-spray"),
     spellOf("ray-of-sickness", 3),
     spellOf("hold-person", 5),
+    ...LEGACY_CAST,
   ],
   "fiendish-legacy-chthonic": [
     resists("necrotic"),
     spellOf("chill-touch"),
     spellOf("false-life", 3),
     spellOf("ray-of-enfeeblement", 5),
+    ...LEGACY_CAST,
   ],
   "fiendish-legacy-infernal": [
     resists("fire"),
     spellOf("fire-bolt"),
     spellOf("hellish-rebuke", 3),
     spellOf("darkness", 5),
+    ...LEGACY_CAST,
   ],
 };
 

@@ -26,6 +26,8 @@ export interface TrackedEffect {
   effects?: Effect[];
   /** An effect of the lair or of what is around, and what it does when the lair acts. */
   environment?: EnvironmentRule;
+  /** A player accepted it on their own sheet: the numbers the sheet sends already count it. */
+  onSheet?: boolean;
 }
 
 export interface EnvironmentRule {
@@ -75,6 +77,8 @@ export interface Combatant {
   legendary?: { max: number; used: number };
   /** Surprised: it takes no turn in the first round. */
   surprised?: boolean;
+  /** The hit points, temporary ones included, that the sheet of its player said last (the online table). */
+  sheetHp?: number;
   /** Delayed: it acts after those at the same initiative that have a lower rank (0 when absent). */
   rank?: number;
   /** The lair acting at its own place in the order (initiative 20): no hit points, no armor class. */
@@ -294,9 +298,25 @@ export function addCombatants(encounter: Encounter, added: readonly Combatant[])
   return touch({ ...encounter, combatants: [...encounter.combatants, ...added.slice(0, room)] });
 }
 
-/** Takes a combatant out; if it had the turn, the turn passes to the next one. */
+/** Whose turn it is, and in which round, when the creature that had it is taken out. */
+function turnWithout(encounter: Encounter, id: string): { id: string; round: number } | undefined {
+  const order = initiativeOrder(encounter.combatants);
+  const start = order.findIndex((c) => c.id === id);
+  const later = [...order.slice(start + 1), ...order.slice(0, start)].map((c, n) => ({
+    c,
+    round: Math.min(MAX_ROUNDS, encounter.round + (start + 1 + n >= order.length ? 1 : 0)),
+  }));
+  // One surprised in this round acts in the next; with only creatures that are down, the first of them.
+  const next = later.find((x) => canAct(x.c, x.round));
+  const second = later.find((x) => canAct(x.c, encounter.round + 1));
+  if (next) return { id: next.c.id, round: next.round };
+  if (second) return { id: second.c.id, round: Math.min(MAX_ROUNDS, encounter.round + 1) };
+  return later[0] && { id: later[0].c.id, round: later[0].round };
+}
+
+/** Takes a combatant out; if it had the turn, the turn passes to the next one (of the next round, after the last). */
 export function removeCombatant(encounter: Encounter, id: string): Encounter {
-  const next = encounter.turn === id ? turnAfter(encounter, id, encounter.round).next : undefined;
+  const after = encounter.turn === id ? turnWithout(encounter, id) : undefined;
   const combatants = encounter.combatants.filter((c) => c.id !== id);
   const stillOn = isStarted(encounter) && combatants.length > 0;
   return touch({
@@ -304,7 +324,7 @@ export function removeCombatant(encounter: Encounter, id: string): Encounter {
     combatants,
     ...(encounter.turn === id
       ? stillOn
-        ? { turn: next?.id }
+        ? { turn: after?.id, ...(after && { round: after.round }) }
         : { turn: undefined, round: combatants.length > 0 ? encounter.round : 0 }
       : {}),
   });
@@ -675,6 +695,7 @@ export function addEffect(c: Combatant, effect: Omit<TrackedEffect, "id">): Comb
     ...(rounds !== undefined && { rounds }),
     ...(effect.concentration && { concentration: true }),
     ...(rules.length > 0 && { effects: rules }),
+    ...(effect.onSheet && { onSheet: true }),
     ...(effect.environment && {
       environment: { ...effect.environment, ...(rounds !== undefined && { total: rounds }) },
     }),
@@ -788,6 +809,7 @@ export function readTrackedEffect(raw: unknown): TrackedEffect | undefined {
     ...(x.concentration === true && { concentration: true }),
     ...(rules.length > 0 && { effects: rules }),
     ...(environment && { environment }),
+    ...(x.onSheet === true && { onSheet: true }),
   };
 }
 
@@ -861,6 +883,8 @@ function readCombatant(raw: unknown): Combatant | undefined {
       Number.isFinite(r.rank) &&
       r.rank !== 0 && { rank: clamp(Math.trunc(r.rank), -99, 99) }),
     ...(r.lair === true && { lair: true }),
+    ...(typeof r.sheetHp === "number" &&
+      Number.isFinite(r.sheetHp) && { sheetHp: clamp(Math.trunc(r.sheetHp), 0, 2 * MAX_HP) }),
     notes: text(r.notes, "", 2000),
   };
 }

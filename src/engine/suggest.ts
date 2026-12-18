@@ -97,6 +97,32 @@ export function suggestPicks(choice: PendingChoice, ctx: PickContext): string[] 
   return ordered.slice(0, choice.remaining);
 }
 
+/**
+ * The picks for several choices at once: what one choice takes is not given to another too (the Expertise of the
+ * rogue's levels 1 and 6, a skill that both the class and the species let choose). An ability bonus may repeat.
+ * `all` are every choice of the character, when only some are to fill: what the others hold is not suggested either.
+ */
+export function suggestAllPicks(
+  choices: readonly PendingChoice[],
+  context: (choice: PendingChoice) => PickContext,
+  all: readonly PendingChoice[] = choices,
+): [PendingChoice, string[]][] {
+  const taken = new Set<string>();
+  const key = (choice: PendingChoice, option: string) =>
+    `${choice.grants}/${option.replace(/^(?:skill|tool):/, "")}`;
+  for (const choice of all) for (const option of choice.selected) taken.add(key(choice, option));
+  return choices.map((choice) => {
+    const ctx = context(choice);
+    const repeats = choice.grants === "abilityBonus";
+    const picks = suggestPicks(choice, {
+      ...ctx,
+      held: (option) => ctx.held(option) || (!repeats && taken.has(key(choice, option))),
+    });
+    for (const option of picks) taken.add(key(choice, option));
+    return [choice, picks];
+  });
+}
+
 /** Spells most players of a class take first, by the slug of the class and of the spells (the SRD's). */
 export const SUGGESTED_SPELLS: Record<string, readonly string[]> = {
   bard: [
@@ -183,7 +209,8 @@ export const SUGGESTED_SPELLS: Record<string, readonly string[]> = {
 /**
  * The spells to add to a list so that it is full: the suggested ones of the class first (in their
  * order), then the lowest levels of the pool by name. `allowed` says how many; `level` and `name` read
- * the pool; `barred` leaves out what a school limit does not allow.
+ * the pool; `outside` tells the spells a school limit counts, of which only `outsideLeft` more may be added
+ * (an Eldritch Knight's spells of any school, a Savant's book beyond its free spells).
  */
 export function suggestSpells(
   classId: string,
@@ -192,7 +219,8 @@ export function suggestSpells(
   allowed: number,
   level: (id: string) => number,
   name: (id: string) => string,
-  barred: (id: string) => boolean = () => false,
+  outside: (id: string) => boolean = () => false,
+  outsideLeft = Number.POSITIVE_INFINITY,
 ): string[] {
   const wanted = allowed - chosen.length;
   if (wanted <= 0) return [];
@@ -202,9 +230,19 @@ export function suggestSpells(
     const at = favourite.indexOf(id.split("/").pop() ?? "");
     return at === -1 ? favourite.length : at;
   };
-  const open = pool.filter((id) => !chosen.includes(id) && !barred(id));
+  const open = pool.filter((id) => !chosen.includes(id));
   const ordered = [...open].sort(
     (a, b) => rank(a) - rank(b) || level(a) - level(b) || name(a).localeCompare(name(b)),
   );
-  return ordered.slice(0, wanted);
+  const picked: string[] = [];
+  let left = outsideLeft;
+  for (const id of ordered) {
+    if (picked.length >= wanted) break;
+    if (outside(id)) {
+      if (left <= 0) continue;
+      left--;
+    }
+    picked.push(id);
+  }
+  return picked;
 }

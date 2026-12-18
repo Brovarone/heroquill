@@ -2,8 +2,23 @@ import { CREATURE_SIZES, type Effect } from "../../data/schema";
 import { emit } from "./emit";
 import { naturalWeaponEffects } from "./naturalWeapons";
 import { REPLACED_BY_FLAG } from "./optionalFeatures";
-import { type Context, FEATURE_TYPES, type Source, ofType, sharesTag } from "./registry";
-import { mapRules, readRules, requirementsMet, selectMatches, translateRequirement } from "./rules";
+import {
+  type Context,
+  FEATURE_TYPES,
+  type Source,
+  elementTags,
+  isOptionalBackgroundFeature,
+  ofType,
+  sharesTag,
+} from "./registry";
+import {
+  castingAbilityOf,
+  mapRules,
+  readRules,
+  requirementsMet,
+  selectMatches,
+  translateRequirement,
+} from "./rules";
 import { clean, description, setters, supportsOf } from "./xml";
 
 /** Effects from rules, plus the traits or features the element grants right away. */
@@ -16,6 +31,8 @@ function baseEffects(ctx: Context, source: Source, prefix: string, holds?: Reado
   const gate = (requires: string | undefined, effect: Effect): Effect =>
     requires ? { type: "when", requires, effects: [effect] } : effect;
   for (const grant of mapped.grants) {
+    // A background feature that is granted is the words of its background or variant, not a trait besides them.
+    if (grant.source.type === "Background Feature") continue;
     // A trait that a species gives at a level (the aasimar's revelation at the 3rd) comes with it.
     if (grant.source.id)
       effects.push(
@@ -27,23 +44,33 @@ function baseEffects(ctx: Context, source: Source, prefix: string, holds?: Reado
       );
   }
   // "Choose two of these traits" (the half-elf's ability increases, a fighting style...).
-  mapped.offers.forEach(({ rule, options }, i) => {
+  mapped.offers.forEach(({ rule, options, castWith }, i) => {
     if (rule.type === "Archetype" || rule.type === "Sub Race") return;
+    // The ability the element's spells are cast with: an id of its own, so no saved pick of a trait is read as one.
+    if (castWith) {
+      effects.push({
+        type: "choice",
+        id: `${prefix}-ability-${i + 1}`,
+        choose: rule.number,
+        grants: "spellAbility",
+        from: castWith,
+      });
+      return;
+    }
     const from = options.map((o) => o.id).filter((id): id is string => Boolean(id));
+    // A pick that comes later (the Simic Hybrid's second enhancement at the 5th) waits for the character's level.
+    const level = rule.level !== undefined && rule.level > 1 ? `[level:${rule.level}]` : "";
+    const asked =
+      live && rule.requirements.trim() ? translateRequirement(ctx, rule.requirements) : "";
     if (from.length > 0)
       effects.push(
-        gate(
-          live && rule.requirements.trim()
-            ? translateRequirement(ctx, rule.requirements)
-            : undefined,
-          {
-            type: "choice",
-            id: `${prefix}-offer-${i + 1}`,
-            choose: rule.number,
-            grants: "trait",
-            from,
-          },
-        ),
+        gate(level && asked ? `${level},(${asked})` : level || asked || undefined, {
+          type: "choice",
+          id: `${prefix}-offer-${i + 1}`,
+          choose: rule.number,
+          grants: "trait",
+          from,
+        }),
       );
   });
   return { mapped, effects };
@@ -55,6 +82,49 @@ const LIST_FIELDS: Record<string, string> = {
   bond: "bonds",
   flaw: "flaws",
 };
+
+/** Whether the background's own feature is written to give way to this element ("unless Retainers"). */
+const givesWayTo = (background: Source, aid: string): boolean =>
+  readRules(background.el).some(
+    (r) =>
+      r.tag === "grant" &&
+      r.type === "Background Feature" &&
+      r.requirements.split(/[^A-Za-z0-9_!]+/).includes(`!${aid}`),
+  );
+
+/**
+ * A background feature is usually only the words of the background that grants it. Two kinds are picked, and become
+ * entries: the ones a background offers in place of its own with an optional select, and gives way to (the Noble's
+ * Retainers, the Sailor's Bad Reputation), as options of that background, and the ones a select asks to pick (the
+ * Guild Merchant's navigator's tools or language), as traits. Decided from the files alone, before ids are planned.
+ */
+export function castBackgroundFeatures(ctx: Context): void {
+  const backgrounds = ofType(ctx, "Background");
+  const granted = new Set(
+    backgrounds.flatMap((b) =>
+      readRules(b.el)
+        .filter((r) => r.tag === "grant" && r.type === "Background Feature")
+        .map((r) => r.id),
+    ),
+  );
+  const offeredBy = new Map<Source, Set<Source>>();
+  for (const owner of [...backgrounds, ...ofType(ctx, "Background Variant")])
+    for (const rule of readRules(owner.el)) {
+      if (rule.tag !== "select" || rule.type !== "Background Feature") continue;
+      for (const feature of ofType(ctx, rule.type)) {
+        if (isOptionalBackgroundFeature(feature) || granted.has(feature.aid)) continue;
+        if (!selectMatches(rule.supports, feature)) continue;
+        if (!rule.optional) feature.pickedAs = "trait";
+        else if (givesWayTo(owner, feature.aid))
+          offeredBy.set(feature, (offeredBy.get(feature) ?? new Set()).add(owner));
+      }
+    }
+  for (const [feature, owners] of offeredBy) {
+    feature.pickedAs = "option";
+    // Offered by more than one (the same background in two books), it is offered to all characters.
+    if (owners.size === 1) feature.background = [...owners][0];
+  }
+}
 
 export function importBackground(ctx: Context, source: Source): void {
   const { effects } = baseEffects(ctx, source, "background");
@@ -200,6 +270,7 @@ export function importOptionalFeature(ctx: Context, source: Source): void {
     {
       optionalFeature: true,
       ...(source.type === "Background Feature" && { backgroundFeature: true }),
+      ...(source.background?.id && { background: source.background.id }),
       ...(have.length > 0 && { replaces: have }),
     },
     { desc: description(feature?.el ?? source.el) },
@@ -207,8 +278,56 @@ export function importOptionalFeature(ctx: Context, source: Source): void {
   );
   if (source.id && named) ctx.result.strings[`${source.id}.name`] = `${named[3]} (${named[1]})`;
   const plain =
-    source.type === "Background Feature" && source.name.replace(/^optional feature:\s*/i, "");
+    source.type === "Background Feature" &&
+    source.name.replace(/^(?:optional |variant )?feature:\s*/i, "");
   if (source.id && plain) ctx.result.strings[`${source.id}.name`] = plain;
+}
+
+/**
+ * A variant of a background (the Spy, the Knight): an option of the background that offers it. What it changes works
+ * only while the character has that background; a feature it grants is read with its words.
+ */
+export function importBackgroundVariant(ctx: Context, source: Source): void {
+  const background = ofType(ctx, "Background").find(
+    (b) => b.id && offers(ctx, b, source, "Background Variant"),
+  )?.id;
+  if (!background) {
+    ctx.result.skipped["Background Variant"] = (ctx.result.skipped["Background Variant"] ?? 0) + 1;
+    return;
+  }
+  const { effects } = baseEffects(ctx, source, "option");
+  const features = readRules(source.el)
+    .filter((r) => r.tag === "grant" && r.type === "Background Feature")
+    .flatMap((r) => ctx.byAid.get(r.id) ?? []);
+  const granted = features.flatMap((f) => [f.name, description(f.el)]);
+  // The feature that takes the place of the background's: the one its own grant is written to give way to
+  // (the Noble's, "unless Retainers"), or to give way to the variant itself.
+  const own = ofType(ctx, "Background").find((b) => b.id === background);
+  const replacing =
+    own && features.find((f) => givesWayTo(own, f.aid) || givesWayTo(own, source.aid));
+  emit(
+    ctx,
+    source,
+    { backgroundVariant: background },
+    {
+      desc: [description(source.el), ...granted].filter(Boolean).join("\n\n"),
+      ...(replacing && {
+        featureName: replacing.name.replace(/^(?:variant )?feature:\s*/i, ""),
+        featureDesc: description(replacing.el),
+      }),
+    },
+    {
+      effects: [
+        {
+          type: "when",
+          requires: background,
+          effects: [{ type: "flag", id: source.aid }, ...effects],
+        },
+      ],
+    },
+  );
+  if (source.id)
+    ctx.result.strings[`${source.id}.name`] = source.name.replace(/^variant[^:]*:\s*/i, "");
 }
 
 /** A racial trait, a feat feature or any other named option that has effects of its own. */
@@ -218,13 +337,16 @@ export function importTrait(ctx: Context, source: Source): void {
   // the creature's size, which a race that has no size of its own cannot do by itself.
   const size = CREATURE_SIZES.find((s) => s === mapped.size);
   const sizeEffects: Effect[] = size ? [{ type: "size", size }] : [];
+  // An option that names the ability its own spells are cast with (Wisdom, of a lineage that gives them).
+  const ability = castingAbilityOf(source);
+  const castWith: Effect[] = ability ? [{ type: "spellAbility", ability }] : [];
   // The natural weapons of the species of the books are in a table: Aurora has only their words.
   emit(
     ctx,
     source,
     {},
     { desc: description(source.el) },
-    { effects: [...effects, ...sizeEffects, ...naturalWeaponEffects(source.aid)] },
+    { effects: [...effects, ...sizeEffects, ...castWith, ...naturalWeaponEffects(source.aid)] },
   );
 }
 
@@ -237,13 +359,35 @@ function prerequisites(el: Element): { ability: string; minimum: number }[] {
   }));
 }
 
+/**
+ * The category of a feat of the 2024 books, from the tag Aurora gives it (`General`, `Origin`, `Fighting Style`,
+ * `Epic Boon`), as the 2024 SRD writes it: the list of an ability score increase offers general and origin feats.
+ * The feats of the 2014 books have no such tag and no category.
+ */
+function featCategory(source: Source): string | undefined {
+  for (const tag of elementTags(source).map((t) => t.toLowerCase())) {
+    if (tag === "general") return "general";
+    if (tag === "origin") return "origin";
+    if (tag === "epic boon") return "epic-boon";
+    // Also the styles one class gives (`PHB24 Blessed Warrior Fighting Style`).
+    if (tag.endsWith("fighting style")) return "fighting-style";
+  }
+  return undefined;
+}
+
 export function importFeat(ctx: Context, source: Source): void {
   const { effects } = baseEffects(ctx, source, "feat");
   const requirements = clean(source.el.querySelector(":scope > requirements")?.textContent);
+  const category = featCategory(source);
   emit(
     ctx,
     source,
     {
+      ...(category && { category }),
+      // The 2024 Ability Score Improvement is the increase the build screen gives at its levels, as the SRD's is: not
+      // a feat to pick from the list, where it would take an increase and give nothing.
+      ...(category === "general" &&
+        source.name === "Ability Score Improvement" && { builtIn: true }),
       prerequisites: prerequisites(source.el),
       requirements,
       // What the feat asks for, with the ids the app holds: the picker checks it.

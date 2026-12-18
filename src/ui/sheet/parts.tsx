@@ -1,7 +1,7 @@
 import type { ComponentChildren, ComponentType } from "preact";
 import { content, shownSheet } from "../../app/store";
 import type { FeatureValue } from "../../engine/featureValues";
-import { ui } from "../../i18n/ui";
+import { isUiKey, ui } from "../../i18n/ui";
 import { machineMode, toggleOriginal } from "../../translate/auto";
 import { ENGINE_NAMES } from "../../translate/engines";
 import { EditPencil } from "../QuickEdit";
@@ -84,13 +84,20 @@ export function Pips({ count }: { count: number }) {
   );
 }
 
-/** `breath weapon:dc` and its value as a line: "Breath weapon DC: 14". */
+/**
+ * `breath weapon:dc` and its value as a line: "Breath weapon DC: 14". A name the interface has words for (`dc`,
+ * `hp`, as the SRD writes them) is shown in the chosen language; Aurora's names are shown as they are.
+ */
 export function featureValueLabel({ name, value }: FeatureValue): string {
+  const key = `featureValue.${name}`;
+  if (isUiKey(key)) return `${ui(key)}: ${value}`;
   const words = name
     .replace(/:/g, " ")
     .replace(/\b(dc|hp)\b/g, (w) => w.toUpperCase())
     .trim();
-  return `${words.charAt(0).toUpperCase()}${words.slice(1)}: ${value}`;
+  // The size of a die is shown as a die: "Psionic power dice size: d8".
+  const shown = /^\d+$/.test(value) && /\bdic?e[: ]size$/.test(name) ? `d${value}` : value;
+  return `${words.charAt(0).toUpperCase()}${words.slice(1)}: ${shown}`;
 }
 
 /** The numbers a feature shows (a save DC, dice, a range), worked out for the character. */

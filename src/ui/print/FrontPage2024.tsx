@@ -12,9 +12,10 @@ import {
   InspirationBox,
   ProficienciesPanel,
   SpellcastingPanel,
-  spellListOnFront,
+  hasFrontSpellList,
   useFitFront,
 } from "./frontParts";
+import { usePagePart } from "./pagePart";
 import { blank } from "./printSource";
 import { printedSheet } from "./printSource";
 
@@ -26,12 +27,13 @@ import { printedSheet } from "./printSource";
  */
 export function FrontPage2024() {
   const page = useFitFront();
+  const part = usePagePart();
   const s = printedSheet.value;
   if (!s) return null;
-  const caster = Boolean(s.spellcasting) || blank.value;
+  const caster = Boolean(s.spellcasting) || s.grantedCasting.length > 0 || blank.value;
 
   return (
-    <section class="p-page p-front" data-edition="2024" ref={page}>
+    <section class="p-page p-front" data-edition="2024" data-part={part} ref={page}>
       <FrontHead />
 
       <div class="p-cols">
@@ -44,7 +46,7 @@ export function FrontPage2024() {
           <CombatStats />
           <InspirationBox />
           <AttacksPanel grow={!caster} />
-          <SpellcastingPanel grow={!spellListOnFront()} />
+          <SpellcastingPanel grow={!hasFrontSpellList()} />
           <FrontSpellList />
         </div>
 

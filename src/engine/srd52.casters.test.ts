@@ -27,6 +27,42 @@ const choice = (c: Character, feature: string, id: string) =>
 const caster = (c: Character) => sheetOf(c).spellcasters[0];
 const CASTERS = ["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"] as const;
 
+describe("Jack of All Trades", () => {
+  it("counts in 2024 for the skills, not for initiative, as it does in 2014", () => {
+    // Dexterity 14 (+2); level 5, half of the proficiency bonus +3 is 1.
+    const now = sheetOf(make("bard", 5));
+    expect(now.initiative).toBe(2);
+    expect(now.skills.find((s) => s.id === "srd52:skill/stealth")?.bonus).toBe(3);
+    const old = createCharacter("srd51");
+    old.classes = [{ classId: "srd51:class/bard", level: 5 }];
+    old.abilityBase = { str: 10, dex: 14, con: 14, int: 12, wis: 12, cha: 16 };
+    expect(deriveSheet(old, bothIndex).initiative).toBe(3);
+  });
+});
+
+describe("a feature the class table names again at a later level", () => {
+  it("offers its choices once: Expertise and Metamagic", () => {
+    const keys = (slug: string, level: number) =>
+      sheetOf(make(slug, level))
+        .choices.map((p) => p.key)
+        .filter((key) => /expertise|metamagic/.test(key));
+    expect(keys("rogue", 1)).toEqual(["srd52:feature/rogue-expertise/expertise"]);
+    expect(keys("rogue", 6)).toEqual([
+      "srd52:feature/rogue-expertise/expertise",
+      "srd52:feature/rogue-expertise/expertise-2",
+    ]);
+    expect(keys("bard", 9)).toEqual([
+      "srd52:feature/bard-expertise/expertise",
+      "srd52:feature/bard-expertise/expertise-2",
+    ]);
+    expect(keys("sorcerer", 17)).toEqual([
+      "srd52:feature/sorcerer-metamagic/option",
+      "srd52:feature/sorcerer-metamagic/option-10",
+      "srd52:feature/sorcerer-metamagic/option-17",
+    ]);
+  });
+});
+
 describe("the six 2024 casters, level by level", () => {
   it("derive a sheet at every level with the cantrips, slots and prepared spells of their table", () => {
     for (const slug of CASTERS) {
@@ -250,6 +286,16 @@ describe("a 2024 Warlock", () => {
     expect(arcana(17)).toEqual([6, 7, 8, 9]);
   });
 
+  it("has Dark One's Own Luck once for each rest in 2014, whatever the Charisma", () => {
+    const c = createCharacter("srd51");
+    c.classes = [{ classId: "srd51:class/warlock", level: 6, subclassId: "srd51:subclass/fiend" }];
+    c.abilityBase = { str: 10, dex: 14, con: 14, int: 12, wis: 12, cha: 18 };
+    const luck = deriveSheet(c, bothIndex).resources.find(
+      (r) => r.entry === "srd51:feature/dark-ones-own-luck",
+    );
+    expect(luck).toMatchObject({ max: 1, recovery: "short" });
+  });
+
   it("has the Fiend spells by level and Dark One's Own Luck as many times as the Charisma modifier", () => {
     const sheet = sheetOf(make("warlock", 5, "fiend-patron"));
     expect(sheet.spellcasters[0]?.lists.alwaysPrepared).toEqual(
@@ -280,9 +326,62 @@ describe("a 2024 Wizard", () => {
   });
 
   it("picks one skill to be an expert in with Scholar, and the Evoker adds its Intelligence to a damage roll", () => {
-    expect(choice(make("wizard", 2), "wizard-scholar", "expertise")?.options.length).toBe(6);
+    // Only a skill of the list that the wizard is proficient in: of Arcana and Insight, Arcana.
+    const scholar = make("wizard", 2);
+    scholar.selections["srd52:class/wizard/wizard-proficiency-1"] = [
+      "skill:arcana",
+      "skill:insight",
+    ];
+    expect(choice(make("wizard", 2), "wizard-scholar", "expertise")?.options).toEqual([]);
+    expect(choice(scholar, "wizard-scholar", "expertise")?.options).toEqual(["arcana"]);
     expect(sheetOf(make("wizard", 10, "evoker")).spellDamage).toContainEqual(
       expect.objectContaining({ school: "evocation", once: true }),
+    );
+  });
+
+  it("adds two free Evocation spells to the Evoker's book, and one more at each new level of slots", () => {
+    const book = (c: Character) => caster(c)?.lists.known;
+    // The book of a 3rd-level wizard: 6 + 2 per level after the first, 10; the Evoker has 2 more.
+    expect(book(make("wizard", 3))?.allowed).toBe(10);
+    expect(book(make("wizard", 3))?.bonus).toBeUndefined();
+    expect(book(make("wizard", 3, "evoker"))).toMatchObject({
+      allowed: 12,
+      bonus: 2,
+      restriction: { schools: ["evocation"], free: 10 },
+    });
+    expect(book(make("wizard", 4, "evoker"))?.bonus).toBe(2);
+    expect(book(make("wizard", 5, "evoker"))?.bonus).toBe(3);
+    expect(book(make("wizard", 17, "evoker"))?.bonus).toBe(9);
+    expect(book(make("wizard", 20, "evoker"))?.bonus).toBe(9);
+
+    // Ten spells of any school fill the book; then only Evocation spells go in.
+    const other = [
+      "alarm",
+      "charm-person",
+      "color-spray",
+      "comprehend-languages",
+      "detect-magic",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "find-familiar",
+      "floating-disk",
+    ].map((s) => `srd52:spell/${s}`);
+    const evocation = ["burning-hands", "chromatic-orb", "acid-arrow"].map(
+      (s) => `srd52:spell/${s}`,
+    );
+    const c = make("wizard", 3, "evoker");
+    c.spells["srd52:class/wizard"] = {
+      cantrips: [],
+      known: [...other, ...evocation],
+      prepared: [],
+    };
+    const sheet = sheetOf(c);
+    const chosen = sheet.spellcasters[0]?.lists.known?.chosen ?? [];
+    expect(chosen).toEqual([...other.slice(0, 10), ...evocation.slice(0, 2)]);
+    expect(sheet.warnings.map((w) => w.code)).toEqual(
+      expect.arrayContaining(["spellSchool", "tooManySpells"]),
     );
   });
 
@@ -292,5 +391,95 @@ describe("a 2024 Wizard", () => {
       e.type === "choice" && e.grants === "proficiency" ? e.from : [],
     );
     expect(options).toContain("skill:nature");
+  });
+});
+
+describe("a feature that names only its subclass, with more than one class", () => {
+  const withTwo = (first: [string, number, string?], second: [string, number, string?]) => {
+    const c = make(...first);
+    c.classes.push(...make(...second).classes);
+    c.abilityBase = { str: 14, dex: 14, con: 14, int: 12, wis: 14, cha: 16 };
+    return c;
+  };
+
+  it("gives the hit points of Draconic Resilience for the sorcerer levels only", () => {
+    const plain = sheetOf(withTwo(["sorcerer", 3], ["fighter", 5])).hitPoints.max;
+    const draconic = sheetOf(withTwo(["sorcerer", 3, "draconic-sorcery"], ["fighter", 5])).hitPoints
+      .max;
+    expect(draconic - plain).toBe(3);
+  });
+
+  it("takes Channel Divinity from its own class (R13)", () => {
+    const pools = (c: Character) => {
+      const { spends } = sheetOf(c);
+      return [
+        spends["srd52:feature/life-domain-preserve-life"]?.resource,
+        spends["srd52:feature/oath-of-devotion-sacred-weapon"]?.resource,
+      ];
+    };
+    const cleric: [string, number, string] = ["cleric", 3, "life-domain"];
+    const paladin: [string, number, string] = ["paladin", 3, "oath-of-devotion"];
+    const own = ["channelDivinity:cleric", "channelDivinity:paladin"];
+    expect(pools(withTwo(cleric, paladin))).toEqual(own);
+    expect(pools(withTwo(paladin, cleric))).toEqual(own);
+  });
+});
+
+describe("the spells the high levels let choose", () => {
+  it("offers one arcanum of each level, cast once without a slot", () => {
+    const arcana = (level: number) =>
+      sheetOf(make("warlock", level))
+        .choices.filter((p) => p.source === "srd52:feature/warlock-mystic-arcanum")
+        .map((p) => p.id);
+    expect(arcana(10)).toEqual([]);
+    expect(arcana(11)).toEqual(["arcanum-6"]);
+    expect(arcana(17)).toEqual(["arcanum-6", "arcanum-7", "arcanum-8", "arcanum-9"]);
+    const c = make("warlock", 17);
+    for (const n of [6, 7, 8, 9]) {
+      const found = choice(c, "warlock-mystic-arcanum", `arcanum-${n}`);
+      expect(found?.options.length).toBeGreaterThan(0);
+      for (const id of found?.options ?? []) {
+        expect(bothIndex.get(id)?.data.level).toBe(n);
+        expect(id.startsWith("srd52:")).toBe(true);
+      }
+      c.selections[found?.key ?? ""] = [found?.options[0] ?? ""];
+    }
+    const granted = sheetOf(c).grantedSpells.map((id) => bothIndex.get(id)?.data.level);
+    expect(granted).toEqual(expect.arrayContaining([6, 7, 8, 9]));
+    // Each is counted once: by its spell when it was picked, by the class table until then.
+    const counters = (kind: string) => sheetOf(c).resources.filter((r) => r.kind === kind).length;
+    const free = () =>
+      sheetOf(c).resources.filter((r) => r.entry === "srd52:feature/warlock-mystic-arcanum").length;
+    expect([counters("mysticArcanum"), free()]).toEqual([0, 4]);
+    c.selections["srd52:feature/warlock-mystic-arcanum/arcanum-7"] = [];
+    expect([counters("mysticArcanum"), free()]).toEqual([1, 3]);
+  });
+
+  it("opens the cleric's, druid's and wizard's lists to the bard's prepared spells from level 10", () => {
+    const pool = (level: number) =>
+      caster(make("bard", level))?.lists.known?.pool ??
+      caster(make("bard", level))?.lists.prepared?.pool ??
+      [];
+    expect(pool(9)).not.toContain("srd52:spell/fireball");
+    expect(pool(10)).toContain("srd52:spell/fireball");
+    expect(pool(10)).toContain("srd52:spell/spirit-guardians");
+    expect(pool(10)).not.toContain("srd52:spell/wish");
+    const cantrips = (level: number) => caster(make("bard", level))?.lists.cantrips?.pool;
+    expect(cantrips(10)).toEqual(cantrips(9));
+  });
+
+  it("offers the wizard the spells to master and to sign", () => {
+    const c = make("wizard", 20);
+    expect(choice(make("wizard", 17), "wizard-spell-mastery", "first")).toBeUndefined();
+    for (const [feature, id, level, choose] of [
+      ["wizard-spell-mastery", "first", 1, 1],
+      ["wizard-spell-mastery", "second", 2, 1],
+      ["wizard-signature-spells", "signature", 3, 2],
+    ] as const) {
+      const found = choice(c, feature, id);
+      expect(found?.choose).toBe(choose);
+      expect(found?.options.every((o) => bothIndex.get(o)?.data.level === level)).toBe(true);
+      expect(found?.options.length).toBeGreaterThan(3);
+    }
   });
 });

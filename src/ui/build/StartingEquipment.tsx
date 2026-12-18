@@ -10,7 +10,7 @@ import {
 } from "../../data/startingEquipment";
 import type { InventoryItem } from "../../engine/character";
 import { NO_COINS } from "../../engine/coins";
-import { addStartingItems, startingQuantity } from "../../engine/gear";
+import { addStartingItems } from "../../engine/gear";
 import {
   type StartingPicks,
   categoryItems,
@@ -36,11 +36,9 @@ function classLines(c: Content, classId: string): string[] {
   return lines;
 }
 
-/** An item with how many of it: ammunition counts in the bundles of the book ("Arrow (20)"). */
-const itemText = (c: Content, item: string, quantity: number) => {
-  const n = startingQuantity(c.index.get(item), quantity);
-  return n > 1 ? `${c.name(item)} ×${n}` : c.name(item);
-};
+/** An item with how many of it: ammunition counts in pieces ("Arrows ×20"). */
+const itemText = (c: Content, item: string, quantity: number) =>
+  quantity > 1 ? `${c.name(item)} ×${quantity}` : c.name(item);
 
 const partText = (c: Content, part: StartingPart) =>
   "item" in part
@@ -191,7 +189,7 @@ export function StartingEquipment() {
   const resolved = sections.map((s) => resolveStarting(s.starting.choices, shownPicks(s)));
   const given = sections.flatMap((s, i) => [...s.starting.fixed, ...(resolved[i]?.items ?? [])]);
   const complete = resolved.every((r) => r.complete);
-  const gold = resolved.reduce((sum, r) => sum + r.gold, 0);
+  const gold = Math.max(0, Math.floor(resolved.reduce((sum, r) => sum + r.gold, 0)));
   const addKey = JSON.stringify([given, gold]);
   // Already added once: everything it would put in the inventory is there in full.
   const wanted: InventoryItem[] = [];

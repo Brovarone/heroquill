@@ -6,6 +6,7 @@ import { BASE_HP } from "../data/gv10";
 import { srd51Index as index, srd51Packs } from "../test/srd51";
 import { createCharacter } from "./character";
 import { deriveSheet, indexPacks } from "./derive";
+import { allAttacks } from "./equipment";
 import { type ExplainTarget, explain } from "./explain";
 import { OVERRIDE } from "./overrides";
 
@@ -24,7 +25,7 @@ describe("explaining a number", () => {
           { kind: "hitPoints" },
           ...ABILITIES.map((ability) => ({ kind: "save" as const, ability })),
           ...sheet.skills.map((s) => ({ kind: "skill" as const, id: s.id })),
-          ...sheet.attacks.map((a) => ({ kind: "attack" as const, itemId: a.itemId })),
+          ...allAttacks(sheet).map((a) => ({ kind: "attack" as const, itemId: a.itemId })),
         ];
         for (const target of targets) {
           const explained = explain(target, sheet, character, index);

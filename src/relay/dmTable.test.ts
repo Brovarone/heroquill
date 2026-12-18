@@ -52,7 +52,12 @@ describe("reduceTable", () => {
 
   it("removes a seat", () => {
     const t = reduceTable(emptyTable(), { t: "presence", seat: "p1", name: "A", online: true }, 0);
-    expect(withoutSeat(t, "p1").players).toEqual([]);
+    const without = withoutSeat(t, "p1");
+    expect(without.players).toEqual([]);
+    // The room says that who was sent away is no longer on line.
+    const gone = { t: "presence", seat: "p1", name: "A", online: false } as const;
+    expect(reduceTable(without, gone, 0).players).toEqual([]);
+    expect(reduceTable(without, { t: "card", seat: "p1", card }, 0).players).toEqual([]);
   });
 });
 
@@ -137,5 +142,15 @@ describe("the activity of the table", () => {
     );
     const kinds = tableActivity(t).map((a) => a.kind);
     expect(kinds).toEqual(["roll", "proposal", "message"]);
+  });
+});
+
+describe("a player who leaves for good", () => {
+  it("goes out of the list, when one whose line dropped stays", () => {
+    const player = { seat: "p1", name: "Aria", online: true };
+    const table = { ...emptyTable(), players: [player] };
+    const off = { t: "presence" as const, seat: "p1", name: "Aria", online: false };
+    expect(reduceTable(table, off, 0).players).toEqual([{ ...player, online: false }]);
+    expect(reduceTable(table, { ...off, gone: true }, 0).players).toEqual([]);
   });
 });

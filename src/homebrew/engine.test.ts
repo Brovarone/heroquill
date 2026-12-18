@@ -4,7 +4,9 @@ import { parsePack } from "../data/schema";
 import type { Entry } from "../data/schema";
 import { createCharacter } from "../engine/character";
 import { deriveSheet } from "../engine/derive";
+import { explain } from "../engine/explain";
 import { srd51Index } from "../test/srd51";
+import { bothIndex } from "../test/srd52";
 import { startEntry } from "./blanks";
 import {
   type ClassCasting,
@@ -91,6 +93,73 @@ describe("what the studio makes works in a character", () => {
     ]);
   });
 
+  it("a weapon with an empty or half-filled twoHandedDamage still works on the sheet", () => {
+    for (const twoHandedDamage of [{}, { dice: "1d8" }]) {
+      const made = startEntry(pack(), "item", "weapon");
+      const weapon = made.record.pack.entries[0] as Entry;
+      const record = updateEntry(made.record, made.id, {
+        data: {
+          weapon: {
+            ...(weapon.data.weapon as object),
+            damage: { dice: "1d6", type: "slashing" },
+            twoHandedDamage,
+          },
+        },
+      });
+      const c = createCharacter("srd51");
+      c.classes = [{ classId: "srd51:class/fighter", level: 1 }];
+      c.abilityBase = { str: 14, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
+      const index = indexWith(record.pack.entries);
+      for (const equipped of [true, false]) {
+        c.inventory = [{ itemId: made.id, quantity: 1, equipped }];
+        const attack = deriveSheet(c, index).attacks.find((a) => a.itemId === made.id);
+        expect(attack?.damage?.dice).toBe(equipped ? "1d6" : undefined);
+        expect(attack?.twoHandedDamage).toBeUndefined();
+      }
+    }
+  });
+
+  it("a weapon with other sections empty, or with no properties left, still attacks", () => {
+    const made = startEntry(pack(), "item", "weapon");
+    const weapon = made.record.pack.entries[0] as Entry;
+    const { properties: _gone, ...bare } = weapon.data.weapon as Record<string, unknown>;
+    const damage = { dice: "1d6", type: "slashing" };
+    const attackWith = (parts: Record<string, unknown>) => {
+      const record = updateEntry(made.record, made.id, {
+        data: { weapon: { ...bare, damage, ...parts } },
+      });
+      const c = createCharacter("srd51");
+      c.classes = [{ classId: "srd51:class/fighter", level: 1 }];
+      c.inventory = [{ itemId: made.id, quantity: 1, equipped: true }];
+      const sheet = deriveSheet(c, indexWith(record.pack.entries));
+      return sheet.attacks.find((a) => a.itemId === made.id);
+    };
+    // Taking the last property off deletes the list.
+    expect(attackWith({})).toMatchObject({ properties: [], damage: { dice: "1d6" } });
+    expect(attackWith({ throwRange: {} })?.damage?.dice).toBe("1d6");
+    const unhurting = attackWith({ damage: {} });
+    expect(unhurting).toBeDefined();
+    expect(unhurting?.damage).toBeUndefined();
+    // A text box that was cleared leaves an empty string.
+    expect(
+      attackWith({ twoHandedDamage: { dice: "", type: "slashing" } })?.twoHandedDamage,
+    ).toBeUndefined();
+  });
+
+  it("an incomplete item in the inventory does not break sheet derivation or explanations", () => {
+    const made = startEntry(pack(), "item", "weapon");
+    const record = updateEntry(made.record, made.id, {
+      data: { cost: undefined, weapon: { category: "martial" } },
+    });
+    const c = createCharacter("srd51");
+    c.classes = [{ classId: "srd51:class/fighter", level: 1 }];
+    c.inventory = [{ itemId: made.id, quantity: 1, equipped: true }];
+    const index = indexWith(record.pack.entries);
+    const sheet = deriveSheet(c, index);
+    expect(sheet.attacks.find((a) => a.itemId === made.id)).toBeUndefined();
+    expect(explain({ kind: "ac" }, sheet, c, index)?.total).toBe(sheet.armorClass.value);
+  });
+
   it("a class with a subclass casts by its level tables", () => {
     let record = startEntry(pack(), "class").record;
     const classId = record.pack.entries[0]?.id as string;
@@ -156,6 +225,30 @@ describe("spellcasting of a class", () => {
     expect(readClassCasting({ spellcasting: half.spellcasting, levels: half.levels }).kind).toBe(
       "half",
     );
+  });
+
+  it("reads the 2024 paladin as a half caster, and keeps the slots of its level 1", () => {
+    const paladin = bothIndex.get("srd52:class/paladin")?.data as Record<string, unknown>;
+    const now = readClassCasting(paladin);
+    expect(now.kind).toBe("half");
+    const { spellcasting, levels } = applyClassCasting(paladin, { ...now, ability: "wis" });
+    type Rows = { spellSlots?: number[]; spellsKnown?: number }[];
+    const table = (rows: unknown) => (rows as Rows).map((r) => [r.spellSlots, r.spellsKnown]);
+    expect(table(levels)).toEqual(table(paladin.levels));
+    // The number of prepared spells is still the table's.
+    expect(spellcasting).toEqual({ ...(paladin.spellcasting as object), ability: "wis" });
+    expect(readClassCasting({ ...paladin, spellcasting, levels }).kind).toBe("half");
+    // The 2014 one starts at level 2, and a full caster made a half caster does too.
+    const old = srd51Index.get("srd51:class/paladin")?.data as Record<string, unknown>;
+    expect(applyClassCasting(old, readClassCasting(old)).spellcasting?.startsAtLevel).toBe(2);
+    const cleric = bothIndex.get("srd52:class/cleric")?.data as Record<string, unknown>;
+    expect(readClassCasting(cleric).kind).toBe("full");
+    const halved = applyClassCasting(cleric, { ...readClassCasting(cleric), kind: "half" });
+    expect(halved.spellcasting).toMatchObject({
+      startsAtLevel: 2,
+      preparation: { type: "prepared", levelDivisor: 2 },
+    });
+    expect((halved.levels as { spellsKnown?: number }[])[4]?.spellsKnown).toBeUndefined();
   });
 
   it("makes Pact Magic slots of one growing level, and half casters start at 2", () => {

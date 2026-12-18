@@ -39,12 +39,17 @@ and Aurora Legacy that you already own.
   exactly what changes, then jump to whatever is left to decide (subclass, ability scores, spells,
   choices).
   With a small celebration. The classes you do not have yet wait behind an *Add a new class* button,
-  and only the ones whose minimum scores you meet are offered.
+  and only the ones whose minimum scores you meet are offered (all of them with the house rule).
 - **Starting equipment, guided**: the Equipment step asks each choice the rules give your class and
   background (this or that, a martial weapon, an arcane focus...) and adds it all to the inventory with
   one button. Features that improve with the level (Brutal Critical, Extra Attack, Bardic Inspiration...)
   show only their latest step, and the Ability Score Improvement features stay off the sheet unless
   you ask for them.
+- **House rules** (menu ☰): switches for eight common variants, for every character on the device,
+  each with an example next to the book: quick short rests (half the hit points back), a long rest
+  with each new level, crunchy crits (also for monsters), potions as a bonus action (2014), a feat at
+  1st level, the highest hit points at every level, multiclassing without minimum scores, and the
+  2024 exhaustion for 2014 characters.
 - **Install it** like an app: a discreet strip offers it after a few seconds (Install, Later for a
   week, No thanks to stop), the menu has an *Install the app* entry, and on an iPhone or iPad it shows
   the steps of Safari.
@@ -68,6 +73,9 @@ and Aurora Legacy that you already own.
   Dexterity, Flurry of Blows, and the monk's weapons with the same die. The claws, bite, horns,
   hooves and talons of the species of the official books (Tabaxi, Tortle, Lizardfolk, Minotaur,
   Centaur, Satyr, Aarakocra, Leonin) give it their own die and damage, even with a weapon in hand.
+- The inventory at the table: the places of the body, the backpack with *Use* for potions and gear,
+  and a × (or *Remove* in the window of a place) that takes an item out, with an undo; the Sheet has
+  the same board.
 - Quick numbers: a strip under the tabs on a wide screen (armor class as a crest, initiative, speed,
   passive Perception, proficiency, martial and spell save DCs) and, on a phone, a button that opens a
   window with all of them. Each one can be tapped to see how it adds up.
@@ -107,8 +115,11 @@ side; the welcome screen offers both.
 
 - A character sheet, spell sheets and spell cards, for paper or PDF.
 - A **fillable PDF**: the same pages with the numbers, names, boxes to tick and notes as form
-  fields that any PDF reader can change; and a **blank sheet** with every page (spell pages
-  included) to fill by hand or on a computer.
+  fields that any PDF reader can change, in Latin, Greek and Cyrillic letters, and in Japanese,
+  Chinese and Korean with a font added on request; and a **blank sheet** with every page (spell
+  pages included) to fill by hand or on a computer.
+- A preview of the pages beside the options, each saying how many pages it adds (two tabs on a
+  phone).
 - Share a character as a **link, a QR code or a file**; a shared link opens the character on
   another device.
 
@@ -118,7 +129,8 @@ side; the welcome screen offers both.
 - The SRD 5.2.1 (the 2024 rules), next to it: classes and subclasses, species, backgrounds, feats, spells,
   equipment (with mounts, vehicles and poisons), magic items, monsters, alignments and the new rules
   (weapon mastery, Divine and Primal Order, Heroic Inspiration, Exhaustion). A character follows the
-  edition chosen when it was made; content from Aurora is 2014 rules and works with both (see
+  edition chosen when it was made; content from Aurora works with both, and where a book has a thing in
+  both a 2014 and a 2024 version each character is offered the one of its edition (see
   [docs/CONTENT_PACKS.md](docs/CONTENT_PACKS.md)).
 - **Content packs** (footer, *Content packs*):
   - the **Homebrew studio**, an editor for spells, weapons, armor, gear, properties, languages, feats, species,

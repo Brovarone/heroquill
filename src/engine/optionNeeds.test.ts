@@ -3,7 +3,7 @@ import type { Entry } from "../data/schema";
 import { srd51Index } from "../test/srd51";
 import { type Character, createCharacter } from "./character";
 import { deriveSheet } from "./derive";
-import { checkNeeds, needsMet, needsOf } from "./optionNeeds";
+import { checkNeeds, needWords, needsMet, needsOf, unmetScores } from "./optionNeeds";
 
 const INVOCATIONS = "srd51:feature/eldritch-invocations/option";
 const PACT = "srd51:feature/pact-boon/option";
@@ -105,6 +105,71 @@ describe("the invocations of the warlock", () => {
   });
 });
 
+describe("the scores a requirement asks for", () => {
+  const low = { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 };
+
+  it("is met when the scores are enough, whatever else it asks", () => {
+    expect(unmetScores("[level:4],([str:13]||[dex:13])", { ...low, dex: 13 })).toBeUndefined();
+    expect(unmetScores("[level:4],some:feature/x", low)).toBeUndefined();
+    expect(unmetScores("", low)).toBeUndefined();
+  });
+
+  it("says either when any one of the scores would do", () => {
+    expect(unmetScores("[level:4],([str:13]||[dex:13])", low)).toEqual({
+      either: true,
+      needs: [
+        { ability: "str", minimum: 13 },
+        { ability: "dex", minimum: 13 },
+      ],
+    });
+  });
+
+  it("names every score that is wanted together, and only those that fall short", () => {
+    expect(unmetScores("[str:13],[cha:13]", low)).toEqual({
+      either: false,
+      needs: [
+        { ability: "str", minimum: 13 },
+        { ability: "cha", minimum: 13 },
+      ],
+    });
+    expect(unmetScores("[str:13],[cha:13]", { ...low, str: 13 })).toEqual({
+      either: false,
+      needs: [{ ability: "cha", minimum: 13 }],
+    });
+  });
+
+  it("lets what stands in for the scores count only when the character holds it", () => {
+    // As Aurora writes a 2014 feat of the Player's Handbook: the scores, or the flag that lifts them.
+    const written = "([dex:13],!imp1:feat/skulker-2)||ID_WOTC_PHB_GRANTS_FEAT_UNLOCKER";
+    expect(unmetScores(written, low, () => false)).toEqual({
+      either: false,
+      needs: [{ ability: "dex", minimum: 13 }],
+    });
+    expect(
+      unmetScores(written, low, (w) => w === "ID_WOTC_PHB_GRANTS_FEAT_UNLOCKER"),
+    ).toBeUndefined();
+  });
+
+  it("leaves what the requirement excludes to the picker, so an or of scores stays an or", () => {
+    // The character holds the other edition's Grappler too: the exclusion is not a score to warn about.
+    const written =
+      "([character:4],([str:13]||[dex:13]),!imp1:feat/grappler)||ID_WOTC_PHB24_GRANTS_FEAT_UNLOCKER";
+    const holdsBoth = (w: string) => w === "imp1:feat/grappler";
+    expect(unmetScores(written, { ...low, str: 14 }, holdsBoth)).toBeUndefined();
+    expect(unmetScores(written, low, holdsBoth)).toEqual({
+      either: true,
+      needs: [
+        { ability: "str", minimum: 13 },
+        { ability: "dex", minimum: 13 },
+      ],
+    });
+  });
+
+  it("does not count a score the requirement asks not to have", () => {
+    expect(unmetScores("![str:13]", { ...low, str: 15 })).toEqual({ either: false, needs: [] });
+  });
+});
+
 describe("what a feat asks for", () => {
   it("writes the minimum score of the SRD as a word, and Aurora's own words say it all", () => {
     const grappler = {
@@ -143,6 +208,20 @@ describe("what a feat asks for", () => {
     expect(
       checkNeeds(expression, { level: 1, held: new Set(), scores: { str: 14 } }, knows).met,
     ).toBe(true);
+  });
+
+  it("never counts a word asked not to be held as missing (a 2024 style of a book that knows the 2014 one)", () => {
+    // Aurora's Archery feat: the Fighting Style feature, and not the 2014 Archery feature already.
+    const expression =
+      "(ID_INTERNAL_GRANTS_FIGHTING_STYLE_FEATURE,!book:feature/archery-2014)||ID_UNLOCKER";
+    const knows = (id: string) => id === "book:feature/archery-2014";
+    expect(checkNeeds(expression, { level: 1, held: new Set() }, knows)).toEqual({
+      met: true,
+      missing: [],
+    });
+    expect(needWords("[level:4],!book:feature/x", () => true)).toEqual([{ level: 4 }]);
+    // A word under two negations is asked for again.
+    expect(needWords("!(!book:feature/x)", () => true)).toEqual([{ id: "book:feature/x" }]);
   });
 
   it("tells what the character has, so a picker can check it", () => {

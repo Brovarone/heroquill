@@ -1,3 +1,5 @@
+import { ORIGIN_LANGUAGES_SOURCE } from "../engine/originLanguages";
+
 /** Where a choice comes from, so that it can be asked in the step that gave it. */
 export type ChoiceOrigin = "species" | "background" | "class" | "other";
 
@@ -5,7 +7,7 @@ interface IndexEntry {
   kind: string;
   parent?: string;
   effects?: unknown[];
-  data?: { class?: unknown };
+  data?: { class?: unknown; subclass?: unknown };
 }
 type Index = ReadonlyMap<string, IndexEntry>;
 
@@ -50,8 +52,9 @@ export function originsOf(
   for (const origin of ["species", "background", "class"] as const)
     for (const id of roots[origin]) walk(id, origin);
   for (const [id, entry] of index) {
-    const owner = entry.data?.class;
-    if (typeof owner === "string" && roots.class.includes(owner)) walk(id, "class");
+    // Its class, or its subclass: a subclass that two classes offer names only one of them.
+    for (const owner of [entry.data?.class, entry.data?.subclass])
+      if (typeof owner === "string" && roots.class.includes(owner)) walk(id, "class");
   }
   return found;
 }
@@ -82,6 +85,8 @@ export function choiceOrigin(
   source: string,
   origins?: ReadonlyMap<string, ChoiceOrigin>,
 ): ChoiceOrigin {
+  // The 2024 languages are part of the origin, asked with the background (Player's Handbook 2024, step 2).
+  if (source === ORIGIN_LANGUAGES_SOURCE) return "background";
   let id: string | undefined = source;
   // A chain of parents is short; the limit only guards against a loop in imported data.
   for (let step = 0; id !== undefined && step < 6; step++) {

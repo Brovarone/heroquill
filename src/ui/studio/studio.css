@@ -313,6 +313,15 @@
   color: var(--accent);
 }
 
+.studio-saved.invalid {
+  color: var(--text);
+}
+
+.studio-saved.invalid::before {
+  content: "⚠ ";
+  color: var(--danger, #e07a7a);
+}
+
 .studio-work {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 22rem;
@@ -1665,14 +1674,15 @@
   .studio-menu-panel .studio-picker-list {
     max-height: none;
   }
+}
 
-  /*
-   * The cut corners of the studio's frame are a clip-path, and a clip-path also cuts what is fixed inside
-   * it: the full-screen list started under the header. While a list is open the frame is not cut.
-   */
-  :root[data-style] .card.studio:has(.studio-picker) {
-    clip-path: none;
-  }
+/*
+ * The cut corners of a frame are a clip-path, and a clip-path also cuts what hangs out of it: the
+ * full-screen list of a phone started under the header, and the list of a wide screen was cut at the
+ * bottom of its card. While a list is open the frames around it are not cut.
+ */
+:root[data-style] .card:has(.studio-picker) {
+  clip-path: none;
 }
 
 .studio-picker-list button {
@@ -2394,9 +2404,22 @@
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
 }
 
-/* A field that is only a button (the first of a list): it sits on the line of the inputs next to it, not of their labels. */
-.studio-grid > .studio-field:has(> button:only-child) {
+/*
+ * A field that is only a button (the first of a list): it sits on the line of the inputs next to it, not of their
+ * labels. Also when it comes wrapped in the box of its help (`.studio-helped`), as the requirements of a feat do.
+ */
+.studio-grid > .studio-field:has(> button:only-child),
+.studio-grid > .studio-helped:has(> .studio-field:only-child > button:only-child) {
   align-self: end;
+}
+
+/* Its bottom is that of the inputs: the same margin as the `label.field` beside it. */
+.studio-grid .studio-field:has(> button:only-child) {
+  margin-bottom: 0.75rem;
+}
+
+:root[data-style] .studio-grid .studio-field > button:only-child {
+  min-height: 2rem;
 }
 
 .studio-grid > .studio-field > button:only-child {
@@ -2467,4 +2490,15 @@
 .studio-union > .studio-field,
 .studio-union > .studio-helped {
   margin-bottom: 0;
+}
+
+/*
+ * The button of a long menu keeps its own padding (the room for the arrow) and its own case: the rules of
+ * `.studio button` and of the style's buttons are more specific than the first block above, and they put
+ * the name under the arrow and in capitals.
+ */
+:root[data-style] .studio .studio-select-button {
+  padding-inline: 0.6rem 2rem;
+  text-transform: none;
+  letter-spacing: 0;
 }

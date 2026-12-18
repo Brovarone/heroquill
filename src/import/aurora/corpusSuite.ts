@@ -5,6 +5,7 @@ import { type Entry, type Pack, findBrokenReferences, parsePack } from "../../da
 import { createCharacter } from "../../engine/character";
 import { deriveSheet, indexPacks } from "../../engine/derive";
 import { SRD51_FILES, loadSrd51Strings, srd51Index, srd51Packs } from "../../test/srd51";
+import { FEATURE_WEAPONS } from "./featureWeapons";
 import { type AuroraResult, parseAurora } from "./index";
 import { NATURAL_WEAPONS } from "./naturalWeapons";
 import { type Outcomes, measure, ruleReport, toFile, worse } from "./ratchet";
@@ -120,6 +121,57 @@ export function corpusSuite(reverse: boolean) {
         expect(tables("swarmkeeper")).toEqual([[3, 5, 9, 13, 17]]);
       });
 
+      it("gives a subclass the spells it has by default at a level (Aberrant Mind)", () => {
+        const aberrant = result.entries.filter(
+          (e) =>
+            e.kind === "subclass" && e.id.replace(/-\d+$/, "") === "imp1:subclass/aberrant-mind",
+        );
+        expect(aberrant.length).toBeGreaterThan(0);
+        for (const sub of aberrant)
+          expect((sub.data.spells as { classLevel: number }[]).map((s) => s.classLevel)).toEqual([
+            1, 1, 1, 3, 3, 5, 5, 7, 7, 9, 9,
+          ]);
+      });
+
+      it("offers the expanded spells of a patron to a warlock who has it", () => {
+        const hexblades = result.entries.filter(
+          (e) =>
+            e.kind === "subclass" && e.id.replace(/-\d+$/, "") === "imp1:subclass/the-hexblade",
+        );
+        expect(hexblades.length).toBeGreaterThan(0);
+        for (const sub of hexblades) {
+          const c = createCharacter("srd51");
+          c.classes = [{ classId: "srd51:class/warlock", level: 1, subclassId: sub.id }];
+          const lists = deriveSheet(c, index).spellcasters[0]?.lists;
+          expect(lists?.known?.pool, sub.id).toContain("srd51:spell/shield");
+          expect(lists?.alwaysPrepared, sub.id).not.toContain("srd51:spell/shield");
+        }
+      });
+
+      it("offers Tasha's additional class spells once the option is on, and reads a dragonmark's list", () => {
+        const option = result.aids.ID_WOTC_TCOE_ITEM_OCF_BARD_ADDITIONAL_BARD_SPELLS ?? "";
+        expect(index.has(option), option).toBe(true);
+        const pool = (options: string[]) => {
+          const c = createCharacter("srd51");
+          c.classes = [{ classId: "srd51:class/bard", level: 1 }];
+          c.options = options;
+          return deriveSheet(c, index).spellcasters[0]?.lists.known?.pool ?? [];
+        };
+        // Color spray is not a bard spell of the SRD: Tasha adds it to the bard's list.
+        expect(pool([])).not.toContain("srd51:spell/color-spray");
+        expect(pool([option])).toContain("srd51:spell/color-spray");
+        const mark = index.get(
+          result.aids.ID_WOTC_ERLW_RACIAL_TRAIT_MARK_OF_HEALING_SPELLS_OF_THE_MARK ?? "",
+        );
+        expect(mark?.effects).toContainEqual(
+          expect.objectContaining({
+            type: "spellList",
+            spells: expect.arrayContaining(["srd51:spell/cure-wounds"]),
+          }),
+        );
+        expect(JSON.stringify(mark?.effects)).not.toContain('"classes"');
+      });
+
       it("reads the companions of the books as creatures with their traits and actions", () => {
         const monsters = result.entries.filter((e) => e.kind === "monster");
         // 164 companions in the files: the app has many of them already (the SRD beasts), and the
@@ -218,6 +270,14 @@ export function corpusSuite(reverse: boolean) {
         const missing = Object.keys(NATURAL_WEAPONS).filter((aid) => {
           const entry = result.entries.find((e) => e.id === result.aids[aid]);
           return !entry?.effects.some((e) => e.type === "unarmedStrike");
+        });
+        expect(missing).toEqual([]);
+      });
+
+      it("finds every weapon of a feature of the table in the books, with its effect", () => {
+        const missing = Object.keys(FEATURE_WEAPONS).filter((aid) => {
+          const entry = result.entries.find((e) => e.id === result.aids[aid]);
+          return !entry?.effects.some((e) => e.type === "featureWeapon");
         });
         expect(missing).toEqual([]);
       });

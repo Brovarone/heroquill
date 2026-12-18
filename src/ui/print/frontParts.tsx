@@ -1,14 +1,14 @@
 import { useLayoutEffect, useRef } from "preact/hooks";
 import { printSettings } from "../../app/printSettings";
 import { content } from "../../app/store";
-import { ABILITIES } from "../../data/schema";
-import type { DamageResult } from "../../engine/equipment";
+import { ABILITIES, type Ability } from "../../data/schema";
+import { type DamageResult, allAttacks } from "../../engine/equipment";
 import { type UiKey, signed, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
 import { damageName } from "../damageName";
 import { movementLines } from "../movementLines";
 import { extraAmount, extraName } from "../sheet/ExtraDamage";
-import { collectSpellRows } from "../spellRows";
+import { collectSpellRows, grantedSources } from "../spellRows";
 import { RuledArea } from "./RuledArea";
 import { fitFront } from "./fitFront";
 import { frontSpill } from "./frontSpill";
@@ -290,10 +290,10 @@ export function AttacksPanel({ grow = false }: { grow?: boolean }) {
   const name = c.name;
   const mastery = is2024();
   // The unarmed strike is the last row, since everyone has it.
-  const allAttacks = blank.value ? [] : [...s.attacks, ...(s.unarmed ? [s.unarmed] : [])];
+  const rows = blank.value ? [] : allAttacks(s);
   const attackRows = Math.max(
     blank.value ? BLANK_SHEET_ATTACK_ROWS : BLANK_ATTACK_ROWS,
-    allAttacks.length,
+    rows.length,
   );
   const facts = s.facts.filter((f) => !FACTS_AS_DAMAGE.has(f.kind));
   const mastered = s.weaponMasteries.map((id) => name(id));
@@ -311,12 +311,16 @@ export function AttacksPanel({ grow = false }: { grow?: boolean }) {
         </thead>
         <tbody>
           {Array.from({ length: attackRows }, (_, i) => {
-            const a = allAttacks[i];
+            const a = rows[i];
             return (
               <tr key={a?.itemId ?? `blank-${i + 1}`}>
                 <td>{a ? (a.unarmed ? ui("play.unarmed") : name(a.itemId)) : " "}</td>
                 <td>{a ? signed(a.attackBonus) : ""}</td>
-                <td>{a?.damage ? formatDamage(a.damage) : ""}</td>
+                <td>
+                  {a?.damage ? formatDamage(a.damage) : ""}
+                  {a?.bonusAttack &&
+                    ` · ${formatDamage(a.bonusAttack)} (${ui("sheet.bonusAttack")})`}
+                </td>
                 {mastery && <td>{a?.mastery ? name(a.mastery) : ""}</td>}
               </tr>
             );
@@ -350,25 +354,48 @@ export function SpellcastingPanel({ grow = false }: { grow?: boolean }) {
   const ch = printedCharacter.value;
   const caster = s?.spellcasting;
   if (blank.value) return <BlankSpellcasting grow={grow} />;
-  if (!c || !s || !caster) return null;
-  const slots = caster.spellSlots.map((n, i) => ({ level: i + 1, n })).filter((x) => x.n > 0);
+  if (!c || !s) return null;
+  // The spells of a feat or a trait cast with an ability of its own (Magic Initiate): one entry for each.
+  const granted = grantedSources(s);
+  if (!caster && granted.length === 0) return null;
+  const slots = (caster?.spellSlots ?? [])
+    .map((n, i) => ({ level: i + 1, n }))
+    .filter((x) => x.n > 0);
+  const boxes = (numbers: { attackBonus: number; saveDc: number; ability: Ability }) => (
+    <div class="p-stat-row">
+      <div class="p-box">
+        <b>{signed(numbers.attackBonus)}</b>
+        <span>{ui("sheet.spellAttack")}</span>
+      </div>
+      <div class="p-box">
+        <b>{numbers.saveDc}</b>
+        <span>{ui("sheet.spellSaveDc")}</span>
+      </div>
+      <div class="p-box">
+        <b>{c.name(`${ch.ruleset}:ability/${numbers.ability}`).slice(0, 3)}</b>
+        <span>{ui("sheet.spellAbility")}</span>
+      </div>
+    </div>
+  );
+  // Without a class that casts, the first feat or trait has the boxes; the others (and all of them beside a
+  // class) are one line each, so the front keeps its size.
+  const [first, ...rest] = caster ? [undefined, ...granted] : granted;
   return (
     <section class={`p-frame p-panel${grow ? " grow" : ""}`}>
       <h3 class="p-h">{ui("sheet.spellcasting")}</h3>
-      <div class="p-stat-row">
-        <div class="p-box">
-          <b>{signed(caster.attackBonus)}</b>
-          <span>{ui("sheet.spellAttack")}</span>
-        </div>
-        <div class="p-box">
-          <b>{caster.saveDc}</b>
-          <span>{ui("sheet.spellSaveDc")}</span>
-        </div>
-        <div class="p-box">
-          <b>{c.name(`${ch.ruleset}:ability/${caster.ability}`).slice(0, 3)}</b>
-          <span>{ui("sheet.spellAbility")}</span>
-        </div>
-      </div>
+      {caster && boxes(caster)}
+      {first && <p class="p-extra">{c.name(first.source)}</p>}
+      {first && boxes(first)}
+      {rest.map(
+        (g) =>
+          g && (
+            <p class="p-extra" key={g.source}>
+              {c.name(g.source)}: {c.name(`${ch.ruleset}:ability/${g.ability}`)} ·{" "}
+              {ui("sheet.spellSaveDc")} {g.saveDc} · {ui("sheet.spellAttack")}{" "}
+              {signed(g.attackBonus)}
+            </p>
+          ),
+      )}
       <div class="p-slots">
         {slots.map((x) => (
           <div class="p-slotrow" key={x.level}>
@@ -392,36 +419,56 @@ export function SpellcastingPanel({ grow = false }: { grow?: boolean }) {
 }
 
 /** True when the spells are not printed on pages of their own, so the front has to list them. */
-export const spellListOnFront = () => printSettings.value.spellMode === "none";
+const spellListOnFront = () => printSettings.value.spellMode === "none";
 
-/** The names of the spells, by level, when there are no spell pages. */
-export function FrontSpellList() {
+/** The spells the front can list: none on a blank sheet, none when nothing is chosen yet. */
+function frontSpellRows() {
   const c = content.value;
   const s = printedSheet.value;
-  if (!c || !s || !spellListOnFront() || blank.value) return null;
-  const spellRows = collectSpellRows(c, s);
-  if (spellRows.length === 0) return null;
+  if (!c || !s || blank.value) return [];
+  return collectSpellRows(c, s);
+}
+
+/**
+ * True when the front has a panel of its own for the spells (`FrontSpellList`), so the spellcasting
+ * panel above it does not need to fill the column with lines.
+ */
+export const hasFrontSpellList = () => frontSpellRows().length > 0;
+
+/**
+ * The names of the spells, by level. Without spell pages they are always there. With spell pages
+ * they are there only when the front still fits at its usual size with them (`fitFront` decides,
+ * `data-show`); otherwise the panel is lines to write the spells on, with its own title.
+ */
+export function FrontSpellList() {
+  const c = content.value;
+  const spellRows = frontSpellRows();
+  if (!c || spellRows.length === 0) return null;
+  const always = spellListOnFront();
   const spellLevels = [...new Set(spellRows.map((r) => r.level))];
   return (
-    <section class="p-frame p-panel grow">
+    <section class="p-frame p-panel grow" {...(always ? {} : { "data-optional-spells": "" })}>
       <h3 class="p-h">{ui("sheet.spellList")}</h3>
-      {spellLevels.map((level) => (
-        <div class="p-quick-row" key={level}>
-          <span class="lvl">
-            {level === 0 ? ui("spells.cantrips") : ui("spells.level", { level })}
-          </span>
-          <span class="items">
-            {spellRows
-              .filter((r) => r.level === level)
-              .map((r) => (
-                <span class="item" key={r.id}>
-                  <span class={`p-pip${r.alwaysPrepared ? " on" : ""}`} />
-                  {c.name(r.id)}
-                </span>
-              ))}
-          </span>
-        </div>
-      ))}
+      <div class="p-spell-names">
+        {spellLevels.map((level) => (
+          <div class="p-quick-row" key={level}>
+            <span class="lvl">
+              {level === 0 ? ui("spells.cantrips") : ui("spells.level", { level })}
+            </span>
+            <span class="items">
+              {spellRows
+                .filter((r) => r.level === level)
+                .map((r) => (
+                  <span class="item" key={r.id}>
+                    <span class={`p-pip${r.alwaysPrepared ? " on" : ""}`} />
+                    {c.name(r.id)}
+                  </span>
+                ))}
+            </span>
+          </div>
+        ))}
+      </div>
+      {!always && <RuledArea />}
     </section>
   );
 }

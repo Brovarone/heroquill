@@ -261,7 +261,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -384,7 +385,8 @@
       "effects": [
         {
           "type": "halfProficiency",
-          "round": "down"
+          "round": "down",
+          "skillsOnly": true
         }
       ],
       "data": {
@@ -432,7 +434,21 @@
     {
       "id": "srd52:feature/bard-magical-secrets",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spellList",
+          "spells": [],
+          "classes": [
+            "srd52:class/bard"
+          ],
+          "fromClasses": [
+            "srd52:class/cleric",
+            "srd52:class/druid",
+            "srd52:class/wizard"
+          ],
+          "noCantrips": true
+        }
+      ],
       "data": {
         "class": "srd52:class/bard",
         "level": 10
@@ -464,7 +480,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -606,7 +623,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -757,7 +775,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -788,7 +807,8 @@
             "srd52:feat/defense",
             "srd52:feat/great-weapon-fighting",
             "srd52:feat/two-weapon-fighting"
-          ]
+          ],
+          "featCategory": "fighting-style"
         }
       ],
       "data": {
@@ -803,20 +823,23 @@
         {
           "type": "uses",
           "term": 2,
-          "recharge": "short",
-          "minLevel": 1
+          "recharge": "long",
+          "minLevel": 1,
+          "shortRegain": 1
         },
         {
           "type": "uses",
           "term": 3,
-          "recharge": "short",
-          "minLevel": 4
+          "recharge": "long",
+          "minLevel": 4,
+          "shortRegain": 1
         },
         {
           "type": "uses",
           "term": 4,
-          "recharge": "short",
-          "minLevel": 10
+          "recharge": "long",
+          "minLevel": 10,
+          "shortRegain": 1
         },
         {
           "type": "selfHeal",
@@ -1045,7 +1068,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -1373,7 +1397,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -1492,7 +1517,8 @@
             "srd52:feat/defense",
             "srd52:feat/great-weapon-fighting",
             "srd52:feat/two-weapon-fighting"
-          ]
+          ],
+          "featCategory": "fighting-style"
         }
       ],
       "data": {
@@ -1682,7 +1708,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -1849,7 +1876,8 @@
             "srd52:feat/defense",
             "srd52:feat/great-weapon-fighting",
             "srd52:feat/two-weapon-fighting"
-          ]
+          ],
+          "featCategory": "fighting-style"
         }
       ],
       "data": {
@@ -2039,7 +2067,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -2324,7 +2353,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -2516,7 +2546,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -2752,7 +2783,66 @@
     {
       "id": "srd52:feature/warlock-mystic-arcanum",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "choice",
+          "id": "arcanum-6",
+          "choose": 1,
+          "grants": "spell",
+          "from": [],
+          "free": true,
+          "spellLevel": 6,
+          "spellClass": "srd52:class/warlock"
+        },
+        {
+          "type": "when",
+          "requires": "[level:warlock:13]",
+          "effects": [
+            {
+              "type": "choice",
+              "id": "arcanum-7",
+              "choose": 1,
+              "grants": "spell",
+              "from": [],
+              "free": true,
+              "spellLevel": 7,
+              "spellClass": "srd52:class/warlock"
+            }
+          ]
+        },
+        {
+          "type": "when",
+          "requires": "[level:warlock:15]",
+          "effects": [
+            {
+              "type": "choice",
+              "id": "arcanum-8",
+              "choose": 1,
+              "grants": "spell",
+              "from": [],
+              "free": true,
+              "spellLevel": 8,
+              "spellClass": "srd52:class/warlock"
+            }
+          ]
+        },
+        {
+          "type": "when",
+          "requires": "[level:warlock:17]",
+          "effects": [
+            {
+              "type": "choice",
+              "id": "arcanum-9",
+              "choose": 1,
+              "grants": "spell",
+              "from": [],
+              "free": true,
+              "spellLevel": 9,
+              "spellClass": "srd52:class/warlock"
+            }
+          ]
+        }
+      ],
       "data": {
         "class": "srd52:class/warlock",
         "level": 11
@@ -2775,7 +2865,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -3146,8 +3237,15 @@
       "parent": "srd52:feature/warlock-eldritch-invocations",
       "effects": [
         {
-          "type": "trait",
-          "id": "srd52:feat/magic-initiate"
+          "type": "choice",
+          "id": "spell-list",
+          "choose": 1,
+          "grants": "trait",
+          "from": [
+            "srd52:feat/magic-initiate-cleric",
+            "srd52:feat/magic-initiate-druid",
+            "srd52:feat/magic-initiate-wizard"
+          ]
         }
       ],
       "data": {
@@ -3620,7 +3718,28 @@
     {
       "id": "srd52:feature/wizard-spell-mastery",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "choice",
+          "id": "first",
+          "choose": 1,
+          "grants": "spell",
+          "from": [],
+          "spellLevel": 1,
+          "spellClass": "srd52:class/wizard",
+          "atWill": true
+        },
+        {
+          "type": "choice",
+          "id": "second",
+          "choose": 1,
+          "grants": "spell",
+          "from": [],
+          "spellLevel": 2,
+          "spellClass": "srd52:class/wizard",
+          "atWill": true
+        }
+      ],
       "data": {
         "class": "srd52:class/wizard",
         "level": 18
@@ -3643,7 +3762,8 @@
             "srd52:feat/boon-of-spell-recall",
             "srd52:feat/boon-of-the-night-spirit",
             "srd52:feat/boon-of-truesight"
-          ]
+          ],
+          "featCategory": "epic-boon"
         }
       ],
       "data": {
@@ -3654,7 +3774,19 @@
     {
       "id": "srd52:feature/wizard-signature-spells",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "choice",
+          "id": "signature",
+          "choose": 2,
+          "grants": "spell",
+          "from": [],
+          "free": true,
+          "spellLevel": 3,
+          "spellClass": "srd52:class/wizard",
+          "rest": "short"
+        }
+      ],
       "data": {
         "class": "srd52:class/wizard",
         "level": 20
@@ -3696,6 +3828,25 @@
           "type": "uses",
           "term": 1,
           "recharge": "long"
+        },
+        {
+          "type": "featureValue",
+          "name": "dc",
+          "term": 8
+        },
+        {
+          "type": "featureValue",
+          "name": "dc",
+          "term": {
+            "mod": "str"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "dc",
+          "term": {
+            "of": "proficiency"
+          }
         }
       ],
       "data": {
@@ -3808,6 +3959,41 @@
         {
           "type": "spends",
           "pool": "channelDivinity"
+        },
+        {
+          "type": "featureValue",
+          "name": "hp",
+          "term": {
+            "classLevel": "cleric"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "hp",
+          "term": {
+            "classLevel": "cleric"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "hp",
+          "term": {
+            "classLevel": "cleric"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "hp",
+          "term": {
+            "classLevel": "cleric"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "hp",
+          "term": {
+            "classLevel": "cleric"
+          }
         }
       ],
       "data": {
@@ -3873,6 +4059,29 @@
         {
           "type": "spends",
           "pool": "wildShape"
+        },
+        {
+          "type": "featureValue",
+          "name": "dice",
+          "term": {
+            "text": "4d6"
+          },
+          "minLevel": 14
+        },
+        {
+          "type": "featureValue",
+          "name": "dice",
+          "term": {
+            "text": "3d6"
+          },
+          "minLevel": 10
+        },
+        {
+          "type": "featureValue",
+          "name": "dice",
+          "term": {
+            "text": "2d6"
+          }
         }
       ],
       "data": {
@@ -3962,7 +4171,8 @@
             "srd52:feat/defense",
             "srd52:feat/great-weapon-fighting",
             "srd52:feat/two-weapon-fighting"
-          ]
+          ],
+          "featCategory": "fighting-style"
         }
       ],
       "data": {
@@ -4108,6 +4318,20 @@
           "type": "uses",
           "term": 1,
           "recharge": "long"
+        },
+        {
+          "type": "featureValue",
+          "name": "damage",
+          "term": {
+            "mod": "cha"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "damage",
+          "term": {
+            "of": "proficiency"
+          }
         }
       ],
       "data": {
@@ -4311,7 +4535,22 @@
     {
       "id": "srd52:feature/fiend-patron-dark-ones-blessing",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "featureValue",
+          "name": "tempHp",
+          "term": {
+            "mod": "cha"
+          }
+        },
+        {
+          "type": "featureValue",
+          "name": "tempHp",
+          "term": {
+            "classLevel": "warlock"
+          }
+        }
+      ],
       "data": {
         "subclass": "srd52:subclass/fiend-patron",
         "level": 3
@@ -4372,7 +4611,55 @@
     {
       "id": "srd52:feature/evoker-evocation-savant",
       "kind": "feature",
-      "effects": [],
+      "effects": [
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 2
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 5
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 7
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 9
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 11
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 13
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 15
+        },
+        {
+          "type": "spellbookSchool",
+          "school": "evocation",
+          "count": 1,
+          "level": 17
+        }
+      ],
       "data": {
         "subclass": "srd52:subclass/evoker",
         "level": 3

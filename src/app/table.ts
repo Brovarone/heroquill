@@ -9,7 +9,9 @@ import {
   type PlayerCard,
   type Proposal,
   type TrackerView,
+  isFinal,
 } from "../relay/protocol";
+import { fitView } from "../relay/trackerView";
 import { dbDelete, dbGet, dbPut } from "../storage/db";
 
 /**
@@ -33,6 +35,8 @@ export const tableCode = signal<string | undefined>(undefined);
 export const tableState = signal<LinkState>("connecting");
 /** Why the room ended the table, when it did. */
 export const tableBye = signal<ByeReason | undefined>(undefined);
+/** The last table of the open campaign expired while the DM was away: the next one has another code. */
+export const tableExpired = signal(false);
 export const tableView = signal<DmTable>(emptyTable());
 /** Lines from players the DM has not seen yet: the pill in the header shows how many. */
 export const tableUnread = signal(0);
@@ -64,9 +68,12 @@ function stop() {
   owner = undefined;
   tableCode.value = undefined;
   tableBye.value = undefined;
+  tableExpired.value = false;
   tableView.value = emptyTable();
   sentView = "";
   wanted = undefined;
+  clearTimeout(publishing);
+  publishing = undefined;
 }
 
 function touch(campaignId: string, saved: SavedTable) {
@@ -93,8 +100,8 @@ function connect(campaignId: string, saved: SavedTable) {
       tableState.value = state;
       if (state === "ended") {
         tableBye.value = bye;
-        // A closed or lost table is not to be opened again by itself.
-        if (bye !== "replaced") void dbDelete("meta", key(campaignId));
+        // A closed or lost table is not to be opened again by itself; one that can still be there is.
+        if (isFinal(bye)) void dbDelete("meta", key(campaignId));
       }
     },
     onMessage: (msg) => {
@@ -108,7 +115,8 @@ function connect(campaignId: string, saved: SavedTable) {
       if (msg.t === "initiative") initiativeHandler?.(msg.seat, msg.value);
       if (msg.t === "card") cardHandler?.(msg.seat, msg.card);
       if (msg.t === "welcome")
-        for (const p of msg.players) if (p.card) cardHandler?.(p.seat, p.card);
+        // The card of someone who is away is an old one: what the DM wrote since is newer.
+        for (const p of msg.players) if (p.card && p.online) cardHandler?.(p.seat, p.card);
       if (msg.t === "say") tableUnread.value += 1;
       if (msg.t === "answer") answers.get(msg.id)?.(msg.accepted, msg.result);
       if (msg.t === "undelivered") answers.get(msg.id)?.(false);
@@ -118,13 +126,26 @@ function connect(campaignId: string, saved: SavedTable) {
   });
 }
 
+/** Goes up with every change of table, so that one still on its way gives up. */
+let switches = 0;
+
+/** Goes back to a table whose line was shut, when the room can still be there. */
+export async function reconnectTable(campaignId: string) {
+  stop();
+  await switchTable(campaignId);
+}
+
 /** Called when a campaign opens: leaves the table of the one before and takes up this one's, if it has one. */
 export async function switchTable(campaignId: string) {
   if (owner === campaignId) return;
   stop();
+  const turn = ++switches;
   const saved = await dbGet<SavedTable>("meta", key(campaignId));
+  // Another campaign was opened, or a table, while this one was looked for.
+  if (turn !== switches) return;
   if (!saved || Date.now() - saved.touched > LIFETIME_MS) {
-    if (saved) void dbDelete("meta", key(campaignId));
+    // What was saved stays until a new table takes its place, so the DM is told however often the app is reopened.
+    tableExpired.value = saved !== undefined;
     return;
   }
   connect(campaignId, saved);
@@ -133,21 +154,34 @@ export async function switchTable(campaignId: string) {
 /** Opens a table for the campaign with a new code. */
 export async function openTable(campaignId: string) {
   stop();
+  switches += 1;
   const saved: SavedTable = { code: newCode(), secret: newSecret(), touched: Date.now() };
   lastSaved = saved.touched;
   await dbPut("meta", saved, key(campaignId));
   connect(campaignId, saved);
 }
 
-/** Closes the table for everyone: the room is deleted and the players are told. */
-export async function closeTable(campaignId: string) {
+/** How long the room has to say that it closed. */
+const CLOSE_WAIT_MS = 4_000;
+
+/** Closes the table for everyone: the room is deleted and the players are told. False when the room could not hear it. */
+export async function closeTable(campaignId: string): Promise<boolean> {
   if (owner === campaignId) {
-    link?.send({ t: "close" });
-    // Give the message a moment to leave before the line is shut.
-    await new Promise((r) => setTimeout(r, 150));
+    // The way back to the room is kept: without it nobody could close it any more.
+    if (!link?.send({ t: "close" })) return false;
+    // The room answers by shutting the line. A line that is dead already looks alive for a while: no answer.
+    const until = Date.now() + CLOSE_WAIT_MS;
+    const shut = () => tableState.value === "ended" && isFinal(tableBye.value);
+    while (owner === campaignId && !shut()) {
+      if (Date.now() >= until) return false;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    // Another campaign was opened meanwhile: its table is not this one.
+    if (owner !== campaignId) return true;
     stop();
   }
   await dbDelete("meta", key(campaignId));
+  return true;
 }
 
 /** Sends a player away: their seat is gone and the room turns their token down. */
@@ -173,9 +207,22 @@ export const tableOnline = () => link?.state() === "online";
  */
 export function publishTracker(view: TrackerView) {
   wanted = view;
+  // A run of changes (a key held down on a name) is one message now and one at the end: the room shuts a fast line.
+  if (publishing === undefined) sendTracker();
+}
+
+/** How long after a view is sent the next one waits. */
+const PUBLISH_MS = 250;
+let publishing: ReturnType<typeof setTimeout> | undefined;
+
+function sendTracker() {
+  publishing = undefined;
+  if (!wanted || !link) return;
+  const view = fitView(wanted);
   const text = JSON.stringify(view);
-  if (text === sentView || !link) return;
-  if (link.send({ t: "tracker", view })) sentView = text;
+  if (text === sentView || !link.send({ t: "tracker", view })) return;
+  sentView = text;
+  publishing = setTimeout(sendTracker, PUBLISH_MS);
 }
 
 /** What to do with a player's card: the DM page keeps its numbers for that character in step. */

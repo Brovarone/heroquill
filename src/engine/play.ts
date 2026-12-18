@@ -7,7 +7,27 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /** Current hit points: `undefined` in the saved state means full, and it never exceeds the maximum. */
 export function currentHp(play: PlayState, max: number): number {
-  return clamp(play.hp ?? max, 0, max);
+  return clamp(play.hp ?? max, 0, Math.max(0, max));
+}
+
+/** What a change did to the play state, as it was before: only the parts that changed, to put back those alone. */
+export type PlayParts = { key: keyof PlayState; was: unknown }[];
+
+export function changedParts(before: PlayState, after: PlayState): PlayParts {
+  const keys = new Set([...Object.keys(before), ...Object.keys(after)]) as Set<keyof PlayState>;
+  return [...keys]
+    .filter((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]))
+    .map((key) => ({ key, was: structuredClone(before[key]) }));
+}
+
+/** Puts those parts back as they were; what changed since in the others stays. */
+export function withParts(play: PlayState, parts: PlayParts): PlayState {
+  const next = { ...play } as Record<string, unknown>;
+  for (const { key, was } of parts) {
+    if (was === undefined) delete next[key];
+    else next[key] = structuredClone(was);
+  }
+  return next as unknown as PlayState;
 }
 
 export type DeathStatus = "alive" | "dying" | "stable" | "dead";
@@ -21,7 +41,8 @@ export function deathStatus(play: PlayState, max: number): DeathStatus {
 
 /**
  * Damage hits temporary hit points first. Damage taken at 0 hit points is a failed death save,
- * and damage that leaves 0 with at least the maximum still to spare kills outright.
+ * and who was stable is dying again: their saves start over, with that failure. Damage that leaves
+ * 0 with at least the maximum still to spare kills outright.
  */
 export function applyDamage(play: PlayState, max: number, amount: number): PlayState {
   const damage = Math.max(0, Math.floor(amount));
@@ -35,10 +56,9 @@ export function applyDamage(play: PlayState, max: number, amount: number): PlayS
 
   const overflow = remaining - before;
   if (before === 0 && remaining > 0) {
-    next.deathSaves = {
-      ...play.deathSaves,
-      failures: Math.min(3, play.deathSaves.failures + 1),
-    };
+    const saves =
+      deathStatus(play, max) === "stable" ? { successes: 0, failures: 0 } : play.deathSaves;
+    next.deathSaves = { ...saves, failures: Math.min(3, saves.failures + 1) };
   }
   if (hp === 0 && overflow >= max) next.deathSaves = { ...next.deathSaves, failures: 3 };
   return next;
@@ -49,7 +69,7 @@ export function applyHealing(play: PlayState, max: number, amount: number): Play
   const heal = Math.max(0, Math.floor(amount));
   if (heal === 0 || play.deathSaves.failures >= 3) return play;
   const before = currentHp(play, max);
-  const next: PlayState = { ...play, hp: Math.min(max, before + heal) };
+  const next: PlayState = { ...play, hp: clamp(before + heal, 0, Math.max(0, max)) };
   if (before === 0) next.deathSaves = { successes: 0, failures: 0 };
   return next;
 }
@@ -353,16 +373,23 @@ export function setBardicDie(play: PlayState, die: number | undefined): PlayStat
 
 /**
  * A long rest: full hit points, no temporary hit points, all slots back, no death saves, and
- * half of the hit dice (at least one) regained, largest dice first.
+ * half of the hit dice (at least one) regained, largest dice first, or all of them in 2024.
  */
 export function longRest(
   play: PlayState,
   hitDice: Record<string, number>,
-  /** A trait gives Heroic Inspiration at the end of a long rest (the 2024 Human's Resourceful). */
-  { grantsInspiration = false }: { grantsInspiration?: boolean } = {},
+  {
+    grantsInspiration = false,
+    allHitDice = false,
+  }: {
+    /** A trait gives Heroic Inspiration at the end of a long rest (the 2024 Human's Resourceful). */
+    grantsInspiration?: boolean;
+    /** Every spent hit die comes back: the 2024 rules. */
+    allHitDice?: boolean;
+  } = {},
 ): PlayState {
   const totalDice = Object.values(hitDice).reduce((sum, n) => sum + n, 0);
-  let regain = Math.max(1, Math.floor(totalDice / 2));
+  let regain = allHitDice ? Number.POSITIVE_INFINITY : Math.max(1, Math.floor(totalDice / 2));
 
   const hitDiceUsed = { ...play.hitDiceUsed };
   const bySize = Object.keys(hitDiceUsed).sort((a, b) => Number(b.slice(1)) - Number(a.slice(1)));

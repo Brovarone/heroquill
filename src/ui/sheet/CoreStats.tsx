@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { character, content, isForced, shownSheet, updateCharacter } from "../../app/store";
 import { canEquipGv10Item } from "../../app/equipment";
 import { ATTACKS, DEFENSES } from "../../data/gv10";
-import type { DamageResult } from "../../engine/equipment";
+import { type DamageResult, allAttacks } from "../../engine/equipment";
 import type { ExplainTarget } from "../../engine/explain";
 import type { Gv10Sheet } from "../../engine/gv10/sheet";
 import { OVERRIDE } from "../../engine/overrides";
@@ -175,32 +175,36 @@ export function Attacks() {
 
   return (
     <Panel title={ui("sheet.attacks")} tint="combat" icon={CombatIcon}>
-      {s.attacks.length === 0 && (
+      {s.attacks.length === 0 && (s.featureAttacks.length === 0 || carried.length > 0) && (
         <>
           <p class="muted">
             {ui(carried.length > 0 ? "sheet.noAttacksCarried" : "sheet.noAttacks")}
           </p>
-          {carried.map((id) => {
-            // G.V.: non si può equipaggiare senza competenza.
-            const canEquip =
-              character.value.system !== "gv10" || canEquipGv10Item(character.value, c.index, id);
-            return (
-              <button
-                type="button"
-                class="secondary"
-                disabled={!canEquip}
-                key={id}
-                onClick={() =>
-                  updateCharacter((d) => {
-                    const found = d.inventory.find((x) => x.itemId === id);
-                    if (found) found.equipped = true;
-                  })
-                }
-              >
-                {canEquip ? ui("sheet.equipItem", { name: c.name(id) }) : ui("inv.notProficient")}
-              </button>
-            );
-          })}
+          {carried.length > 0 && (
+          <div class="btn-row attack-equip">
+            {carried.map((id) => {
+              // G.V.: non si può equipaggiare senza competenza.
+              const canEquip =
+                character.value.system !== "gv10" || canEquipGv10Item(character.value, c.index, id);
+              return (
+                <button
+                  type="button"
+                  class="secondary"
+                  disabled={!canEquip}
+                  key={id}
+                  onClick={() =>
+                    updateCharacter((d) => {
+                      const found = d.inventory.find((x) => x.itemId === id);
+                      if (found) found.equipped = true;
+                    })
+                  }
+                >
+                  {canEquip ? ui("sheet.equipItem", { name: c.name(id) }) : ui("inv.notProficient")}
+                </button>
+              );
+            })}
+          </div>
+        )}
         </>
       )}
       {s.attacksPerAction > 1 && (
@@ -209,7 +213,7 @@ export function Attacks() {
         </p>
       )}
       <ul class="attack-list">
-        {[...s.attacks, ...(s.unarmed ? [s.unarmed] : [])].map((a) => (
+        {allAttacks(s).map((a) => (
           <li key={a.itemId}>
             <span class="attack-badge" aria-hidden="true">
               <SwordIcon />
@@ -228,6 +232,11 @@ export function Attacks() {
               {a.twoHandedDamage && (
                 <div class="muted">
                   {formatDamage(a.twoHandedDamage)} ({ui("sheet.twoHanded")})
+                </div>
+              )}
+              {a.bonusAttack && (
+                <div class="muted">
+                  {formatDamage(a.bonusAttack)} ({ui("sheet.bonusAttack")})
                 </div>
               )}
             </div>

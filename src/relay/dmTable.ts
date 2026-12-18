@@ -74,9 +74,16 @@ const settle = (
 ): DmTable => ({
   ...table,
   proposals: table.proposals.map((p) =>
-    p.id === id ? { ...p, status, answeredAt: now, ...(result !== undefined && { result }) } : p,
+    // An answer can come twice (sent again after the line dropped): the first one counts.
+    p.id === id && p.status === "waiting"
+      ? { ...p, status, answeredAt: now, ...(result !== undefined && { result }) }
+      : p,
   ),
 });
+
+/** Changes a player of the table. One who was sent away is not put back by what was on its way. */
+const change = (players: TablePlayer[], seat: string, how: (p: TablePlayer) => TablePlayer) =>
+  players.map((p) => (p.seat === seat ? how(p) : p));
 
 const upsert = (players: TablePlayer[], seat: string, change: (p: TablePlayer) => TablePlayer) =>
   players.some((p) => p.seat === seat)
@@ -103,6 +110,9 @@ export function reduceTable(table: DmTable, msg: ServerMessage, now: number): Dm
         messages: table.messages,
       };
     case "presence":
+      if (msg.gone) return withoutSeat(table, msg.seat);
+      // Someone who was sent away goes off line: the seat is not to be put back.
+      if (!msg.online && !table.players.some((p) => p.seat === msg.seat)) return table;
       return {
         ...table,
         players: upsert(table.players, msg.seat, (p) => ({
@@ -114,12 +124,17 @@ export function reduceTable(table: DmTable, msg: ServerMessage, now: number): Dm
     case "card":
       return {
         ...table,
-        players: upsert(table.players, msg.seat, (p) => ({ ...p, card: msg.card })),
+        // The player may have opened another character: the seat is theirs now.
+        players: change(table.players, msg.seat, (p) => ({
+          ...p,
+          name: msg.card.name || p.name,
+          card: msg.card,
+        })),
       };
     case "initiative":
       return {
         ...table,
-        players: upsert(table.players, msg.seat, (p) => ({ ...p, initiative: msg.value })),
+        players: change(table.players, msg.seat, (p) => ({ ...p, initiative: msg.value })),
       };
     case "roll": {
       const name = table.players.find((p) => p.seat === msg.seat)?.name ?? "";

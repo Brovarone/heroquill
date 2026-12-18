@@ -22,7 +22,7 @@ import {
 import { classLevelInputs } from "../../engine/gv10/sheet";
 import { AbilityBenefitRow } from "./AbilityBenefitRow";
 import { ABILITY_NAME_TO_KEY } from "./AbilityBenefitStep";
-import { inSystem } from "../../engine/rulesets";
+import { offeredIn } from "../../engine/rulesets";
 import { ui } from "../../i18n/ui";
 import "../gv10.css";
 import { DefensesAttacksPanel } from "../sheet/DefensesAttacksPanel";
@@ -146,7 +146,7 @@ export function PointBuyStep() {
   const [filter, setFilter] = useState("");
   const query = filter.trim().toLowerCase();
   const entries = [...c.index.values()]
-    .filter((e) => inSystem(e, ch))
+    .filter((e) => offeredIn(e, ch))
     .filter((e) => !query || c.name(e.id).toLowerCase().includes(query));
   const byName = (a: Entry, b: Entry) => c.name(a.id).localeCompare(c.name(b.id));
 

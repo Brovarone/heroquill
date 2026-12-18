@@ -11,7 +11,7 @@ import {
 } from "../app/store";
 import { loadUserPacks, userPacks, userPacksReady } from "../app/userPacks";
 import { loadContent } from "../content/browser";
-import { DISCORD_URL } from "../content/news";
+import { DISCORD_URL } from "../content/links";
 import { ui } from "../i18n/ui";
 import { CharacterBar } from "./CharacterBar";
 import { Credits } from "./Credits";
@@ -26,6 +26,7 @@ import { AutoTranslatePage } from "./AutoTranslatePage";
 import { CustomSpellDialog } from "./CustomSpellDialog";
 import { CustomizeItemDialog } from "./CustomizeItemDialog";
 import { ExplainDialog } from "./Explain";
+import { HouseRulesPage } from "./HouseRulesPage";
 
 import { InstallNotice } from "./InstallNotice";
 import { ItemPickerDialog } from "./ItemPicker";
@@ -71,6 +72,8 @@ function Screen() {
       return <DmLoader />;
     case "about":
       return <AboutPage />;
+    case "houseRules":
+      return <HouseRulesPage />;
     case "print":
       return <PrintView />;
     case "sheet":

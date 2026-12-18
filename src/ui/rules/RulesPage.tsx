@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { rulesChoiceOf } from "../../app/edition";
 import { isHomebrewId } from "../../app/homebrew";
 import {
   rulesEdition,
@@ -59,7 +60,7 @@ export function RulesPage() {
   }, [focus]);
 
   if (!c) return null;
-  const ruleset = rulesEdition.value ?? character.value.ruleset;
+  const ruleset = rulesEdition.value ?? rulesChoiceOf(character.value);
   const editionList = [
     ...editionsAvailable.value,
     ...(gv10Available.value ? (["gv10"] as const) : []),

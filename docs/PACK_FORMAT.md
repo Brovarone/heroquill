@@ -507,7 +507,8 @@ them, applied together. There are about thirty types, every one listed with its 
 - **Effects add up, unless they are of a kind that does not stack.** Two `abilityBonus` effects on
   Strength add; two senses of darkvision do not (the longest counts); two `extraAttack` effects do
   not (the most counts). The reference says which for each type.
-- **Many effects have a `minLevel`.** For a class feature it is the class level; for the effects of
+- **Many effects have a `minLevel`.** For a class feature it is the class level (a feature that names
+  only its `subclass` counts the level of that subclass's class); for the effects of
   a species it is the level of the whole character. Without it the effect applies at once.
 - **`when` makes a group of effects conditional.** `{ "type": "when", "requires": "...", "effects":
   [ ... ] }` holds them only while the requirement is true, checked each time the sheet is worked
@@ -539,8 +540,10 @@ A few worked examples:
 { "type": "when", "requires": "!elf", "effects": [ { "type": "movement", "mode": "swim", "feet": 30 } ] }
 ```
 
-A `choice` with an empty `from` for `language` is not "any language": give the options, or write
-that the player picks a language in the text.
+A `choice` with an empty `from` for `language` is "a language of your choice": it offers every
+language of the content loaded, packs included, except those whose `data.type` is `secret` or
+`monster` (a language with no `type` is offered) and those the character already speaks. List
+`from` to narrow it.
 
 ## Requirements and terms
 
@@ -627,7 +630,10 @@ features of the subclass count only once the character has reached their level.
 
 A `background` has `desc`, the background feature (`featureName` and `featureDesc`), the tables of
 personality traits, ideals, bonds and flaws, and effects for the skill and tool proficiencies,
-languages and starting equipment (`data.startingEquipment`, `data.startingChoices`).
+languages and starting equipment (`data.startingEquipment`, `data.startingChoices`). A 2024
+background lists its three abilities in `data.abilityScores` and gives its feat with an effect,
+`{ "type": "trait", "id": "pack:feat/..." }`. A `data.feat` of an older pack becomes that effect when the pack
+is read, unless the background already gives a feat by an effect.
 
 ### Feats
 
@@ -635,7 +641,11 @@ A `feat` is a text with effects. `data.category` (a free word such as `general`)
 `data.prerequisites` is a list of requirements: `{ "type": "level", "level": 4 }`,
 `{ "type": "feature", "feature": "..." }`, `{ "type": "spell", "spell": "..." }` or
 `{ "ability": "str", "minimum": 13 }`. The picker shows the prerequisites and does not let a
-player take a feat whose requirement is not met.
+player take a feat whose requirement is not met. The list asks for all of its items; a feat that
+asks for one score or another writes `data.requires` instead, a requirement (see Requirements)
+read in place of the list: `[level:4],([str:13]||[dex:13])` (`,` binds before `||`, so the *or*
+goes in brackets). A `prerequisite` text in the pack's language files, if there is one, is what the
+picker shows. The sheet warns about a feat taken without the scores it asks for.
 
 ### Spells
 
@@ -688,13 +698,16 @@ See [Monsters](#monsters-1) below.
 
 ### Languages, deities, conditions, options
 
-- A `language` has `data.type` (`standard` or `exotic`) and texts for its `speakers` and `script`.
+- A `language` has `data.type` (`standard` or `exotic`; the Aurora reader also writes `secret` and
+  `monster`, which an open choice of language does not offer) and texts for its `speakers` and `script`.
 - A `deity` has `data.alignment` and `data.domains`; it is picked in the Story step.
 - A `condition` has an optional `data.color`: the glow at the edges of the Play screen while the
   condition lasts, a colour name (`red`, `green`...) or `#rrggbb`.
 - An `option` is a rule a player can switch on. Its effects apply while it is on. `data.replaces`
   lists the entries it takes the place of (they are hidden from the sheet), and
-  `data.backgroundFeature: true` makes it stand in for the feature of the background.
+  `data.backgroundFeature: true` makes it stand in for the feature of the background
+  (`data.background`, an id, limits it to one). `data.backgroundVariant` (an id) makes it a variant
+  of that background; its texts `featureName` and `featureDesc` replace the background's feature.
 
 ## Class tables and spellcasting
 
@@ -810,16 +823,26 @@ them.
 { "type": "uses", "term": { "table": "Rages" }, "recharge": "long" }
 ```
 
-`term` is the number, `recharge` is `short` or `long`. A feature with `pool: true` is counted in
+`term` is the number, `recharge` is `short` or `long`; with `long`, `shortRegain` is how many uses a
+short rest gives back too (the 2024 Second Wind: `1`). A feature with `pool: true` is counted in
 points (a counter) instead of marks. The terms of one entry add up, except that those with a
-`minLevel` replace one another (the last one reached counts). A feature whose total is 0 gives
-nothing.
+`minLevel` replace one another (the last one reached counts). `minLevel` counts the level of the
+class that gives the feature (of the whole character when no class gives it), or with `levelIn` (the slug of a class: `cleric`) the level in that
+class (Harness Divine Power, which no class gives: a second use at the 6th cleric level). A feature
+whose total is 0 gives nothing.
 
 ### Spending from a pool
 
 `spends` on a feature takes points from a pool each time it is used and gives the feature a "Use"
 button in Play: `{ "type": "spends", "pool": "ki", "cost": 2 }`. `pool` names the pool of a class
-(`ki`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`).
+(`ki`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`). `entry`
+takes them from the uses of another entry instead, the counter its own `uses` give (a Soulknife's
+power takes a die from Psionic Power): `{ "type": "spends", "entry": "mypack:feature/psionic-power" }`.
+`entry` wins over `pool` and `reserve`; when that entry gives no counter, the feature has no Use button.
+`own` counts the feature's own `uses` as well: with `first` the button takes one of them while any
+is left and the cost only after (Psychic Whispers is free once between long rests), with `too` it
+takes one of them and the cost each time (Harness Divine Power: a use of its own and a Channel
+Divinity).
 
 ### Reserves
 
@@ -848,6 +871,9 @@ psionic class, a species and a feat all feed one pool.
 
 `featureValue` shows a number on the sheet next to a feature: a save DC, a range, a die. It uses
 the same terms. Use it for what the player needs to read at the table, not for what is only text.
+Five names are shown in the reader's language: `dc`, `hp`, `tempHp`, `dice` and `damage`; any other
+name is shown as written. Of the text terms of one name, the first one that applies is shown, so put
+the one with the highest `minLevel` first (`4d6` at 14, `3d6` at 10, then `2d6`).
 
 ## Monsters
 
@@ -1061,6 +1087,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | --- | --- | --- | --- |
 | `speed` | number (integer, min 0, feet) | **yes** |  |
 | `size` | `tiny` or `small` or `medium` or `large` or `huge` or `gargantuan` | no | Absent when the species lets the person pick a size (a `size` choice). |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `subspecies`
 
@@ -1069,6 +1096,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `replacesSpecies` | boolean | no | Stands in for its species: the species' own effects are not applied. |
 | `speed` | number (integer, min 0, feet) | no |  |
 | `size` | `tiny` or `small` or `medium` or `large` or `huge` or `gargantuan` | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `class`
 
@@ -1120,6 +1148,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `startingWealth` | object { dice, multiplier } | no |  |
 | `startingWealth.dice` | dice (`1d8`, `2d6+3`) | **yes** |  |
 | `startingWealth.multiplier` | number | **yes** |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 | `proficiency` | object { weaponGroups?, weaponSingles?, armorSingles?, tools?, allSimpleWeapons?, weaponOrTool? } | no | gv10: weapon and armor proficiencies of a point-buy class. |
 | `proficiency.weaponGroups` | number | no |  |
 | `proficiency.weaponSingles` | number | no |  |
@@ -1144,6 +1173,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `spells` | list of object { spell, classLevel } | **yes** |  |
 | `spells[].spell` | entry id (spell) | **yes** |  |
 | `spells[].classLevel` | number | **yes** |  |
+| `alsoFor` | list of entry id (class) | no |  |
 | `expanded` | list of entry id (spell) | no |  |
 | `spellcasting` | object { ability, list, schools?, startsAtLevel, kind } | no |  |
 | `spellcasting.ability` | `str` or `dex` or `con` or `int` or `wis` or `cha` | **yes** |  |
@@ -1151,6 +1181,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `spellcasting.schools` | list of slug of a school | no |  |
 | `spellcasting.startsAtLevel` | number | **yes** |  |
 | `spellcasting.kind` | `full` or `half` or `third` or `pact` | **yes** |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `feature`
 
@@ -1165,6 +1196,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `prerequisites` | list of object { type, level } or object { type, feature } or object { type, spell } or object { ability, minimum } | no |  |
 | `requires` | text | no | A requirement, written as Aurora writes it. |
 | `featureSpecific` | any JSON | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `background`
 
@@ -1180,7 +1212,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `startingChoices[].options[].items` | list of object { item, quantity? } or object { category, count? } or object { gold } | **yes** |  |
 | `startingChoices[].options[].requires` | text | no |  |
 | `abilityScores` | list of `str` or `dex` or `con` or `int` or `wis` or `cha` | no |  |
-| `feat` | entry id (feat) | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `trait`
 
@@ -1189,6 +1221,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `activation` | text | no |  |
 | `class` | entry id (class) | no |  |
 | `traitSpecific` | any JSON | no | Numbers of the trait's mechanics, like a breath weapon. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `spell`
 
@@ -1222,6 +1255,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `areaOfEffect` | object { type?, size? } | no |  |
 | `areaOfEffect.type` | text | no |  |
 | `areaOfEffect.size` | number | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `item`
 
@@ -1311,28 +1345,34 @@ it by hand. Run `npm run docs:pack` to update it.
 | `vehicle.damageThreshold` | number | no |  |
 | `poison` | object { delivery? } | no |  |
 | `poison.delivery` | `ingested` or `inhaled` or `contact` or `injury` | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `property`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `mastery` | boolean | no | A weapon mastery property of the 2024 rules. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `ability`
 
-No fields: the entry is its name and its text.
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `skill`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `ability` | `str` or `dex` or `con` or `int` or `wis` or `cha` | **yes** |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `language`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `type` | `standard` or `exotic` (a menu) | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `feat`
 
@@ -1354,6 +1394,8 @@ No fields: the entry is its name and its text.
 | `requires` | text | no |  |
 | `requirements` | text | no |  |
 | `featureNamed` | any JSON | no |  |
+| `variantOf` | entry id (feat) | no | The feat this is one version of (Magic Initiate (Wizard)): something else gives it, so no list of feats offers it alone, and the feat it opens is listed as it. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `proficiency`
 
@@ -1361,10 +1403,13 @@ No fields: the entry is its name and its text.
 | --- | --- | --- | --- |
 | `category` | `skill` or `save` or `weapon` or `armor` or `tool` or `language` | **yes** |  |
 | `target` | text | **yes** |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `school`
 
-No fields: the entry is its name and its text.
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `condition`
 
@@ -1376,10 +1421,13 @@ No fields: the entry is its name and its text.
 | `x.fixedValue` | number | no |  |
 | `x.target` | text | no |  |
 | `x.value` | number | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `alignment`
 
-No fields: the entry is its name and its text.
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `monster`
 
@@ -1474,6 +1522,7 @@ No fields: the entry is its name and its text.
 | `legendary[].multiattack` | any JSON | no | The attacks of a multiattack: the position of each action and how many times. |
 | `legendary[].spellcasting` | any JSON | no |  |
 | `forms` | any JSON | no | The creatures a shapechanger can become. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `deity`
 
@@ -1481,6 +1530,7 @@ No fields: the entry is its name and its text.
 | --- | --- | --- | --- |
 | `alignment` | entry id (alignment) | no |  |
 | `domains` | text | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `option`
 
@@ -1490,26 +1540,31 @@ No fields: the entry is its name and its text.
 | `backgroundFeature` | boolean | no | A text-only option that stands in for the feature of the background. |
 | `prerequisites` | list of object { type, level } or object { type, feature } or object { type, spell } or object { ability, minimum } | no |  |
 | `requires` | text | no |  |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `reserve`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `recharge` | `long` or `short` | no | When the points of the reserve come back: after a long rest or after a short one. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `damage`
 
-No fields: the entry is its name and its text.
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `component`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `code` | text | **yes** | The short code of the component (one to three letters or digits, such as A or O), ticked in the form of a spell. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 ### Effects
 
-38 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
+43 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
 
 #### `flag`
 
@@ -1519,9 +1574,17 @@ Sets a name that `when.requires` can ask for, for a rule that says "this is held
 | --- | --- | --- | --- |
 | `id` | text | **yes** |  |
 
+#### `spellAbility`
+
+The ability (`int`, `wis`, `cha`...) that the spells this entry gives are cast with, where no class of the character casts them: the sheet works out their save DC and attack bonus from it. A feat or a trait that lets the person pick the ability gives it through a `choice` with `grants: spellAbility`.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `ability` | `str` or `dex` or `con` or `int` or `wis` or `cha` | **yes** |  |
+
 #### `abilityBonus`
 
-Raises an ability score by `value`. `max` is the most the score may reach with it (24 for a barbarian's Primal Champion); 20 when absent, and the sheet warns above it.
+Raises an ability score by `value`. With `max` the bonus never takes the score past it, nor lowers a higher one (`max: 20` for a belt's “+2, to a maximum of 20”, 24 for a barbarian's Primal Champion; the higher maximums come first). Without it the bonus adds in full (an ability score increase) and the sheet warns above 20.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
@@ -1544,18 +1607,18 @@ Gives the character a trait: another entry (kind `trait` or `feature`) with its 
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `id` | entry id (trait, feature) | **yes** |  |
+| `id` | entry id (trait, feature, feat) | **yes** |  |
 | `minLevel` | number | no |  |
 
 #### `choice`
 
-The person picks `choose` of the options in `from`. `grants` says what each pick is: `proficiency` (options are `category:target`, such as `skill:arcana`), `language` (language slugs), `spell` (entry ids, or no `from` to open the whole list through `spellLevel`, `spellUpTo`, `spellClass` and `ritual`), `trait` (entry ids), `abilityBonus` (ability ids, `value` each), `expertise` (skill slugs), `feat` (entry ids; an empty `from` offers every feat), `mastery` (weapon items) and `size` (creature sizes). A spell pick can be cast without a slot with `free` (`rest` says which rest) or `atWill`. `chooseBy` replaces the fixed `choose` by a column of the class table.
+The person picks `choose` of the options in `from`. `grants` says what each pick is: `proficiency` (options are `category:target`, such as `skill:arcana`), `language` (language slugs, or no `from` to offer every language but those of type `secret` and `monster`), `spell` (entry ids, or no `from` to open the whole list through `spellLevel`, `spellUpTo`, `spellClass` and `ritual`), `trait` (entry ids), `abilityBonus` (ability ids, `value` each), `expertise` (skill slugs), `feat` (entry ids; an empty `from` offers every feat), `mastery` (weapon items), `size` (creature sizes) and `spellAbility` (ability ids: the ability the spells of the entry are cast with). A spell pick can be cast without a slot with `free` (`rest` says which rest) or `atWill`; with `countsAsKnown` the picks are among the spells the class's table says it knows (Magical Secrets). `chooseBy` replaces the fixed `choose` by a column of the class table. For a `feat` choice that lists feats, `featCategory` (`fighting-style`, `epic-boon`) also offers the feats of that category that a pack adds.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `id` | text | **yes** |  |
 | `choose` | number (integer, min 1) | **yes** |  |
-| `grants` | `proficiency` or `language` or `spell` or `trait` or `abilityBonus` or `expertise` or `feat` or `mastery` or `size` | **yes** |  |
+| `grants` | `proficiency` or `language` or `spell` or `trait` or `abilityBonus` or `expertise` or `feat` or `mastery` or `size` or `spellAbility` | **yes** |  |
 | `from` | list of text | **yes** |  |
 | `value` | number | no |  |
 | `free` | boolean | no |  |
@@ -1565,7 +1628,9 @@ The person picks `choose` of the options in `from`. `grants` says what each pick
 | `ritual` | boolean | no |  |
 | `atWill` | boolean | no |  |
 | `rest` | `short` or `long` | no |  |
+| `countsAsKnown` | boolean | no |  |
 | `chooseBy` | text (picked: column) | no |  |
+| `featCategory` | text | no |  |
 
 #### `grantSpell`
 
@@ -1579,6 +1644,27 @@ Gives a spell. By default it is always prepared and does not count against the s
 | `rest` | `short` or `long` | no |  |
 | `atWill` | boolean | no |  |
 
+#### `spellList`
+
+Adds spells to a spell list the character picks from (a warlock patron's expanded list, Divine Soul's Divine Magic). They are offered, never given: the person still spends a pick on them, within the levels the class can cast. `spells` are the spells added; `classes` are the casting classes whose list grows (every class the character casts with when absent); `fromClasses` adds every spell on the list of those classes; `noCantrips` leaves the cantrips out.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `spells` | list of entry id | **yes** |  |
+| `classes` | list of entry id | no |  |
+| `fromClasses` | list of entry id | no |  |
+| `noCantrips` | boolean | no |  |
+
+#### `spellbookSchool`
+
+Free spells of one school in a spellbook (the Savants of the 2024 wizard schools). The book of a class that keeps one holds `count` more spells, which must be of `school` (a school slug: `evocation`); with `level` they count from that class level on. They come from the class's list, of a level it has slots for, and the spells of other schools stay as many as the book holds without them. A Savant is one effect of 2 and one of 1 at each class level that brings a new level of slots.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `school` | slug of a school | **yes** |  |
+| `count` | number | **yes** |  |
+| `level` | number | no |  |
+
 #### `unarmedStrike`
 
 A natural weapon (claws, a bite): the unarmed strike rolls `dice` of `damageType` instead of its 1 and bludgeoning, and is shown even when a weapon is in hand.
@@ -1587,6 +1673,21 @@ A natural weapon (claws, a bite): the unarmed strike rolls `dice` of `damageType
 | --- | --- | --- | --- |
 | `dice` | text | **yes** |  |
 | `damageType` | text (picked: damage) | **yes** |  |
+
+#### `featureWeapon`
+
+A weapon the feature itself makes, not an item of the inventory (the Soulknife's Psychic Blades): an attack of its own, always there and named after the entry, rolling `dice` of `damageType`. It is a melee weapon the character is proficient with, using the better of Strength and Dexterity. `properties` are property entries (finesse, thrown), shown as those of the character's edition; `range` and `longRange` (feet) are where it can be thrown; `mastery` names a mastery property (`vex`, the 2024 SRD's `property/mastery-vex`, or a full id) the character can use with it, not counted among the masteries; `magical` makes it a magic weapon; `bonusDice` is the damage die of a second attack as a bonus action, with the same modifier.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `dice` | text | **yes** |  |
+| `damageType` | text (picked: damage) | **yes** |  |
+| `properties` | list of entry id | no |  |
+| `range` | number (feet) | no |  |
+| `longRange` | number (feet) | no |  |
+| `mastery` | text | no |  |
+| `magical` | boolean | no |  |
+| `bonusDice` | text | no |  |
 
 #### `spellDamage`
 
@@ -1632,7 +1733,7 @@ A flat bonus to a number of the sheet. `target` is `ac`, `speed`, `initiative`, 
 | `value` | number | **yes** |  |
 | `plus` | `str` or `dex` or `con` or `int` or `wis` or `cha` or `"proficiency"` | no |  |
 | `skill` | slug of a skill | no |  |
-| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `unarmoredNoShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
+| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `lightOrNoArmor` or `unarmoredNoShield` or `noShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
 | `minLevel` | number | no |  |
 | `min` | number | no |  |
 
@@ -1644,7 +1745,7 @@ A climbing, swimming, flying or burrowing speed in feet, or `"walk"` for one equ
 | --- | --- | --- | --- |
 | `mode` | `climb` or `swim` or `fly` or `burrow` or `walk` | **yes** |  |
 | `feet` | number or `"walk"` | **yes** |  |
-| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `unarmoredNoShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
+| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `lightOrNoArmor` or `unarmoredNoShield` or `noShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
 
 #### `sense`
 
@@ -1654,7 +1755,7 @@ A sense with a range in feet. The longest one counts.
 | --- | --- | --- | --- |
 | `sense` | `darkvision` or `blindsight` or `tremorsense` or `truesight` | **yes** |  |
 | `range` | number (min 0, feet) | **yes** |  |
-| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `unarmoredNoShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
+| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `lightOrNoArmor` or `unarmoredNoShield` or `noShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
 
 #### `attunementMax`
 
@@ -1663,6 +1764,22 @@ The number of items the character can be attuned to at once, when it is more tha
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `value` | number (integer, min 3) | **yes** |  |
+
+#### `carryingCapacity`
+
+The carrying capacity (Strength x 15) is multiplied by `value`: 2 for a trait that counts as one size larger (Powerful Build). Two of them multiply each other.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `value` | number (integer, min 2, max 8) | **yes** |  |
+
+#### `baseSpeed`
+
+A walking speed of `value` feet that takes the place of a lower one, before the bonuses (the Mark of Passage's 35). A faster species keeps its own.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `value` | number (integer, min 5, max 200) | **yes** |  |
 
 #### `expertise`
 
@@ -1733,6 +1850,7 @@ A resistance, an immunity or a vulnerability to a kind of damage. `damage` is on
 | --- | --- | --- | --- |
 | `kind` | `resistance` or `immunity` or `vulnerability` | **yes** |  |
 | `damage` | text (picked: damage) | **yes** |  |
+| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `lightOrNoArmor` or `unarmoredNoShield` or `noShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
 
 #### `damageReduction`
 
@@ -1743,17 +1861,18 @@ A flat amount taken off a hit (Heavy Armor Master: 3, or the proficiency bonus).
 | `value` | number (integer, min 0) | **yes** |  |
 | `plus` | `proficiency` | no |  |
 | `damage` | list of text (picked: damage) | no |  |
-| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `unarmoredNoShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
+| `when` | `wearingArmor` or `heavyArmor` or `unarmored` or `noHeavyArmor` or `lightOrNoArmor` or `unarmoredNoShield` or `noShield` or `wearingShield` or `ranged` or `melee` or `dueling` | no |  |
 | `note` | text | no |  |
 
 #### `halfProficiency`
 
-Half the proficiency bonus on ability checks that do not use it (Jack of All Trades): every ability, or only those in `abilities`. `round` is `down` or `up`.
+Half the proficiency bonus on ability checks that do not use it (Jack of All Trades): every ability, or only those in `abilities`; with `skillsOnly` only the checks that use a skill, so not initiative (the 2024 rule). `round` is `down` or `up`.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `round` | `down` or `up` | **yes** |  |
 | `abilities` | list of `str` or `dex` or `con` or `int` or `wis` or `cha` | no |  |
+| `skillsOnly` | boolean | no |  |
 
 #### `unarmoredDefense`
 
@@ -1824,12 +1943,13 @@ Grants `value` temporary hit points. They do not stack: the largest amount count
 
 #### `checkBoost`
 
-After a failed ability check the character may add `dice` by using up one use of the feature in `spends`. If the check still fails, Play gives the use back when told so.
+After a failed ability check the character may add `dice` by using up one use of the feature in `spends`. If the check still fails, Play gives the use back when told so. `size` names a value (`featureValue`) of that feature which is the size of the die (Psi-Bolstered Knack: `1d6` rolled as `1d8` when the value is 8).
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `dice` | text | **yes** |  |
 | `spends` | entry id (feature, trait) | **yes** |  |
+| `size` | text | no |  |
 
 #### `critRange`
 
@@ -1850,26 +1970,30 @@ A die lower than `value` counts as `value` on a check (Reliable Talent: `on` is 
 
 #### `uses`
 
-How many times a feature can be used between rests, ticked off in Play. `term` is the number: a plain number, or `{ "mod": ability }`, `{ "of": "level" }`, `{ "classLevel": slug }`, `{ "table": column }`. The terms of one entry add up; those with a `minLevel` replace one another. `recharge` is `short` or `long`. `pool: true` counts it as a number (points) instead of marks. `min` is the least the total can be. `reserve` adds the points to a named reserve declared by the pack, which every source with that name shares.
+How many times a feature can be used between rests, ticked off in Play. `term` is the number: a plain number, or `{ "mod": ability }`, `{ "of": "level" }`, `{ "classLevel": slug }`, `{ "table": column }`. The terms of one entry add up; those with a `minLevel` replace one another; `minLevel` counts the level of the class that gives the feature (of the whole character when no class gives it), or of the class `levelIn` names (a slug: `cleric`). `recharge` is `short` or `long`. `pool: true` counts it as a number (points) instead of marks. `min` is the least the total can be. With `recharge: "long"`, `shortRegain` is how many uses a short rest gives back too (not for a `reserve`). `reserve` adds the points to a named reserve declared by the pack, which every source with that name shares.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `term` | number or object { text } or object { of } or object { mod } or object { score } or object { classLevel } or object { table } | **yes** |  |
 | `recharge` | `short` or `long` | **yes** |  |
 | `minLevel` | number | no |  |
+| `levelIn` | text | no |  |
 | `pool` | boolean | no |  |
 | `reserve` | text (picked: reserve) | no |  |
 | `min` | number | no |  |
+| `shortRegain` | number (integer, min 1) | no |  |
 
 #### `spends`
 
-Using the feature takes `cost` points (1 when absent) from a pool: `pool` is the pool of a class (`ki`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`), or `reserve` is a reserve declared by the pack.
+Using the feature takes `cost` points (1 when absent) from a pool: `pool` is the pool of a class (`ki`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`), or `reserve` is a reserve declared by the pack, or `entry` is an entry whose own uses it takes (a Soulknife's power takes a die from Psionic Power). `entry` wins over `pool` and `reserve`; when that entry gives no counter, the feature has no Use button. `own` counts the feature's own uses too: `first` takes one of them while any is left and the cost only after (Psychic Whispers, free once between long rests), `too` takes one of them and the cost each time (Harness Divine Power and a Channel Divinity).
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `pool` | `ki` or `focus` or `channelDivinity` or `bardicInspiration` or `sorceryPoints` or `wildShape` | no |  |
 | `reserve` | text (picked: reserve) | no |  |
+| `entry` | entry id (feature, trait, feat) | no |  |
 | `cost` | number (integer, min 1, max 9) | no |  |
+| `own` | `first` or `too` | no |  |
 
 #### `resource`
 
@@ -2126,15 +2250,16 @@ criminal, sage, soldier
 
 #### `feat`
 
-0 in the 2014 rules, 17 in the 2024 rules.
+0 in the 2014 rules, 20 in the 2024 rules.
 
-Only the 2024 rules (`srd52`) (17):
+Only the 2024 rules (`srd52`) (20):
 
 ```text
 ability-score-improvement, alert, archery, boon-of-combat-prowess, boon-of-dimensional-travel,
 boon-of-fate, boon-of-irresistible-offense, boon-of-spell-recall, boon-of-the-night-spirit,
-boon-of-truesight, defense, grappler, great-weapon-fighting, magic-initiate, savage-attacker,
-skilled, two-weapon-fighting
+boon-of-truesight, defense, grappler, great-weapon-fighting, magic-initiate,
+magic-initiate-cleric, magic-initiate-druid, magic-initiate-wizard, savage-attacker, skilled,
+two-weapon-fighting
 ```
 
 #### `spell`

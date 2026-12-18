@@ -1,17 +1,18 @@
+import { houseRules } from "../../app/houseRules";
 import { addLog, changePlay } from "../../app/play";
-import { character, content, sheet } from "../../app/store";
-import { offerUndo } from "../../app/undo";
-import { isGv10Entry } from "../../data/gv10";
 import { tintOf } from "../../app/playStates";
+import { character, content, offerCharacterUndo, sheet } from "../../app/store";
 import {
   MAX_EXHAUSTION,
   exhaustionLevel,
   isExhaustionCondition,
   setExhaustion,
 } from "../../engine/exhaustion";
+import { exhaustionRuleset } from "../../engine/houseRules";
 import {
   MAX_ROUNDS,
   advanceRound,
+  changedParts,
   endConcentration,
   endRage,
   endSacredWeapon,
@@ -20,8 +21,9 @@ import {
   setConditionValue,
   setRounds,
   toggleCondition,
+  withParts,
 } from "../../engine/play";
-import { inRuleset } from "../../engine/rulesets";
+import { offeredIn } from "../../engine/rulesets";
 import { type UiKey, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
 import { Panel, Paragraphs } from "../sheet/parts";
@@ -124,7 +126,7 @@ function XField({ id, name }: { id: string; name: string }) {
  */
 function Exhaustion() {
   const play = character.value.play;
-  const ruleset = character.value.ruleset;
+  const ruleset = exhaustionRuleset(character.value.ruleset, houseRules.value);
   const level = exhaustionLevel(play);
   const set = (n: number) => changePlay((p) => setExhaustion(p, n), { undo: false });
   const lines =
@@ -231,11 +233,7 @@ export function Conditions() {
   const countsRounds = (e: { data?: Record<string, unknown> }) =>
     !gv10 || (e.data as { countdown?: boolean })?.countdown !== false;
   const conditions = [...c.index.values()]
-    .filter(
-      (e) =>
-        e.kind === "condition" &&
-        (gv10 ? isGv10Entry(e.id) : inRuleset(e.id, character.value.ruleset)),
-    )
+    .filter((e) => e.kind === "condition" && offeredIn(e, character.value))
     .sort((a, b) => c.name(a.id).localeCompare(c.name(b.id)));
   // Exhaustion has its own card, which is there from the first level on; the button of the list gives that level.
   const tired = exhaustionLevel(play) > 0;
@@ -292,10 +290,12 @@ export function Conditions() {
     const before = structuredClone(character.value.play);
     const { play: after, ended } = advanceRound(before);
     changePlay(() => after, { undo: false });
+    const parts = changedParts(before, after);
     const names = ended.map(nameOf).join(", ");
     for (const id of ended) addLog({ label: nameOf(id), detail: ui("play.conditionEnded") });
-    offerUndo(names ? ui("play.roundPassedEnded", { names }) : ui("play.roundPassed"), () =>
-      changePlay(() => before, { undo: false }),
+    offerCharacterUndo(
+      names ? ui("play.roundPassedEnded", { names }) : ui("play.roundPassed"),
+      () => changePlay((p) => withParts(p, parts), { undo: false }),
     );
   };
 

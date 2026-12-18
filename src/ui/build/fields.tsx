@@ -1,7 +1,27 @@
 import { character, content } from "../../app/store";
+import { isGv10Entry } from "../../data/gv10";
+import { currentEntry } from "../../app/studio";
 import { userPacks } from "../../app/userPacks";
-import { inSystem, isBackgroundOf2024, subclassOf } from "../../engine/rulesets";
+import {
+  editionOf,
+  isBackgroundOf2024,
+  isSrdId,
+  offeredIn,
+  srdEditionOf,
+  subclassOf,
+  writtenForClass,
+} from "../../engine/rulesets";
 import { ui } from "../../i18n/ui";
+
+/** Whether the character already has an entry as its species, subspecies, background, class, subclass or deity. */
+function held(id: string): boolean {
+  const ch = character.value;
+  return (
+    Object.values(ch.choices).includes(id) ||
+    ch.story.deity === id ||
+    ch.classes.some((cl) => cl.classId === id || cl.subclassId === id)
+  );
+}
 
 /** Entries of one kind from the active ruleset, sorted by their display name. */
 export function entriesOfKind(kind: string, parent?: string) {
@@ -9,8 +29,8 @@ export function entriesOfKind(kind: string, parent?: string) {
   if (!c) return [];
   return (
     [...c.index.values()]
-      // The active ruleset's entries, plus packs the user added (any id that is not another SRD's).
-      .filter((e) => e.kind === kind && inSystem(e, character.value))
+      // What the character is offered, plus of a thing that a book has in both editions the one it already has.
+      .filter((e) => e.kind === kind && (offeredIn(e, character.value) || held(e.id)))
       // A background of the 2024 books gives the ability increases and takes those of a 2014 species away:
       // it is not offered to a 2014 character (one it already has stays, so the choice is not lost).
       .filter(
@@ -25,11 +45,26 @@ export function entriesOfKind(kind: string, parent?: string) {
           e.parent === parent ||
           (kind === "subclass" && subclassOf(e, parent)),
       )
-      // A subclass written for the 2014 class and offered on the 2024 one says so.
+      // A subclass of a 2024 book that the 2024 SRD has too (Aurora's Evoker beside the SRD's) is the same one with
+      // fewer rules in it: the SRD's is offered alone. One a character already took stays, so its choices are kept.
+      .filter(
+        (e) =>
+          kind !== "subclass" ||
+          parent === undefined ||
+          writtenForClass(e, parent) ||
+          c.index.get(srdTwinOf(e.id, parent))?.parent !== parent ||
+          !fromBookOf2024(e.id) ||
+          character.value.classes.some((cl) => cl.subclassId === e.id),
+      )
+      // A subclass written for the 2014 class and offered on the 2024 one says so; one from a 2024 book (Aurora
+      // ties it to the 2014 class too, like every book) does not.
       .map((e) => ({
         id: e.id,
         label:
-          kind === "subclass" && parent !== undefined && e.parent !== parent
+          kind === "subclass" &&
+          parent !== undefined &&
+          !writtenForClass(e, parent) &&
+          !fromBookOf2024(e.id)
             ? `${c.name(e.id)} (2014)`
             : c.name(e.id),
       }))
@@ -43,10 +78,76 @@ export function entriesOfKind(kind: string, parent?: string) {
   );
 }
 
-/** The book an imported entry comes from, or the pack that holds it. */
+/**
+ * The subclass of the 2024 SRD that an imported one would repeat: the same slug (`imp1:subclass/evoker-2` and
+ * `srd52:subclass/evoker`) on the SRD class it is offered to.
+ */
+function srdTwinOf(id: string, classId: string): string {
+  const ruleset = srdEditionOf(classId) ?? "";
+  const slug = (id.split("/")[1] ?? "").replace(/-\d+$/, "");
+  return `${ruleset}:subclass/${slug}`;
+}
+
+/** Whether an imported entry comes from a book of the 2024 rules ("Player’s Handbook (2024)"), as its pack records. */
+function fromBookOf2024(id: string): boolean {
+  const record = userPacks.value.find((p) => p.id === id.split(":")[0]);
+  return /\(202[45]\)/.test(record?.books?.[id] ?? "");
+}
+
+/** The book an imported entry comes from, or the pack that holds it ("SRD" for the app's own rules). */
 function bookOf(id: string): string {
+  if (isSrdId(id)) return "SRD";
   const record = userPacks.value.find((p) => p.id === id.split(":")[0]);
   return record?.books?.[id] ?? record?.name ?? id.split(":")[0] ?? id;
+}
+
+/** The year of the edition an entry is written for, when it says: "2014" or "2024". */
+function yearOf(e: { id: string; data: Record<string, unknown> }): string | undefined {
+  const ruleset = editionOf(e);
+  return ruleset === "srd51" ? "2014" : ruleset === "srd52" ? "2024" : undefined;
+}
+
+/**
+ * Entries of one kind of both editions, whatever the open character is: for the Studio, where a pack is
+ * written for any table (only those of one edition when the entry being written says it is of that edition). Sorted by name; a name may come more than once (the Darkvision of each species),
+ * and the Studio's picker groups them (see `sourceOf`).
+ */
+export function entriesOfKindAnyEdition(kind: string) {
+  const c = content.value;
+  if (!c) return [];
+  // An entry written for one edition (its field Edition) points only at what that edition offers.
+  const ruleset = currentEntry()?.data.ruleset;
+  return [...c.index.values()]
+    .filter((e) => e.kind === kind && !isGv10Entry(e.id))
+    .filter((e) => typeof ruleset !== "string" || offeredIn(e, ruleset))
+    .map((e) => ({ id: e.id, label: c.name(e.id) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/**
+ * Entries of one kind of both editions for a menu of the Studio: a name that comes more than once says where each
+ * is from ("Elf (2024 · SRD)"), since a pack is written for any table and the open character has nothing to do with it.
+ */
+export function studioEntriesOfKind(kind: string) {
+  const list = entriesOfKindAnyEdition(kind);
+  const count = new Map<string, number>();
+  for (const o of list) count.set(o.label, (count.get(o.label) ?? 0) + 1);
+  return list.map((o) =>
+    (count.get(o.label) ?? 0) > 1 ? { ...o, label: `${o.label} (${sourceOf(o.id)})` } : o,
+  );
+}
+
+/** Each id once: a list made of slugs (a skill, a school) has the same one from both editions. */
+export function uniqueIds<T extends { id: string }>(list: T[]): T[] {
+  const seen = new Set<string>();
+  return list.filter((o) => !seen.has(o.id) && Boolean(seen.add(o.id)));
+}
+
+/** Where an entry is from, in a few words: its edition and its book ("2024 · SRD"). */
+export function sourceOf(id: string): string {
+  const entry = content.value?.index.get(id);
+  const edition = entry ? yearOf(entry) : undefined;
+  return edition ? `${edition} · ${bookOf(id)}` : bookOf(id);
 }
 
 interface SelectProps {

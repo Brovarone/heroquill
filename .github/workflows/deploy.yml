@@ -29,7 +29,7 @@ jobs:
       - run: npm run build
         env:
           VITE_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/main'
         with:
           name: site
@@ -79,23 +79,59 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: site
           path: dist
       # The relay of the online table (rooms.heroquill.app) goes first, so the app never points at a
       # relay that is not there. It needs no npm packages: wrangler bundles it from the checkout.
       - name: Deploy the online table's relay
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
           command: deploy --config workers/room-relay/wrangler.toml
       - name: Deploy the site
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
           command: deploy
+
+  # Announces a new version on Discord, from the changelog in src/content/news.ts. It runs after the
+  # deploy, so the message never comes before the site; it does nothing unless the commit just
+  # deployed carries a tag vA.B.C (push the tag together with main), or the DISCORD_WEBHOOK_URL
+  # secret is missing. To repeat or send one by hand: run the workflow with "workflow_dispatch" from
+  # the tag (Run workflow -> choose the tag), or: npx tsx scripts/discord-announce.ts vA.B.C --dry
+  announce:
+    if: github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      # Optional: id of the role to ping (a repository variable, not a secret).
+      DISCORD_ROLE_ID: ${{ vars.DISCORD_ROLE_ID }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Find the version tag of this commit
+        id: tag
+        run: |
+          tag="$(git tag --points-at HEAD --list 'v[0-9]*.[0-9]*.[0-9]*' | sort -V | tail -n 1)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -z "$tag" ]; then echo "No version tag on this commit: nothing to announce."; fi
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then echo "DISCORD_WEBHOOK_URL is not set: nothing to announce."; fi
+      - uses: actions/setup-node@v7
+        if: steps.tag.outputs.tag != '' && env.DISCORD_WEBHOOK_URL != ''
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.tag.outputs.tag != '' && env.DISCORD_WEBHOOK_URL != ''
+        run: npm ci
+      - name: Announce on Discord
+        if: steps.tag.outputs.tag != '' && env.DISCORD_WEBHOOK_URL != ''
+        run: npx tsx scripts/discord-announce.ts "${{ steps.tag.outputs.tag }}"

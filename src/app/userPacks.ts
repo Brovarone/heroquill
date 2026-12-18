@@ -1,8 +1,11 @@
 import { signal } from "@preact/signals";
 import { loadContent } from "../content/browser";
+import { ui } from "../i18n/ui";
 import { AURORA_IMPORT_VERSION, AuroraParseError, parseAurora } from "../import/aurora";
 import { migrationMap } from "../import/aurora/migrate";
 import { gatherAurora, inReadingOrder, isLegacyIndex, rawAddress } from "../import/aurora/remote";
+import { deleteDraft } from "../storage/packDrafts";
+import { notePackTime } from "../storage/packTimes";
 import {
   PackParseError,
   type UserPackRecord,
@@ -13,8 +16,10 @@ import {
   parsePackFile,
   saveUserPack,
   serializePack,
+  withRestrictedOf,
 } from "../storage/packs";
 import { noteExport } from "./backup";
+import { askConfirm } from "./confirm";
 import { migrateSavedCharacters } from "./migrate";
 import { content } from "./store";
 
@@ -25,7 +30,9 @@ export const userPacks = signal<UserPackRecord[]>([]);
 export const userPacksReady = signal(false);
 
 /** What went wrong with the last file the user tried to add, if anything. */
-export const packError = signal<"invalid" | "exists" | "sameAddress" | undefined>(undefined);
+export const packError = signal<"invalid" | "exists" | "sameAddress" | "incomplete" | undefined>(
+  undefined,
+);
 
 /** The pack that already came from the address the user typed, when that is the problem. */
 export const sameAddressPack = signal<string | undefined>(undefined);
@@ -46,10 +53,30 @@ export async function loadUserPacks(): Promise<void> {
   }
 }
 
-/** Adds a pack, replacing one with the same id. */
-export async function addUserPack(record: UserPackRecord): Promise<void> {
+/** Adds a pack, replacing one with the same id. `at` is when it last changed: now, unless a file says. */
+export async function addUserPack(
+  record: UserPackRecord,
+  at: number | undefined = Date.now(),
+): Promise<void> {
   await saveUserPack(record);
+  if (record.origin === "homebrew") await notePackTime(record.id, at);
   userPacks.value = [...userPacks.value.filter((p) => p.id !== record.id), record];
+}
+
+/** The pack just put back whole from outside, for the Studio to take as it is. */
+export const replacedPack = signal<string | undefined>(undefined);
+
+/** Adds a pack that takes the place of what is here, unfinished work in the Studio included. */
+export async function replaceUserPack(
+  record: UserPackRecord,
+  when: { at: number | undefined } = { at: Date.now() },
+): Promise<void> {
+  await deleteDraft(record.id);
+  replacedPack.value = record.id;
+  await addUserPack(record, when.at);
+  // With no date in the file, nobody can tell: it has none here either.
+  if (when.at === undefined) await notePackTime(record.id, undefined);
+  replacedPack.value = undefined;
 }
 
 export async function removeUserPack(id: string): Promise<void> {
@@ -57,16 +84,26 @@ export async function removeUserPack(id: string): Promise<void> {
   userPacks.value = userPacks.value.filter((p) => p.id !== id);
 }
 
-/** Adds the pack in a file the user chose (a pack made by this app's export). */
+/** Adds the pack in a file the user chose (a pack made by this app's export), asking before it replaces one here. */
 export async function importPackFile(file: File): Promise<void> {
   packError.value = undefined;
   try {
     const record = parsePackFile(await file.text());
-    if (userPacks.value.some((p) => p.id === record.id && p.origin === "personal")) {
+    const here = userPacks.value.find((p) => p.id === record.id);
+    if (here?.origin === "personal") {
       packError.value = "exists";
       return;
     }
-    await addUserPack(record);
+    if (
+      here &&
+      !(await askConfirm({
+        title: ui("packs.replaceAsk", { name: here.name }),
+        confirm: ui("packs.replaceGo"),
+        cancel: ui("confirm.cancel"),
+      }))
+    )
+      return;
+    await replaceUserPack(here ? withRestrictedOf(record, here) : record);
   } catch (error) {
     if (!(error instanceof PackParseError)) console.error("Adding a pack failed", error);
     packError.value = "invalid";
@@ -211,10 +248,30 @@ export async function reimportPack(record: UserPackRecord): Promise<void> {
 
 /** Makes again every outdated pack that remembers its address, one after the other. */
 export async function reimportStalePacks(): Promise<void> {
+  let incomplete = false;
   for (const record of userPacks.value.filter((r) => isStale(r) && r.source?.url)) {
     // One that was folded into another by an earlier turn of this loop is gone.
     if (userPacks.value.some((p) => p.id === record.id)) await reimportPack(record);
+    if (packError.value === "incomplete") incomplete = true;
   }
+  // The next pack of the loop clears what the one before said.
+  if (incomplete) packError.value ??= "incomplete";
+}
+
+/**
+ * Whether making a pack again now would take entries away from it only because some files did not arrive. What an
+ * entry is called depends on what else is read, so characters would follow the wrong ones, and not come back.
+ */
+function wouldLose(
+  before: UserPackRecord[],
+  after: Pick<ReturnType<typeof parseAurora>, "aids" | "existing">,
+): boolean {
+  return before.some((record) =>
+    record.aids
+      ? Object.keys(record.aids).some((aid) => !after.aids[aid] && !after.existing[aid])
+      : // A pack made before the ids were kept cannot tell.
+        record.pack.entries.length > 0,
+  );
 }
 
 /**
@@ -262,8 +319,27 @@ async function importAuroraSources(
       packId: id,
       index,
       nameOf: (entryId) => english.name(entryId),
-      keepEditions: keep,
+      // The creatures of the 2024 and 2025 books are the 2024 SRD's, which the index above leaves out.
+      monsters2024: [...english.index]
+        .filter(([entryId, entry]) => entryId.startsWith("srd52:") && entry.kind === "monster")
+        .map(([entryId]) => entryId),
     });
+    const before = [...(old ? [old] : []), ...absorbed];
+    // The entries of a pack that comes from another device are already in its characters.
+    const awaited = wantedId !== undefined && !taken && gathered.missing.length > 0;
+    if (
+      (awaited ||
+        ((gathered.missing.length > 0 || gathered.truncated) && wouldLose(before, result))) &&
+      // The person can go on: an address may be gone for good.
+      !(await askConfirm({
+        title: ui("packs.incompleteAsk"),
+        confirm: ui("packs.incompleteGo"),
+        cancel: ui("confirm.cancel"),
+      }))
+    ) {
+      packError.value = "incomplete";
+      return;
+    }
     const name =
       source?.urls && source.urls.length > 1
         ? "Aurora Legacy"

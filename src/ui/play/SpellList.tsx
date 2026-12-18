@@ -1,5 +1,6 @@
 import { type Signal, effect, signal } from "@preact/signals";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { critMonsterDice } from "../../app/houseRules";
 import {
   addLog,
   changePlay,
@@ -34,7 +35,6 @@ import {
   spellActions,
 } from "../../engine/gv10/round";
 import { armorConcentrationCd } from "../../engine/gv10/weapons";
-import { doubleDice } from "../../engine/monsterRolls";
 import {
   applyHealing,
   endConcentration,
@@ -43,6 +43,7 @@ import {
   startConcentration,
 } from "../../engine/play";
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
+import type { SpellLists } from "../../engine/spells";
 import { signed, ui } from "../../i18n/ui";
 import { reserveName } from "../reserveName";
 import { StoneBadge, type StoneKind } from "../gv10/StoneBadge";
@@ -152,6 +153,23 @@ function ConcentrationBanner({ spell }: { spell: string }) {
   );
 }
 
+/** Whether a class has the spell among its own: a cantrip, a spell known or prepared, or one always prepared. */
+function classHas(lists: SpellLists, id: string): boolean {
+  return (
+    (lists.cantrips?.chosen.includes(id) ?? false) ||
+    (lists.known?.chosen.includes(id) ?? false) ||
+    (lists.prepared?.chosen.includes(id) ?? false) ||
+    lists.alwaysPrepared.includes(id)
+  );
+}
+
+/** The class a spell is cast with: one that has it among its own (the bard's Magical Secrets), else one whose list it is on. */
+export function casterOf(s: DerivedSheet, id: string, classes: readonly string[]) {
+  const onList = s.spellcasters.filter((x) => classes.includes(x.classId));
+  const has = (x: (typeof onList)[number]) => classHas(x.lists, id);
+  return onList.find(has) ?? s.spellcasters.find(has) ?? onList[0] ?? s.spellcasters[0];
+}
+
 /** One spell: its name (tap for the text), what it is, and the buttons to cast it and roll it. */
 function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const c = content.value;
@@ -169,8 +187,13 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
     maintainAction?: string;
   };
   const name = c.name(id);
-  const caster = s.spellcasters.find((x) => data.classes?.includes(x.classId)) ?? s.spellcasters[0];
-  const modifier = caster ? s.abilities[caster.ability].modifier : 0;
+  // A spell that a feat or a trait gives with its own ability (Magic Initiate) is cast with that ability, unless
+  // a class of the character has it among its own spells.
+  const granted = s.grantedCasting.find((g) => g.spell === id);
+  const ownedByClass = s.spellcasters.some((x) => classHas(x.lists, id));
+  const caster = granted && !ownedByClass ? undefined : casterOf(s, id, data.classes ?? []);
+  const castBy = caster ?? granted;
+  const modifier = castBy ? s.abilities[castBy.ability].modifier : 0;
   // Un incantesimo del sacerdote tira con l'attacco divino, quello del mago con l'attacco magico.
   const attackLabel: string = caster?.classId?.includes("priest")
     ? ui("play.spellAttackDivine")
@@ -589,14 +612,14 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               {ui("play.castRitual")}
             </button>
           )}
-          {!isGv10 && rolls.attack && caster && (
+          {!isGv10 && rolls.attack && castBy && (
             <button
               type="button"
               class="card-btn card-roll card-attack"
               onClick={() => {
                 const roll = rollCheck(
                   `${name} - ${attackLabel}`,
-                  caster.attackBonus,
+                  castBy.attackBonus,
                   undefined,
                   undefined,
                   "attack",
@@ -606,11 +629,11 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
             >
               <ChecksIcon />
               <span>{attackLabel}</span>
-              <b>{signed(caster.attackBonus)}</b>
+              <b>{signed(castBy.attackBonus)}</b>
             </button>
           )}
           {rolls.damage.map((part) => {
-            const dice = critical ? doubleDice(part.dice) : part.dice;
+            const dice = critical ? critMonsterDice(part.dice) : part.dice;
             // Il danno si tira solo dopo aver lanciato l'incantesimo (gv10 a punti), poi si disattiva fino al recupero.
             return (
               <button
@@ -675,11 +698,11 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               <span>{ui("play.spellHealSelf", { n: rolls.selfHeal })}</span>
             </button>
           )}
-          {rolls.save && caster && (
+          {rolls.save && castBy && (
             <span class="spell-save">
               <SaveIcon />
               {ui("play.spellSave", {
-                dc: caster.saveDc,
+                dc: castBy.saveDc,
                 ability: c.name(`${character.value.ruleset}:ability/${rolls.save}`),
               })}
             </span>

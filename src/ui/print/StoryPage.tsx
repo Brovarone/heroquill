@@ -1,6 +1,6 @@
 import { content } from "../../app/store";
 import type { Content } from "../../content/browser";
-import { itemData } from "../../data/items";
+import { type ItemData, readItemData } from "../../data/items";
 import type { Character } from "../../engine/character";
 import { COINS } from "../../engine/coins";
 import { type UiKey, ui } from "../../i18n/ui";
@@ -8,6 +8,7 @@ import { backgroundFeature, originFeat } from "../backgroundFeature";
 import { FitBox } from "./FitBox";
 import { PageFoot } from "./PageFoot";
 import { RuledArea } from "./RuledArea";
+import { usePagePart } from "./pagePart";
 import { printedCharacter, shown } from "./printSource";
 
 const FIELDS = ["age", "height", "weight", "eyes", "skin", "hair"] as const;
@@ -30,9 +31,12 @@ function slotValue(c: Content, ch: Character, slot: (typeof SLOTS)[number]): str
     .filter((i) => i.equipped)
     .map((i) => ({ id: i.itemId, data: c.index.get(i.itemId) }))
     .filter((i) => i.data);
-  const names = (keep: (data: ReturnType<typeof itemData>) => boolean) =>
+  const names = (keep: (data: ItemData) => boolean) =>
     equipped
-      .filter((i) => i.data && keep(itemData(i.data)))
+      .filter((i) => {
+        const data = readItemData(i.data);
+        return data !== undefined && keep(data);
+      })
       .map((i) => c.name(i.id))
       .join(", ");
   if (slot === "armor") return names((d) => Boolean(d.armor) && d.armor?.category !== "shield");
@@ -74,6 +78,7 @@ function Block({
 
 /** A page of frames to handwrite in, with what the app knows already filled in. */
 export function StoryPage() {
+  const part = usePagePart();
   const c = content.value;
   const ch = printedCharacter.value;
   if (!c) return null;
@@ -95,7 +100,7 @@ export function StoryPage() {
   const backgroundText = [given, story.backstory].filter((part) => part.trim()).join("\n\n");
 
   return (
-    <section class="p-page p-story">
+    <section class="p-page p-story" data-part={part}>
       <div class="p-story-top">
         <div class="p-banner">
           <h1>{shown(ch.name || ui("sheet.unnamed"))}</h1>

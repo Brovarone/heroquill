@@ -1,4 +1,4 @@
-import { character, content, sheet, updateCharacter } from "../app/store";
+import { character, content, printSheet, sheet, updateCharacter } from "../app/store";
 import { ABILITIES, type Ability } from "../data/schema";
 import {
   applyAbilityMethod,
@@ -58,9 +58,11 @@ export function AbilityScores() {
       {c.abilityMethod === "pointbuy" && <PointsBar />}
       {c.abilityMethod === "pointbuy" && <PointBuyRulesEditor key={c.id} />}
       {c.abilityMethod === "roll" && (
-        <button type="button" class="secondary" onClick={() => updateCharacter((d) => reroll(d))}>
-          {ui("abilities.roll")}
-        </button>
+        <div class="ability-roll">
+          <button type="button" class="secondary" onClick={() => updateCharacter((d) => reroll(d))}>
+            {ui("abilities.roll")}
+          </button>
+        </div>
       )}
 
       <div class="ability-cards">
@@ -192,14 +194,22 @@ function FeatPicker() {
   const s = sheet.value;
   const ct = content.value;
   if (!s || !ct) return null;
-  const scores = Object.fromEntries(Object.entries(s.abilities).map(([id, a]) => [id, a.score]));
+  // The character's own scores, not those of the beast a druid is at the moment.
+  const own = (printSheet.value ?? s).abilities;
+  const scores = Object.fromEntries(Object.entries(own).map(([id, a]) => [id, a.score]));
   const state = { level: s.level, held: new Set(s.held), scores };
   // A feat that asks for something the character lacks stays in the list, greyed, with what it asks.
-  // The 2024 feats of other categories are given by a class or a background; the ability score
-  // increase is the build screen's own steps.
+  // The 2024 rules give "the Ability Score Improvement feat or another feat for which you qualify": a general feat
+  // or an origin feat (which asks for nothing). A fighting style and an epic boon are given by a class; the ability
+  // score increase is the build screen's own steps. A version of a feat for one list (Magic Initiate (Wizard)) is
+  // given by its feat, never offered alone.
   const pickable = (id: string) => {
     const data = ct.index.get(id)?.data;
-    return data?.builtIn !== true && (data?.category === undefined || data.category === "general");
+    return (
+      data?.builtIn !== true &&
+      !data?.variantOf &&
+      (data?.category === undefined || data.category === "general" || data.category === "origin")
+    );
   };
   const options = entriesOfKind("feat")
     .filter((o) => !c.feats.includes(o.id) && pickable(o.id))
@@ -273,6 +283,8 @@ function ImprovementSlots() {
       const slot = [first, second].filter((a): a is Ability => a !== "" && a !== undefined);
       const unique = [...new Set(slot)];
       if (unique.length === 0) d.asi.splice(index, 1);
+      // Filled before the one above it: it is the next of the list, which has no empty places.
+      else if (index >= d.asi.length) d.asi.push(unique);
       else d.asi[index] = unique;
     });
   };

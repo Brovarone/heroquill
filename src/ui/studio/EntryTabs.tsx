@@ -20,7 +20,7 @@ import {
 import { warningsFor } from "../../homebrew/warnings";
 import { ui } from "../../i18n/ui";
 import type { UserPackRecord } from "../../storage/packs";
-import { entriesOfKind } from "../build/fields";
+import { studioEntriesOfKind } from "../build/fields";
 import { PackPicker } from "./Arrange";
 import { ClassCasting, SubclassCasting } from "./Casting";
 import { NumberBox, SelectBox, TextBox, withCurrent } from "./Controls";
@@ -41,7 +41,7 @@ import { type TabSpec, Tabs } from "./Tabs";
 import { LanguageBar, TranslationPanel } from "./Translate";
 import { DataControls, useEntryWrites } from "./entryWrites";
 import { fieldLabel, optionLabel } from "./labels";
-import { LAYOUTS } from "./layouts";
+import { LAYOUTS, RECORD_ONLY } from "./layouts";
 import { useEdit } from "./scope";
 
 /** The tab of each entry that was opened, so that it is the same when the person comes back; a new entry starts at the first. */
@@ -491,7 +491,9 @@ export function SpeciesTabs({
   const { apply } = useEdit();
   const sub = entry.kind === "subspecies";
   const main = sub ? ["replacesSpecies", "speed", "size"] : ["speed", "size"];
-  const rest = DATA_FIELDS[entry.kind].map((f) => f.key).filter((k) => !main.includes(k));
+  const rest = DATA_FIELDS[entry.kind]
+    .map((f) => f.key)
+    .filter((k) => !main.includes(k) && !RECORD_ONLY.has(k));
   const traits = ownedOfKind(record, entry.id, "trait").length;
   const form = (body: () => ComponentChildren) => () => <div class="studio-form">{body()}</div>;
   const tabs: TabSpec[] = [
@@ -508,7 +510,7 @@ export function SpeciesTabs({
             <SelectBox
               label={ui("studio.parent")}
               value={entry.parent}
-              options={entriesOfKind("species")}
+              options={studioEntriesOfKind("species")}
               blank={ui("form.none")}
               onChange={(v) =>
                 apply(
@@ -620,7 +622,9 @@ export function LayoutTabs({
   const guided = layout.guided(entry);
   const specs = DATA_FIELDS[entry.kind];
   const gearKeys = background ? ["startingGold", "startingEquipment", "startingChoices"] : [];
-  const rest = specs.map((s) => s.key).filter((k) => !guided.includes(k) && !gearKeys.includes(k));
+  const rest = specs
+    .map((s) => s.key)
+    .filter((k) => !guided.includes(k) && !gearKeys.includes(k) && !RECORD_ONLY.has(k));
   const own = (field: string) =>
     !(background && (field === "featureName" || field === "featureDesc"));
   const box = ([field, area]: [string, boolean]) => (
@@ -787,7 +791,7 @@ export function ClassTabs({
             <SelectBox
               label={ui("studio.parent")}
               value={entry.parent}
-              options={entriesOfKind("class")}
+              options={studioEntriesOfKind("class")}
               blank={ui("form.none")}
               onChange={(v) =>
                 apply(

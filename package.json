@@ -1,6 +1,6 @@
 {
   "name": "heroquill",
-  "version": "1.39.1",
+  "version": "1.47.1",
   "private": true,
   "description": "Offline-first D&D 5e character sheet maker (print and play).",
   "license": "MIT",
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && tsx scripts/build-site.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/check-precache.mjs && tsx scripts/build-site.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc -p workers/room-relay --noEmit",
     "lint": "biome check .",

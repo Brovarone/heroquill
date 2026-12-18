@@ -2,8 +2,9 @@ import { classData } from "../data/progression";
 import type { Ability, Entry } from "../data/schema";
 import type { Character } from "./character";
 import { type DerivedSheet, type PackIndex, deriveSheet } from "./derive";
+import { type HouseRules, NO_HOUSE_RULES } from "./houseRules";
 import { unmetPrerequisites } from "./multiclass";
-import { inSystem } from "./rulesets";
+import { offeredIn } from "./rulesets";
 import { subclassLevel } from "./subclass";
 
 export const MAX_LEVEL = 20;
@@ -29,10 +30,9 @@ export interface LevelUpOption {
 /** How the hit points of the new level are decided. */
 export type HpChoice = { type: "average" } | { type: "roll"; value: number };
 
-const classEntries = (
-  index: PackIndex,
-  character: { ruleset: string; system?: string | undefined },
-): Entry[] => [...index.values()].filter((e) => e.kind === "class" && inSystem(e, character));
+const classEntries = (index: PackIndex, character: { ruleset: string; system?: string | undefined },
+  ): Entry[] =>
+  [...index.values()].filter((e) => e.kind === "class" && offeredIn(e, character));
 
 /** The average of a hit die as the rules give it for levelling up: half the die, plus one. */
 export const averageHp = (hitDie: number) => Math.floor(hitDie / 2) + 1;
@@ -42,9 +42,12 @@ export function levelUpOptions(
   character: Character,
   index: PackIndex,
   sheet: DerivedSheet,
+  rules: HouseRules = NO_HOUSE_RULES,
 ): LevelUpOption[] {
   if (character.classes.length === 0 || sheet.level >= MAX_LEVEL) return [];
-  const score = (a: Ability) => sheet.abilities[a].score;
+  // With the house rule a new class asks for no minimum: every score counts as met.
+  const score = (a: Ability) =>
+    rules.freeMulticlass ? Number.POSITIVE_INFINITY : sheet.abilities[a].score;
 
   // Multiclassing needs the minimums of the new class and of every class already taken.
   const currentUnmet: Unmet[] = character.classes.flatMap((cl) => {
@@ -174,10 +177,11 @@ export function previewLevelUp(
   classId: string,
   hp: HpChoice,
   index: PackIndex,
+  rules: HouseRules = NO_HOUSE_RULES,
 ): LevelUpSummary {
-  const before = deriveSheet(character, index);
+  const before = deriveSheet(character, index, rules);
   const leveled = applyLevelUp(character, classId, hp, index);
-  const summary = summarizeLevelUp(classId, before, deriveSheet(leveled, index));
+  const summary = summarizeLevelUp(classId, before, deriveSheet(leveled, index, rules));
   summary.classLevel = leveled.classes.find((c) => c.classId === classId)?.level ?? 0;
   return summary;
 }

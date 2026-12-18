@@ -78,17 +78,25 @@ export function describe(type: FieldType): string {
 const NOTES: Record<EffectType, string> = {
   flag: 'Sets a name that `when.requires` can ask for, for a rule that says "this is held" without being an entry. It counts only where the effect itself applies, so a flag inside a `when` is set only while that holds.',
   abilityBonus:
-    "Raises an ability score by `value`. `max` is the most the score may reach with it (24 for a barbarian's Primal Champion); 20 when absent, and the sheet warns above it.",
+    "Raises an ability score by `value`. With `max` the bonus never takes the score past it, nor lowers a higher one (`max: 20` for a belt's “+2, to a maximum of 20”, 24 for a barbarian's Primal Champion; the higher maximums come first). Without it the bonus adds in full (an ability score increase) and the sheet warns above 20.",
   proficiency:
     "Proficiency in one thing. `category` is `skill`, `save`, `weapon`, `armor`, `tool` or `language`; `target` is the slug of an entry of the matching kind (`arcana`, `smiths-tools`, `simple-weapons`, `common`) or, for a save, an ability (`wis`).",
   trait:
     "Gives the character a trait: another entry (kind `trait` or `feature`) with its own text and effects. This is how a species, a subspecies, a class, a feature or an option owns its traits. `minLevel` makes the trait come with that level (of the class that gives it, of the whole character for a species).",
   choice:
-    "The person picks `choose` of the options in `from`. `grants` says what each pick is: `proficiency` (options are `category:target`, such as `skill:arcana`), `language` (language slugs), `spell` (entry ids, or no `from` to open the whole list through `spellLevel`, `spellUpTo`, `spellClass` and `ritual`), `trait` (entry ids), `abilityBonus` (ability ids, `value` each), `expertise` (skill slugs), `feat` (entry ids; an empty `from` offers every feat), `mastery` (weapon items) and `size` (creature sizes). A spell pick can be cast without a slot with `free` (`rest` says which rest) or `atWill`. `chooseBy` replaces the fixed `choose` by a column of the class table.",
+    "The person picks `choose` of the options in `from`. `grants` says what each pick is: `proficiency` (options are `category:target`, such as `skill:arcana`), `language` (language slugs, or no `from` to offer every language but those of type `secret` and `monster`), `spell` (entry ids, or no `from` to open the whole list through `spellLevel`, `spellUpTo`, `spellClass` and `ritual`), `trait` (entry ids), `abilityBonus` (ability ids, `value` each), `expertise` (skill slugs), `feat` (entry ids; an empty `from` offers every feat), `mastery` (weapon items), `size` (creature sizes) and `spellAbility` (ability ids: the ability the spells of the entry are cast with). A spell pick can be cast without a slot with `free` (`rest` says which rest) or `atWill`; with `countsAsKnown` the picks are among the spells the class's table says it knows (Magical Secrets). `chooseBy` replaces the fixed `choose` by a column of the class table. For a `feat` choice that lists feats, `featCategory` (`fighting-style`, `epic-boon`) also offers the feats of that category that a pack adds.",
+  spellAbility:
+    "The ability (`int`, `wis`, `cha`...) that the spells this entry gives are cast with, where no class of the character casts them: the sheet works out their save DC and attack bonus from it. A feat or a trait that lets the person pick the ability gives it through a `choice` with `grants: spellAbility`.",
   grantSpell:
     "Gives a spell. By default it is always prepared and does not count against the spells known; `minLevel` makes it come with that class level, `free` lets it be cast once between rests without a slot (`rest` says which rest), `atWill` lets it be cast as often as wanted without a slot and lists it with the cantrips.",
+  spellList:
+    "Adds spells to a spell list the character picks from (a warlock patron's expanded list, Divine Soul's Divine Magic). They are offered, never given: the person still spends a pick on them, within the levels the class can cast. `spells` are the spells added; `classes` are the casting classes whose list grows (every class the character casts with when absent); `fromClasses` adds every spell on the list of those classes; `noCantrips` leaves the cantrips out.",
+  spellbookSchool:
+    "Free spells of one school in a spellbook (the Savants of the 2024 wizard schools). The book of a class that keeps one holds `count` more spells, which must be of `school` (a school slug: `evocation`); with `level` they count from that class level on. They come from the class's list, of a level it has slots for, and the spells of other schools stay as many as the book holds without them. A Savant is one effect of 2 and one of 1 at each class level that brings a new level of slots.",
   unarmedStrike:
     "A natural weapon (claws, a bite): the unarmed strike rolls `dice` of `damageType` instead of its 1 and bludgeoning, and is shown even when a weapon is in hand.",
+  featureWeapon:
+    "A weapon the feature itself makes, not an item of the inventory (the Soulknife's Psychic Blades): an attack of its own, always there and named after the entry, rolling `dice` of `damageType`. It is a melee weapon the character is proficient with, using the better of Strength and Dexterity. `properties` are property entries (finesse, thrown), shown as those of the character's edition; `range` and `longRange` (feet) are where it can be thrown; `mastery` names a mastery property (`vex`, the 2024 SRD's `property/mastery-vex`, or a full id) the character can use with it, not counted among the masteries; `magical` makes it a magic weapon; `bonusDice` is the damage die of a second attack as a bonus action, with the same modifier.",
   spellDamage:
     "Adds the modifier of the ability `plus` to the damage that spells roll in Play. `spell`, `school` or `damageType` say which spells (all when none is given). `once` adds it to one roll of the spell instead of every roll.",
   spellHealing:
@@ -105,6 +113,10 @@ const NOTES: Record<EffectType, string> = {
   expertise:
     "Double proficiency bonus on a skill the character is already proficient in (`skill` is the slug of a skill).",
   size: "The size of the creature, for a species that lets the person pick one through a `choice` that grants `size`. A species with one size has it in `data.size`.",
+  baseSpeed:
+    "A walking speed of `value` feet that takes the place of a lower one, before the bonuses (the Mark of Passage's 35). A faster species keeps its own.",
+  carryingCapacity:
+    "The carrying capacity (Strength x 15) is multiplied by `value`: 2 for a trait that counts as one size larger (Powerful Build). Two of them multiply each other.",
   speedMultiplier:
     "Every speed is multiplied by `value` (2 for Haste), after the bonuses to the speed.",
   rollDie:
@@ -120,7 +132,7 @@ const NOTES: Record<EffectType, string> = {
   damageReduction:
     'A flat amount taken off a hit (Heavy Armor Master: 3, or the proficiency bonus). `value` is the amount and `plus: "proficiency"` adds the proficiency bonus; `damage` lists the kinds it covers (every kind when absent); `when` is what the character must wear (`heavyArmor`, `wearingArmor`...); `note` is a condition in words, such as "nonmagical attacks". The sheet and the Play screen list it with the resistances, immunities and vulnerabilities; the person does the sum, nothing is taken off by itself.',
   halfProficiency:
-    "Half the proficiency bonus on ability checks that do not use it (Jack of All Trades): every ability, or only those in `abilities`. `round` is `down` or `up`.",
+    "Half the proficiency bonus on ability checks that do not use it (Jack of All Trades): every ability, or only those in `abilities`; with `skillsOnly` only the checks that use a skill, so not initiative (the 2024 rule). `round` is `down` or `up`.",
   unarmoredDefense:
     "Armor class without body armor: `base` + Dexterity + the abilities in `add`. `shield` says whether a shield may be carried; `noDex` leaves Dexterity out (a fixed natural armor).",
   weaponMastery:
@@ -136,14 +148,14 @@ const NOTES: Record<EffectType, string> = {
   tempHp:
     "Grants `value` temporary hit points. They do not stack: the largest amount counts, and incoming damage hits them first before the real hit points. They last until absorbed by damage or cleared by a long rest.",
   checkBoost:
-    "After a failed ability check the character may add `dice` by using up one use of the feature in `spends`. If the check still fails, Play gives the use back when told so.",
+    "After a failed ability check the character may add `dice` by using up one use of the feature in `spends`. If the check still fails, Play gives the use back when told so. `size` names a value (`featureValue`) of that feature which is the size of the die (Psi-Bolstered Knack: `1d6` rolled as `1d8` when the value is 8).",
   critRange:
     "The lowest die that is a critical hit with weapon attacks (`min`: 19 for a Champion). The lowest counts.",
   d20Floor:
     "A die lower than `value` counts as `value` on a check (Reliable Talent: `on` is `proficientSkills`). The highest counts.",
-  uses: 'How many times a feature can be used between rests, ticked off in Play. `term` is the number: a plain number, or `{ "mod": ability }`, `{ "of": "level" }`, `{ "classLevel": slug }`, `{ "table": column }`. The terms of one entry add up; those with a `minLevel` replace one another. `recharge` is `short` or `long`. `pool: true` counts it as a number (points) instead of marks. `min` is the least the total can be. `reserve` adds the points to a named reserve declared by the pack, which every source with that name shares.',
+  uses: 'How many times a feature can be used between rests, ticked off in Play. `term` is the number: a plain number, or `{ "mod": ability }`, `{ "of": "level" }`, `{ "classLevel": slug }`, `{ "table": column }`. The terms of one entry add up; those with a `minLevel` replace one another; `minLevel` counts the level of the class that gives the feature (of the whole character when no class gives it), or of the class `levelIn` names (a slug: `cleric`). `recharge` is `short` or `long`. `pool: true` counts it as a number (points) instead of marks. `min` is the least the total can be. With `recharge: "long"`, `shortRegain` is how many uses a short rest gives back too (not for a `reserve`). `reserve` adds the points to a named reserve declared by the pack, which every source with that name shares.',
   spends:
-    "Using the feature takes `cost` points (1 when absent) from a pool: `pool` is the pool of a class (`ki`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`), or `reserve` is a reserve declared by the pack.",
+    "Using the feature takes `cost` points (1 when absent) from a pool: `pool` is the pool of a class (`ki`, `focus`, `channelDivinity`, `bardicInspiration`, `sorceryPoints`, `wildShape`), or `reserve` is a reserve declared by the pack, or `entry` is an entry whose own uses it takes (a Soulknife's power takes a die from Psionic Power). `entry` wins over `pool` and `reserve`; when that entry gives no counter, the feature has no Use button. `own` counts the feature's own uses too: `first` takes one of them while any is left and the cost only after (Psychic Whispers, free once between long rests), `too` takes one of them and the cost each time (Harness Divine Power and a Channel Divinity).",
   resource: "A resource of its own with a maximum and a recharge (`short`, `long` or `dawn`).",
   when: 'Holds its `effects` only while `requires` is true, checked every time the sheet is worked out. The requirement is written with names (entry ids or flags), `,` for "and", `||` for "or", `!` for "not" and brackets to group.',
 };

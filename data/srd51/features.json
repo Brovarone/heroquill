@@ -847,7 +847,8 @@
           "choose": 2,
           "grants": "spell",
           "from": [],
-          "spellUpTo": 5
+          "spellUpTo": 5,
+          "countsAsKnown": true
         }
       ],
       "data": {
@@ -887,7 +888,8 @@
           "choose": 2,
           "grants": "spell",
           "from": [],
-          "spellUpTo": 7
+          "spellUpTo": 7,
+          "countsAsKnown": true
         }
       ],
       "data": {
@@ -969,7 +971,8 @@
           "choose": 2,
           "grants": "spell",
           "from": [],
-          "spellUpTo": 9
+          "spellUpTo": 9,
+          "countsAsKnown": true
         }
       ],
       "data": {
@@ -5880,13 +5883,7 @@
     {
       "id": "srd51:feature/sorcerous-restoration",
       "kind": "feature",
-      "effects": [
-        {
-          "type": "uses",
-          "term": 1,
-          "recharge": "long"
-        }
-      ],
+      "effects": [],
       "data": {
         "class": "srd51:class/sorcerer",
         "level": 20
@@ -6838,11 +6835,8 @@
       "effects": [
         {
           "type": "uses",
-          "term": {
-            "mod": "cha"
-          },
-          "recharge": "short",
-          "min": 1
+          "term": 1,
+          "recharge": "short"
         }
       ],
       "data": {

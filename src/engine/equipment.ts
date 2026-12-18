@@ -1,4 +1,4 @@
-import { itemData } from "../data/items";
+import { readItemData } from "../data/items";
 import type { Ability, ProficiencyCategory } from "../data/schema";
 import { weaponDamageLevel, type WeaponData } from "./gv10/weapons";
 import type { Character } from "./character";
@@ -6,7 +6,9 @@ import type { SourcedEffect } from "./choices";
 import { coinWeight } from "./coins";
 import { type DamageReduction, deriveDamageReductions } from "./damageReduction";
 import type { AbilityResult, PackIndex } from "./derive";
+import { bundleSizeOf } from "./gear";
 import { type AppliedModifier, type ArmorState, appliedModifiers, total } from "./modifiers";
+import { inEdition } from "./rulesets";
 import { placeEquipment } from "./slots";
 import { type Warning, warn } from "./warnings";
 
@@ -33,6 +35,10 @@ export interface AttackResult {
   unarmed?: boolean;
   /** A natural weapon of the species (claws, a bite): there even when a weapon is held. */
   natural?: boolean;
+  /** A weapon a feature makes (a psychic blade): `itemId` is the entry of the feature, not an item. */
+  feature?: boolean;
+  /** The damage of a second attack with it made as a bonus action (the second psychic blade). */
+  bonusAttack?: DamageResult;
   /** The attack can also be made as a bonus action (a monk's martial arts). */
   bonusAction?: boolean;
   /** The bonus the spell Magic Weapon gives the weapon now (0 when it is not on it). */
@@ -73,6 +79,8 @@ export interface ArmorClassResult {
   stealthDisadvantage: boolean;
   /** Armor or a shield is worn without proficiency (2024: training): disadvantage on Strength and Dexterity rolls, no spells. */
   untrained: boolean;
+  /** The body armor (an item) the character is not strong enough for: it slows them by 10 feet. */
+  tooHeavy?: string;
   /** What the value is made of, for display. Sources are keys, not text. */
   parts: {
     source: "base" | "armor" | "dex" | "shield" | "feature";
@@ -85,7 +93,7 @@ export interface ArmorClassResult {
 export interface LoadResult {
   /** Carried weight in pounds. */
   carried: number;
-  /** Carrying capacity in pounds: Strength score x 15. */
+  /** Carrying capacity in pounds: Strength score x 15, more with some traits (Powerful Build). */
   capacity: number;
 }
 
@@ -99,6 +107,8 @@ export interface EquipmentResult {
    * whoever holds no weapon: with a weapon in hand the other classes have no free hand to hit with.
    */
   unarmed: AttackResult | undefined;
+  /** The weapons features make, not items (the Soulknife's Psychic Blades): always there. */
+  featureAttacks: AttackResult[];
   load: LoadResult;
   /** The flat amounts the character can take off a hit (Heavy Armor Master). */
   damageReductions: DamageReduction[];
@@ -128,6 +138,8 @@ interface Context {
   featIds: string[];
   /** The creature size, for the rule of the 2014 Heavy property (Small creatures). */
   size?: string | undefined;
+  /** In the shape of a beast: its armor class, and the effects that count for it (what is worn merges into it). */
+  shape?: { armorClass?: number; sourced: SourcedEffect[] };
 }
 
 const isProficient = (held: Set<string>, keys: string[]) => keys.some((k) => held.has(k));
@@ -146,26 +158,28 @@ export function proficiencyKeys(proficiencies: Record<ProficiencyCategory, strin
 
 function armorStateOf(ctx: Context): ArmorState {
   const items = ctx.character.inventory
-    .filter((i) => i.equipped)
+    .filter((i) => i.equipped && !ctx.shape)
     .flatMap((item) => {
       const entry = ctx.index.get(item.itemId);
-      const armor = entry && itemData(entry).armor;
+      const armor = readItemData(entry)?.armor;
       return armor ? [armor] : [];
     });
   const body = items.find((a) => a.category !== "shield");
   return {
     wearing: body !== undefined,
     heavy: body?.category === "heavy",
+    medium: body?.category === "medium",
     shield: items.some((a) => a.category === "shield"),
   };
 }
 
 function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
   const { character, index, abilities, held, warnings } = ctx;
-  const equipped = character.inventory.filter((i) => i.equipped);
+  const sourced = ctx.shape?.sourced ?? ctx.sourced;
+  const equipped = character.inventory.filter((i) => i.equipped && !ctx.shape);
   const armors = equipped.flatMap((item) => {
     const entry = index.get(item.itemId);
-    const armor = entry && itemData(entry).armor;
+    const armor = readItemData(entry)?.armor;
     return armor ? [{ itemId: item.itemId, armor }] : [];
   });
   const bodies = armors.filter((a) => a.armor.category !== "shield");
@@ -192,22 +206,25 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
       });
     }
   } else {
-    // Without armor: 10 + Dexterity, or the better of the formulas that features give (a
+    // Without armor: 10 + Dexterity (or the beast's own), or the better of the formulas that features give (a
     // barbarian's Constitution, a monk's Wisdom, a draconic sorcerer's scales).
     type Formula = { base: number; bonus: number; feature: string; noDex: boolean };
     const total = (f: Formula) => f.base + f.bonus + (f.noDex ? 0 : dex);
     let formula: Formula | undefined;
-    for (const { effect, source } of ctx.sourced) {
+    for (const { effect, source } of sourced) {
       if (effect.type !== "unarmoredDefense" || (shields.length > 0 && !effect.shield)) continue;
       const bonus = effect.add.reduce((sum, a) => sum + abilities[a].modifier, 0);
       const candidate = { base: effect.base, bonus, feature: source, noDex: effect.noDex === true };
       if (!formula || total(candidate) > total(formula)) formula = candidate;
     }
-    if (formula && total(formula) > 10 + dex) {
+    const natural = ctx.shape?.armorClass;
+    if (formula && total(formula) > (natural ?? 10 + dex)) {
       parts.push({ source: "base", value: formula.base });
       if (!formula.noDex) parts.push({ source: "dex", value: dex });
       if (formula.bonus !== 0)
         parts.push({ source: "feature", value: formula.bonus, feature: formula.feature });
+    } else if (natural !== undefined) {
+      parts.push({ source: "base", value: natural });
     } else {
       parts.push({ source: "base", value: 10 }, { source: "dex", value: dex });
     }
@@ -225,17 +242,15 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
   // An armor class that cannot be lower than a value (Barkskin): a part makes up the difference, and
   // the bonuses come on top of it.
   let floor: { value: number; source: string } | undefined;
-  for (const { effect, source } of ctx.sourced)
+  for (const { effect, source } of sourced)
     if (effect.type === "armorClassFloor" && (!floor || effect.value > floor.value))
       floor = { value: effect.value, source };
   const calculated = parts.reduce((sum, p) => sum + p.value, 0);
   if (floor && calculated < floor.value)
     parts.push({ source: "feature", value: floor.value - calculated, feature: floor.source });
-  for (const m of appliedModifiers(ctx.sourced, "ac", {
+  for (const m of appliedModifiers(sourced, "ac", {
     armor: state,
-    levelOf: ctx.levelOf,
-    abilityModifier: (a) => abilities[a].modifier,
-    proficiencyBonus: ctx.proficiencyBonus,
+    ...bonusState(ctx),
   }))
     parts.push({ source: "feature", value: m.value, feature: m.source });
 
@@ -270,9 +285,17 @@ function deriveArmorClass(ctx: Context, state: ArmorState): ArmorClassResult {
             return !ap.has(a.itemId);
           })
         : armors.some((a) => !isProficient(held, a.armor.proficiency)),
+    ...(body && abilities.str.score < body.armor.strengthMinimum && { tooHeavy: body.itemId }),
     parts,
   };
 }
+
+/** What a bonus reads of the character: the level it counts, the ability modifiers and the proficiency bonus. */
+const bonusState = (ctx: Context) => ({
+  levelOf: ctx.levelOf,
+  abilityModifier: (a: Ability) => ctx.abilities[a].modifier,
+  proficiencyBonus: ctx.proficiencyBonus,
+});
 
 /**
  * Shillelagh works on a club or a quarterstaff, and on a copy of one a person made (`data.copyOf`
@@ -286,23 +309,30 @@ export const takesShillelagh = (
   return /\/(club|quarterstaff)$/.test(typeof base === "string" ? base : itemId);
 };
 
-/** A d4 or d6 becomes a d8; anything bigger stays. */
-function shillelaghDice(dice: string): string {
-  const m = dice.match(/^1d(\d+)$/);
-  return m && Number(m[1]) < 8 ? "1d8" : dice;
+/**
+ * The damage of a weapon with Shillelagh on it: a d8, which in 2024 grows with the character's level as a cantrip
+ * does. A bigger die of the weapon's own stays.
+ */
+function withShillelagh(damage: DamageResultLike, character: Character): DamageResultLike {
+  const level = character.classes.reduce((sum, cl) => sum + cl.level, 0);
+  const grown = character.ruleset === "srd52" ? level : 1;
+  const dice = grown >= 17 ? "2d6" : grown >= 11 ? "1d12" : grown >= 5 ? "1d10" : "1d8";
+  // Dice written in another way (`1d6+1d4`) are left alone.
+  const own = averageOf(damage.dice);
+  return own > 0 && averageOf(dice) > own ? { ...damage, dice } : damage;
 }
 
 /** The spell that gives a weapon a bonus for an hour, which the character casts on a weapon in Play. */
-export const MAGIC_WEAPON_SPELL = "srd51:spell/magic-weapon";
+const MAGIC_WEAPON_SPELL = /^srd5[12]:spell\/magic-weapon$/;
 
-/** Whether the character has the spell: picked, prepared or granted. */
-function knowsSpell(ctx: Context, spell: string): boolean {
+/** Whether the character has the spell, of either edition: picked, prepared or granted. */
+function knowsSpell(ctx: Context, spell: RegExp): boolean {
   return (
     Object.values(ctx.character.spells).some((l) =>
-      [...l.cantrips, ...l.known, ...l.prepared].includes(spell),
+      [...l.cantrips, ...l.known, ...l.prepared].some((id) => spell.test(id)),
     ) ||
-    ctx.alwaysPrepared.includes(spell) ||
-    ctx.sourced.some(({ effect }) => effect.type === "grantSpell" && effect.spell === spell)
+    ctx.alwaysPrepared.some((id) => spell.test(id)) ||
+    ctx.sourced.some(({ effect }) => effect.type === "grantSpell" && spell.test(effect.spell))
   );
 }
 
@@ -323,10 +353,15 @@ function heavyPenalty(
   return ctx.size === "small" || ctx.size === "tiny" ? "small" : undefined;
 }
 
+/** The die of martial arts while they work: in both editions not in armor and not with a shield. */
+const martialArtsIn = (ctx: Context, armor: ArmorState) =>
+  armor.wearing || armor.shield ? undefined : ctx.martialArts;
+
 function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
   const { character, index, abilities, held, proficiencyBonus } = ctx;
   const attacks: AttackResult[] = [];
   const knowsMagicWeapon = knowsSpell(ctx, MAGIC_WEAPON_SPELL);
+  const martialArts = martialArtsIn(ctx, armor);
   // The kinds of weapon (items) whose mastery property the character can use (2024).
   const masteries = new Set(
     ctx.sourced.flatMap(({ effect }) => (effect.type === "weaponMastery" ? [effect.item] : [])),
@@ -339,13 +374,14 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
   const keepsModifier = knowsTwoWeaponFighting(ctx.seen);
   const heldWeapons = character.inventory.filter((i) => {
     const entry = i.equipped ? index.get(i.itemId) : undefined;
-    return Boolean(entry && itemData(entry).weapon);
+    return Boolean(readItemData(entry)?.weapon);
   }).length;
   for (const item of character.inventory) {
     if (!item.equipped) continue;
     const entry = index.get(item.itemId);
-    const weapon = entry && itemData(entry).weapon;
-    if (!weapon) continue;
+    const data = readItemData(entry);
+    const weapon = data?.weapon;
+    if (!entry || !weapon) continue;
 
     // G.V. weapons carry their own damage columns (dmg1/3/6/9) and txc in entry.data,
     // not in the 5e WeaponSchema. Detect them here.
@@ -362,7 +398,7 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
     // A monk's weapons (the shortsword and the simple melee weapons without two hands or heavy)
     // use the better of Strength and Dexterity, and the die of martial arts when it is bigger.
     const monkWeapon =
-      ctx.martialArts !== undefined &&
+      martialArts !== undefined &&
       weapon.kind === "melee" &&
       (weapon.properties.some((p) => p.endsWith("/monk")) ||
         // 2024: Simple melee weapons and the Martial melee weapons that have the Light property.
@@ -370,12 +406,10 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
           (weapon.simple || weapon.properties.some((p) => p.endsWith("/light")))));
     if (monkWeapon && abilities.dex.modifier > abilities[ability].modifier) ability = "dex";
     const baseDamage =
-      weapon.damage && monkWeapon && ctx.martialArts
-        ? withMartialArts(weapon.damage, ctx.martialArts)
-        : weapon.damage;
+      weapon.damage && monkWeapon ? withMartialArts(weapon.damage, martialArts) : weapon.damage;
     const baseTwoHanded =
-      weapon.twoHandedDamage && monkWeapon && ctx.martialArts
-        ? withMartialArts(weapon.twoHandedDamage, ctx.martialArts)
+      weapon.twoHandedDamage && monkWeapon
+        ? withMartialArts(weapon.twoHandedDamage, martialArts)
         : weapon.twoHandedDamage;
     const proficient = isProficient(held, weapon.proficiency);
     const enchanted = item.enchantment ? index.get(item.enchantment) : undefined;
@@ -385,8 +419,8 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
     const enhancement = Math.max(
       item.bonus ?? 0,
       spellBonus,
-      itemData(entry).enhancement ?? 0,
-      enchanted ? (itemData(enchanted).enhancement ?? 0) : 0,
+      data.enhancement ?? 0,
+      readItemData(enchanted)?.enhancement ?? 0,
     );
     const sacred = knowsSacredWeapon && character.play.sacredWeapon === item.itemId;
     const sacredBonus = sacred ? Math.max(1, abilities.cha.modifier) : 0;
@@ -396,11 +430,11 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       shillelagh ||
       sacred ||
       item.magical === true ||
-      itemData(entry).magical === true ||
+      data.magical === true ||
       enchanted !== undefined ||
       spellBonus > 0 ||
       enhancement > 0 ||
-      Boolean(itemData(entry).rarity);
+      Boolean(data.rarity);
     // Features that let the weapon use another ability: the best one that applies wins.
     let abilityFrom: string | undefined;
     for (const { effect, source } of ctx.sourced) {
@@ -418,7 +452,7 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       for (const a of ctx.spellAbilities) {
         if (abilities[a].modifier > abilities[ability].modifier) {
           ability = a;
-          abilityFrom = "srd51:spell/shillelagh";
+          abilityFrom = `${character.ruleset}:spell/shillelagh`;
         }
       }
     }
@@ -436,7 +470,7 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
       });
     const grip = (twoHanded: boolean) => ({
       armor,
-      levelOf: ctx.levelOf,
+      ...bonusState(ctx),
       weapon: { kind: weapon.kind, twoHanded, held: heldWeapons },
     });
     const alwaysTwoHanded = weapon.properties.some((p) => p.endsWith("/two-handed"));
@@ -500,14 +534,14 @@ function deriveAttacks(ctx: Context, armor: ArmorState): AttackResult[] {
         ((ctx.index.get(item.itemId)?.data as { weapon?: { txc?: number } })?.weapon?.txc ?? 0),
       proficient,
       ...(baseDamage && {
-        damage: withBonus(
-          shillelagh ? { ...baseDamage, dice: shillelaghDice(baseDamage.dice) } : baseDamage,
-          oneHand,
-        ),
+        damage: withBonus(shillelagh ? withShillelagh(baseDamage, character) : baseDamage, oneHand),
       }),
       ...(!baseDamage && isGvWeapon && gvDamage && { damage: gvDamage }),
       ...(baseTwoHanded && {
-        twoHandedDamage: withBonus(baseTwoHanded, twoHands),
+        twoHandedDamage: withBonus(
+          shillelagh ? withShillelagh(baseTwoHanded, character) : baseTwoHanded,
+          twoHands,
+        ),
       }),
       properties: weapon.properties,
       range: weapon.range,
@@ -527,10 +561,16 @@ function deriveLoad(ctx: Context): LoadResult {
       else warn(ctx.warnings, "unknownEntry", { id: item.itemId });
       continue;
     }
-    carried += (itemData(entry).weight ?? 0) * item.quantity;
+    // Ammunition weighs as the book's bundle does: a piece is a share of it (20 arrows weigh 1 lb).
+    carried += ((readItemData(entry)?.weight ?? 0) * item.quantity) / bundleSizeOf(entry);
   }
   carried += coinWeight(ctx.character.coins);
-  return { carried, capacity: ctx.abilities.str.score * 15 };
+  const factor = ctx.sourced.reduce(
+    (product, { effect }) =>
+      effect.type === "carryingCapacity" ? product * effect.value : product,
+    1,
+  );
+  return { carried, capacity: ctx.abilities.str.score * 15 * factor };
 }
 
 /** The average of a die written `2d6`, to tell the bigger of two. */
@@ -555,17 +595,19 @@ const KI_EMPOWERED = /\/ki-empowered-strikes$/;
 /**
  * The unarmed strike: Strength (a monk takes Dexterity when it is better), the proficiency bonus,
  * and 1 + the modifier of bludgeoning damage. The monk's martial arts die takes the place of the 1,
- * and a d4 does for the feat Tavern Brawler. A monk can make it as a bonus action as well.
+ * and a d4 does for the feat Tavern Brawler. A monk can make it as a bonus action as well. None of this
+ * in armor or with a shield.
  */
 function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
   const { abilities, proficiencyBonus } = ctx;
-  const monk = ctx.martialArts !== undefined;
+  const martialArts = martialArtsIn(ctx, armor);
+  const monk = martialArts !== undefined;
   const ability: Ability = monk && abilities.dex.modifier > abilities.str.modifier ? "dex" : "str";
   const modifier = abilities[ability].modifier;
   const brawler = ctx.featIds.some((id) => TAVERN_BRAWLER.test(id));
   // Dice that can stand in for the 1, the biggest wins: martial arts, a natural weapon, Tavern Brawler.
   const dice = [
-    ...(ctx.martialArts ? [{ dice: ctx.martialArts, type: "bludgeoning" }] : []),
+    ...(martialArts ? [{ dice: martialArts, type: "bludgeoning" }] : []),
     ...ctx.sourced.flatMap(({ effect }) =>
       effect.type === "unarmedStrike" ? [{ dice: effect.dice, type: effect.damageType }] : [],
     ),
@@ -577,7 +619,7 @@ function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
   );
   const grip = {
     armor,
-    levelOf: ctx.levelOf,
+    ...bonusState(ctx),
     weapon: { kind: "melee" as const, twoHanded: false, held: 0 },
   };
   const toHit = appliedModifiers(ctx.sourced, "attack", grip);
@@ -613,6 +655,70 @@ function deriveUnarmed(ctx: Context, armor: ArmorState): AttackResult {
   };
 }
 
+/**
+ * The weapons features make (the `featureWeapon` effect: the Soulknife's Psychic Blades): a melee weapon
+ * the character is always proficient with, the better of Strength and Dexterity, and the dice of the effect
+ * plus that modifier. The bonuses of features apply as to a melee weapon held in one hand, beside the
+ * weapons already in hand.
+ */
+function deriveFeatureWeapons(ctx: Context, armor: ArmorState): AttackResult[] {
+  const { abilities, proficiencyBonus } = ctx;
+  const ability: Ability = abilities.dex.modifier > abilities.str.modifier ? "dex" : "str";
+  const modifier = abilities[ability].modifier;
+  const heldWeapons = ctx.character.inventory.filter((i) => {
+    const entry = i.equipped ? ctx.index.get(i.itemId) : undefined;
+    return Boolean(readItemData(entry)?.weapon);
+  }).length;
+  const grip = {
+    armor,
+    ...bonusState(ctx),
+    weapon: { kind: "melee" as const, twoHanded: false, held: heldWeapons + 1 },
+  };
+  const toHit = appliedModifiers(ctx.sourced, "attack", grip);
+  const extra = appliedModifiers(ctx.sourced, "damage", grip);
+  const applied = [...toHit, ...extra];
+  const bonus = modifier + total(extra);
+  // The mastery is named (`vex`): the property of the character's edition when it has one, else the 2024 SRD's
+  // (only it has masteries). An id is taken as it is.
+  const masteryOf = (name: string): string | undefined =>
+    name.includes(":")
+      ? name
+      : [ctx.character.ruleset, "srd52"]
+          .map((edition) => `${edition}:property/mastery-${name}`)
+          .find((id) => ctx.index.has(id));
+  const attacks: AttackResult[] = [];
+  for (const { effect, source } of ctx.sourced) {
+    if (effect.type !== "featureWeapon" || attacks.some((a) => a.itemId === source)) continue;
+    attacks.push({
+      itemId: source,
+      feature: true,
+      ability,
+      ranged: false,
+      magical: effect.magical === true,
+      enhancement: 0,
+      attackBonus: modifier + proficiencyBonus + total(toHit),
+      proficient: true,
+      damage: { dice: effect.dice, bonus, type: effect.damageType },
+      ...(effect.bonusDice && {
+        bonusAttack: { dice: effect.bonusDice, bonus, type: effect.damageType },
+      }),
+      ...(effect.mastery && masteryOf(effect.mastery) && { mastery: masteryOf(effect.mastery) }),
+      properties: inEdition(effect.properties ?? [], ctx.character.ruleset, ctx.index),
+      range: {
+        normal: effect.range ?? 5,
+        ...(effect.longRange !== undefined && { long: effect.longRange }),
+      },
+      ...(applied.length > 0 && { modifiers: applied }),
+    });
+  }
+  return attacks;
+}
+
+/** Every attack of the sheet in the order it is shown: the weapons, those of features, the unarmed strike. */
+export const allAttacks = (
+  s: Pick<EquipmentResult, "attacks" | "featureAttacks" | "unarmed">,
+): AttackResult[] => [...s.attacks, ...s.featureAttacks, ...(s.unarmed ? [s.unarmed] : [])];
+
 export function deriveEquipment(ctx: Context): EquipmentResult {
   const armor = armorStateOf(ctx);
   const attacks = deriveAttacks(ctx, armor);
@@ -622,6 +728,7 @@ export function deriveEquipment(ctx: Context): EquipmentResult {
     armor,
     armorClass: deriveArmorClass(ctx, armor),
     attacks,
+    featureAttacks: deriveFeatureWeapons(ctx, armor),
     unarmed: free ? unarmed : undefined,
     load: deriveLoad(ctx),
     damageReductions: deriveDamageReductions(ctx.sourced, {

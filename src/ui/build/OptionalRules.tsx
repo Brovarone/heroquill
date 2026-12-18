@@ -3,7 +3,7 @@ import { ui } from "../../i18n/ui";
 import { Paragraphs } from "../sheet/parts";
 import { entriesOfKind } from "./fields";
 
-type Group = "rules" | "classFeatures" | "backgroundFeatures";
+type Group = "rules" | "classFeatures" | "backgroundFeatures" | "variants";
 
 /**
  * The rules of the packs that can be switched on for this character, such as Tasha's customised
@@ -11,12 +11,20 @@ type Group = "rules" | "classFeatures" | "backgroundFeatures";
  * background's own (only one of those at a time).
  */
 export function OptionalRules() {
-  const all = entriesOfKind("option");
-  if (all.length === 0) return null;
   const c = content.value;
+  // A variant, or a feature that stands in for one background's own, is shown with that background only,
+  // or while it is still switched on, so it can be switched off.
+  const all = entriesOfKind("option").filter((o) => {
+    const data = c?.index.get(o.id)?.data;
+    const of = data?.backgroundVariant ?? data?.background;
+    const kept = character.value.options?.includes(o.id);
+    return of === undefined || of === character.value.choices.background || kept;
+  });
+  if (all.length === 0) return null;
   const on = character.value.options ?? [];
   const groupOf = (id: string): Group => {
     const data = c?.index.get(id)?.data;
+    if (data?.backgroundVariant !== undefined) return "variants";
     if (data?.backgroundFeature === true) return "backgroundFeatures";
     return data?.optionalFeature === true ? "classFeatures" : "rules";
   };
@@ -48,6 +56,7 @@ export function OptionalRules() {
       )}
     </div>
   );
+  const variants = all.filter((o) => groupOf(o.id) === "variants");
   const rules = all.filter((o) => groupOf(o.id) === "rules");
   const classFeatures = all.filter((o) => groupOf(o.id) === "classFeatures");
   const backgroundFeatures = all.filter((o) => groupOf(o.id) === "backgroundFeatures");
@@ -68,6 +77,12 @@ export function OptionalRules() {
           <h4>{ui("build.options.classFeatures")}</h4>
           <p class="muted">{ui("build.options.classFeaturesHint")}</p>
           {classFeatures.map(row)}
+        </section>
+      )}
+      {variants.length > 0 && (
+        <section>
+          <h4>{ui("build.options.variants")}</h4>
+          {variants.map(row)}
         </section>
       )}
       {backgroundFeatures.length > 0 && (

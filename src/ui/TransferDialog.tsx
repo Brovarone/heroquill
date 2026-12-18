@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { characterFile, exportCharacterWithPacks } from "../app/carry";
+import { askConfirm } from "../app/confirm";
 import {
   driveConfigured,
   driveProblem,
@@ -14,13 +15,14 @@ import { type ConflictPolicy, character, countConflicts, importText } from "../a
 import {
   type TransferReport,
   applyTransfer,
+  countPackConflicts,
   currentCounts,
   downloadLinks,
   exportTransfer,
 } from "../app/transfer";
 import { type TransferStep, transferDialog, transferInbox } from "../app/transferState";
 import { importProgress } from "../app/userPacks";
-import { parseCharacter } from "../engine/characterSchema";
+import { readCharacter } from "../engine/characterSchema";
 import { type UiKey, ui } from "../i18n/ui";
 import {
   type Bundle,
@@ -32,7 +34,7 @@ import {
   openTransfer,
 } from "../storage/bundle";
 import { WrongPassphrase } from "../storage/crypto";
-import { type DriveListing, characterDriveName, driveFileKind } from "../storage/drive";
+import { type DriveListing, driveFileKind } from "../storage/drive";
 import { ShareCharacter } from "./ShareCharacter";
 
 const close = () => {
@@ -225,12 +227,7 @@ function ExportCharacter() {
           <button
             type="button"
             disabled={driveState.value === "working"}
-            onClick={() =>
-              void saveCharacterToDrive(
-                characterDriveName(current.name, current.id),
-                characterFile().text,
-              )
-            }
+            onClick={() => void saveCharacterToDrive(current, characterFile().text)}
           >
             {ui("transfer.drive.save")}
           </button>
@@ -431,7 +428,13 @@ function ExportPane() {
             disabled={busy || chosen.size === 0 || driveState.value === "working"}
             onClick={async () => {
               const file = await make();
-              await saveToDrive(file.text);
+              await saveToDrive(file.text, (written) =>
+                askConfirm({
+                  title: ui("transfer.drive.newer", { date: written.toLocaleString() }),
+                  confirm: ui("transfer.drive.replace"),
+                  cancel: ui("confirm.cancel"),
+                }),
+              );
             }}
           >
             {ui("transfer.drive.save")}
@@ -495,7 +498,12 @@ function Report({ report }: { report: TransferReport }) {
               ` ${ui("transfer.report.replaced", { n: report.encounters.replaced })}`}
           </li>
         )}
-        {report.packs !== undefined && <li>{ui("transfer.report.packs", { n: report.packs })}</li>}
+        {report.packs !== undefined && (
+          <li>
+            {ui("transfer.report.packs", { n: report.packs })}
+            {report.packsKept ? ` ${ui("transfer.report.kept", { n: report.packsKept })}` : ""}
+          </li>
+        )}
         {report.edits !== undefined && <li>{ui("transfer.report.edits", { n: report.edits })}</li>}
         {report.settings && <li>{ui("transfer.report.settings")}</li>}
         {report.deeplKey && <li>{ui("transfer.report.deeplKey")}</li>}
@@ -545,6 +553,7 @@ function ImportPane() {
   const [report, setReport] = useState<TransferReport | undefined>(undefined);
   const [busy, setBusy] = useState(false);
   const [conflicts, setConflicts] = useState(0);
+  const [packConflicts, setPackConflicts] = useState(0);
   const [policy, setPolicy] = useState<ConflictPolicy>("newest");
 
   const take = useCallback((found: Bundle) => {
@@ -554,12 +563,13 @@ function ImportPane() {
     // Characters that are here already, with other content, need a word from the person.
     const list = (found.characters ?? []).flatMap((raw) => {
       try {
-        return [parseCharacter(raw)];
+        return [readCharacter(raw)];
       } catch {
         return [];
       }
     });
     void countConflicts(list).then(setConflicts);
+    void countPackConflicts(found).then(setPackConflicts);
   }, []);
 
   useEffect(() => {
@@ -587,6 +597,9 @@ function ImportPane() {
   };
 
   if (report) return <Report report={report} />;
+
+  const askCharacters = conflicts > 0 && chosen.has("characters");
+  const askPacks = packConflicts > 0 && chosen.has("homebrew");
 
   return (
     <>
@@ -620,9 +633,13 @@ function ImportPane() {
             {ui("transfer.madeOn", { date: new Date(bundle.exportedAt).toLocaleDateString() })}
           </p>
           <Rows counts={describeBundle(bundle)} chosen={chosen} onChange={setChosen} only />
-          {conflicts > 0 && chosen.has("characters") && (
+          {(askCharacters || askPacks) && (
             <fieldset class="conflicts">
-              <legend>{ui("transfer.conflict.title", { n: conflicts })}</legend>
+              <legend>
+                {askCharacters && ui("transfer.conflict.title", { n: conflicts })}
+                {askCharacters && askPacks && " "}
+                {askPacks && ui("transfer.conflict.packs", { n: packConflicts })}
+              </legend>
               {(
                 [
                   ["newest", "transfer.conflict.newest"],
@@ -640,7 +657,7 @@ function ImportPane() {
                   <span>{ui(label)}</span>
                 </label>
               ))}
-              {policy === "newest" && !bundle.characterTimes && (
+              {policy === "newest" && askCharacters && !bundle.characterTimes && (
                 <p class="muted">{ui("transfer.conflict.undated")}</p>
               )}
             </fieldset>

@@ -1,9 +1,10 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef, useState } from "preact/hooks";
+import * as v from "valibot";
 import { changePlay } from "../../app/play";
 import { fold } from "../../app/search";
 import { character, content } from "../../app/store";
-import type { Effect } from "../../data/schema";
+import { type Effect, EffectSchema } from "../../data/schema";
 import {
   BARDIC_DICE,
   addCustomEffect,
@@ -15,7 +16,7 @@ import {
   setSpellActive,
   setVic,
 } from "../../engine/play";
-import { inRuleset } from "../../engine/rulesets";
+import { offeredIn } from "../../engine/rulesets";
 import { EFFECT_TYPES } from "../../homebrew/catalog";
 import { signed, ui } from "../../i18n/ui";
 import { damageName } from "../damageName";
@@ -50,6 +51,7 @@ export function effectLine(effect: Effect): string {
         ? `${optionLabel(effect.target)} ${signed(effect.value)}`
         : summarize(effect);
     case "defense":
+      if (effect.when !== undefined) return summarize(effect);
       return `${ui(
         effect.kind === "resistance"
           ? "sheet.resistances"
@@ -65,6 +67,10 @@ export function effectLine(effect: Effect): string {
       return `${ui("fx.armorClassFloor")}: ${effect.value}`;
     case "speedMultiplier":
       return `${ui("fx.speedMultiplier")}: \u00d7${effect.value}`;
+    case "baseSpeed":
+      return `${ui("fx.baseSpeed")}: ${effect.value}`;
+    case "carryingCapacity":
+      return `${ui("fx.carryingCapacity")}: \u00d7${effect.value}`;
     case "rollDie":
       return `${ui("fx.rollDie")}: d${effect.die} (${effect.on.map(optionLabel).join(", ")})`;
     default:
@@ -266,7 +272,7 @@ function effectSpells(): { id: string; name: string; level: number }[] {
   if (!c) return [];
   return [...c.index.values()]
     .filter(
-      (e) => e.kind === "spell" && e.effects.length > 0 && inRuleset(e.id, character.value.ruleset),
+      (e) => e.kind === "spell" && e.effects.length > 0 && offeredIn(e, character.value),
     )
     .map((e) => ({ id: e.id, name: c.name(e.id), level: Number(e.data.level ?? 0) }))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -386,7 +392,12 @@ export function AddEffectDialog() {
           <button
             type="button"
             class="card-btn card-primary add-effect-confirm"
-            disabled={name.trim() === "" || effects.length === 0}
+            // An effect left half done (its number deleted) is not one yet.
+            disabled={
+              name.trim() === "" ||
+              effects.length === 0 ||
+              !effects.every((e) => v.is(EffectSchema, e))
+            }
             onClick={add}
           >
             {ui("play.effectAdd")}

@@ -79,7 +79,13 @@ export const ClassDataSchema = v.object({
       ),
       /** `category:target` proficiencies gained when multiclassing into this class. */
       proficiencies: v.array(v.string()),
-    }),
+      /** Proficiencies to choose when multiclassing into this class (a skill of the ranger's list). */
+    proficiencyChoices: v.fallback(
+      v.optional(v.array(v.object({ choose: v.number(), from: v.array(v.string()) }))),
+      // The Studio lets anything be written here: what cannot be read offers nothing.
+      undefined,
+    ),
+  }),
   ),
   // gv10: levels optional for point-buy classes (features come from catalog purchases, not level table)
   levels: v.optional(v.array(LevelRowSchema), []),
@@ -104,6 +110,8 @@ export const SubclassDataSchema = v.object({
   ),
   /** Spells always prepared once the class reaches `classLevel`. */
   spells: v.array(v.object({ spell: EntryIdSchema, classLevel: v.number() })),
+  /** Other classes that offer this subclass, besides its parent (the Armorer, for the Artificers of two books). */
+  alsoFor: v.optional(v.array(EntryIdSchema)),
   /** Spells added to what the class can pick from (a warlock patron's expanded list). */
   expanded: v.optional(v.array(EntryIdSchema), []),
   /**

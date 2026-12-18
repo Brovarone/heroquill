@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import en from "../../../locales/en/ui.json";
 import { tintOf } from "../../app/playStates";
+import { describeOrigins } from "../../app/searchGroups";
 import { content } from "../../app/store";
-import { studioLanguage } from "../../app/studio";
+import { selectedEntry, studioLanguage } from "../../app/studio";
 import type { FieldSpec, FieldType } from "../../homebrew/catalog";
 import { packColumns } from "../../homebrew/levelTables";
 import { addWord } from "../../homebrew/words";
 import { type UiKey, ui } from "../../i18n/ui";
 import { feetFrom, feetTo, poundsTo } from "../../i18n/units";
 import { damageSlug } from "../../storage/packs";
-import { entriesOfKind } from "../build/fields";
+import { entriesOfKindAnyEdition, sourceOf, uniqueIds } from "../build/fields";
+import { originsOf } from "../rules/Variants";
 import { EffectList, proficiencyTargets } from "./Effects";
 import { HelpMark, Helped, NoHelp, fieldHelp } from "./Help";
 import { columnLabel } from "./LevelTables";
@@ -567,7 +569,11 @@ export function withCurrent(options: Option[], value: unknown): Option[] {
 
 /** Entries the person can point at, for a field that names some kinds of entry. */
 function refOptions(kinds: readonly string[] | undefined, mastery?: boolean): Option[] {
-  const all = (kinds ?? []).flatMap((kind) => entriesOfKind(kind));
+  // A pack is written for any table: what it points at is offered from both editions.
+  // The kinds together in one order of names (traits, features and feats of "Gives a trait/feat"), not one after another.
+  const all = (kinds ?? [])
+    .flatMap((kind) => entriesOfKindAnyEdition(kind))
+    .sort((a, b) => a.label.localeCompare(b.label));
   if (mastery === undefined) return all;
   const index = content.value?.index;
   const isMastery = (id: string) => index?.get(id)?.data.mastery === true;
@@ -578,6 +584,69 @@ function refOptions(kinds: readonly string[] | undefined, mastery?: boolean): Op
       .map((e) => ({ id: e.id, label: content.value?.name(e.id) ?? e.id }))
       .sort((a, b) => a.label.localeCompare(b.label));
   return all.filter((o) => !isMastery(o.id));
+}
+
+/** What a variant of a name is, as the Rules page says it: what it applies to, and where it is from. */
+function variantLabel(id: string): string {
+  const levels = (list: number[]) =>
+    list.length === 1
+      ? ui("rules.level", { n: list[0] ?? 0 })
+      : ui("rules.levels", { n: list.join(", ") });
+  const applies = describeOrigins(originsOf(id), levels).join("; ");
+  const source = sourceOf(id);
+  return applies && applies !== source ? `${applies} — ${source}` : source;
+}
+
+/**
+ * A field that points at an entry, with each name once: "Darkvision · 12 variants" in the first menu and, for a
+ * name that several entries carry (each species its own Darkvision, a feat in both editions), the one meant in a
+ * second menu, told apart as the Rules page tells them. What is written is always the id of one entry.
+ */
+function RefPicker({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string | undefined;
+  options: Option[];
+  onChange: (value: string | undefined) => void;
+}) {
+  const byName = new Map<string, string[]>();
+  for (const o of options) byName.set(o.label, [...(byName.get(o.label) ?? []), o.id]);
+  const names: Option[] = [...byName].map(([name, ids]) => ({
+    id: ids[0] as string,
+    label: ids.length > 1 ? `${name} · ${ui("rules.variants", { n: ids.length })}` : name,
+  }));
+  const chosen = [...byName.values()].find((ids) => value !== undefined && ids.includes(value));
+  const first = chosen?.[0];
+  const variants = (chosen ?? []).map((id, i, all) => {
+    const text = variantLabel(id);
+    // Two variants that read the same are told apart by their number.
+    const same = all.filter((other) => variantLabel(other) === text).length > 1;
+    return { id, label: same ? `${text} (${ui("rules.variantN", { n: i + 1 })})` : text };
+  });
+  return (
+    <>
+      <SelectBox
+        label={label}
+        value={first}
+        options={names}
+        blank={ui("form.none")}
+        // A name with variants takes its first one; the second menu changes it.
+        onChange={onChange}
+      />
+      {variants.length > 1 && (
+        <SelectBox
+          label={ui("studio.variant")}
+          value={value}
+          options={variants}
+          onChange={(id) => id && onChange(id)}
+        />
+      )}
+    </>
+  );
 }
 
 /** A list of picks from a long list (spells, items): chosen ones as chips, one more added from a menu. */
@@ -804,20 +873,21 @@ function PlainFieldControl({
     case "ref": {
       const options = withCurrent(refOptions(type.kinds, type.mastery), value);
       return (
-        <SelectBox
+        <RefPicker
           label={label}
           value={typeof value === "string" ? value : undefined}
           options={options}
-          blank={ui("form.none")}
           onChange={onChange}
         />
       );
     }
     case "slug": {
-      const options = entriesOfKind(type.kind).map((e) => ({
-        id: e.id.split("/")[1] ?? e.id,
-        label: e.label,
-      }));
+      const options = uniqueIds(
+        entriesOfKindAnyEdition(type.kind).map((e) => ({
+          id: e.id.split("/")[1] ?? e.id,
+          label: e.label,
+        })),
+      );
       return (
         <SelectBox
           label={label}
@@ -1030,10 +1100,13 @@ function ObjectControl({
   onRemove?: (() => void) | undefined;
 }) {
   const object = isObject(value) ? value : undefined;
-  if (!object && optional)
+  // Opening an optional part shows its fields and writes nothing: an empty `{}` in the entry would count as there.
+  const entryId = selectedEntry.value ?? "";
+  const [openedFor, setOpenedFor] = useState<string | undefined>(undefined);
+  if (!object && optional && openedFor !== entryId)
     return (
       <div class="studio-field">
-        <button type="button" onClick={() => onChange({})}>
+        <button type="button" onClick={() => setOpenedFor(entryId)}>
           {ui("studio.addNamed", { name: label })}
         </button>
       </div>
@@ -1063,7 +1136,11 @@ function ObjectControl({
         <button
           type="button"
           class="danger studio-drop"
-          onClick={() => (onRemove ? onRemove() : onChange(undefined))}
+          onClick={() => {
+            setOpenedFor(undefined);
+            if (onRemove) onRemove();
+            else onChange(undefined);
+          }}
         >
           {ui("form.remove")}
         </button>

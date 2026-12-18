@@ -10,8 +10,14 @@ export interface AuroraOptions {
   index: ReadonlyMap<string, Entry>;
   /** The display name of an entry of the app (used to recognise duplicates by name). */
   nameOf: (id: string) => string;
-  /** Keep the 2024 version of what already has a 2014 one (by default the 2014 one is used). */
-  keepEditions?: boolean;
+  /**
+   * The ids of the monsters of the 2024 SRD. The importer's index leaves that SRD out, but a creature of a 2024 or
+   * 2025 book (the Monster Manual's companions) that the 2014 SRD names is the 2024 SRD's creature of that name, never
+   * the 2014 one: its numbers are not the same. When this is given, such a creature is matched to these only (and
+   * stays an entry of the pack when there is no twin, as one the 2014 SRD does not name always was); when it is not,
+   * it is matched like the rest.
+   */
+  monsters2024?: readonly string[];
 }
 
 export interface AuroraResult {
@@ -26,7 +32,7 @@ export interface AuroraResult {
   duplicates: number;
   /** Entries that repeated another one (same name, text and effects) and were merged into it. */
   merged: number;
-  /** 2024 versions left out because the 2014 version of the same thing is there. */
+  /** 2024 versions of something that a 2014 book has too: both are kept, each for its own edition. */
   editions: number;
   /** Rules (stat formulas, conditions...) that the app cannot apply by itself. */
   unsupportedRules: number;
@@ -91,6 +97,12 @@ export interface Source {
   id?: string;
   /** True when the app already has it, so nothing new is created. */
   existing?: boolean;
+  /** True when its Aurora id was taken by something else, so that another one was made for it. */
+  renamed?: boolean;
+  /** What a background feature that is picked becomes (see `castBackgroundFeatures`). */
+  pickedAs?: "option" | "trait";
+  /** The only background a feature that stands in for its own belongs to. */
+  background?: Source;
 }
 
 export interface Context {
@@ -165,6 +177,18 @@ export const isAsiOption = (source: Source): boolean =>
   elementTags(source).includes("Custom Ability Score Improvement Option");
 
 /**
+ * An element of the type "Ability Score Improvement" that is a way of taking increases, made as a trait: one of the
+ * two ways above, or one that holds a choice of its own, as the 2024 backgrounds write theirs (Constitution,
+ * Intelligence, Wisdom: +2 and +1, or +1 to all three). The other elements of that type are single abilities.
+ */
+export const isAsiOffer = (source: Source): boolean =>
+  isAsiOption(source) ||
+  (source.type === "Ability Score Improvement" &&
+    (source.el.querySelector('rules > select[type="Ability Score Improvement"]') !== null ||
+      // The +1 to each of the three abilities, which needs no choice.
+      /_ABILITY_SCORE_IMPROVEMENT_COMBINATION_/.test(source.aid)));
+
+/**
  * Optional features a character switches on, as options: Tasha's optional class features (hidden
  * items a character "equips" in Aurora) and the optional features of backgrounds, which stand in
  * for the background's own feature.
@@ -176,13 +200,14 @@ export const isOptionalBackgroundFeature = (source: Source): boolean =>
 export const isOptionalFeatureItem = (source: Source): boolean =>
   (source.type === "Item" &&
     slugify(setters(source.el).get("category")?.text ?? "") === "optional-class-features") ||
-  isOptionalBackgroundFeature(source);
+  isOptionalBackgroundFeature(source) ||
+  source.type === "Background Variant";
 
 /** The kind of entry an element becomes, if it becomes one. */
 export const kindOf = (source: Source): string | undefined =>
   isOptionalFeatureItem(source)
     ? "option"
-    : (KIND_OF[source.type] ?? (isAsiOption(source) ? "trait" : undefined));
+    : (KIND_OF[source.type] ?? source.pickedAs ?? (isAsiOffer(source) ? "trait" : undefined));
 
 /** Types that are granted or offered by other elements. */
 export const FEATURE_TYPES = new Set([
@@ -268,6 +293,38 @@ export function readSources(doc: Document): Source[] {
   return sources;
 }
 
+/**
+ * The `<append>` of the files: tags and rules that a file adds to an element of another one (the invocations that
+ * Tasha's Eldritch Adept offers). They are put on the element, when it is there, before anything is read. Returns
+ * how many add to an element that is not in the files.
+ */
+export function applyAppends(docs: Document[], byAid: ReadonlyMap<string, Source>): number {
+  let lost = 0;
+  for (const doc of docs)
+    for (const append of Array.from(doc.documentElement.getElementsByTagName("append"))) {
+      const target = byAid.get(append.getAttribute("id") ?? "")?.el;
+      if (!target) {
+        lost += 1;
+        continue;
+      }
+      const own = (tag: string) => {
+        const found = target.querySelector(`:scope > ${tag}`);
+        if (found) return found;
+        const made = target.ownerDocument.createElement(tag);
+        target.appendChild(made);
+        return made;
+      };
+      const tags = clean(append.querySelector(":scope > supports")?.textContent);
+      if (tags) {
+        const supports = own("supports");
+        supports.textContent = [clean(supports.textContent), tags].filter(Boolean).join(", ");
+      }
+      for (const rule of Array.from(append.querySelector(":scope > rules")?.children ?? []))
+        own("rules").appendChild(target.ownerDocument.importNode(rule, true));
+    }
+  return lost;
+}
+
 /** Aurora's `supports` text of a rule, as tags (`Standard||Exotic` becomes two tags). */
 export function tagsOf(text: string | null | undefined): string[] {
   return clean(text)
@@ -291,7 +348,8 @@ function planSlugs(ctx: Context): Map<Source, string> {
   const groups = new Map<string, Source[]>();
   for (const source of ctx.all) {
     const kind = kindOf(source);
-    const base = slugify(source.name);
+    // A name of another alphabet leaves nothing: the Aurora id stands in.
+    const base = slugify(source.name) || slugify(source.aid);
     if (!kind || !base || source.id) continue;
     const key = `${kind}/${base}`;
     groups.set(key, [...(groups.get(key) ?? []), source]);
@@ -300,7 +358,11 @@ function planSlugs(ctx: Context): Map<Source, string> {
   for (const [key, sources] of groups) {
     const base = key.slice(key.indexOf("/") + 1);
     sources
-      .sort((a, b) => (a.aid < b.aid ? -1 : a.aid > b.aid ? 1 : 0))
+      .sort(
+        (a, b) =>
+          Number(a.renamed ?? false) - Number(b.renamed ?? false) ||
+          (a.aid < b.aid ? -1 : a.aid > b.aid ? 1 : 0),
+      )
       .forEach((source, i) => planned.set(source, i === 0 ? base : `${base}-${i + 1}`));
   }
   return planned;

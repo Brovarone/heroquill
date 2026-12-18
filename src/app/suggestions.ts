@@ -1,7 +1,7 @@
 import { ABILITIES, type Ability } from "../data/schema";
 import { STANDARD_ARRAY, applyAbilityMethod, standardPointBuy } from "../engine/abilityScores";
 import type { PendingChoice } from "../engine/choices";
-import { abilityPriority, suggestPicks, suggestSpells, suggestedBase } from "../engine/suggest";
+import { abilityPriority, suggestAllPicks, suggestSpells, suggestedBase } from "../engine/suggest";
 import { character, content, sheet, updateCharacter } from "./store";
 
 /**
@@ -73,13 +73,11 @@ function plannedPicks(only?: (choice: PendingChoice) => boolean): [PendingChoice
     const ability = c.index.get(`${ruleset}:skill/${slug}`)?.data.ability;
     return ABILITIES.includes(ability as Ability) ? (ability as Ability) : undefined;
   };
-  return s.choices
-    .filter((choice) => !only || only(choice))
-    .map((choice): [PendingChoice, string[]] => [
-      choice,
-      suggestPicks(choice, { held: heldOf(choice), skillAbility, modifier, priority }),
-    ])
-    .filter(([, picks]) => picks.length > 0);
+  return suggestAllPicks(
+    s.choices.filter((choice) => !only || only(choice)),
+    (choice) => ({ held: heldOf(choice), skillAbility, modifier, priority }),
+    s.choices,
+  ).filter(([, picks]) => picks.length > 0);
 }
 
 /** How many picks "Choose for me" can make among these choices: the button shows only when there are some. */
@@ -132,7 +130,8 @@ export function fillSpellsForMe() {
         if (!pick) continue;
         const limit = pick.restriction;
         const schoolOf = (id: string) => String(c.index.get(id)?.data.school ?? "");
-        const barred = (id: string) => Boolean(limit && !limit.schools.includes(schoolOf(id)));
+        // Spells of other schools fill only the picks the limit leaves them.
+        const outside = (id: string) => Boolean(limit && !limit.schools.includes(schoolOf(id)));
         const ids = suggestSpells(
           caster.classId,
           pick.pool,
@@ -140,7 +139,8 @@ export function fillSpellsForMe() {
           pick.allowed,
           level,
           name,
-          barred,
+          outside,
+          limit ? limit.free - pick.chosen.filter(outside).length : undefined,
         );
         if (ids.length > 0) adds.push({ classId: caster.classId, list, ids });
       }

@@ -7,7 +7,10 @@ import { createCharacter } from "../../engine/character";
 import { collectEffects } from "../../engine/choices";
 import { deriveSheet, indexPacks } from "../../engine/derive";
 import { plainEffects } from "../../engine/requirements";
+import { offeredIn } from "../../engine/rulesets";
 import { SRD51_FILES, loadSrd51Strings, srd51Index, srd51Packs } from "../../test/srd51";
+import { srd52Packs } from "../../test/srd52";
+import { FEATURE_WEAPONS } from "./featureWeapons";
 import { AuroraParseError, type AuroraResult, parseAurora, slugify } from "./index";
 import { healingDice } from "./items";
 import { requirementsMet } from "./rules";
@@ -340,6 +343,32 @@ describe("items", () => {
     expect(item("test-plate")).toMatchObject({ cost: { amount: 1500, unit: "gp" } });
     expect(item("rope-thing")).toMatchObject({ cost: { amount: 5, unit: "sp" } });
     expect(result.strings["imp1:language/old-tongue.speakers"]).toBe("Scholars");
+    // Its kind, which an open choice of language reads (no secret or monster language is offered).
+    expect(byId(result, "imp1:language/old-tongue").data).toEqual({ type: "exotic" });
+  });
+
+  it("grants a language by its name, whatever its id is", () => {
+    const granted = parseAurora(
+      [
+        wrap(`
+  <element name="Thieves’ Cant" type="Language" source="Test Book" id="ID_TEST_PHB_LANGUAGE_CANT">
+    <supports>Secret, Rare</supports>
+  </element>
+  <element name="Test Rogue Trait" type="Racial Trait" source="Test Book" id="ID_TEST_TRAIT_CANT">
+    <rules><grant type="Language" id="ID_TEST_PHB_LANGUAGE_CANT" /></rules>
+  </element>
+  <element name="Cant Folk" type="Race" source="Test Book" id="ID_TEST_RACE_CANT">
+    <rules><grant type="Racial Trait" id="ID_TEST_TRAIT_CANT" /></rules>
+  </element>`),
+      ],
+      options,
+    );
+    expect(byId(granted, "imp1:language/thieves-cant").data).toEqual({ type: "secret" });
+    expect(byId(granted, "imp1:trait/test-rogue-trait").effects).toContainEqual({
+      type: "proficiency",
+      category: "language",
+      target: "thieves-cant",
+    });
   });
 });
 
@@ -545,6 +574,33 @@ describe("classes and archetypes", () => {
     });
   });
 
+  it("reads a Savant's spells of a school for the spellbook, at each level that brings new slots", () => {
+    const made = parseAurora(
+      [
+        wrap(`
+      <element name="Diviner" type="Archetype" source="Test Book" id="ID_DV">
+        <supports>Arcane Tradition</supports>
+        <description><p>Seers.</p></description>
+        <rules><grant type="Archetype Feature" id="ID_DV_SAVANT" level="3" /></rules>
+      </element>
+      <element name="Level 3: Divination Savant" type="Archetype Feature" source="Test Book" id="ID_DV_SAVANT">
+        <description><p>Two Divination spells, then one at each new level of slots.</p></description>
+        <sheet display="false" />
+        <rules>
+          <select type="Spell" name="Divination Spell" supports="$(spellcasting:slots),Divination,Wizard" number="2" level="3" spellcasting="Wizard" />
+          <select type="Spell" name="Divination Spell" supports="$(spellcasting:slots),Divination,Wizard" level="5" spellcasting="Wizard" />
+          <select type="Spell" name="Divination Spell" supports="$(spellcasting:slots), Cleric" level="5" spellcasting="Wizard" />
+        </rules>
+      </element>`),
+      ],
+      options,
+    );
+    expect(byId(made, "imp1:feature/level-3-divination-savant").effects).toEqual([
+      { type: "spellbookSchool", school: "divination", count: 2, level: 3 },
+      { type: "spellbookSchool", school: "divination", count: 1, level: 5 },
+    ]);
+  });
+
   it("gives the spells a subclass gets at a level, wherever the file holds them", () => {
     const made = parseAurora(
       [
@@ -608,6 +664,146 @@ describe("classes and archetypes", () => {
     expect(always()).toEqual(["srd51:spell/shield"]);
     cl.level = 5;
     expect(always()).toHaveLength(3);
+  });
+
+  describe("a spell list that grows (spellcasting extend)", () => {
+    const listOf = (made: AuroraResult, id: string) =>
+      byId(made, id).effects.filter((e) => e.type === "spellList");
+
+    it("reads a class by name, the spells by id and the lists of other classes", () => {
+      const made = parseAurora(
+        [
+          wrap(`
+      <element name="The Hexblade" type="Archetype" source="Test Book" id="ID_H">
+        <supports>Otherworldly Patron</supports>
+        <description><p>A pact.</p></description>
+        <rules><grant type="Archetype Feature" id="ID_H_LIST" level="1" /></rules>
+      </element>
+      <element name="Expanded Spells" type="Archetype Feature" source="Test Book" id="ID_H_LIST">
+        <description><p>More spells.</p></description>
+        <spellcasting name="Warlock" extend="true">
+          <extend>ID_PHB_SPELL_SHIELD</extend>
+          <extend>ID_PHB_SPELL_BLUR</extend>
+          <extend>ID_WOTC_PHB24_SPELL_BLUR</extend>
+          <extend>ID_PHB_SPELL_SHIELD</extend>
+          <extend>Cleric</extend>
+          <extend>ID_NOT_A_SPELL_AT_ALL</extend>
+        </spellcasting>
+      </element>`),
+        ],
+        options,
+      );
+      expect(listOf(made, "imp1:feature/expanded-spells")).toEqual([
+        {
+          type: "spellList",
+          spells: ["srd51:spell/blur", "srd51:spell/shield"],
+          classes: ["srd51:class/warlock"],
+          fromClasses: ["srd51:class/cleric"],
+        },
+      ]);
+    });
+
+    it("leaves out the class of an element that casts with every class", () => {
+      const made = parseAurora(
+        [
+          wrap(`
+      <element name="Marked" type="Archetype" source="Test Book" id="ID_MARKED">
+        <supports>Arcane Tradition</supports>
+        <description><p>Marked.</p></description>
+        <rules>
+          <grant type="Archetype Feature" id="ID_MARK" level="2" />
+          <grant type="Archetype Feature" id="ID_NOBODY" level="2" />
+        </rules>
+      </element>
+      <element name="Mark Spells" type="Archetype Feature" source="Test Book" id="ID_MARK">
+        <supports>Wizard</supports>
+        <description><p>Spells of the mark.</p></description>
+        <spellcasting all="true" extend="true">
+          <extend>ID_PHB_SPELL_SHIELD</extend>
+        </spellcasting>
+      </element>
+      <element name="Nobody Spells" type="Archetype Feature" source="Test Book" id="ID_NOBODY">
+        <description><p>A class nobody has.</p></description>
+        <spellcasting name="Nobody" extend="true"><extend>ID_PHB_SPELL_SHIELD</extend></spellcasting>
+      </element>`),
+        ],
+        options,
+      );
+      expect(listOf(made, "imp1:feature/mark-spells")).toEqual([
+        { type: "spellList", spells: ["srd51:spell/shield"] },
+      ]);
+      expect(listOf(made, "imp1:feature/nobody-spells")).toEqual([]);
+    });
+
+    it("brings the list of a Grants element under the option that holds it", () => {
+      const made = parseAurora(
+        [
+          wrap(`
+      <element name="The Genie" type="Archetype" source="Test Book" id="ID_G">
+        <supports>Otherworldly Patron</supports>
+        <description><p>A genie.</p></description>
+        <rules>
+          <select type="Archetype Feature" name="Kind" supports="Genie Kind" />
+          <grant type="Archetype Feature" id="ID_G_LIST" level="1" />
+        </rules>
+      </element>
+      <element name="Dao" type="Archetype Feature" source="Test Book" id="ID_G_DAO">
+        <supports>Genie Kind</supports>
+        <description><p>Earth.</p></description>
+      </element>
+      <element name="Genie List" type="Archetype Feature" source="Test Book" id="ID_G_LIST">
+        <description><p>Spells.</p></description>
+        <spellcasting name="Warlock" extend="true"><extend>ID_PHB_SPELL_SHIELD</extend></spellcasting>
+        <rules><grant type="Grants" id="ID_G_LIST_DAO" requirements="ID_G_DAO" /></rules>
+      </element>
+      <element name="Dao Spells" type="Grants" source="Test Book" id="ID_G_LIST_DAO">
+        <spellcasting name="Warlock" extend="true"><extend>ID_PHB_SPELL_BLUR</extend></spellcasting>
+      </element>`),
+        ],
+        options,
+      );
+      const feature = byId(made, "imp1:feature/genie-list");
+      const dao = byId(made, "imp1:feature/dao");
+      expect(listOf(made, feature.id).map((e) => (e.type === "spellList" ? e.spells : []))).toEqual(
+        [["srd51:spell/shield"]],
+      );
+      const gated = feature.effects.find((e) => e.type === "when");
+      expect(gated).toMatchObject({
+        requires: dao.id,
+        effects: expect.arrayContaining([
+          { type: "spellList", spells: ["srd51:spell/blur"], classes: ["srd51:class/warlock"] },
+        ]),
+      });
+    });
+  });
+
+  it("gives the spells a subclass has by default at a level (a select with a level and a default)", () => {
+    const made = parseAurora(
+      [
+        wrap(`
+      <element name="Aberrant" type="Archetype" source="Test Book" id="ID_AB">
+        <supports>Sorcerous Origin</supports>
+        <description><p>Strange.</p></description>
+        <rules><grant type="Archetype Feature" id="ID_AB_SPELLS" level="1" /></rules>
+      </element>
+      <element name="Psionic Spells" type="Archetype Feature" source="Test Book" id="ID_AB_SPELLS">
+        <description><p>The table.</p></description>
+        <rules>
+          <select type="Spell" name="Cantrip" supports="0,(Sorcerer)" level="1" default="ID_PHB_SPELL_LIGHT" />
+          <select type="Spell" name="A" supports="1,(Sorcerer)" level="1" default="ID_PHB_SPELL_SHIELD" requirements="ID_ORIGIN_2014" />
+          <select type="Spell" name="A" supports="1,(Sorcerer)" level="1" default="ID_WOTC_PHB24_SPELL_SHIELD" requirements="ID_WOTC_PHB24_ORIGIN" />
+          <select type="Spell" name="B" supports="2,(Sorcerer)" level="3" default="ID_PHB_SPELL_BLUR" requirements="ID_ORIGIN_2014" />
+          <select type="Spell" name="Plain pick" supports="2,(Sorcerer)" level="3" />
+        </rules>
+      </element>`),
+      ],
+      options,
+    );
+    expect(subclassData(byId(made, "imp1:subclass/aberrant")).spells).toEqual([
+      { spell: "srd51:spell/light", classLevel: 1 },
+      { spell: "srd51:spell/shield", classLevel: 1 },
+      { spell: "srd51:spell/blur", classLevel: 3 },
+    ]);
   });
 
   it("lets Hex Warrior and Battle Ready make a weapon use another ability", () => {
@@ -917,8 +1113,132 @@ describe("classes and archetypes", () => {
     expect(uses("either")).toEqual([{ type: "uses", term: 1, recharge: "short" }]);
     // "Per day" is a long rest.
     expect(uses("daily")).toEqual([{ type: "uses", term: 2, recharge: "long" }]);
-    // A shared pool, a use per turn, a count that grows with the level or one the element does not give: left to the person.
-    for (const slug of ["pooled", "turny", "stepped", "unknown"]) expect(uses(slug)).toEqual([]);
+    // Stats without a kind of bonus add up: one more use at the 9th level, another at the 13th.
+    expect(uses("stepped")).toEqual([
+      { type: "uses", term: 1, recharge: "long", minLevel: 9 },
+      { type: "uses", term: 2, recharge: "long", minLevel: 13 },
+    ]);
+    // A shared pool, a use per turn or a count the element does not give: left to the person.
+    for (const slug of ["pooled", "turny", "unknown"]) expect(uses(slug)).toEqual([]);
+  });
+
+  it("counts the dice of a pool, with the steps of the level as Aurora adds them up", () => {
+    const feature = (id: string, usage: string, rules: string, text = "") => `
+      <element name="${id}" type="Class Feature" source="Test Book" id="ID_T_${id.toUpperCase()}">
+        <description><p>Text.</p></description>
+        <sheet usage="${usage}"><description>${text}</description></sheet>
+        <rules>${rules}</rules>
+      </element>`;
+    const set = wrap(`
+      ${feature(
+        "Psionic",
+        "{{rogue:psionic power:dice amount}}d{{rogue:psionic power:dice size}}/Long Rest",
+        `<stat name="rogue:psionic power:dice size" value="6" bonus="base" />
+         <stat name="rogue:psionic power:dice size" value="8" level="5" bonus="base" />
+         <stat name="rogue:psionic power:dice amount" value="4" bonus="base" />
+         <stat name="rogue:psionic power:dice amount" value="6" level="5" bonus="base" />
+         <stat name="rogue:psionic power:dice amount" value="8" level="9" bonus="base" />`,
+        "You regain 1 expended die when you finish a Short Rest.",
+      )}
+      ${feature(
+        "Superiority",
+        "{{superiority dice:amount}}d{{superiority dice:size}}/Short Rest",
+        `<stat name="superiority dice:amount" value="4" />
+         <stat name="superiority dice:amount" value="1" level="7" />
+         <stat name="superiority dice:amount" value="1" level="15" />
+         <stat name="superiority dice:size" value="8" bonus="size" />`,
+      )}
+      ${feature(
+        "Tasha",
+        "{{psionic power:dice:amount}}d{{psionic power:dice:size}}/Long Rest",
+        `<stat name="soul knife:proficiency" value="proficiency" />
+         <stat name="soul knife:proficiency" value="proficiency" />
+         <stat name="psionic power:dice:amount" value="soul knife:proficiency" bonus="base" />`,
+        "As a bonus action, you can regain one expended die, but you can’t do so again until you finish a short or long rest.",
+      )}
+      ${feature(
+        "Warding",
+        "{{warding flare:count}}/Long Rest",
+        `<stat name="warding flare:count" value="1" bonus="base" />
+         <stat name="warding flare:count" value="wisdom:modifier" bonus="base" />`,
+      )}
+      ${feature(
+        "Harness",
+        "{{harness divine power:usage}}/Long Rest",
+        `<stat name="harness divine power:usage" value="1" bonus="base" />
+         <stat name="harness divine power:usage" value="2" bonus="base" requirements="[level:cleric:6]" />
+         <stat name="harness divine power:usage" value="3" bonus="base" requirements="[level:cleric:18]" />`,
+      )}
+      <element name="Improved" type="Class Feature" source="Test Book" id="ID_T_IMPROVED">
+        <description><p>Text.</p></description>
+        <rules><stat name="superiority dice:size" value="10" bonus="size" level="10" /></rules>
+      </element>
+      ${feature("Healing", "{{level:druid}}d6/Long Rest", "")}
+      ${feature("Technique", "1d{{superior technique:size}}/Short Rest", "")}
+      ${feature("Rests", "1/1d4 Long Rests", "")}
+      <element name="Brawler" type="Class" source="Test Book" id="ID_T_CLASS_BRAWLER">
+        <description><p>A fighter.</p></description>
+        <setters><set name="hd">d8</set></setters>
+        <rules>
+          <grant type="Class Feature" id="ID_T_PSIONIC" level="3" /><grant type="Class Feature" id="ID_T_SUPERIORITY" level="3" />
+          <grant type="Class Feature" id="ID_T_TASHA" level="3" /><grant type="Class Feature" id="ID_T_HEALING" level="2" />
+          <grant type="Class Feature" id="ID_T_TECHNIQUE" level="1" /><grant type="Class Feature" id="ID_T_RESTS" level="1" />
+          <grant type="Class Feature" id="ID_T_WARDING" level="1" /><grant type="Class Feature" id="ID_T_HARNESS" level="2" />
+        </rules>
+      </element>`);
+    const made = parseAurora([set], { ...options, index: new Map(), nameOf: (id) => id });
+    const effects = (slug: string) =>
+      made.entries.find((e) => e.id.endsWith(`feature/${slug}`))?.effects ?? [];
+    const uses = (slug: string) => effects(slug).filter((e) => e.type === "uses");
+    // The 2024 dice: the base highest of what the level reached, and one die back on a short rest.
+    expect(uses("psionic")).toEqual(
+      [4, 6, 8].map((term, i) => ({
+        type: "uses",
+        term,
+        recharge: "long",
+        minLevel: [1, 5, 9][i],
+        shortRegain: 1,
+      })),
+    );
+    // The size of the die is a number the feature shows.
+    expect(effects("psionic")).toContainEqual({
+      type: "featureValue",
+      name: "rogue:psionic power:dice size",
+      term: 8,
+      minLevel: 5,
+      bonus: "base",
+    });
+    // A die that another feature makes bigger is not shown: each feature would show its own size.
+    expect(
+      effects("superiority").filter((e) => e.type === "featureValue" && /size$/.test(e.name)),
+    ).toEqual([]);
+    // The 2014 Battle Master: 4 dice, one more at the 7th and one more at the 15th level.
+    expect(uses("superiority")).toEqual([
+      { type: "uses", term: 4, recharge: "short" },
+      { type: "uses", term: 1, recharge: "short", minLevel: 7 },
+      { type: "uses", term: 2, recharge: "short", minLevel: 15 },
+    ]);
+    // Tasha's Soulknife: a stat named after two of the proficiency bonus; the bonus action is not a short rest.
+    expect(uses("tasha")).toEqual([
+      { type: "uses", term: { of: "proficiency" }, recharge: "long" },
+      { type: "uses", term: { of: "proficiency" }, recharge: "long" },
+    ]);
+    expect(uses("healing")).toEqual([
+      { type: "uses", term: { classLevel: "druid" }, recharge: "long" },
+    ]);
+    expect(uses("technique")).toEqual([{ type: "uses", term: 1, recharge: "short" }]);
+    expect(uses("rests")).toEqual([]);
+    // Levels written as requirements of a class level are steps too: 1, 2 at the 6th, 3 at the 18th.
+    // They count the levels in the class the requirement names.
+    expect(uses("harness")).toEqual([
+      { type: "uses", term: 1, recharge: "long", minLevel: 1, levelIn: "cleric" },
+      { type: "uses", term: 2, recharge: "long", minLevel: 6, levelIn: "cleric" },
+      { type: "uses", term: 3, recharge: "long", minLevel: 18, levelIn: "cleric" },
+    ]);
+    // The highest of 1 and the Wisdom modifier: the modifier, at least once.
+    expect(uses("warding")).toEqual([
+      { type: "uses", term: { mod: "wis" }, recharge: "long", min: 1 },
+    ]);
   });
 
   it("counts a spell cast once between rests one time, not twice, when the usage says it too", () => {
@@ -965,6 +1285,95 @@ describe("classes and archetypes", () => {
     expect(effects("plain")).toEqual([{ type: "uses", term: 1, recharge: "long" }]);
   });
 
+  it("takes the die of a power from the counter of the feature that holds the dice", () => {
+    const feature = (id: string, usage: string, rules = "") => `
+      <element name="${id}" type="Class Feature" source="Test Book" id="ID_T_${id.toUpperCase()}">
+        <description><p>Text.</p></description>
+        <sheet usage="${usage}" />
+        <rules>${rules}</rules>
+      </element>`;
+    const brawler = (grants: string[]) => `
+      <element name="Brawler" type="Class" source="Test Book" id="ID_T_CLASS_BRAWLER">
+        <description><p>A fighter.</p></description>
+        <setters><set name="hd">d8</set></setters>
+        <rules>${grants.map((g) => `<grant type="Class Feature" id="ID_T_${g}" level="3" />`).join("")}</rules>
+      </element>`;
+    const read = (body: string) =>
+      parseAurora([wrap(body)], { ...options, index: new Map(), nameOf: (id) => id });
+    const spends = (made: ReturnType<typeof read>, slug: string) =>
+      made.entries
+        .find((e) => e.id.endsWith(`feature/${slug}`))
+        ?.effects.filter((e) => e.type === "spends");
+    const one = read(`
+      ${feature("Psionic", "{{psi:amount}}d6/Long Rest", `<stat name="psi:amount" value="4" />`)}
+      ${feature("Whispers", "Psionic Energy Die")}
+      ${feature("Teleport", "1/Turn — 2 Psionic Energy Dice")}
+      ${brawler(["PSIONIC", "WHISPERS", "TELEPORT"])}`);
+    const pool = one.entries.find((e) => e.id.endsWith("feature/psionic"))?.id;
+    expect(spends(one, "whispers")).toEqual([{ type: "spends", entry: pool }]);
+    expect(spends(one, "teleport")).toEqual([{ type: "spends", entry: pool, cost: 2 }]);
+    // Two pools in one file: which one a die comes from is not known.
+    const two = read(`
+      ${feature("Psionic", "4d6/Long Rest")}
+      ${feature("Superiority", "4d8/Short Rest")}
+      ${feature("Whispers", "Psionic Energy Die")}
+      ${brawler(["PSIONIC", "SUPERIORITY", "WHISPERS"])}`);
+    expect(spends(two, "whispers")).toEqual([]);
+    // Known features whose own uses count too, which Aurora does not write.
+    const known = (name: string, aid: string, usage: string) => `
+      <element name="${name}" type="Class Feature" source="Test Book" id="${aid}">
+        <description><p>Text.</p></description>
+        <sheet usage="${usage}" />
+      </element>`;
+    const whispersAid =
+      "ID_WOTC_PHB24_ARCHETYPE_FEATURE_ROGUE_SOULKNIFE_PSIONIC_POWER_PSYCHIC_WHISPERS";
+    const harnessAid = "ID_WOTC_TCOE_CLASS_FEATURE_CLERIC_HARNESS_DIVINE_POWER";
+    const own = read(`
+      ${feature("Psionic", "4d6/Long Rest")}
+      ${known("Psychic Whispers", whispersAid, "Psionic Energy Die")}
+      ${known("Harness Divine Power", harnessAid, "1/Long Rest")}
+      <element name="Brawler" type="Class" source="Test Book" id="ID_T_CLASS_BRAWLER">
+        <description><p>A fighter.</p></description>
+        <setters><set name="hd">d8</set></setters>
+        <rules><grant type="Class Feature" id="ID_T_PSIONIC" level="3" />
+          <grant type="Class Feature" id="${whispersAid}" level="3" />
+          <grant type="Class Feature" id="${harnessAid}" level="3" /></rules>
+      </element>`);
+    const ownPool = own.entries.find((e) => e.id.endsWith("feature/psionic"))?.id;
+    const whispers = own.entries.find((e) => e.id.endsWith("feature/psychic-whispers"));
+    expect(whispers?.effects.filter((e) => e.type === "uses" || e.type === "spends")).toEqual([
+      { type: "uses", term: 1, recharge: "long" },
+      { type: "spends", entry: ownPool, own: "first" },
+    ]);
+    const harness = own.entries.find((e) => e.id.endsWith("feature/harness-divine-power"));
+    expect(harness?.effects.filter((e) => e.type === "spends")).toEqual([
+      { type: "spends", pool: "channelDivinity", own: "too" },
+    ]);
+    expect(harness?.effects.some((e) => e.type === "uses")).toBe(true);
+    // Psi-Bolstered Knack adds a die of the pool to a failed check, sized by the pool's value.
+    const knackAid =
+      "ID_WOTC_PHB24_ARCHETYPE_FEATURE_ROGUE_SOULKNIFE_PSIONIC_POWER_PSI_BOLSTERED_KNACK";
+    const knacked = read(`
+      ${feature("Psionic", "4d6/Long Rest")}
+      ${known("Psi-Bolstered Knack", knackAid, "Psionic Energy Die")}
+      <element name="Brawler" type="Class" source="Test Book" id="ID_T_CLASS_BRAWLER">
+        <description><p>A fighter.</p></description>
+        <setters><set name="hd">d8</set></setters>
+        <rules><grant type="Class Feature" id="ID_T_PSIONIC" level="3" />
+          <grant type="Class Feature" id="${knackAid}" level="3" /></rules>
+      </element>`);
+    const knackPool = knacked.entries.find((e) => e.id.endsWith("feature/psionic"))?.id;
+    const knack = knacked.entries.find((e) => e.id.endsWith("feature/psi-bolstered-knack"));
+    expect(knack?.effects.filter((e) => e.type === "checkBoost" || e.type === "spends")).toEqual([
+      {
+        type: "checkBoost",
+        dice: "1d6",
+        spends: knackPool,
+        size: "rogue:psionic power:dice size",
+      },
+    ]);
+  });
+
   it("reads the pool a feature spends from its usage", () => {
     const trait = (id: string, usage: string) => `
       <element name="${id}" type="Racial Trait" source="Test Book" id="ID_T_${id.toUpperCase()}">
@@ -977,12 +1386,19 @@ describe("classes and archetypes", () => {
       ${trait("Surge", "Sorcery Point")}
       ${trait("Maneuver", "Superiority Die")}
       ${trait("Turny", "1/Turn")}
+      ${trait("Focus", "Focus Point")}
+      ${trait("Cloak", "3 Focus Points")}
+      ${trait("Mercy", "5 Focus Points — 1/Long Rest")}
+      ${trait("Twin", "2 Sorcery Points")}
+      ${trait("Bastion", "1-5 Sorcery Points")}
       <element name="Folk" type="Race" source="Test Book" id="ID_T_FOLK">
         <description><p>Folk.</p></description>
         <rules>
           <grant type="Racial Trait" id="ID_T_BURST" /><grant type="Racial Trait" id="ID_T_PRAYER" />
           <grant type="Racial Trait" id="ID_T_SURGE" /><grant type="Racial Trait" id="ID_T_MANEUVER" />
-          <grant type="Racial Trait" id="ID_T_TURNY" />
+          <grant type="Racial Trait" id="ID_T_TURNY" /><grant type="Racial Trait" id="ID_T_FOCUS" />
+          <grant type="Racial Trait" id="ID_T_CLOAK" /><grant type="Racial Trait" id="ID_T_MERCY" />
+          <grant type="Racial Trait" id="ID_T_TWIN" /><grant type="Racial Trait" id="ID_T_BASTION" />
         </rules>
       </element>`);
     const made = parseAurora([set], options);
@@ -994,6 +1410,19 @@ describe("classes and archetypes", () => {
     // A pool the app does not have, and a use per turn, spend nothing.
     expect(spends("maneuver")).toEqual([]);
     expect(spends("turny")).toEqual([]);
+    // The 2024 monk's Focus Points, and the number of points the usage writes before the name.
+    expect(spends("focus")).toEqual([{ type: "spends", pool: "focus" }]);
+    expect(spends("cloak")).toEqual([{ type: "spends", pool: "focus", cost: 3 }]);
+    expect(spends("mercy")).toEqual([{ type: "spends", pool: "focus", cost: 5 }]);
+    expect(spends("twin")).toEqual([{ type: "spends", pool: "sorceryPoints", cost: 2 }]);
+    // A range is chosen at the table: one point, the person spends the rest.
+    expect(spends("bastion")).toEqual([{ type: "spends", pool: "sorceryPoints" }]);
+    // The part after the dash is a count of its own.
+    expect(byId(made, "imp1:trait/mercy").effects).toContainEqual({
+      type: "uses",
+      term: 1,
+      recharge: "long",
+    });
   });
 
   it("marks the fighting style Two-Weapon Fighting of a book", () => {
@@ -1097,12 +1526,13 @@ describe("classes and archetypes", () => {
       { type: "modifier", target: "initiative", value: 5 },
       { type: "modifier", target: "initiative", value: 0, plus: "proficiency" },
       { type: "modifier", target: "ac", value: 0, plus: "cha", when: "unarmored" },
+      { type: "modifier", target: "ac", value: 1, when: "noShield" },
       { type: "modifier", target: "hpPerLevel", value: 1 },
       { type: "modifier", target: "hp", value: 40 },
       { type: "modifier", target: "spellAttack", value: 2 },
     ]);
-    // What depends on a shield, and a variant of an item, are left out.
-    expect(made.unsupportedBy.ID_T_LUCKY).toBe(2);
+    // A variant of an item is left out.
+    expect(made.unsupportedBy.ID_T_LUCKY).toBe(1);
   });
 
   it("offers the proficiencies a select asks for by their tags, and reads expertise and the senses of a vision", () => {
@@ -1603,6 +2033,50 @@ describe("options and errors", () => {
     expect(result.existing.ID_WOTC_PHB_ARCHETYPE_COLLEGE_OF_LORE).toBe("srd51:subclass/lore");
   });
 
+  it("takes a creature of a 2024 or 2025 book for the 2024 SRD's, not the 2014 one with the same name", () => {
+    const companion = (id: string, source: string, name = "Badger") => `
+      <element name="${name}" type="Companion" source="${source}" id="${id}">
+        <description/><setters><set name="strength">10</set><set name="hp">5 (1d4 + 3)</set></setters>
+      </element>`;
+    const both = wrap(
+      companion("ID_WOTC_MM25_COMPANION_BADGER", "Monster Manual (2025)") +
+        companion("ID_WOTC_MM25_COMPANION_NEWT", "Monster Manual (2025)", "Newt") +
+        companion("ID_WOTC_MM25_COMPANION_PIRANHA", "Monster Manual (2025)", "Piranha") +
+        companion("ID_WOTC_PHB_COMPANION_BADGER", "Player’s Handbook"),
+    );
+    const entry = (id: string, kind: string) =>
+      ({ id, kind, effects: [], data: {} }) as unknown as Entry;
+    const index = new Map([
+      ...options.index,
+      ["srd51:monster/badger", entry("srd51:monster/badger", "monster")],
+      ["srd51:monster/newt", entry("srd51:monster/newt", "monster")],
+    ]);
+    const names: Record<string, string> = {
+      "srd51:monster/badger": "Badger",
+      "srd52:monster/badger": "Badger",
+      "srd51:monster/newt": "Newt",
+      "srd52:monster/piranha": "Piranha",
+    };
+    const twinOptions = {
+      ...options,
+      index,
+      nameOf: (id: string) => names[id] ?? options.nameOf(id),
+      monsters2024: ["srd52:monster/badger", "srd52:monster/piranha"],
+    };
+    const result = parseAurora([both], twinOptions);
+    // 2025: the 2024 SRD's Badger. The 2014 SRD's Newt is not a twin, so the Newt stays an entry of the pack; so does
+    // the Piranha, which only the 2024 SRD has (it was always an entry, with the uses its book gives).
+    expect(result.existing.ID_WOTC_MM25_COMPANION_BADGER).toBe("srd52:monster/badger");
+    expect(result.existing.ID_WOTC_MM25_COMPANION_NEWT).toBeUndefined();
+    expect(result.existing.ID_WOTC_MM25_COMPANION_PIRANHA).toBeUndefined();
+    expect(result.entries.filter((e) => e.kind === "monster")).toHaveLength(2);
+    // 2014: the 2014 SRD's, as before.
+    expect(result.existing.ID_WOTC_PHB_COMPANION_BADGER).toBe("srd51:monster/badger");
+    // Without the list of 2024 monsters every element is matched by name, as it always was.
+    const old = parseAurora([both], { ...twinOptions, monsters2024: undefined });
+    expect(old.existing.ID_WOTC_MM25_COMPANION_BADGER).toBe("srd51:monster/badger");
+  });
+
   it("still makes a spell the SRD does not have", () => {
     const only = wrap(`
       <element name="Booming Blade" type="Spell" source="Test Book" id="ID_X_BOOMING">
@@ -1740,6 +2214,8 @@ const LEGACY = wrap(`
       <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_NECROTIC" />
       <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_IMMUNITY_POISON" />
       <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_VULNERAILITY_FIRE" />
+      <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_SLASHING" equipped="[armor:heavy]" />
+      <grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_COLD" equipped="[shield:any]" />
     </rules>
   </element>
   <element name="Grim Touch" type="Spell" source="Test Book" id="ID_L_SPELL_GRIM">
@@ -1994,7 +2470,10 @@ describe("collections written for other readers", () => {
       { type: "defense", kind: "resistance", damage: "necrotic" },
       { type: "defense", kind: "immunity", damage: "poison" },
       { type: "defense", kind: "vulnerability", damage: "fire" },
+      // Only with heavy armor; what hangs on something else is left out, not given always.
+      { type: "defense", kind: "resistance", damage: "slashing", when: "heavyArmor" },
     ]);
+    expect(result.unsupportedBy.ID_L_RACE_STONE).toBe(1);
   });
 
   it("offers the spells a select asks for by level, school, class and alternatives", () => {
@@ -2119,22 +2598,25 @@ describe("collections written for other readers", () => {
     ]);
   });
 
-  it("uses the 2014 version when a 2024 one exists, and keeps what is only in 2024", () => {
+  it("keeps the 2014 and the 2024 version of one thing, each offered to its own edition", () => {
     const reborn = result.entries.filter((e) =>
       result.strings[`${e.id}.name`]?.startsWith("Reborn"),
     );
-    expect(reborn).toHaveLength(1);
-    expect(result.strings[`${reborn[0]?.id}.desc`]).toBe("The old words.");
+    expect(reborn).toHaveLength(2);
+    const of = (ruleset: string) => reborn.filter((e) => offeredIn(e, ruleset));
+    expect(of("srd51").map((e) => result.strings[`${e.id}.desc`])).toEqual(["The old words."]);
+    expect(of("srd52").map((e) => result.strings[`${e.id}.desc`])).toEqual(["The new words."]);
+    // Never listed together, so neither needs its book in the name.
+    expect(reborn.map((e) => result.strings[`${e.id}.name`])).toEqual([
+      "Reborn Bolt",
+      "Reborn Bolt",
+    ]);
     expect(result.editions).toBe(1);
-    expect(result.entries.some((e) => result.strings[`${e.id}.name`] === "Brand New Bolt")).toBe(
-      true,
+    // What exists only in 2024 is for everyone, as before.
+    const brandNew = result.entries.find(
+      (e) => result.strings[`${e.id}.name`] === "Brand New Bolt",
     );
-
-    const both = parseAurora([LEGACY], { ...options, keepEditions: true });
-    expect(
-      both.entries.filter((e) => both.strings[`${e.id}.name`]?.startsWith("Reborn")),
-    ).toHaveLength(2);
-    expect(both.editions).toBe(0);
+    expect(brandNew && offeredIn(brandNew, "srd51") && offeredIn(brandNew, "srd52")).toBe(true);
   });
 
   it("leaves out the items Aurora keeps for its own books", () => {
@@ -2243,6 +2725,73 @@ describe("the natural weapons of the species of the books", () => {
   });
 });
 
+describe("the weapons features make (the Soulknife's Psychic Blades)", () => {
+  // The text is invented; the ids are those of the books, which the table knows.
+  const blades = (id: string) =>
+    wrap(`
+    <element name="Mindknife" type="Archetype" source="Test Book" id="ID_T_MINDKNIFE">
+      <supports>Roguish Archetype</supports>
+      <description><p>Knives of thought.</p></description>
+      <rules>
+        <grant type="Archetype Feature" id="${id}" level="3" />
+        <grant type="Archetype Feature" id="ID_T_VEIL" level="13" />
+      </rules>
+    </element>
+    <element name="Psychic Blades" type="Archetype Feature" source="Test Book" id="${id}">
+      <description><p>Blades of the mind.</p></description>
+    </element>
+    <element name="Psychic Veil" type="Archetype Feature" source="Test Book" id="ID_T_VEIL">
+      <description><p>Unseen.</p></description>
+    </element>`);
+  const effectOf = (id: string) => {
+    const result = parseAurora([blades(id)], options);
+    const armed = result.entries.filter((e) => e.effects.some((x) => x.type === "featureWeapon"));
+    expect(armed.map((e) => e.id)).toEqual(["imp1:feature/psychic-blades"]);
+    return byId(result, "imp1:feature/psychic-blades").effects.find(
+      (e) => e.type === "featureWeapon",
+    );
+  };
+
+  it("gives Tasha's blades 1d6 psychic, finesse and thrown to 60 feet, and the 1d4 second blade", () => {
+    expect(effectOf("ID_WOTC_TCOE_ARCHETYPE_FEATURE_SOULKNIFE_PSYCHIC_BLADES")).toEqual({
+      type: "featureWeapon",
+      dice: "1d6",
+      damageType: "psychic",
+      properties: ["srd51:property/finesse", "srd51:property/thrown"],
+      range: 60,
+      magical: true,
+      bonusDice: "1d4",
+    });
+  });
+
+  it("gives the 2024 blades a long range of 120 feet and the Vex mastery", () => {
+    expect(
+      effectOf("ID_WOTC_PHB24_ARCHETYPE_FEATURE_ROGUE_SOULKNIFE_PSYCHIC_BLADES"),
+    ).toMatchObject({
+      // The pack points at the 2014 SRD only; the sheet of a 2024 character shows the 2024 twins.
+      properties: ["srd51:property/finesse", "srd51:property/thrown"],
+      range: 60,
+      longRange: 120,
+      mastery: "vex",
+      bonusDice: "1d4",
+    });
+  });
+
+  it("points at properties of the 2014 SRD and at masteries of the 2024 SRD that exist", () => {
+    const known = new Set(
+      [...srd51Packs, ...srd52Packs].flatMap((p) => p.entries.map((e) => e.id)),
+    );
+    for (const weapon of Object.values(FEATURE_WEAPONS)) {
+      for (const id of weapon.properties ?? []) {
+        expect(id).toMatch(/^srd51:/);
+        expect(known.has(id), id).toBe(true);
+      }
+      if (weapon.mastery)
+        expect(known.has(`srd52:property/mastery-${weapon.mastery}`), weapon.mastery).toBe(true);
+    }
+  });
+});
+
 describe("a size that a trait gives (Tasha's Custom Lineage)", () => {
   const set = wrap(`
     <element name="Free Folk" type="Race" source="Test Book" id="ID_T_FREEFOLK">
@@ -2323,5 +2872,345 @@ describe("an Extra Attack of Aurora", () => {
     expect(effects).toContainEqual({ type: "extraAttack", attacks: 2, minLevel: 6 });
     expect(effects).toContainEqual({ type: "extraAttack", attacks: 3, minLevel: 11 });
     expect(effects.filter((e) => e.type === "featureValue")).toHaveLength(2);
+  });
+});
+
+describe("a background and feats of the 2024 books", () => {
+  const set = wrap(`
+    <element name="Strength +1" type="Ability Score Improvement" source="Internal" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_FEAT_STRENGTH">
+      <supports>Feat Ability Score Increase</supports>
+      <rules><stat name="strength" value="1" /></rules>
+    </element>
+    <element name="Constitution +1" type="Ability Score Improvement" source="Internal" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_FEAT_CONSTITUTION">
+      <supports>Feat Ability Score Increase</supports>
+      <rules><stat name="constitution" value="1" /></rules>
+    </element>
+    <element name="Sturdy" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_STURDY">
+      <description><p>Increase your Strength or Constitution by 1.</p></description>
+      <rules>
+        <select type="Ability Score Improvement" name="Ability Score Increase" supports="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_FEAT_STRENGTH|ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_FEAT_CONSTITUTION" />
+      </rules>
+    </element>
+    <element name="Keen" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_KEEN">
+      <description><p>Increase one ability score by 1.</p></description>
+      <rules>
+        <select type="Ability Score Improvement" name="Ability Score Increase" supports="Feat Ability Score Increase" />
+      </rules>
+    </element>
+    <element name="Constitution, Intelligence, Wisdom" type="Ability Score Improvement" source="Internal" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS">
+      <supports>Custom Background Ability Score Combination</supports>
+      <rules>
+        <select type="Ability Score Improvement" name="Option" supports="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS_1|ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS_2" />
+      </rules>
+    </element>
+    <element name="Plus Two and One" type="Ability Score Improvement" source="Internal" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS_1">
+      <rules>
+        <select type="Ability Score Improvement" name="+2" supports="ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI_CONSTITUTION_INCREASE_2|ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI_INTELLIGENCE_INCREASE_2|ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI_WISDOM_INCREASE_2" />
+        <select type="Ability Score Improvement" name="+1" supports="ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI_CONSTITUTION_INCREASE_1|ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI_INTELLIGENCE_INCREASE_1|ID_WOTC_TCOE_OPTION_CUSTOMIZED_ASI_WISDOM_INCREASE_1" />
+      </rules>
+    </element>
+    <element name="Plus One Each" type="Ability Score Improvement" source="Internal" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS_2">
+      <rules>
+        <stat name="constitution" value="1" />
+        <stat name="intelligence" value="1" />
+        <stat name="wisdom" value="1" />
+      </rules>
+    </element>
+    <element name="Initiate" type="Feat Feature" source="Test Book (2024)" id="ID_T24_FEAT_INITIATE_WIZARD">
+      <rules>
+        <select type="Feat Feature" name="Spellcasting Ability" supports="ID_T24_FEAT_FEATURE_INITIATE_INTELLIGENCE|ID_T24_FEAT_FEATURE_INITIATE_WISDOM" />
+        <select type="Spell" name="Cantrip" supports="0,Wizard" number="2" />
+      </rules>
+    </element>
+    <element name="Intelligence" type="Feat Feature" source="Test Book (2024)" id="ID_T24_FEAT_FEATURE_INITIATE_INTELLIGENCE">
+      <description><p>Your spellcasting ability for this feat's spells is Intelligence.</p></description>
+    </element>
+    <element name="Wisdom" type="Feat Feature" source="Test Book (2024)" id="ID_T24_FEAT_FEATURE_INITIATE_WISDOM">
+      <description><p>Your spellcasting ability for this feat's spells is Wisdom.</p></description>
+    </element>
+    <element name="Scholar" type="Background" source="Test Book" id="ID_T14_BACKGROUND_SCHOLAR">
+      <description><p>The old scholar.</p></description>
+      <rules><grant type="Proficiency" id="ID_PROFICIENCY_SKILL_HISTORY" /></rules>
+    </element>
+    <element name="Scholar" type="Background" source="Test Book (2024)" id="ID_T24_BACKGROUND_SCHOLAR">
+      <description><p>The new scholar.</p></description>
+      <rules>
+        <grant type="Ability Score Improvement" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS" />
+        <grant type="Feat" id="ID_T24_FEAT_INITIATE_WIZARD" />
+        <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_ARCANA" />
+      </rules>
+    </element>`);
+  const made = parseAurora([set], options);
+  const named = (name: string, kind?: string) =>
+    made.entries.filter(
+      (e) => made.strings[`${e.id}.name`] === name && (kind === undefined || e.kind === kind),
+    );
+  const one = (name: string) => {
+    const [found] = named(name);
+    if (!found) throw new Error(`missing ${name}`);
+    return found;
+  };
+
+  it("reads the +1 of a feat, among the abilities it names or all six", () => {
+    expect(one("Sturdy").effects).toEqual([
+      {
+        type: "choice",
+        id: "feat-1",
+        choose: 1,
+        grants: "abilityBonus",
+        from: ["str", "con"],
+        value: 1,
+      },
+    ]);
+    expect(one("Keen").effects).toEqual([
+      {
+        type: "choice",
+        id: "feat-1",
+        choose: 1,
+        grants: "abilityBonus",
+        from: ["str", "dex", "con", "int", "wis", "cha"],
+        value: 1,
+      },
+    ]);
+  });
+
+  it("offers the increases of the background as +2 and +1, or +1 to each of the three", () => {
+    expect(one("Plus Two and One").effects).toEqual([
+      {
+        type: "choice",
+        id: "trait-1",
+        choose: 1,
+        grants: "abilityBonus",
+        from: ["con", "int", "wis"],
+        value: 2,
+      },
+      {
+        type: "choice",
+        id: "trait-2",
+        choose: 1,
+        grants: "abilityBonus",
+        from: ["con", "int", "wis"],
+        value: 1,
+      },
+    ]);
+    expect(one("Plus One Each").effects).toEqual([
+      { type: "abilityBonus", ability: "con", value: 1 },
+      { type: "abilityBonus", ability: "int", value: 1 },
+      { type: "abilityBonus", ability: "wis", value: 1 },
+    ]);
+    expect(one("Constitution, Intelligence, Wisdom").effects).toEqual([
+      {
+        type: "choice",
+        id: "trait-offer-1",
+        choose: 1,
+        grants: "trait",
+        from: [one("Plus Two and One").id, one("Plus One Each").id],
+      },
+    ]);
+  });
+
+  it("makes the ability a feat's spells are cast with a choice of the feat itself", () => {
+    const effects = one("Initiate").effects;
+    expect(effects).toContainEqual({
+      type: "choice",
+      id: "trait-ability-1",
+      choose: 1,
+      grants: "spellAbility",
+      from: ["int", "wis"],
+    });
+    // Its own id: the spells keep theirs, as they were before the ability was read.
+    expect(effects).toContainEqual(
+      expect.objectContaining({ id: "trait-1", grants: "spell", choose: 2 }),
+    );
+  });
+
+  it("marks the same editions whatever the order of the files", () => {
+    const elements = set.match(/<element [\s\S]*?<\/element>/g) ?? [];
+    const reversed = wrap([...elements].reverse().join(""));
+    const again = parseAurora([reversed], options);
+    const marks = (r: AuroraResult) =>
+      Object.fromEntries(r.entries.map((e) => [e.id, e.data.ruleset ?? null]));
+    expect(marks(again)).toEqual(marks(made));
+  });
+
+  it("keeps the background of each edition for the characters of that edition", () => {
+    const [old, fresh] = named("Scholar", "background").sort((a, b) => a.id.localeCompare(b.id));
+    expect(old && made.strings[`${old.id}.desc`]).toBe("The old scholar.");
+    expect(fresh && made.strings[`${fresh.id}.desc`]).toBe("The new scholar.");
+    expect(old && offeredIn(old, "srd51") && !offeredIn(old, "srd52")).toBe(true);
+    expect(fresh && offeredIn(fresh, "srd52") && !offeredIn(fresh, "srd51")).toBe(true);
+  });
+
+  it("gives a 2024 character the background's increases and the feat's cantrips, cast with the ability picked", () => {
+    const pack = parsePack({
+      manifest: {
+        id: "imp1",
+        ruleset: "custom",
+        version: "1",
+        license: "Personal",
+        attribution: "x",
+      },
+      entries: made.entries,
+    });
+    const index = indexPacks(...srd51Packs, ...srd52Packs, pack);
+    const fresh = named("Scholar", "background").find((e) => e.data.ruleset === "srd52");
+    const c = createCharacter("srd52");
+    c.choices.background = fresh?.id ?? "";
+    c.abilityBase = { str: 10, dex: 10, con: 10, int: 10, wis: 14, cha: 10 };
+    const first = deriveSheet(c, index);
+    const keyOf = (grants: string, value?: number) =>
+      first.choices.find((p) => p.grants === grants && (value === undefined || p.value === value))
+        ?.key ?? "";
+    c.selections = {
+      [keyOf("trait")]: [one("Plus Two and One").id],
+      [keyOf("spellAbility")]: ["wis"],
+      [keyOf("spell")]: ["srd52:spell/fire-bolt", "srd52:spell/light"],
+    };
+    const second = deriveSheet(c, index);
+    const pick = (grants: string, value: number) =>
+      second.choices.find((p) => p.grants === grants && p.value === value)?.key ?? "";
+    c.selections[pick("abilityBonus", 2)] = ["wis"];
+    c.selections[pick("abilityBonus", 1)] = ["con"];
+    const sheet = deriveSheet(c, index);
+    expect(sheet.abilities.wis.score).toBe(16);
+    expect(sheet.abilities.con.score).toBe(11);
+    expect(sheet.grantedCasting.map((g) => [g.spell, g.ability, g.saveDc])).toEqual([
+      ["srd52:spell/fire-bolt", "wis", 13],
+      ["srd52:spell/light", "wis", 13],
+    ]);
+  });
+});
+
+describe("the categories of the 2024 feats", () => {
+  const set = wrap(`
+    <element name="Ability Score Improvement" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_ASI">
+      <supports>General</supports>
+      <description><p>Increase one ability score by 2, or two by 1.</p></description>
+      <rules><select type="Ability Score Improvement" name="Increase" supports="Feat Ability Score Increase" number="2" /></rules>
+    </element>
+    <element name="Ability Score Improvement" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_ASI_2">
+      <requirements>ID_T24_FEAT_ASI</requirements>
+      <description><p>Increase one ability score by 2, or two by 1.</p></description>
+      <rules><select type="Ability Score Improvement" name="Increase" supports="Feat Ability Score Increase" number="2" /></rules>
+    </element>
+    <element name="Brawler" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_BRAWLER">
+      <supports>Origin</supports>
+      <description><p>You hit hard.</p></description>
+    </element>
+    <element name="Guarding" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_GUARDING">
+      <supports>Fighting Style</supports>
+      <description><p>You guard.</p></description>
+    </element>
+    <element name="Blessed Guarding" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_BLESSED_GUARDING">
+      <supports>T24 Blessed Warrior Fighting Style</supports>
+      <description><p>You guard with a blessing.</p></description>
+    </element>
+    <element name="Boon of Luck" type="Feat" source="Test Book (2024)" id="ID_T24_FEAT_BOON_LUCK">
+      <supports>Epic Boon</supports>
+      <description><p>You are lucky.</p></description>
+    </element>
+    <element name="Old Feat" type="Feat" source="Test Book" id="ID_T14_FEAT_OLD">
+      <description><p>A feat of the old book.</p></description>
+    </element>`);
+  const made = parseAurora([set], options);
+  // The copies the other way round: the one Aurora tags is not the first.
+  const elements = set.match(/<element [\s\S]*?<\/element>/g) ?? [];
+  const swapped = parseAurora(
+    [wrap([elements[1], elements[0], ...elements.slice(2)].join(""))],
+    options,
+  );
+  const dataOf = (name: string) =>
+    made.entries.filter((e) => made.strings[`${e.id}.name`] === name).map((e) => e.data);
+
+  it("reads the category from Aurora's tag", () => {
+    expect(dataOf("Brawler")[0]?.category).toBe("origin");
+    expect(dataOf("Guarding")[0]?.category).toBe("fighting-style");
+    expect(dataOf("Blessed Guarding")[0]?.category).toBe("fighting-style");
+    expect(dataOf("Boon of Luck")[0]?.category).toBe("epic-boon");
+    expect(dataOf("Old Feat")[0]?.category).toBeUndefined();
+  });
+
+  it("makes the Ability Score Improvement one built-in general feat, as the SRD's", () => {
+    const asi = dataOf("Ability Score Improvement");
+    expect(asi).toHaveLength(1);
+    expect(asi[0]).toMatchObject({ category: "general", builtIn: true });
+    const other = swapped.entries.filter(
+      (e) => swapped.strings[`${e.id}.name`] === "Ability Score Improvement",
+    );
+    expect(other.map((e) => e.data)).toEqual([
+      expect.objectContaining({ category: "general", builtIn: true }),
+    ]);
+  });
+});
+
+describe("a skill of a class's list", () => {
+  const set = wrap(`
+  <element name="Drill Sergeant" type="Race" source="Test Book" id="ID_K_RACE_DRILL">
+    <description><p>Old school.</p></description>
+    <rules><select type="Proficiency" name="Skill" supports="Skill,Fighter" /></rules>
+  </element>
+  <element name="New Drill Sergeant" type="Race" source="Test Book (2024)" id="ID_K_RACE_DRILL24">
+    <description><p>New school.</p></description>
+    <rules>
+      <select type="Proficiency" name="Skill" supports="Skill,Fighter" />
+      <select type="Proficiency" name="Skill" supports="Skill,PHB24 Fighter" />
+    </rules>
+  </element>
+  <element name="Envoy" type="Race" source="Test Book" id="ID_K_RACE_ENVOY">
+    <description><p>Not of a class.</p></description>
+    <rules>
+      <select type="Proficiency" name="Skill" supports="Skill,(Intelligence||Wisdom||Charisma)" />
+      <select type="Proficiency" name="Skill" supports="Skill,Tinkerer" />
+    </rules>
+  </element>`);
+  const index = indexPacks(...srd51Packs, ...srd52Packs);
+  const result = parseAurora([set], { ...options, index });
+  const lists = (id: string) =>
+    byId(result, id).effects.flatMap((e) => (e.type === "choice" ? [e.from] : []));
+
+  it("offers the skills of the SRD class of the book's edition, not all of them", () => {
+    const [old] = lists("imp1:species/drill-sergeant");
+    expect(old).toContain("skill:athletics");
+    expect(old).not.toContain("skill:arcana");
+    expect(old).not.toContain("skill:persuasion");
+    // The 2024 Battle Master writes "Fighter": the 2024 fighter's list, with Persuasion.
+    for (const list of lists("imp1:species/new-drill-sergeant")) {
+      expect(list).toContain("skill:persuasion");
+      expect(list).not.toContain("skill:arcana");
+    }
+  });
+
+  it("offers every skill, as before, when the other tag names no class of the SRD", () => {
+    const picks = lists("imp1:species/envoy");
+    expect(picks).toHaveLength(2);
+    for (const list of picks) expect(list).toHaveLength(18);
+  });
+});
+
+describe("a select of expertise", () => {
+  const set = wrap(`
+  <element name="Sharp" type="Race" source="Test Book (2024)" id="ID_K_RACE_SHARP">
+    <description><p>Very good at it.</p></description>
+    <rules>
+      <select type="Proficiency" name="Expertise" number="2" supports="Skill Expertise" />
+      <select type="Proficiency" name="Scholar" supports="ID_INTERNAL_PROFICIENCY_SKILL_EXPERTISE_ARCANA|ID_INTERNAL_PROFICIENCY_SKILL_EXPERTISE_ANIMAL_HANDLING" />
+    </rules>
+  </element>`);
+  const result = parseAurora([set], {
+    ...options,
+    index: indexPacks(...srd51Packs, ...srd52Packs),
+  });
+  const choices = byId(result, "imp1:species/sharp").effects.flatMap((e) =>
+    e.type === "choice" ? [e] : [],
+  );
+
+  it("is a choice of expertise in skills, not of a proficiency", () => {
+    expect(choices.map((c) => [c.grants, c.choose])).toEqual([
+      ["expertise", 2],
+      ["expertise", 1],
+    ]);
+    expect(choices[0]?.from).toHaveLength(18);
+    expect(choices[0]?.from).toContain("deception");
+    expect(choices[1]?.from).toEqual(["arcana", "animal-handling"]);
   });
 });

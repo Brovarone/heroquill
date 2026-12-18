@@ -15,6 +15,7 @@ import { conditionTint, playStates, stateAttributes } from "../../app/playStates
 import { type PlayGroup, playGroup, showPlayGroup } from "../../app/playView";
 import { character, content, sheet } from "../../app/store";
 import { ACTIVATIONS, characterActions } from "../../engine/actions";
+import { allAttacks } from "../../engine/equipment";
 import { visibleSlots } from "../../engine/slots";
 import { type UiKey, ui } from "../../i18n/ui";
 import { CoinsPanel } from "../Coins";
@@ -97,14 +98,17 @@ interface PanelDef {
 }
 
 /**
- * Every panel of the screen, with the part of the phone it belongs to and where it sits in it. The
- * keys are in the order a phone shows them when two panels have the same place.
+ * Every panel of the screen, with the part of the phone it belongs to and where it sits in it: in
+ * each part what is used every turn comes first, then what is used every fight, then the rest. The
+ * conditions come last in combat because the bar at the top already counts them. The class
+ * resources are spent on a turn, so they are in combat, beside the actions.
  */
 const PANELS: Record<PanelKey, PanelDef> = {
   hp: { group: "combat", order: 1, render: () => <HitPoints /> },
+  death: { group: "combat", order: 2, render: () => <DeathSaves /> },
   rage: {
     group: "combat",
-    order: 4,
+    order: 3,
     render: () => (
       <>
         <Rage />
@@ -112,23 +116,30 @@ const PANELS: Record<PanelKey, PanelDef> = {
       </>
     ),
   },
-  death: { group: "combat", order: 2, render: () => <DeathSaves /> },
-  hitdice: { group: "resources", order: 2, render: () => <HitDice /> },
-  rests: { group: "resources", order: 3, render: () => <Rests /> },
-  classres: { group: "resources", order: 1, render: () => <ClassResources /> },
-  coins: { group: "resources", order: 5, render: () => <CoinsPanel /> },
-  inventory: { group: "resources", order: 4, render: () => <PlayInventory /> },
-  conditions: { group: "combat", order: 3, render: () => <Conditions /> },
+  attacks: { group: "combat", order: 4, render: () => <AttackRolls /> },
+  actions: { group: "combat", order: 5, render: () => <ActionsPanel /> },
+  round: {
+    group: "combat",
+    order: 6,
+    render: () => (
+      <Panel title={ui("gv10.round")}>
+        <RoundTracker />
+      </Panel>
+    ),
+  },
+  classres: { group: "combat", order: 7, render: () => <ClassResources /> },
   companions: { group: "combat", order: 8, render: () => <Companions /> },
-  features: { group: "resources", order: 6, render: () => <PlayFeatures /> },
-  notes: { group: "resources", order: 7, render: () => <PlayNotes /> },
-  attacks: { group: "combat", order: 6, render: () => <AttackRolls /> },
-  actions: { group: "combat", order: 7, render: () => <ActionsPanel /> },
-  round: { group: "combat", order: 5, render: () => <Panel title={ui("gv10.round")}><RoundTracker /></Panel> },
-  checks: { group: "checks", order: 1, render: () => <CheckRolls /> },
+  conditions: { group: "combat", order: 9, render: () => <Conditions /> },
   slots: { group: "magic", order: 1, render: () => <Slots /> },
   spells: { group: "magic", order: 2, render: () => <PlaySpells /> },
   powers: { group: "powers", order: 1, render: () => <PlayPowers /> },
+  checks: { group: "checks", order: 1, render: () => <CheckRolls /> },
+  inventory: { group: "resources", order: 1, render: () => <PlayInventory /> },
+  coins: { group: "resources", order: 2, render: () => <CoinsPanel /> },
+  rests: { group: "resources", order: 3, render: () => <Rests /> },
+  hitdice: { group: "resources", order: 4, render: () => <HitDice /> },
+  features: { group: "resources", order: 5, render: () => <PlayFeatures /> },
+  notes: { group: "resources", order: 6, render: () => <PlayNotes /> },
 };
 
 /** What the character has, for the estimate of how tall each panel is (see `columns.ts`). */
@@ -140,7 +151,7 @@ function layoutFacts(
   const actions = characterActions(s, c.index);
   const shown = shownFeatures(c, s);
   return {
-    attacks: s.attacks.length + (s.unarmed ? 1 : 0),
+    attacks: allAttacks(s).length,
     extraDamage: s.extraDamage.length,
     actionCards: ACTIVATIONS.reduce((n, a) => n + actions[a].length, 0),
     actionGroups: ACTIVATIONS.filter((a) => actions[a].length > 0).length,

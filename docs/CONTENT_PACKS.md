@@ -27,8 +27,12 @@ number comes from. The kinds are `abilityBonus`, `proficiency`, `trait`, `choice
 
 - `{ "type": "modifier", "target": "ac", "value": 1, "when": "wearingArmor" }` adds a flat bonus.
   Targets: `ac`, `speed`, `initiative`, `attack`, `damage`, `hpPerLevel`, `save` (every saving
-  throw). Conditions: `wearingArmor`, `wearingShield`, `unarmored`, `noHeavyArmor`, `ranged`, `melee`, `dueling` (a one-handed melee weapon with no other
+  throw). Conditions: `wearingArmor`, `wearingShield`, `unarmored`, `noHeavyArmor`, `lightOrNoArmor`, `noShield`, `ranged`, `melee`, `dueling` (a one-handed melee weapon with no other
   weapon).
+- `{ "type": "defense", "kind": "resistance", "damage": "slashing", "when": "heavyArmor" }` is a
+  resistance, immunity or vulnerability; `when` is optional and takes the conditions about what is
+  worn (`heavyArmor`, `noHeavyArmor`, `wearingShield` and the like). Those about an attack (`ranged`,
+  `melee`, `dueling`) never hold for it.
 - `{ "type": "abilityFloor", "ability": "str", "value": 19 }` raises an ability score to at
   least that value (Gauntlets of Ogre Power) and never lowers it.
 - `{ "type": "weaponAbility", "ability": "cha", "when": "oneHanded", "proficient": true }` lets
@@ -56,6 +60,10 @@ name it by that id, see it too.
 An option can also carry `data.replaces` (ids of entries it takes the place of: they are hidden from the
 sheet unless the person shows them again) and `data.backgroundFeature: true` (a text-only option that stands in
 for the feature of the background; one at a time). Tasha's optional class features are made this way.
+An option with `data.backgroundVariant` (the id of a background) is a variant of it: it is offered only to a
+character with that background, so put its effects behind a `when` that asks for the background. A variant that
+brings a feature of its own in place of the background's has the texts `featureName` and `featureDesc`.
+`data.background` (an id) limits a `backgroundFeature` option to one background.
 - Item data can hold `rarity` (a magic item), `enhancement` (+1 to +3 to attack and damage, also on
   a weapon that is carried: a homebrew +1 sword), `magical` (a weapon that counts as magic without
   a rarity), `copyOf` (the id of the item a person's copy was made from: a customized club still
@@ -79,7 +87,10 @@ another descent, a dragonborn of Wildemount, a race with a dragonmark). The Auro
 these from Aurora's race variants, taking from the race what the variant replaces.
 
 A `choice` can grant a `feat`: with an empty `from` it offers every feat there is, and the pick
-(like a feat a species gives outright, as a `trait`) is listed with the feats of the sheet.
+(like a feat a species gives outright, as a `trait`) is listed with the feats of the sheet. A
+`choice` that grants a `language` with an empty `from` offers every language of the content
+loaded, a pack's too, except those whose `data.type` is `secret` or `monster` and those the
+character already speaks (the SRD's "one language of your choice").
 
 A `grantSpell` effect can carry a `minLevel` (the spell comes with that level of the class),
 `free: true` (cast once between rests without a slot, with `rest: "short"` for a short rest, the
@@ -93,12 +104,27 @@ of the Pact of the Tome, Mystic Arcanum, Spell Mastery, Magical Secrets). A list
 forty spells is a menu in the choices. In Play the *Cast* button offers the `free` use of a spell; a 2014
 spell picked by a choice with `ritual` is cast as a ritual only, unless a class of the character knows or prepares it too.
 
+`{ "type": "spellList", "spells": ["srd51:spell/shield"], "classes": ["srd51:class/warlock"] }` adds spells to
+the list a class picks from (a patron's expanded list); they are offered, not given, and only within the
+spell levels the class can cast. Without `classes` it grows the list of every class the character casts
+with; `fromClasses` adds every spell on the list of those classes (Divine Soul's Divine Magic: the cleric list),
+and `noCantrips` leaves the cantrips out (the 2024 Magical Secrets).
+
+`{ "type": "spellbookSchool", "school": "evocation", "count": 2 }` makes the spellbook of a class that keeps one
+hold `count` more spells, which must be of `school` (the slug of a school); with `"level": 5` it counts from that
+class level on. The spells come from the class's list, of a level it has slots for; the spells of other schools
+stay as many as the book holds without them. The 2024 Savants are one effect of 2 and one of 1 at each class level
+that brings a new level of slots (5, 7, ... 17); the Aurora importer reads them from their
+`$(spellcasting:slots),<School>,Wizard` selects.
+
 `{ "type": "spellDamage", "plus": "cha", "spell": "srd51:spell/eldritch-blast" }` adds the
 modifier of an ability to the damage a spell rolls in Play; `spell`, `school` or `damageType` say
 which spells, and `once` adds it to one roll of the spell instead of every roll.
 
-`{ "type": "abilityBonus", "ability": "str", "value": 4, "max": 24 }` raises a score; `max` is the most the
-score may reach with it (24 for the barbarian's Primal Champion), 20 when absent, and the sheet warns above it.
+`{ "type": "abilityBonus", "ability": "str", "value": 4, "max": 24 }` raises a score; with `max` the bonus never
+takes the score past it (24 for the barbarian's Primal Champion, 20 for a belt's "+2, to a maximum of 20"; the
+higher maximums come first). Without `max` it adds in full and the sheet warns above 20. An `abilityFloor` above 20
+(a belt of giant strength) is not warned about.
 A `modifier` may have `min`: the bonus is at least that once `plus` is added (an aura of protection adds the
 Charisma modifier to saves, +1 at the least).
 
@@ -113,10 +139,32 @@ level of the slot when the healing is for someone else (Blessed Healer).
 level of the class reaches, shown with the extra damage of the classes and rolled by a card of its own in
 Play. `note` picks the sentence that says when it applies (so far only `oncePerTurn`).
 
+Uses and what a feature spends: a `uses` step with `levelIn` (a class slug) counts the level in that class
+(Harness Divine Power, which no class gives); `spends` with `entry` takes its cost from the uses of another
+entry (a Soulknife's power takes a die from Psionic Power), and with `own` counts the feature's own uses too
+(`first`: Psychic Whispers is free once between long rests; `too`: Harness Divine Power takes its own use and a
+Channel Divinity). A `checkBoost` with `size` rolls its die at the size a value of the feature it spends gives
+(Psi-Bolstered Knack: d6 up to d12). [PACK_FORMAT.md](PACK_FORMAT.md) has every field.
+
 `{ "type": "unarmedStrike", "dice": "1d6", "damageType": "piercing" }` is a natural weapon (claws, a
 bite, horns): the unarmed strike rolls that die and that kind of damage in place of its 1 and
 bludgeoning, and is shown even when a weapon is in hand. Without one, the unarmed strike is shown to a
 monk (martial arts die, Strength or Dexterity) and to a character who holds no weapon.
+
+`{ "type": "featureWeapon", "dice": "1d6", "damageType": "psychic", "properties":
+["srd51:property/finesse", "srd51:property/thrown"], "range": 60, "longRange": 120, "mastery": "vex",
+"magical": true, "bonusDice": "1d4" }` is a weapon the feature itself
+makes, not an item (the Soulknife's Psychic Blades): an attack of its own, named after the entry that
+gives it, shown with the weapons whether or not a weapon is in hand. It is a melee weapon the character
+is always proficient with, using the better of Strength and Dexterity, and it takes the bonuses of
+features as a melee weapon held in one hand. `properties` are property entries (a character of the
+other edition is shown its edition's property of the same name); `range` and `longRange` are the feet
+it can be thrown (`range` alone: no long range); `mastery` names a mastery property (`vex` is the 2024
+SRD's `property/mastery-vex`; a full id is taken as it is) that the character can use with it without
+counting it among the weapon masteries; `magical` makes
+it a magic weapon; `bonusDice` is the damage die of a second attack made as a bonus action, with the
+same modifier (the second blade). The Aurora importer gives it to the Psychic Blades of Tasha's and of
+the 2024 Player's Handbook.
 
 What an option of a choice asks for is read from `data.prerequisites` of the option (entries with
 `type` `level`, `feature` or `spell`, or an `ability` with a `minimum`) or, in an imported pack,
@@ -141,8 +189,10 @@ Some data fields are not effects:
 - `replaces` of a feature: ids of the features it makes obsolete (the earlier steps of an improving feature). They are hidden
   from the sheet while the character has the new one, unless the person turns them back on.
 - `hiddenByDefault: true` on a feature, trait or feat keeps it off the sheet unless the person turns it on (its effects apply).
-- `gear.bundleSize` on an item (ammunition): how many pieces one unit holds; starting equipment counts pieces and the
-  inventory bundles.
+- `gear.bundleSize` on an item (ammunition): how many pieces the book sells together, at the item's `cost` and `weight`.
+  The inventory counts pieces: adding or buying one of the item puts that many pieces, and a piece weighs the weight
+  divided by it. Before 1.45 the inventory counted bundles: a character saved then keeps the count of a pack's own
+  ammunition as it was (the SRD's is converted), so the person may need to correct it once.
 
 The features of the SRD get theirs from `scripts/srd51/effects.ts`; a feature that offers options
 (a fighting style) has a `choice` over its child features. Class features and subclass features
@@ -210,14 +260,14 @@ read where they are plain (`13 (natural armor)`, `40 ft., fly 60 ft.`), and what
 level or the proficiency bonus (`14 + PB`) is kept as it was written. They are in the
 *Monster* list of the rules page. Definitions the reader uses by itself (sources,
 proficiencies, visions, flags) are not reported. Race variants and dragonmarks become sub-species
-of their race. Background variants and statblocks are reported as not supported yet. Rules the
+of their race. Background variants become options of their background. Statblocks are reported as not supported yet. Rules the
 app cannot apply automatically keep their text, and the report counts them.
 
 The same thing often comes from several books. Entries with one name that say exactly the same
 (text, effects and data, ignoring spacing and curly quotes) are merged into one, and whatever
-referred to the others refers to it. This app follows the 2014 rules, so when something has both a
-2014 and a 2024 version the 2014 one is used and the 2024 one is left out (a checkbox on the packs
-page keeps both); things that exist only in 2024 stay. Items Aurora keeps for its own books (feat
+referred to the others refers to it. When something has both a 2014 and a 2024 version, both are
+kept and each carries its edition in `data.ruleset` (`srd51` or `srd52`): a character is offered
+only the version of its own rules. Things that exist in one edition only are offered to both. Items Aurora keeps for its own books (feat
 unlockers, starting equipment packs) are not imported.
 
 A whole collection can be imported from its index file: the reader follows up to 1500 files, and
@@ -306,7 +356,7 @@ use. They never change an entry's data or effects.
 
 ## Importing a pack again
 
-A pack imported from Aurora keeps where it came from (`source`: the address, or the names of the files), the version of the importer that made it (`importVersion`, compared with `AURORA_IMPORT_VERSION` in `src/import/aurora/index.ts`) and whether the 2024 versions were kept. When the importer is improved, raise the constant: older packs are marked "Needs updating" on the packs page and can be made again with one click. The pack keeps its id, so the characters that use its entries keep working. Raise the constant whenever a change alters what the importer produces.
+A pack imported from Aurora keeps where it came from (`source`: the address, or the names of the files), the version of the importer that made it (`importVersion`, compared with `AURORA_IMPORT_VERSION` in `src/import/aurora/index.ts`). When the importer is improved, raise the constant: older packs are marked "Needs updating" on the packs page and can be made again with one click. The pack keeps its id, so the characters that use its entries keep working. Raise the constant whenever a change alters what the importer produces.
 
 ## Checking the importer against all of Aurora
 

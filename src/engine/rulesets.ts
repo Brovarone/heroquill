@@ -1,39 +1,74 @@
 /** `isGv10Entry` lives in `data/gv10.ts` together with the other gv10 rules. */
-import { isGv10Entry } from "../data/gv10";
+import { GV10_PACK_ID, isGv10Entry } from "../data/gv10";
 
 /**
- * Which rules an entry belongs to. The SRD packs carry their edition in the id prefix (`srd51:`,
- * `srd52:`); a pack the person added (Aurora, homebrew) has any other prefix and belongs to every
- * edition. A character sees its own edition's SRD plus those packs, never the other SRD.
+ * The edition of an entry is decided in two ways, by the helpers below (an id compared with one SRD's prefix, such
+ * as `srd52:`, is a check of one known entry, not of an edition):
+ * - an entry of an SRD pack carries it in the id prefix (`srd51:`, `srd52:`), and no SRD entry sets `data.ruleset`;
+ * - an entry of a pack the person added (Aurora, homebrew) belongs to both editions, unless a book of the other
+ *   edition writes it again under the same name (Aurora's Sage of 2014 and of 2024): then `data.ruleset` names it.
+ */
+type EntryLike = { id: string; data: Record<string, unknown> };
+
+/** The SRD edition of an id (`srd51`, `srd52`), or undefined for an entry of any other pack. */
+export const srdEditionOf = (id: string): string | undefined => /^(srd\d+):/.exec(id)?.[1];
+
+/** Whether an id is an entry of an SRD pack. */
+export const isSrdId = (id: string): boolean => srdEditionOf(id) !== undefined;
+
+/**
+ * The edition an entry is written for (see above): the SRD prefix, else the string `data.ruleset` holds, else undefined
+ * when it serves both. A `data.ruleset` that names no edition is returned as it is and matches no character.
+ */
+export const editionOf = (entry: EntryLike): string | undefined =>
+  srdEditionOf(entry.id) ??
+  (typeof entry.data.ruleset === "string" ? entry.data.ruleset : undefined);
+
+/**
+ * Whether a book wrote an entry for the other edition (`data.ruleset`). Unlike `offeredIn`, a 2014 SRD entry is not
+ * "of the other edition" for a 2024 character here: a list that names it (a subclass's spells) gives its 2024 twin.
+ */
+export const writtenForOther = (entry: EntryLike | undefined, ruleset: string): boolean =>
+  typeof entry?.data.ruleset === "string" && entry.data.ruleset !== ruleset;
+
+/**
+ * Which rules an entry belongs to, by its id alone. A character sees its own edition's SRD plus the packs
+ * the person added, never the other SRD.
  */
 export const inRuleset = (entryId: string, ruleset: string): boolean =>
-  entryId.startsWith(`${ruleset}:`) ||
-  // Packs the person added belong to every edition; the built-in point-buy pack to none of them.
-  (!/^srd\d+:/.test(entryId) && !isGv10Entry(entryId));
+  // The built-in point-buy pack belongs to no edition: only a gv10 character sees it (see offeredIn).
+  (ruleset === GV10_PACK_ID || !isGv10Entry(entryId)) &&
+  (srdEditionOf(entryId) ?? ruleset) === ruleset;
+
+/** Kinds a gv10 character takes only from the packs people added (the SRD's are the 5e ones). */
+const GV10_OWN_KINDS: ReadonlySet<string> = new Set(["class", "subclass", "spell", "feat"]);
+
+type OfferedTo = string | { ruleset: string; system?: string | undefined };
 
 /**
- * Whether an entry is offered to a character. A homebrew point-buy (gv10) character takes the classes,
- * subclasses, spells and feats of the packs people add and none of the SRD's (they are the 5e ones);
- * its breeds come only from its own pack — never the SRD's, even when an SRD breed has the same name;
- * every other kind (items, words such as skills and schools) follows the edition as usual.
+ * Whether an entry is offered to a character of an edition: the entries written for it and those that serve both.
+ * A homebrew point-buy (gv10) character takes the classes, subclasses, spells and feats of the packs people add
+ * and none of the SRD's; its breeds, conditions and weapons/armor come only from its own pack; every other kind
+ * (gear, words such as skills and schools) follows the edition as usual. No 5e character sees the point-buy pack.
  */
-export const inSystem = (
-  entry: { id: string; kind: string },
-  character: { ruleset: string; system?: string | undefined },
+export const offeredIn = (
+  entry: EntryLike & { kind?: string | undefined },
+  owner: OfferedTo,
 ): boolean => {
-  if (character.system !== "gv10") return inRuleset(entry.id, character.ruleset);
-  // Everything the point-buy pack holds; of the rest, what packs people added bring for the kinds
-  // that are the system's own, and the edition's words (skills, schools, damage types…) otherwise.
-  if (isGv10Entry(entry.id)) return true;
-  // A gv10 character chooses a breed only among the GV breeds: the SRD's are never offered,
-  // not even one that shares a name with a GV breed.
-  if (entry.kind === "species") return false;
-  return GV10_OWN_KINDS.has(entry.kind)
-    ? !/^srd\d+:/.test(entry.id)
-    : inRuleset(entry.id, character.ruleset);
+  const ruleset = typeof owner === "string" ? owner : owner.ruleset;
+  const system = typeof owner === "string" ? undefined : owner.system;
+  if (system === "gv10") {
+    if (isGv10Entry(entry.id)) return true;
+    if (entry.kind === "species" || entry.kind === "condition") return false;
+    // Weapons and armor come only from the point-buy pack: the SRD's are the 5e ones.
+    if (entry.kind === "item" && (entry.data.weapon || entry.data.armor)) return false;
+    if (entry.kind && GV10_OWN_KINDS.has(entry.kind)) return !/^srd\d+:/.test(entry.id);
+    return offeredIn(entry, ruleset);
+  }
+  // Reading the rules of the point-buy system (`gv10`) shows its pack and the packs added, never an SRD.
+  if (ruleset !== GV10_PACK_ID && isGv10Entry(entry.id)) return false;
+  return (editionOf(entry) ?? ruleset) === ruleset;
 };
-
-const GV10_OWN_KINDS: ReadonlySet<string> = new Set(["class", "subclass", "spell", "feat"]);
 
 /** The flag that the backgrounds of the 2024 books set: they give the ability increases, so the species gives none. */
 const BACKGROUND_ASI_FLAG = "ID_INTERNAL_GRANTS_BACKGROUND_ASI";
@@ -68,6 +103,22 @@ export function spellFor2024(id: string, index: { has(id: string): boolean }): s
   return twin && index.has(twin) ? twin : id;
 }
 
+/** `value` with every id of the other SRD inside it turned into the same entry of this edition, when it has one. */
+export function inEdition<T>(value: T, ruleset: string, index: { has(id: string): boolean }): T {
+  if (typeof value === "string") {
+    const edition = srdEditionOf(value);
+    if (!edition || edition === ruleset) return value;
+    const twin = `${ruleset}${value.slice(edition.length)}`;
+    return (index.has(twin) ? twin : value) as T;
+  }
+  if (Array.isArray(value)) return value.map((x) => inEdition(x, ruleset, index)) as T;
+  if (value && typeof value === "object")
+    return Object.fromEntries(
+      Object.entries(value).map(([k, x]) => [k, inEdition(x, ruleset, index)]),
+    ) as T;
+  return value;
+}
+
 /** `value` with every 2014 spell id inside it (an effect, a list of ids) turned into the 2024 spell. */
 export function localizeSpells<T>(value: T, index: { has(id: string): boolean }): T {
   if (typeof value === "string") return spellFor2024(value, index) as T;
@@ -84,13 +135,26 @@ export function localizeSpells<T>(value: T, index: { has(id: string): boolean })
  * was written for (`srd51:class/fighter`): the 2024 class of the same name takes it too, as a table plays a 2014
  * subclass on the new class. The subclasses of the SRD itself stay with their own edition's class.
  */
-export function subclassOf(
-  sub: { id: string; parent?: string | undefined },
-  classId: string,
-): boolean {
-  if (sub.parent === classId) return true;
-  return !/^srd\d+:/.test(sub.id) && ownedBy(sub.parent, classId);
+export function subclassOf(sub: SubclassLike, classId: string): boolean {
+  if (writtenForClass(sub, classId)) return true;
+  return !isSrdId(sub.id) && classesOf(sub).some((id) => ownedBy(id, classId));
 }
+
+type SubclassLike = {
+  id: string;
+  parent?: string | undefined;
+  data?: Record<string, unknown> | undefined;
+};
+
+/** Whether a subclass was written for this very class: its parent, or another class its book offers it to (`alsoFor`). */
+export function writtenForClass(sub: SubclassLike, classId: string): boolean {
+  return classesOf(sub).includes(classId);
+}
+
+const classesOf = (sub: SubclassLike): unknown[] => [
+  sub.parent,
+  ...(Array.isArray(sub.data?.alsoFor) ? sub.data.alsoFor : []),
+];
 
 /**
  * Whether the class an entry names as its own (`data.class` of a feature) is one the character has: that class, or

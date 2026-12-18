@@ -56,8 +56,11 @@ export const EFFECT_META: Record<EffectType, EffectMeta> = {
   movement: meta("body", "guided", "Climb, swim, fly or burrow speed."),
   sense: meta("body", "guided", "A sense with a range."),
   size: meta("body", "advanced", "The size of the creature."),
+  baseSpeed: meta("body", "advanced", "A walking speed that replaces a lower one."),
+  carryingCapacity: meta("body", "advanced", "The carrying capacity is multiplied."),
   unarmoredDefense: meta("body", "advanced", "Armor class without armor."),
   unarmedStrike: meta("combat", "advanced", "A natural weapon."),
+  featureWeapon: meta("combat", "advanced", "A weapon the feature makes (a psychic blade)."),
   extraDamage: meta("combat", "advanced", "Damage added to attacks, rolled by a card."),
   extraAttack: meta("combat", "advanced", "More attacks with the Attack action."),
   critRange: meta("combat", "advanced", "The lowest die that is a critical hit."),
@@ -66,6 +69,12 @@ export const EFFECT_META: Record<EffectType, EffectMeta> = {
   tempHp: meta("combat", "advanced", "Grants temporary hit points; the largest amount counts."),
   checkBoost: meta("combat", "advanced", "Add dice to a failed check."),
   grantSpell: meta("magic", "guided", "Gives a spell."),
+  spellList: meta("magic", "advanced", "Adds spells to the list a class picks from."),
+  spellbookSchool: meta(
+    "magic",
+    "advanced",
+    "Free spells of one school in a spellbook, more at some class levels.",
+  ),
   spellDamage: meta("magic", "advanced", "An ability modifier added to spell damage."),
   spellHealing: meta("magic", "advanced", "Changes the healing of spells."),
   uses: meta("resources", "guided", "Uses between rests, ticked off in play."),
@@ -73,19 +82,33 @@ export const EFFECT_META: Record<EffectType, EffectMeta> = {
   resource: meta("resources", "advanced", "A resource with a maximum and a recharge."),
   featureValue: meta("resources", "advanced", "A number a feature shows on the sheet."),
   attunementMax: meta("resources", "advanced", "More than three attuned items."),
-  trait: meta("structure", "guided", "Gives a trait: a named text, with its own effects."),
+  trait: meta(
+    "structure",
+    "guided",
+    "Gives a trait (a named text, with its own effects) or a feat.",
+  ),
   choice: meta("structure", "guided", "The person picks among options."),
   flag: meta("structure", "advanced", "A name other rules can ask for."),
+  spellAbility: meta(
+    "magic",
+    "advanced",
+    "The ability the spells of this entry are cast with, where no class casts them.",
+  ),
   when: meta("structure", "advanced", "Effects that hold only while a requirement does."),
 };
 
 /** Which kinds of entry the id of a field names, when only some do. */
 const REFS: Record<string, readonly EntryKind[]> = {
-  "trait.id": ["trait", "feature"],
+  "trait.id": ["trait", "feature", "feat"],
   "grantSpell.spell": ["spell"],
   "spellDamage.spell": ["spell"],
+  "spellList.spells": ["spell"],
+  "spellList.classes": ["class"],
+  "spellList.fromClasses": ["class"],
   "checkBoost.spends": ["feature", "trait"],
+  "spends.entry": ["feature", "trait", "feat"],
   "weaponMastery.item": ["item"],
+  "featureWeapon.properties": ["property"],
   "choice.spellClass": ["class"],
 };
 
@@ -94,6 +117,7 @@ const SLUGS: Record<string, EntryKind> = {
   "expertise.skill": "skill",
   "modifier.skill": "skill",
   "conditionImmunity.condition": "condition",
+  "spellbookSchool.school": "school",
 };
 
 type Option = Parameters<typeof fieldsOf>[0];
@@ -102,7 +126,12 @@ const literalOf = (option: Option) =>
   (option.entries?.type as { literal?: string } | undefined)?.literal ?? "";
 
 /** Fields of effects that are distances in feet. */
-const DISTANCES = new Set(["movement.feet", "sense.range"]);
+const DISTANCES = new Set([
+  "movement.feet",
+  "sense.range",
+  "featureWeapon.range",
+  "featureWeapon.longRange",
+]);
 
 function refined(type: string, specs: FieldSpec[]): FieldSpec[] {
   return specs.map((spec) => {

@@ -1,6 +1,8 @@
 import type { Effect } from "../../data/schema";
 import { classIdByName, emit } from "./emit";
+import { featureWeaponEffects } from "./featureWeapons";
 import { type Context, FEATURE_TYPES, type Source, ofType } from "./registry";
+import { is2024 } from "./repeats";
 import {
   SCHOOLS,
   abilityFromWord,
@@ -59,10 +61,18 @@ const SUBCLASS_CHOICES: Record<string, string> = {
 };
 
 /** The class an archetype belongs to: the one that has a feature offering archetypes like it. */
-export function archetypeParent(
+export const archetypeParent = (ctx: Context, archetype: Source) =>
+  archetypeParents(ctx, archetype)[0];
+
+/**
+ * Every class that offers an archetype, the one of its own book first (the Armorer of Tasha's is for Tasha's Artificer
+ * and for Eberron's). Which comes first does not depend on the order of the files.
+ */
+export function archetypeParents(
   ctx: Context,
   archetype: Source,
-): { classId: string; flavor: string } | undefined {
+): { classId: string; flavor: string }[] {
+  const found = new Map<string, { classId: string; flavor: string; cls: Source }>();
   for (const cls of ofType(ctx, "Class")) {
     if (!cls.id) continue;
     const seen = new Set<Source>();
@@ -77,18 +87,24 @@ export function archetypeParent(
           rule.type === "Archetype" &&
           selectMatches(rule.supports, archetype)
         )
-          return { classId: cls.id, flavor: rule.name || feature.name };
+          if (!found.has(cls.id))
+            found.set(cls.id, { classId: cls.id, flavor: rule.name || feature.name, cls });
       }
       for (const g of grantedFeatures(ctx, feature)) stack.push(g.feature);
     }
   }
+  const rank = (cls: Source) => (cls.source === archetype.source ? 0 : 1);
+  if (found.size > 0)
+    return [...found.values()]
+      .sort((a, b) => rank(a.cls) - rank(b.cls) || (a.cls.aid < b.cls.aid ? -1 : 1))
+      .map(({ classId, flavor }) => ({ classId, flavor }));
   // A class the app already has is not in the files: the archetype names its kind of choice.
   for (const tag of supportsOf(archetype.el)) {
     const name = SUBCLASS_CHOICES[tag.toLowerCase()];
     const classId = name && ctx.existingByName.get(`class|${name}`);
-    if (classId) return { classId, flavor: tag };
+    if (classId) return [{ classId, flavor: tag }];
   }
-  return undefined;
+  return [];
 }
 
 /** Records which class (and level) each feature belongs to, starting from classes and archetypes. */
@@ -117,7 +133,72 @@ export function claimFeatures(ctx: Context, owners: Map<Source, Owner>): void {
     if (!parent) continue;
     for (const g of grantedFeatures(ctx, arch))
       visit(g.feature, { classId: parent.classId, subclassId: arch.id, level: g.level }, new Set());
+    // What the archetype itself asks to pick (the Genie's kind).
+    for (const rule of readRules(arch.el)) {
+      if (rule.tag !== "select" || !FEATURE_TYPES.has(rule.type)) continue;
+      for (const option of ofType(ctx, rule.type).filter((s) => selectMatches(rule.supports, s)))
+        visit(
+          option,
+          {
+            classId: parent.classId,
+            subclassId: arch.id,
+            ...(rule.level && { level: rule.level }),
+          },
+          new Set(),
+        );
+    }
   }
+}
+
+/**
+ * TEMPORARY: Aurora Legacy offers the Artificer's last two infusions at the 16th level, while its own class table and
+ * the book give them at the 18th. A pull request is open there: remove this once it is merged.
+ */
+const INFUSIONS_AT_18 = new Set([
+  "ID_WOTC_ERLW_CLASS_FEATURE_ARTIFICER_INFUSE_ITEM",
+  "ID_WOTC_TCOE_CLASS_FEATURE_ARTIFICER_INFUSE_ITEM",
+]);
+
+/**
+ * The lists of features a feature asks to pick from (maneuvers, totem spirits, infusions). A list of one with that one
+ * as its default is not a choice: it is given. The "Improvement Option" lists are the app's own ability score
+ * increases. One that comes at a level of the class waits for it (Aurora's `[level:fighter:7]` word).
+ */
+function featureOffers(
+  ctx: Context,
+  offers: ReturnType<typeof mapRules>["offers"],
+  owner: Owner | undefined,
+  source: Source,
+): Effect[] {
+  const classSlug = owner?.classId.split("/")[1];
+  return offers.flatMap(({ rule, options: listed, castWith }, i): Effect[] => {
+    if (castWith || !FEATURE_TYPES.has(rule.type) || /Improvement Option/i.test(rule.supports))
+      return [];
+    // A 2024 list that names the 2014 books too (the maneuvers) offers the 2024 version of what both print.
+    const newer = new Set(is2024(source) ? listed.filter(is2024).map((o) => o.name) : []);
+    const options = listed.filter((o) => is2024(o) || !newer.has(o.name));
+    const from = options.map((o) => o.id).filter((id): id is string => Boolean(id));
+    if (from.length === 0) return [];
+    const given =
+      from.length === 1 && options[0]?.aid === rule.attrs.getAttribute("default")
+        ? (from[0] as `${string}:${string}/${string}`)
+        : undefined;
+    const effect: Effect = given
+      ? { type: "trait", id: given }
+      : {
+          type: "choice",
+          id: `feature-offer-${i + 1}`,
+          choose: rule.number,
+          grants: "trait",
+          from,
+        };
+    const at = rule.level === 16 && INFUSIONS_AT_18.has(source.aid) ? 18 : rule.level;
+    const level =
+      classSlug && at !== undefined && at > (owner?.level ?? 1) ? `[level:${classSlug}:${at}]` : "";
+    const asked = rule.requirements.trim() ? translateRequirement(ctx, rule.requirements) : "";
+    const requires = level && asked ? `${level},(${asked})` : level || asked;
+    return [requires ? { type: "when", requires, effects: [effect] } : effect];
+  });
 }
 
 /** A class feature or archetype feature. */
@@ -146,6 +227,7 @@ export function importFeature(ctx: Context, source: Source, owners: Map<Source, 
     {
       effects: [
         ...(mapped.effects as Effect[]),
+        ...featureOffers(ctx, mapped.offers, owner, source),
         // A feature no class lists (one an optional feature of Tasha's grants) brings the features
         // it is made of, each when its level is reached.
         ...(owner
@@ -163,6 +245,8 @@ export function importFeature(ctx: Context, source: Source, owners: Map<Source, 
         ...(slugify(source.name) === "two-weapon-fighting"
           ? [{ type: "flag", id: "two-weapon-fighting" } as Effect]
           : []),
+        // A weapon the feature makes (the Soulknife's Psychic Blades): only text in Aurora.
+        ...featureWeaponEffects(source.aid),
       ],
     },
   );
@@ -408,8 +492,19 @@ function subclassSpells(ctx: Context, source: Source): { spell: string; classLev
   const visit = (holder: Source, reached: number, path: Set<Source>) => {
     if (path.has(holder)) return;
     for (const rule of readRules(holder.el)) {
-      if (rule.tag !== "grant" || rule.type !== "Spell" || rule.level === undefined) continue;
-      const spell = requirementsMet(rule.requirements) && spellIdOf(ctx, rule.id);
+      if (rule.type !== "Spell" || rule.level === undefined) continue;
+      // A select with a level and a default (Aberrant Mind, Clockwork Soul) gives that spell: one
+      // for each edition, the requirement naming the class feature of its book, which the character has.
+      const given = rule.tag === "select" ? (rule.attrs.getAttribute("default") ?? "") : rule.id;
+      if (rule.tag === "select" ? !given : rule.tag !== "grant") continue;
+      const holds = new Set(
+        (rule.requirements.match(/ID_[A-Z0-9_]+/g) ?? []).filter(
+          (word) => is2024({ source: "", aid: word }) === is2024(source),
+        ),
+      );
+      const spell =
+        requirementsMet(rule.requirements, rule.tag === "select" ? holds : undefined) &&
+        spellIdOf(ctx, given);
       const level = Math.max(rule.level, reached);
       if (spell) found.set(spell, Math.min(level, found.get(spell) ?? level));
     }
@@ -423,7 +518,7 @@ function subclassSpells(ctx: Context, source: Source): { spell: string; classLev
 }
 
 export function importArchetype(ctx: Context, source: Source): void {
-  const parent = archetypeParent(ctx, source);
+  const [parent, ...others] = archetypeParents(ctx, source);
   if (!parent) {
     ctx.result.skipped.Archetype = (ctx.result.skipped.Archetype ?? 0) + 1;
     return;
@@ -483,6 +578,12 @@ export function importArchetype(ctx: Context, source: Source): void {
     }
   }
   const levels = [...rows.values()].sort((a, b) => a.level - b.level);
+  // The rules of the archetype itself that are not a feature at a level: a list to pick from (the Genie's kind).
+  const mapped = mapRules(ctx, source, { idPrefix: "subclass", skipLevelled: true, live: true });
+  const effects = [
+    ...mapped.effects,
+    ...featureOffers(ctx, mapped.offers, { classId: parent.classId }, source),
+  ];
   const kind = casts?.pact
     ? "pact"
     : (casts?.startsAt ?? 1) >= 3
@@ -496,6 +597,7 @@ export function importArchetype(ctx: Context, source: Source): void {
     {
       levels,
       spells,
+      ...(others.length > 0 && { alsoFor: others.map((o) => o.classId) }),
       ...(casts &&
         listClass && {
           spellcasting: {
@@ -508,6 +610,6 @@ export function importArchetype(ctx: Context, source: Source): void {
         }),
     },
     { desc: description(source.el), flavor: parent.flavor },
-    { parent: parent.classId },
+    { parent: parent.classId, effects },
   );
 }

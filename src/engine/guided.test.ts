@@ -188,6 +188,7 @@ describe("character migration", () => {
     };
     const upgraded = parseCharacter(v1);
     expect(upgraded).toMatchObject({
+      // Controllare di volta in volta che lo schema indicato in /src/engie/character sia allineato
       schemaVersion: CHARACTER_SCHEMA_VERSION,
       feats: [],
       story: { ideals: "", notes: "" },

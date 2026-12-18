@@ -1,12 +1,14 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef, useState } from "preact/hooks";
 import { canCustomize } from "../../app/customizeItem";
-import { canEquipGv10Item, putOn, takeOff } from "../../app/equipment";
+import { canEquipGv10Item, putOn, removeItem, takeOff } from "../../app/equipment";
+import { houseRules } from "../../app/houseRules";
 import { useItem } from "../../app/play";
 import { character, content, sheet, updateCharacter } from "../../app/store";
 import { itemData } from "../../data/items";
 import type { InventoryItem } from "../../engine/character";
 import { healingOf, isUsable, itemKind } from "../../engine/gear";
+import { isPotion } from "../../engine/houseRules";
 import {
   BOARD_SLOTS,
   type BoardSlot,
@@ -152,16 +154,19 @@ function SlotPicker() {
                 <b>{nameOf(held)}</b>
                 <span class="equip-detail">{detailOf(held)}</span>
               </div>
-              <button
-                type="button"
-                class="card-btn"
-                onClick={() => {
-                  takeOff(held.itemId);
-                  close();
-                }}
-              >
-                {ui("equip.takeOff")}
-              </button>
+              <span class="equip-choice-buttons">
+                <button
+                  type="button"
+                  class="card-btn"
+                  onClick={() => {
+                    takeOff(held.itemId);
+                    close();
+                  }}
+                >
+                  {ui("equip.takeOff")}
+                </button>
+                <RemoveButton item={held} label />
+              </span>
             </div>
           )}
           {candidates.length === 0 && !held && <p class="muted">{ui("equip.nothing")}</p>}
@@ -215,6 +220,12 @@ function PackRow({ item, mode }: { item: InventoryItem; mode: Mode }) {
     // A thing with a place on the body, or a magic item that gives something while it is worn.
     (itemSlot(entry) !== undefined ||
       (kind === "magic" && !healingOf(entry) && (entry?.effects.length ?? 0) > 0));
+  // The house rule: a 2014 character drinks a potion as a bonus action (the 2024 rules already say so).
+  const potionQuick =
+    mode === "play" &&
+    houseRules.value.potionBonusAction === true &&
+    character.value.ruleset !== "srd52" &&
+    isPotion(item.itemId, Boolean(healingOf(entry)));
   const change = (apply: (found: InventoryItem) => void) =>
     updateCharacter((d) => {
       const found = d.inventory.find((i) => i.itemId === item.itemId);
@@ -223,20 +234,28 @@ function PackRow({ item, mode }: { item: InventoryItem; mode: Mode }) {
 
   return (
     <li class={`equip-pack-row ${canEquipGv10(item.itemId) ? "gv10-proficient" : "gv10-not-proficient"}`}>
-      {entry ? (
-        <button
-          type="button"
-          class="link equip-pack-name"
-          aria-label={`${ui("inv.info")}: ${name}`}
-          onClick={() => {
-            ruleDetail.value = item.itemId;
-          }}
-        >
-          {name}
-        </button>
-      ) : (
-        <span class="equip-pack-name">{name}</span>
-      )}
+      <span class="equip-pack-title">
+        {entry ? (
+          <button
+            type="button"
+            class="link equip-pack-name"
+            aria-label={`${ui("inv.info")}: ${name}`}
+            onClick={() => {
+              ruleDetail.value = item.itemId;
+            }}
+          >
+            {name}
+          </button>
+        ) : (
+          <span class="equip-pack-name">{name}</span>
+        )}
+        {/* At the table how many is beside the name, so a pile of arrows takes no more room than one. */}
+        {mode === "play" && item.quantity > 1 && (
+          <b class="play-item-qty" aria-label={ui("inv.quantity", { name })}>
+            ×{item.quantity}
+          </b>
+        )}
+      </span>
       <span class="equip-pack-buttons">
         {wearable && (
           <button
@@ -258,9 +277,14 @@ function PackRow({ item, mode }: { item: InventoryItem; mode: Mode }) {
             {ui("play.use")}
           </button>
         )}
+        <RemoveButton item={item} />
       </span>
-      <span class="equip-detail equip-pack-detail">{detail}</span>
-      {mode === "sheet" ? (
+      <span class="equip-detail equip-pack-detail">
+        {potionQuick
+          ? [detail, ui("house.potionBonusAction.tag")].filter(Boolean).join(" · ")
+          : detail}
+      </span>
+      {mode === "sheet" && (
         <span class="qty">
           <button
             type="button"
@@ -289,10 +313,27 @@ function PackRow({ item, mode }: { item: InventoryItem; mode: Mode }) {
             +
           </button>
         </span>
-      ) : (
-        item.quantity > 1 && <b class="play-item-qty">×{item.quantity}</b>
       )}
     </li>
+  );
+}
+
+/** Takes an item out of the inventory; the notice below offers to put it back. */
+function RemoveButton({ item, label }: { item: InventoryItem; label?: boolean }) {
+  const name = nameOf(item);
+  return (
+    <button
+      type="button"
+      class={label ? "card-btn" : "equip-remove"}
+      aria-label={`${ui("equip.discard")}: ${name}`}
+      title={ui("equip.discard")}
+      onClick={() => {
+        picking.value = undefined;
+        removeItem(item.itemId, name);
+      }}
+    >
+      {label ? ui("equip.discard") : "×"}
+    </button>
   );
 }
 

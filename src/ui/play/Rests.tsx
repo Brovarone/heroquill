@@ -1,10 +1,12 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
+import { houseRules } from "../../app/houseRules";
 import { addLog, changePlay, vitals } from "../../app/play";
 import { character, content, sheet } from "../../app/store";
 import { exhaustionLevel } from "../../engine/exhaustion";
 import { gv10ShortRest, spellActions } from "../../engine/gv10/round";
-import { longRest, shortRest } from "../../engine/play";
+import { quickRestHealing } from "../../engine/houseRules";
+import { applyHealing, currentHp, longRest, shortRest } from "../../engine/play";
 import { ui } from "../../i18n/ui";
 import { Panel } from "../sheet/parts";
 import { prepareAsked, preparingCasters } from "./PrepareSpells";
@@ -12,6 +14,10 @@ import { FlameIcon, MoonIcon } from "./icons";
 
 /** The long rest is asked about in a dialog of the app, not in the browser's own box. */
 const longRestAsked = signal(false);
+
+/** A long rest gives back every hit die in 2024, half of them in 2014. */
+const allHitDiceBack = () => character.value.ruleset === "srd52";
+const hitDiceBack = () => ui(allHitDiceBack() ? "play.restChipAllDice" : "play.restChipDice");
 
 /** Short and long rest: what each gives back to this character, and the buttons to take them. */
 export function Rests() {
@@ -25,7 +31,10 @@ export function Rests() {
   const shortSome = s.resources.filter((r) => r.shortRegain !== undefined);
   const hasSlots = s.spellcasters.length > 0;
 
+  // The house rule: half the hit points back, without spending hit dice.
+  const quick = houseRules.value.quickRests === true;
   const shortChips = [
+    ...(quick ? [ui("house.quickRests.chip", { n: quickRestHealing(v.max) })] : []),
     ...(recovers === "none"
       ? []
       : [ui(recovers === "pact" ? "play.restChipPact" : "play.restChipSlots")]),
@@ -34,11 +43,13 @@ export function Rests() {
   const longChips = [
     ui("play.restChipHp"),
     ...(hasSlots ? [ui("play.restChipSlots")] : []),
-    ui("play.restChipDice"),
+    hitDiceBack(),
     ...(s.resources.length > 0 ? [ui("play.restChipUses")] : []),
   ];
 
   const takeShort = () => {
+    // What the quick rest really healed: nothing at full hit points or after three failed death saves.
+    let healed = 0;
     changePlay((p) => {
       const rested = shortRest(
         p,
@@ -47,19 +58,28 @@ export function Rests() {
         shortSome.map((r) => ({ id: r.id, count: r.shortRegain ?? 0 })),
       );
       // A point-buy character also gets back a quarter of its hit points and of its pools, and its spells to recover.
-      if (!s.gv10) return rested;
-      return gv10ShortRest(
-        rested,
-        {
-          hpMax: v.max,
-          pools: s.resources
-            .filter((r) => r.reserve === "pm" || r.reserve === "pd")
-            .map((r) => ({ id: r.id, max: r.max })),
-        },
-        (spell) => spellActions(content.value?.index.get(spell)?.data),
-      );
+      let afterGV10 = rested;
+      if (s.gv10) {
+        afterGV10 = gv10ShortRest(
+          rested,
+          {
+            hpMax: v.max,
+            pools: s.resources
+              .filter((r) => r.reserve === "pm" || r.reserve === "pd")
+              .map((r) => ({ id: r.id, max: r.max })),
+          },
+          (spell) => spellActions(content.value?.index.get(spell)?.data),
+        );
+      }
+      if (!quick) return afterGV10;
+      const after = applyHealing(afterGV10, v.max, quickRestHealing(v.max));
+      healed = currentHp(after, v.max) - currentHp(afterGV10, v.max);
+      return after;
     });
-    addLog({ label: ui("play.shortRestLog"), detail: "" });
+    addLog({
+      label: ui("play.shortRestLog"),
+      detail: healed > 0 ? ui("house.quickRests.chip", { n: healed }) : "",
+    });
   };
 
   return (
@@ -73,7 +93,7 @@ export function Rests() {
             <b class="feat-name">{ui("play.shortRest")}</b>
             <span class="card-meta">{ui("play.restShortTime")}</span>
           </div>
-          <p class="rest-text">{ui("play.shortRestHint")}</p>
+          <p class="rest-text">{ui(quick ? "house.quickRests.hint" : "play.shortRestHint")}</p>
           {shortChips.length > 0 && (
             <ul class="plain rest-chips">
               {shortChips.map((chip) => (
@@ -140,7 +160,7 @@ function LongRestDialog() {
   const effects = [
     ui("play.restChipHp"),
     ui("play.restChipSlots"),
-    ui("play.restChipDice"),
+    hitDiceBack(),
     ui("play.restChipUses"),
     ui("play.longRestDeath"),
     ui("play.longRestEnds"),
@@ -182,7 +202,12 @@ function LongRestDialog() {
               class="card-btn card-primary"
               onClick={() => {
                 if (v)
-                  changePlay((p) => longRest(p, v.hitDice, { grantsInspiration: resourceful }));
+                  changePlay((p) =>
+                    longRest(p, v.hitDice, {
+                      grantsInspiration: resourceful,
+                      allHitDice: allHitDiceBack(),
+                    }),
+                  );
                 addLog({ label: ui("play.longRestLog"), detail: "" });
                 close();
                 // The step after the rest: a reminder to change the spells that are prepared.

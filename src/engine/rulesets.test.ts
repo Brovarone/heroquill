@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { inRuleset, inSystem, isBackgroundOf2024, subclassOf } from "./rulesets";
+import {
+  editionOf,
+  inRuleset,
+  isBackgroundOf2024,
+  isSrdId,
+  offeredIn,
+  srdEditionOf,
+  subclassOf,
+  writtenForOther,
+} from "./rulesets";
 
 describe("rulesets", () => {
   it("shows a character its own SRD and the packs, never the other SRD", () => {
@@ -10,21 +19,30 @@ describe("rulesets", () => {
 
   it("offers a gv10 character only the GV breeds, never the SRD's", () => {
     const gv10 = { ruleset: "srd51", system: "gv10" as const };
-    expect(inSystem({ id: "gv10:species/elfo", kind: "species" }, gv10)).toBe(true);
-    expect(inSystem({ id: "srd51:species/elf", kind: "species" }, gv10)).toBe(false);
-    expect(inSystem({ id: "srd52:species/elf", kind: "species" }, gv10)).toBe(false);
+    const e = (id: string, kind: string, data: Record<string, unknown> = {}) => ({ id, kind, data });
+    expect(offeredIn(e("gv10:species/elfo", "species"), gv10)).toBe(true);
+    expect(offeredIn(e("srd51:species/elf", "species"), gv10)).toBe(false);
+    expect(offeredIn(e("srd52:species/elf", "species"), gv10)).toBe(false);
     // Same name, different pack: only the GV one is offered.
-    expect(inSystem({ id: "srd51:species/elfo", kind: "species" }, gv10)).toBe(false);
-    // Other kinds keep following the edition as usual.
-    expect(inSystem({ id: "srd51:item/longsword", kind: "item" }, gv10)).toBe(true);
-    expect(inSystem({ id: "srd52:item/longsword", kind: "item" }, gv10)).toBe(false);
+    expect(offeredIn(e("srd51:species/elfo", "species"), gv10)).toBe(false);
+    // Weapons and armor come only from the GV pack; other items follow the edition as usual.
+    expect(offeredIn(e("gv10:item/spada", "item", { weapon: {} }), gv10)).toBe(true);
+    expect(offeredIn(e("srd51:item/longsword", "item", { weapon: {} }), gv10)).toBe(false);
+    expect(offeredIn(e("srd51:item/rope", "item"), gv10)).toBe(true);
+    expect(offeredIn(e("srd52:item/rope", "item"), gv10)).toBe(false);
   });
 
-  it("keeps the SRD breeds for a 5e character", () => {
+  it("keeps the SRD breeds for a 5e character and hides the point-buy pack", () => {
     const five = { ruleset: "srd51", system: undefined };
-    expect(inSystem({ id: "srd51:species/elf", kind: "species" }, five)).toBe(true);
-    expect(inSystem({ id: "srd52:species/elf", kind: "species" }, five)).toBe(false);
-    expect(inSystem({ id: "gv10:species/elfo", kind: "species" }, five)).toBe(false);
+    const e = (id: string, kind: string) => ({ id, kind, data: {} });
+    expect(offeredIn(e("srd51:species/elf", "species"), five)).toBe(true);
+    expect(offeredIn(e("srd52:species/elf", "species"), five)).toBe(false);
+    expect(offeredIn(e("gv10:species/elfo", "species"), five)).toBe(false);
+    expect(inRuleset("gv10:species/elfo", "srd51")).toBe(false);
+    // Reading the rules of the point-buy system shows its pack, never an SRD.
+    expect(offeredIn(e("gv10:species/elfo", "species"), "gv10")).toBe(true);
+    expect(offeredIn(e("srd51:species/elf", "species"), "gv10")).toBe(false);
+    expect(offeredIn(e("imp1:species/elf", "species"), "gv10")).toBe(true);
   });
 
   it("gives a subclass of a book to the 2014 class and to the 2024 class of the same name", () => {
@@ -40,6 +58,33 @@ describe("rulesets", () => {
     const srd52 = { id: "srd52:subclass/champion", parent: "srd52:class/fighter" };
     expect(subclassOf(srd52, "srd52:class/fighter")).toBe(true);
     expect(subclassOf(srd52, "srd51:class/fighter")).toBe(false);
+  });
+
+  it("decides the edition of an entry by its SRD prefix, else by what a book wrote", () => {
+    const srd = { id: "srd52:spell/fireball", data: {} };
+    const sage2014 = { id: "imp1:background/sage", data: { ruleset: "srd51" } };
+    const both = { id: "imp1:feat/alert", data: {} };
+    expect(srdEditionOf("srd51:class/wizard")).toBe("srd51");
+    expect(srdEditionOf("imp1:class/wizard")).toBeUndefined();
+    expect(isSrdId("srd52:item/arrows")).toBe(true);
+    expect(isSrdId("imp1:item/arrow")).toBe(false);
+    expect(editionOf(srd)).toBe("srd52");
+    expect(editionOf(sage2014)).toBe("srd51");
+    expect(editionOf(both)).toBeUndefined();
+    expect(offeredIn(srd, "srd52")).toBe(true);
+    expect(offeredIn(srd, "srd51")).toBe(false);
+    expect(offeredIn(sage2014, "srd52")).toBe(false);
+    expect(offeredIn(both, "srd52")).toBe(true);
+  });
+
+  it("counts only what a book wrote for the other edition as of the other edition in a list", () => {
+    // A 2014 SRD spell named by a list stays for a 2024 character: it gets the 2024 twin.
+    expect(writtenForOther({ id: "srd51:spell/shield", data: {} }, "srd52")).toBe(false);
+    expect(writtenForOther({ id: "imp1:spell/x", data: { ruleset: "srd51" } }, "srd52")).toBe(true);
+    expect(writtenForOther({ id: "imp1:spell/x", data: { ruleset: "srd52" } }, "srd52")).toBe(
+      false,
+    );
+    expect(writtenForOther(undefined, "srd52")).toBe(false);
   });
 
   it("knows a background of the 2024 books by the flag it sets", () => {

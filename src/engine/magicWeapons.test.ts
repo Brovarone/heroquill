@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Effect, Entry } from "../data/schema";
 import { srd51Index } from "../test/srd51";
+import { bothIndex } from "../test/srd52";
 import { type InventoryItem, createCharacter } from "./character";
 import { createPlayState } from "./character";
 import { deriveSheet } from "./derive";
@@ -82,6 +83,24 @@ describe("Shillelagh", () => {
     expect(dagger).toMatchObject({ ability: "str", magical: false });
     expect(dagger?.shillelagh).toBeUndefined();
     expect(dagger?.canShillelagh).toBeUndefined();
+  });
+
+  it("grows with the level of a 2024 character, held in one hand or two, and not in 2014", () => {
+    const damages = (ruleset: "srd51" | "srd52", level: number) => {
+      const c = createCharacter(ruleset);
+      c.classes = [{ classId: `${ruleset}:class/druid`, level }];
+      c.abilityBase = { str: 10, dex: 10, con: 10, int: 10, wis: 16, cha: 10 };
+      const itemId = `${ruleset}:item/quarterstaff`;
+      c.inventory = [{ itemId, quantity: 1, equipped: true }];
+      c.play.shillelagh = itemId;
+      const a = deriveSheet(c, bothIndex).attacks[0];
+      return [a?.ability, a?.damage?.dice, a?.twoHandedDamage?.dice];
+    };
+    expect(damages("srd52", 4)).toEqual(["wis", "1d8", "1d8"]);
+    expect(damages("srd52", 5)).toEqual(["wis", "1d10", "1d10"]);
+    expect(damages("srd52", 11)).toEqual(["wis", "1d12", "1d12"]);
+    expect(damages("srd52", 17)).toEqual(["wis", "2d6", "2d6"]);
+    expect(damages("srd51", 17)).toEqual(["wis", "1d8", "1d8"]);
   });
 
   it("is on one weapon only", () => {
@@ -252,6 +271,17 @@ describe("the spell Magic Weapon, in Play", () => {
   it("is offered to a character who has the spell, and to nobody else", () => {
     expect(of(paladin(), sword)?.canMagicWeapon).toBe(true);
     expect(of(paladin(undefined, false), sword)?.canMagicWeapon).toBeUndefined();
+  });
+
+  it("is offered to a 2024 character who has it prepared", () => {
+    const c = createCharacter("srd52");
+    c.classes = [{ classId: "srd52:class/paladin", level: 5 }];
+    c.abilityBase = { str: 16, dex: 10, con: 10, int: 10, wis: 10, cha: 14 };
+    c.inventory = [{ itemId: "srd52:item/longsword", quantity: 1, equipped: true }];
+    const prepared = ["srd52:spell/magic-weapon"];
+    expect(deriveSheet(c, bothIndex).attacks[0]?.canMagicWeapon).toBeUndefined();
+    c.spells["srd52:class/paladin"] = { cantrips: [], known: [], prepared };
+    expect(deriveSheet(c, bothIndex).attacks[0]?.canMagicWeapon).toBe(true);
   });
 
   it("is ended by any rest, and is kept between 1 and 3", () => {

@@ -8,7 +8,7 @@ import { character, content, sheet } from "../app/store";
 import { itemData } from "../data/items";
 import { type Coins, canPay } from "../engine/coins";
 import { proficiencyKeys } from "../engine/equipment";
-import { healingOf, itemKind, packContents, priceOf } from "../engine/gear";
+import { bundleSizeOf, healingOf, itemKind, packContents, priceOf } from "../engine/gear";
 import {
   ITEM_FILTERS,
   type ItemFilter,
@@ -17,6 +17,7 @@ import {
   searchItems,
   splitQuantity,
 } from "../engine/itemSearch";
+import { offeredIn } from "../engine/rulesets";
 import { type UiKey, ui } from "../i18n/ui";
 import { itemFacts, itemTag } from "./ItemTag";
 import { coinsText, copperText } from "./coinText";
@@ -72,6 +73,7 @@ function Row({
     rarity = undefined;
   }
   const isPack = entry ? packContents(entry).length > 0 : false;
+  const bundle = bundleSizeOf(entry);
   const meta = [tag, facts, exotic, rarity].filter(Boolean).join(" · ");
   // What a potion gives back when drunk, as the book writes it: "2d4 + 2".
   const heal = healingOf(entry)?.replace(/([+-])/, " $1 ");
@@ -95,6 +97,7 @@ function Row({
         {meta && <span class="picker-meta">{meta}</span>}
         {heal && <span class="picker-heal">{ui("picker.heals", { dice: heal })}</span>}
         {isPack && <span class="picker-meta">{ui("picker.pack")}</span>}
+        {bundle > 1 && <span class="picker-meta">{ui("picker.bundle", { count: bundle })}</span>}
         {price !== undefined && (
           <span class="picker-price" data-short={affordable ? undefined : ""}>
             {copperText(price)}
@@ -210,20 +213,19 @@ export function ItemPickerDialog() {
 
   const options = useMemo<ItemOption[]>(() => {
     if (!c) return [];
-    return [...c.index.values()]
-      .filter((e) => e.kind === "item")
-      .filter((e) => {
-        const kind = itemKind(e);
-        if (kind === "enchantment") return false;
-        // In gv10 si vedono solo armi e armature del pack gv10, mai quelle delle srd.
-        if (isGv10 && (kind === "weapon" || kind === "armor")) return e.id.startsWith("gv10:");
-        return e.id.startsWith("srd51:") || !/^srd\d+:/.test(e.id);
-      })
-      .flatMap((e) => {
-        const kind = itemKind(e);
-        return [{ id: e.id, name: c.name(e.id), kind, homebrew: isHomebrewId(e.id) }];
-      });
-  }, [c, isGv10]);
+    return (
+      [...c.index.values()]
+        // The items of the SRD of the character's edition and of the packs added; of an item that a book has in
+        // both editions, the version of the character's.
+        .filter((e) => e.kind === "item" && offeredIn(e, character.value))
+        .flatMap((e) => {
+          const kind = itemKind(e);
+          return kind === "enchantment"
+            ? []
+            : [{ id: e.id, name: c.name(e.id), kind, homebrew: isHomebrewId(e.id) }];
+        })
+    );
+  }, [c, character.value]);
 
   const held = sheet.value ? proficiencyKeys(sheet.value.proficiencies) : undefined;
   const ch = character.value;
@@ -275,27 +277,35 @@ export function ItemPickerDialog() {
   const freeName = freeItemName(query);
   const inventory = character.value.inventory;
   const have = (id: string) => inventory.find((i) => i.itemId === id)?.quantity ?? 0;
+  // How many of an item the buttons add or buy. Ammunition is sold in bundles: with no count typed, one bundle; a
+  // typed count ("30 arrows") is of pieces, rounded up to whole bundles (two bundles, 40 arrows).
+  const amountOf = (id: string) => {
+    const bundle = bundleSizeOf(c?.index.get(id));
+    return bundle > 1 && query !== typed.trim() ? Math.ceil(quantity / bundle) : quantity;
+  };
 
   const add = (id: string, amount: number) => {
     addItem(id, amount);
     const name = c?.name(id) ?? id;
     setUndo(undefined);
-    setSaid(ui("picker.added", { name, count: amount }));
+    setSaid(ui("picker.added", { name, count: amount * bundleSizeOf(c?.index.get(id)) }));
   };
   const buy = (id: string, amount: number) => {
     const done = buyItem(id, amount);
     if (!done) return;
     const name = c?.name(id) ?? id;
+    // A bundle of ammunition is bought whole: the message counts the pieces.
+    const pieces = amount * bundleSizeOf(c?.index.get(id));
     setUndo(() => done.undo);
     setSaid(
       coinsText(done.change)
         ? ui("picker.bought.change", {
             name,
-            count: amount,
+            count: pieces,
             price: copperText(done.price),
             change: coinsText(done.change),
           })
-        : ui("picker.bought", { name, count: amount, price: copperText(done.price) }),
+        : ui("picker.bought", { name, count: pieces, price: copperText(done.price) }),
     );
   };
   const addFree = () => {
@@ -314,7 +324,7 @@ export function ItemPickerDialog() {
         option={o}
         have={have(o.id)}
         base={base.current.get(o.id) ?? 0}
-        amount={quantity}
+        amount={amountOf(o.id)}
         coins={character.value.coins}
         onAdd={add}
         onBuy={buy}
@@ -362,7 +372,7 @@ export function ItemPickerDialog() {
               e.preventDefault();
               const first = recent[0] ?? shownRest[0];
               if (first) {
-                add(first.id, quantity);
+                add(first.id, amountOf(first.id));
                 setTyped("");
               } else addFree();
             }}

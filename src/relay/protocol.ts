@@ -125,6 +125,15 @@ export type ByeReason =
   | "too-fast"
   | "replaced";
 
+/** The reasons that leave nothing to come back to: the room is gone, or it has no place for who asks. */
+export const isFinal = (reason: ByeReason | undefined): boolean =>
+  reason === "closed" ||
+  reason === "no-room" ||
+  reason === "expired" ||
+  reason === "kicked" ||
+  reason === "bad-secret" ||
+  reason === "full";
+
 export type ClientMessage =
   | { t: "hello"; v: number; role: "dm"; secret: string }
   | { t: "hello"; v: number; role: "player"; name: string; seat?: string; token?: string }
@@ -138,6 +147,8 @@ export type ClientMessage =
   | { t: "answer"; id: string; accepted: boolean; result?: number }
   /** A line from a player to the DM, and to nobody else. */
   | { t: "say"; text: string }
+  /** A player leaves the table for good: the seat is free for another. */
+  | { t: "leave" }
   | { t: "close" }
   | { t: "ping" };
 
@@ -161,7 +172,8 @@ export type ServerMessage =
       tracker?: TrackerView;
       dmOnline: boolean;
     }
-  | { t: "presence"; seat: string; name: string; online: boolean }
+  /** `gone`: the seat is not theirs any more (they left, or another took it). */
+  | { t: "presence"; seat: string; name: string; online: boolean; gone?: boolean }
   | { t: "dm"; online: boolean }
   | { t: "card"; seat: string; card: PlayerCard }
   | { t: "roll"; seat: string; roll: SharedRoll }
@@ -464,6 +476,8 @@ export function parseClientMessage(text: string): ClientMessage | undefined {
     }
     case "close":
       return { t: "close" };
+    case "leave":
+      return { t: "leave" };
     case "ping":
       return { t: "ping" };
     default:

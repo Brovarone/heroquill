@@ -12,7 +12,9 @@ import {
   saveStatus,
   shareNotice,
   startNewCharacter,
+  tabCopy,
   undoDelete,
+  unreadableCharacter,
 } from "../app/store";
 import { transferDialog } from "../app/transferState";
 import { ui } from "../i18n/ui";
@@ -79,7 +81,12 @@ export function CharacterBar() {
         <select
           id="character-select"
           value={current.id}
-          onChange={(e) => void openCharacter(e.currentTarget.value)}
+          onChange={async (e) => {
+            const select = e.currentTarget;
+            await openCharacter(select.value);
+            // The one that stayed open, when it could not be saved: nothing else would draw the menu again.
+            select.value = character.value.id;
+          }}
         >
           {options.map((s) => (
             <option key={s.id} value={s.id}>
@@ -160,6 +167,16 @@ export function CharacterBar() {
             packs: importNotice.value.packs ?? 0,
           })}
         </output>
+      )}
+      {tabCopy.value && (
+        <p class="note" role="alert">
+          {ui("bar.tabCopy", { name: tabCopy.value })}
+        </p>
+      )}
+      {unreadableCharacter.value && (
+        <p class="note" role="alert">
+          {ui("bar.unreadable", { name: unreadableCharacter.value })}
+        </p>
       )}
       {importFailed.value && (
         <p class="note" role="alert">

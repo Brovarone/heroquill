@@ -42,6 +42,102 @@ describe("class resources", () => {
     });
   });
 
+  it("makes no second counter for a feature the class table counts, whatever uses it says", () => {
+    // A book's Lay on Hands with uses of its own (a pack adds them to the SRD's): the pool stays one.
+    const id = "srd51:feature/lay-on-hands";
+    const hands = index.get(id);
+    if (!hands) throw new Error(id);
+    const withUses = new Map(index);
+    withUses.set(id, {
+      ...hands,
+      effects: [
+        ...hands.effects,
+        { type: "uses", term: { classLevel: "paladin" }, recharge: "long" },
+      ],
+    });
+    const c = createCharacter("srd51");
+    c.classes = [{ classId: "srd51:class/paladin", level: 3 }];
+    const sheet = deriveSheet(c, withUses);
+    expect(sheet.resources.filter((r) => r.kind === "layOnHands")).toHaveLength(1);
+    expect(sheet.resources.some((r) => r.entry === id)).toBe(false);
+  });
+
+  it("counts the steps of uses in the class they name, not in the one that gives the feature", () => {
+    // Harness Divine Power as Aurora writes it, put on a fighter's feature: 1 use, 2 from the 6th cleric level.
+    const id = "srd51:feature/fighter-fighting-style";
+    const style = index.get(id);
+    if (!style) throw new Error(id);
+    const withUses = new Map(index);
+    withUses.set(id, {
+      ...style,
+      effects: [
+        ...style.effects,
+        { type: "uses", term: 1, recharge: "long", minLevel: 1, levelIn: "cleric" },
+        { type: "uses", term: 2, recharge: "long", minLevel: 6, levelIn: "cleric" },
+      ],
+    });
+    const uses = (fighter: number, cleric: number) => {
+      const c = createCharacter("srd51");
+      c.classes = [
+        { classId: "srd51:class/fighter", level: fighter },
+        { classId: "srd51:class/cleric", level: cleric },
+      ];
+      return deriveSheet(c, withUses).resources.find((r) => r.entry === id)?.max;
+    };
+    expect(uses(6, 2)).toBe(1);
+    expect(uses(2, 6)).toBe(2);
+  });
+
+  it("takes what a feature spends from the uses of the entry it names", () => {
+    // A pool of four dice on one feature, and a power that takes two of them.
+    const poolId = "srd51:feature/fighter-fighting-style";
+    const powerId = "srd51:feature/second-wind";
+    const pool = index.get(poolId);
+    const power = index.get(powerId);
+    if (!pool || !power) throw new Error(poolId);
+    const withSpends = new Map(index);
+    withSpends.set(poolId, {
+      ...pool,
+      effects: [...pool.effects, { type: "uses", term: 4, recharge: "long" }],
+    });
+    withSpends.set(powerId, {
+      ...power,
+      effects: [...power.effects, { type: "spends", entry: poolId, cost: 2 }],
+    });
+    const c = createCharacter("srd51");
+    c.classes = [{ classId: "srd51:class/fighter", level: 1 }];
+    const sheet = deriveSheet(c, withSpends);
+    expect(sheet.spends[powerId]).toEqual({
+      entry: powerId,
+      pool: undefined,
+      from: poolId,
+      cost: 2,
+      resource: `uses:${poolId}`,
+    });
+  });
+
+  it("spends from a counter as the person set it in the sheet", () => {
+    // The pool has no uses in the data; the power spends from it.
+    const poolId = "srd51:feature/fighter-fighting-style";
+    const powerId = "srd51:feature/second-wind";
+    const power = index.get(powerId);
+    if (!power) throw new Error(powerId);
+    const withSpends = new Map(index);
+    withSpends.set(powerId, {
+      ...power,
+      effects: [...power.effects, { type: "spends", entry: poolId }],
+    });
+    const c = createCharacter("srd51");
+    c.classes = [{ classId: "srd51:class/fighter", level: 1 }];
+    expect(deriveSheet(c, withSpends).spends[powerId]).toBeUndefined();
+    // Uses given in the sheet make the counter the power takes from.
+    c.featureSettings = { [poolId]: { uses: 3 } };
+    expect(deriveSheet(c, withSpends).spends[powerId]?.resource).toBe(`uses:${poolId}`);
+    // Uses taken away leave nothing to spend.
+    c.featureSettings = { [poolId]: { uses: 0 } };
+    expect(deriveSheet(c, withSpends).spends[powerId]).toBeUndefined();
+  });
+
   it("counts a barbarian's rages and shows the rage damage", () => {
     const sheet = hero([{ id: "barbarian", level: 3 }]);
     expect(sheet.resources).toEqual([

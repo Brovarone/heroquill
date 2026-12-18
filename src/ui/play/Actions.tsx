@@ -9,13 +9,13 @@ import {
 } from "../../engine/actions";
 import { resourceLeft, setResourceUsed } from "../../engine/play";
 import { type ClassResource, resourcesByEntry } from "../../engine/resources";
-import { canSpend, spendPool } from "../../engine/spends";
+import { canSpend, spendPool, spendsOwnFirst } from "../../engine/spends";
 import { type UiKey, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
 import { reserveName } from "../reserveName";
 import { ruleDetail } from "../rules/EntryDetail";
 import { Panel } from "../sheet/parts";
-import { ResourceControl } from "./ResourceControl";
+import { ResourceControl, resourceLabel } from "./ResourceControl";
 import { CombatIcon, SaveIcon, StarIcon } from "./icons";
 
 const ICON = { action: CombatIcon, bonus: StarIcon, reaction: SaveIcon } as const;
@@ -48,8 +48,10 @@ function ActionCard({
   const play = character.value.play;
   const Icon = ICON[activation];
   const name = c.name(id);
-  const spend = s.spends[id];
-  const pool = spend && s.resources.find((r) => r.id === spend.resource);
+  const wanted = s.spends[id];
+  const pool = wanted && s.resources.find((r) => r.id === wanted.resource);
+  // A pool the person took away in the sheet (its uses set to 0) leaves nothing to spend.
+  const spend = pool ? wanted : undefined;
   const single = counters.length === 1 ? counters[0] : undefined;
   const takesUse = !spend && single && !single.pool && !single.unlimited ? single : undefined;
   const holdsBreath = (c.index.get(id)?.data as { traitSpecific?: { breathWeapon?: unknown } })
@@ -58,13 +60,19 @@ function ActionCard({
     id === "srd51:trait/breath-weapon" || holdsBreath ? breathWeaponOf(s, c.index) : undefined;
   const heal = s.selfHeals[id];
 
+  // A use of its own that the next press takes instead of the cost (Psychic Whispers, once free).
+  const ownFirst =
+    spend && spendsOwnFirst(play, spend, s.resources)
+      ? s.resources.find((r) => r.id === spend.own?.resource)
+      : undefined;
+  const shown = ownFirst ?? pool;
   let usable = true;
   let left = 0;
   let total = 0;
-  if (spend && pool) {
+  if (spend && shown) {
     usable = canSpend(play, spend, s.resources);
-    left = resourceLeft(play, pool.id, pool.max);
-    total = pool.max;
+    left = resourceLeft(play, shown.id, shown.max);
+    total = shown.max;
   } else if (takesUse) {
     left = resourceLeft(play, takesUse.id, takesUse.max);
     total = takesUse.max;
@@ -121,10 +129,14 @@ function ActionCard({
               {spend && pool && (
                 <small>
                   {ui("play.actionCost", {
-                    cost: `−${spend.cost}`,
-                    pool: spend.reserve
-                      ? reserveName(spend.reserve).toLowerCase()
-                      : ui(`resource.${spend.pool}` as UiKey).toLowerCase(),
+                    cost: `−${ownFirst ? 1 : spend.cost}`,
+                    pool: ownFirst
+                      ? resourceLabel(ownFirst)
+                      : spend.from
+                        ? resourceLabel(pool)
+                        : spend.reserve
+                          ? reserveName(spend.reserve).toLowerCase()
+                          : ui(`resource.${spend.pool}` as UiKey).toLowerCase(),
                   })}
                 </small>
               )}
@@ -159,6 +171,11 @@ function ActionCard({
           {!spend &&
             counters.length > 0 &&
             counters.filter((r) => r !== takesUse).map((r) => <ResourceControl key={r.id} r={r} />)}
+          {/* Its own uses, which the button takes as well (Harness Divine Power). */}
+          {spend?.own?.mode === "too" &&
+            counters
+              .filter((r) => r.id === spend.own?.resource)
+              .map((r) => <ResourceControl key={r.id} r={r} />)}
         </div>
       )}
     </li>

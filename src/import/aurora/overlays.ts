@@ -38,8 +38,36 @@ function plainFeatureValues(effects: Effect[]): Effect[] {
       e.type === "featureValue" && typeof e.term === "object" && "text" in e.term ? [e.name] : [],
     ),
   );
+  // The size of a die: the entry of the app has its dice already (the breath weapon's).
   return effects.filter(
-    (e) => e.type === "featureValue" && !words.has(e.name) && !AURORA_DATA_ERRORS.has(e.name),
+    (e) =>
+      e.type === "featureValue" &&
+      !words.has(e.name) &&
+      !AURORA_DATA_ERRORS.has(e.name) &&
+      !/\bdic?e[: ]size$/.test(e.name),
+  );
+}
+
+/**
+ * The kinds of effect Aurora may add to an entry of the app that has none of that kind: what the
+ * book says the feature gives (Druidic's language, the one use of Holy Nimbus) and the SRD data left
+ * in its text. A kind the entry already has stays as the entry says, so nothing is counted twice.
+ */
+const ADDED_KINDS = new Set(["proficiency", "uses"]);
+
+function missingKinds(own: Effect[], mapped: Effect[]): Effect[] {
+  const kinds = new Set(own.map((e) => e.type));
+  // A spell cast without a slot brings its own uses (Signature Spells): a count would be a second one.
+  const freeCast = own.some(
+    (e) => (e.type === "choice" || e.type === "grantSpell") && (e.free || e.atWill),
+  );
+  // A count that grows with the level is one the class table of the app keeps (rages), if any.
+  const stepped = mapped.some((e) => e.type === "uses" && e.minLevel !== undefined);
+  return mapped.filter(
+    (e) =>
+      ADDED_KINDS.has(e.type) &&
+      !kinds.has(e.type) &&
+      !(e.type === "uses" && (freeCast || stepped)),
   );
 }
 
@@ -75,9 +103,12 @@ export function collectOverlays(ctx: Context, options: AuroraOptions): Record<st
     const names = new Set(
       entry.effects.flatMap((e) => (e.type === "featureValue" ? [e.name] : [])),
     );
-    const effects = plainFeatureValues(mapped).filter(
-      (e) => e.type === "featureValue" && !names.has(e.name) && !has.has(JSON.stringify(e)),
-    );
+    const effects = [
+      ...plainFeatureValues(mapped).filter(
+        (e) => e.type === "featureValue" && !names.has(e.name) && !has.has(JSON.stringify(e)),
+      ),
+      ...missingKinds(entry.effects, mapped),
+    ];
     const action =
       ACTIVATIONS[
         (source.el.querySelector(":scope > sheet")?.getAttribute("action") ?? "")

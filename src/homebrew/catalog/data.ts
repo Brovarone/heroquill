@@ -368,8 +368,8 @@ const MONSTER: FieldSpec[] = [
   field("forms", json, { doc: "The creatures a shapechanger can become." }),
 ];
 
-/** The `data` fields of every kind of entry. A kind added to the schema fails to compile until it is listed. */
-export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
+/** The `data` fields of each kind of entry, but for those that every kind has (`COMMON`). */
+const OWN_FIELDS: Record<EntryKind, FieldSpec[]> = {
   species: [
     field("speed", { ...(whole(0) as object), unit: "distance" } as FieldType, {
       required: true,
@@ -513,6 +513,7 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
       ),
       { required: true, level: g },
     ),
+    field("alsoFor", refs("class")),
     field("expanded", refs("spell")),
     field(
       "spellcasting",
@@ -555,7 +556,6 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
     field("startingEquipment", STARTING_FIXED),
     field("startingChoices", STARTING_CHOICES),
     field("abilityScores", list(ability), { level: g }),
-    field("feat", ref("feat"), { level: g }),
   ],
   trait: [
     field("activation", text, { level: g }),
@@ -599,6 +599,9 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
     field("requires", text),
     field("requirements", text),
     field("featureNamed", json),
+    field("variantOf", ref("feat"), {
+      doc: "The feat this is one version of (Magic Initiate (Wizard)): something else gives it, so no list of feats offers it alone, and the feat it opens is listed as it.",
+    }),
   ],
   option: [
     field("replaces", refs("feature", "trait", "option"), {
@@ -714,6 +717,18 @@ export const DATA_FIELDS: Record<EntryKind, FieldSpec[]> = {
     }),
   ],
 };
+
+/** The `data` fields that an entry of any kind can have. */
+const COMMON: FieldSpec[] = [
+  field("ruleset", choice("srd51", "srd52"), {
+    doc: "The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both.",
+  }),
+];
+
+/** The `data` fields of every kind of entry. A kind added to the schema fails to compile until it is listed. */
+export const DATA_FIELDS = Object.fromEntries(
+  Object.entries(OWN_FIELDS).map(([kind, fields]) => [kind, [...fields, ...COMMON]]),
+) as Record<EntryKind, FieldSpec[]>;
 
 /** What is wrong with the `data` of an entry of a kind (empty when it fits what the engine reads). */
 export function checkData(kind: EntryKind, data: unknown): string[] {

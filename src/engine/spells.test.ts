@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { srd51Index as index } from "../test/srd51";
+import type { Entry, Pack } from "../data/schema";
+import { srd51Index as index, srd51Packs } from "../test/srd51";
 import { type Character, createCharacter } from "./character";
-import { deriveSheet } from "./derive";
+import { deriveSheet, indexPacks } from "./derive";
 
 function caster(classId: string, level: number, abilities: Partial<Character["abilityBase"]> = {}) {
   const c = createCharacter("srd51");
@@ -11,6 +12,20 @@ function caster(classId: string, level: number, abilities: Partial<Character["ab
 }
 const spell = (slug: string) => `srd51:spell/${slug}`;
 const lists = (c: Character) => deriveSheet(c, index).spellcasting?.lists;
+
+describe("bard (Magical Secrets)", () => {
+  it("counts the secrets among the spells known, but not those of the College of Lore", () => {
+    const known = (level: number, lore = false) => {
+      const c = caster("bard", level);
+      const cl = c.classes[0];
+      if (cl && lore) cl.subclassId = "srd51:subclass/lore";
+      return lists(c)?.known?.allowed;
+    };
+    // The Bard table: 12 spells at level 9, 14 at 10, 18 at 14, 22 at 18; two secrets at 10, 14 and 18.
+    expect([known(9), known(10), known(14), known(18)]).toEqual([12, 12, 14, 16]);
+    expect([known(9, true), known(10, true)]).toEqual([12, 12]);
+  });
+});
 
 describe("wizard (spellbook)", () => {
   it("has a spellbook of 6 at level 1 plus 2 per level, and prepares INT mod + level", () => {
@@ -131,5 +146,42 @@ describe("validation", () => {
         { code: "tooManySpells", params: { class: "srd51:class/sorcerer" } },
       ]),
     );
+  });
+});
+
+describe("a spell that a book has in both editions", () => {
+  // Two printings of one spell in a pack, each marked with its edition (as the Aurora importer marks them).
+  const bolt = (slug: string, ruleset: string): Entry =>
+    ({
+      id: `imp:spell/${slug}`,
+      kind: "spell",
+      effects: [],
+      data: {
+        level: 1,
+        school: "evocation",
+        components: ["V"],
+        ritual: false,
+        concentration: false,
+        classes: ["srd51:class/wizard"],
+        ruleset,
+      },
+    }) as Entry;
+  const pack = {
+    manifest: { id: "imp", ruleset: "custom", version: "1", license: "x", attribution: "x" },
+    entries: [bolt("knife", "srd51"), bolt("knife-2", "srd52")],
+  } as Pack;
+  const both = indexPacks(...srd51Packs, pack);
+
+  it("is offered to a class in the version of the character's edition", () => {
+    const pool = deriveSheet(caster("wizard", 1), both).spellcasting?.lists.known?.pool;
+    expect(pool).toContain("imp:spell/knife");
+    expect(pool).not.toContain("imp:spell/knife-2");
+  });
+
+  it("keeps the other version when the character picked it before", () => {
+    const c = caster("wizard", 1);
+    c.spells["srd51:class/wizard"] = { cantrips: [], known: ["imp:spell/knife-2"], prepared: [] };
+    const known = deriveSheet(c, both).spellcasting?.lists.known;
+    expect(known?.chosen).toEqual(["imp:spell/knife-2"]);
   });
 });

@@ -9,9 +9,11 @@ import {
   openTable,
   propose,
   readMessages,
+  reconnectTable,
   seatOpen,
   tableBye,
   tableCode,
+  tableExpired,
   tablePanel,
   tableState,
   tableUnread,
@@ -25,7 +27,7 @@ import {
   type TablePlayer,
   tableActivity,
 } from "../../relay/dmTable";
-import { ABILITY_KEYS, type AbilityKey } from "../../relay/protocol";
+import { ABILITY_KEYS, type AbilityKey, isFinal } from "../../relay/protocol";
 
 const STATE_TEXT = {
   connecting: "dm.table.state.connecting",
@@ -486,6 +488,11 @@ export function TableDrawer() {
   const state = tableState.value;
   const view = tableView.value;
   const [copied, setCopied] = useState(false);
+  const [closeFailed, setCloseFailed] = useState(false);
+  // It is said until the line is back or the panel is closed.
+  useEffect(() => {
+    if (!open || state === "online") setCloseFailed(false);
+  }, [open, state]);
   useEffect(() => {
     const node = dialog.current;
     if (!node) return;
@@ -546,8 +553,18 @@ export function TableDrawer() {
         {!code || state === "ended" ? (
           <div class="tbl-intro">
             {state === "ended" && code && <p>{endedText()}</p>}
+            {!code && tableExpired.value && <p>{ui("dm.table.expired")}</p>}
             <p class="muted">{ui("dm.table.intro")}</p>
-            <button type="button" class="primary" onClick={() => void openTable(camp.id)}>
+            {code && !isFinal(tableBye.value) && (
+              <button type="button" class="primary" onClick={() => void reconnectTable(camp.id)}>
+                {ui("dm.table.reconnect")}
+              </button>
+            )}
+            <button
+              type="button"
+              class={code && !isFinal(tableBye.value) ? "secondary" : "primary"}
+              onClick={() => void openTable(camp.id)}
+            >
               {code ? ui("dm.table.openAgain") : ui("dm.table.open")}
             </button>
           </div>
@@ -616,11 +633,16 @@ export function TableDrawer() {
                         confirm: ui("dm.table.close"),
                         cancel: ui("confirm.cancel"),
                       });
-                      if (ok) await closeTable(camp.id);
+                      if (ok) setCloseFailed(!(await closeTable(camp.id)));
                     }}
                   >
                     {ui("dm.table.close")}
                   </button>
+                  {closeFailed && (
+                    <p class="muted" role="alert">
+                      {ui("dm.table.closeFailed")}
+                    </p>
+                  )}
                 </>
               ) : activity.length === 0 ? (
                 <p class="muted">{ui("dm.table.quiet")}</p>

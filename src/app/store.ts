@@ -11,28 +11,38 @@ import {
 } from "../engine/character";
 import { CharacterParseError } from "../engine/characterSchema";
 import { type DerivedSheet, deriveSheet } from "../engine/derive";
+import { OVERRIDE } from "../engine/overrides";
 import { relinkCharacter } from "../engine/relink";
 import { uuid } from "../engine/uuid";
 import { ui } from "../i18n/ui";
 import { openTransfer } from "../storage/bundle";
 import {
   type CharacterSummary,
+  type LoadedCharacter,
   deleteCharacter,
   getCurrentId,
   listCharacters,
   loadCharacter,
+  loadToEdit,
+  onCharacterElsewhere,
+  rawCharacter,
   requestPersistence,
   saveCharacter,
   setCurrentId,
+  tookWriting,
+  writtenElsewhere,
 } from "../storage/characters";
+import { sameContent } from "../storage/sameContent";
 import { decodeShare, isShareHash } from "../storage/share";
 import { parseBackup, parseImportFile } from "../storage/transfer";
+import { askConfirm } from "./confirm";
 import { type RulesChoice, editionsIn } from "./edition";
 import { refreshEncounterCount } from "./encounterCount";
 import { EXAMPLE_ID, buildExample } from "./example";
+import { houseRules } from "./houseRules";
 import { showView, view } from "./navigation";
 import { transferDialog, transferInbox } from "./transferState";
-import { dismissUndo } from "./undo";
+import { dismissUndo, offerUndo } from "./undo";
 
 export type SaveStatus = "idle" | "saving" | "saved" | "failed";
 
@@ -55,6 +65,12 @@ export const importNotice = signal<{ added: number; skipped: number; packs?: num
   undefined,
 );
 
+/** The name of a saved character that could not be read (made by a newer version of the app, or damaged). */
+export const unreadableCharacter = signal<string | undefined>(undefined);
+
+/** The name of the copy the edits made here went to, when another tab had changed the same character. */
+export const tabCopy = signal<string | undefined>(undefined);
+
 /** The character just deleted, kept for a few seconds so it can be brought back. */
 export const deletedCharacter = signal<Character | undefined>(undefined);
 let undoTimer: ReturnType<typeof setTimeout> | undefined;
@@ -66,7 +82,7 @@ export const storageReady = signal(false);
 
 /** The sheet is always derived: it recomputes whenever the character or content changes. */
 export const sheet = computed<DerivedSheet | undefined>(() =>
-  content.value ? deriveSheet(character.value, content.value.index) : undefined,
+  content.value ? deriveSheet(character.value, content.value.index, houseRules.value) : undefined,
 );
 
 /**
@@ -76,7 +92,11 @@ export const sheet = computed<DerivedSheet | undefined>(() =>
 export const printSheet = computed<DerivedSheet | undefined>(() => {
   const c = character.value;
   if (!c.play.wildShape || !content.value) return sheet.value;
-  return deriveSheet({ ...c, play: { ...c.play, wildShape: undefined } }, content.value.index);
+  return deriveSheet(
+    { ...c, play: { ...c.play, wildShape: undefined } },
+    content.value.index,
+    houseRules.value,
+  );
 });
 
 /** In the shape of a beast, the Sheet tab can show the beast or the character's own form. */
@@ -96,12 +116,14 @@ export const shownSheet = computed<DerivedSheet | undefined>(() =>
  */
 export const calculated = computed<DerivedSheet | undefined>(() =>
   content.value
-    ? deriveSheet({ ...character.value, overrides: {} }, content.value.index)
+    ? deriveSheet({ ...character.value, overrides: {} }, content.value.index, houseRules.value)
     : undefined,
 );
 
-/** True when the player forced this value in Free edit. */
+/** True when the player forced this value in Free edit (in the shape of a beast, its armor class and speed show). */
 export function isForced(key: string): boolean {
+  if (character.value.play.wildShape && (key === OVERRIDE.armorClass || key === OVERRIDE.speed))
+    return false;
   return typeof character.value.overrides[key] === "number";
 }
 
@@ -112,13 +134,76 @@ export async function refreshList() {
   characters.value = await listCharacters();
 }
 
+/** The open character as it is in storage: while `character` is this one there is nothing to write. */
+let settled: Character | undefined;
+
+/** Makes a character read from storage the open one. */
+function show({ character: loaded, rev }: LoadedCharacter) {
+  tookWriting(rev);
+  gone.delete(loaded.id);
+  saveStatus.value = "saved";
+  // Before it is the open one: opening it can relink it at once, and that is to be saved.
+  settled = withRulesFlag(loaded);
+  character.value = settled;
+}
+
+/** Shows the open character as another tab wrote it, unless there are edits here that wait to be saved. */
+export async function takeFromOtherTab(): Promise<void> {
+  const current = character.value;
+  if (current !== settled || (await writtenElsewhere(current.id)) === undefined) return;
+  const loaded = await loadToEdit(current.id);
+  if (loaded && character.value === current) show(loaded);
+}
+
+/** The last character that became a copy, and the copy: a save of it that was waiting goes to the copy. */
+let copied: { from: string; to: string } | undefined;
+
+/** The characters deleted here: a save of one that was still waiting does not bring it back. */
+const gone = new Set<string>();
+
+/** One write at a time, in the order they were asked for. */
+let writing: Promise<unknown> = Promise.resolve();
+function enqueue<T>(write: () => Promise<T>): Promise<T> {
+  const done = writing.then(write);
+  writing = done.catch(() => undefined);
+  return done;
+}
+
+/** An edited character under a new id and name, so that it does not take the place of what another tab wrote. */
+function besideOtherTab(edited: Character): Character {
+  const open = character.value.id === edited.id;
+  // Edited further meanwhile: what is open now is what there is to keep.
+  const mine = open ? character.value : edited;
+  const name = ui("bar.copyName", { name: mine.name || ui("sheet.unnamed") });
+  const copy = { ...mine, id: uuid(), name };
+  if (open) character.value = copy;
+  copied = { from: edited.id, to: copy.id };
+  tabCopy.value = name;
+  return copy;
+}
+
 /** Writes the current character now, cancelling any pending delayed save. */
-export async function saveNow(): Promise<void> {
+export function saveNow(): Promise<void> {
   clearTimeout(saveTimer);
   saveTimer = undefined;
-  const current = character.value;
+  // Another character can be opened before this one is written: it is this one that is saved.
+  const asked = character.value;
+  return enqueue(() => write(asked));
+}
+
+async function write(asked: Character): Promise<void> {
+  const open = character.value;
+  const isCopy = copied?.from === asked.id && copied.to === open.id;
+  let current = open.id === asked.id || isCopy ? open : asked;
+  if (gone.has(current.id)) return;
   try {
-    await saveCharacter(current);
+    if (current === settled) await takeFromOtherTab();
+    else {
+      const theirs = await writtenElsewhere(current.id);
+      if (theirs !== undefined && !sameContent(theirs, current)) current = besideOtherTab(current);
+      await saveCharacter(current);
+      if (character.value === current) settled = current;
+    }
     await setCurrentId(current.id);
     await refreshList();
     if (saveTimer === undefined) saveStatus.value = "saved";
@@ -142,12 +227,38 @@ export function updateCharacter(edit: (draft: Character) => void) {
   scheduleSave();
 }
 
-/** Makes `next` the open character, saving the previous one first if it has unsaved edits. */
-async function switchTo(next: Character) {
-  if (saveTimer !== undefined) await saveNow();
+/** Like `offerUndo`, for a change of the open character: with another one open, taking it back does nothing. */
+export function offerCharacterUndo(label: string, undo: () => void) {
+  const owner = character.value.id;
+  offerUndo(label, () => {
+    if (character.value.id === owner) undo();
+  });
+}
+
+/** Saves the open character before another is opened. False when it could not be and the person stays with it. */
+async function mayLeave(): Promise<boolean> {
+  if (saveTimer !== undefined || saveStatus.value === "failed") await saveNow();
+  const open = character.value;
+  if (saveStatus.value !== "failed" || open === settled || gone.has(open.id) || isBlank(open))
+    return true;
+  return askConfirm({
+    title: ui("bar.unsavedAsk", { name: open.name || ui("sheet.unnamed") }),
+    confirm: ui("bar.unsavedGo"),
+    cancel: ui("confirm.cancel"),
+  });
+}
+
+/**
+ * Makes `next` the open character, saving the previous one first if it has unsaved edits. False when it stays the
+ * open one, because it could not be saved.
+ */
+async function switchTo(next: Character): Promise<boolean> {
+  if (!(await mayLeave())) return false;
+  gone.delete(next.id);
   character.value = withRulesFlag(next);
   importFailed.value = false;
   await saveNow();
+  return true;
 }
 
 /**
@@ -174,16 +285,30 @@ export async function initStorage(): Promise<void> {
     await refreshList();
     const currentId = await getCurrentId();
     const wanted = currentId ?? characters.value[0]?.id;
-    const loaded = wanted ? await loadCharacter(wanted) : undefined;
+    let loaded = wanted ? await loadToEdit(wanted) : undefined;
+    if (!loaded) {
+      // It stays in storage as it is, and is told; another of theirs is opened, not a blank one.
+      const unread = characters.value.find((c) => c.id === wanted);
+      if (unread) unreadableCharacter.value = unread.name || ui("sheet.unnamed");
+      for (const other of characters.value) {
+        loaded = await loadToEdit(other.id);
+        if (loaded) break;
+      }
+    }
     if (loaded) {
-      character.value = withRulesFlag(loaded);
-      saveStatus.value = "saved";
+      show(loaded);
     } else {
       await saveNow();
     }
     // Flush pending edits when the tab is hidden or closed; the delay timer may not fire then.
     addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden" && saveTimer !== undefined) void saveNow();
+      // Back to a tab that slept: another one may have changed the character meanwhile.
+      if (document.visibilityState === "visible") void takeFromOtherTab();
+    });
+    onCharacterElsewhere((id) => {
+      void refreshList();
+      if (id === character.value.id) void takeFromOtherTab();
     });
     addEventListener("pagehide", () => {
       if (saveTimer !== undefined) void saveNow();
@@ -207,8 +332,7 @@ export async function importFromLink(): Promise<void> {
   const hash = location.hash;
   history.replaceState(null, "", `${location.pathname}${location.search}`);
   try {
-    await switchTo(await decodeShare(hash));
-    shareNotice.value = "imported";
+    if (await switchTo(await decodeShare(hash))) shareNotice.value = "imported";
   } catch (error) {
     if (!(error instanceof CharacterParseError))
       console.error("Opening a shared link failed", error);
@@ -255,7 +379,7 @@ export function setRules(choice: RulesChoice) {
 export async function startNewCharacter(): Promise<void> {
   // A blank one that is open is the new character already.
   if (!(isBlank(character.value) && rulesToChoose(character.value)))
-    await switchTo(createNewCharacter());
+    if (!(await switchTo(createNewCharacter()))) return;
   showView("build");
 }
 
@@ -277,8 +401,8 @@ export async function openExample(): Promise<void> {
     await refreshList();
   }
   if (known) await openCharacter(EXAMPLE_ID);
-  else
-    await switchTo(
+  else if (
+    !(await switchTo(
       buildExample(loaded.index, {
         personalityTraits: ui("example.personality"),
         ideals: ui("example.ideals"),
@@ -286,31 +410,38 @@ export async function openExample(): Promise<void> {
         flaws: ui("example.flaws"),
         appearance: ui("example.appearance"),
       }),
-    );
-  showView("sheet");
+    ))
+  )
+    return;
+  // Still the one that could not be saved, when the person stays with it.
+  if (character.value.id === EXAMPLE_ID) showView("sheet");
 }
 
 export async function openCharacter(id: string) {
   if (id === character.value.id) return;
-  if (saveTimer !== undefined) await saveNow();
-  const loaded = await loadCharacter(id);
+  tabCopy.value = undefined;
+  if (!(await mayLeave())) return;
+  const loaded = await loadToEdit(id);
+  unreadableCharacter.value = undefined;
   if (!loaded) {
     await refreshList();
+    const unread = characters.value.find((c) => c.id === id);
+    if (unread) unreadableCharacter.value = unread.name || ui("sheet.unnamed");
     return;
   }
-  character.value = withRulesFlag(loaded);
+  show(loaded);
   importFailed.value = false;
   await setCurrentId(id).catch(() => undefined);
 }
 
-export function duplicateCharacter() {
+export async function duplicateCharacter(): Promise<void> {
   const original = character.value;
   const copy = {
     ...structuredClone(original),
     id: uuid(),
     name: ui("bar.copyName", { name: original.name || ui("sheet.unnamed") }),
   };
-  return switchTo(copy);
+  await switchTo(copy);
 }
 
 export async function deleteCurrentCharacter() {
@@ -318,10 +449,12 @@ export async function deleteCurrentCharacter() {
   const removed = snapshot.id;
   clearTimeout(saveTimer);
   saveTimer = undefined;
+  gone.add(removed);
   try {
-    await deleteCharacter(removed);
+    await enqueue(() => deleteCharacter(removed));
     await refreshList();
   } catch (error) {
+    gone.delete(removed);
     console.error("Deleting failed", error);
     saveStatus.value = "failed";
     return;
@@ -332,8 +465,14 @@ export async function deleteCurrentCharacter() {
     deletedCharacter.value = undefined;
   }, UNDO_MS);
   const next = characters.value[0];
-  const loaded = next ? await loadCharacter(next.id) : undefined;
-  await switchTo(loaded ?? createNewCharacter());
+  const loaded = next ? await loadToEdit(next.id) : undefined;
+  if (!loaded) {
+    await switchTo(createNewCharacter());
+    return;
+  }
+  show(loaded);
+  importFailed.value = false;
+  await setCurrentId(loaded.character.id).catch(() => undefined);
 }
 
 /** Brings back the character that was just deleted. */
@@ -351,12 +490,12 @@ export async function undoDelete() {
   await switchTo(back);
 }
 
-/** Every saved character, as saved. */
+/** Every saved character, as saved: one that cannot be read here too, so that a copy of everything has it. */
 export async function allCharacters(): Promise<Character[]> {
   await saveNow();
   const all: Character[] = [];
   for (const summary of characters.value) {
-    const loaded = await loadCharacter(summary.id);
+    const loaded = (await loadCharacter(summary.id)) ?? (await rawCharacter(summary.id));
     if (loaded) all.push(loaded);
   }
   return all;
@@ -371,8 +510,7 @@ export type ConflictPolicy = "newest" | "keep" | "copy";
 /** The flag of the rules is written when a character is opened: one without it can be the same. */
 const sameCharacter = (a: Character, b: Character) =>
   rulesToChoose(a) === rulesToChoose(b) &&
-  JSON.stringify({ ...a, rulesPending: undefined }) ===
-    JSON.stringify({ ...b, rulesPending: undefined });
+  sameContent({ ...a, rulesPending: undefined }, { ...b, rulesPending: undefined });
 
 /** How many of these characters are already here with other content (the same id, not the same text). */
 export async function countConflicts(incomingList: Character[]): Promise<number> {
@@ -380,7 +518,8 @@ export async function countConflicts(incomingList: Character[]): Promise<number>
   for (const incoming of incomingList) {
     if (!characters.value.some((s) => s.id === incoming.id)) continue;
     const here = await loadCharacter(incoming.id);
-    if (here && !sameCharacter(here, incoming)) n += 1;
+    // One that cannot be read here is another content too: it is not to be replaced without a word.
+    if (!here || !sameCharacter(here, incoming)) n += 1;
   }
   return n;
 }
@@ -403,10 +542,9 @@ export async function restoreCharacters(
   // Edits not yet saved belong to what is here: they must not land on top of what comes in.
   if (saveTimer !== undefined) await saveNow();
   for (const incoming of incomingList) {
-    const here = characters.value.some((s) => s.id === incoming.id)
-      ? await loadCharacter(incoming.id)
-      : undefined;
-    if (here && sameCharacter(here, incoming)) {
+    const here = characters.value.some((s) => s.id === incoming.id);
+    const readable = here ? await loadCharacter(incoming.id) : undefined;
+    if (readable && sameCharacter(readable, incoming)) {
       skipped += 1;
       continue;
     }
@@ -469,8 +607,9 @@ export async function importText(text: string): Promise<"transfer" | "done" | "f
       return "done";
     }
     const parsed = parseImportFile(text);
-    await switchTo(parsed.character);
+    const opened = await switchTo(parsed.character);
     importFailed.value = false;
+    if (!opened) return "done";
     // The packs that came with it are put with the ones here (a module loaded now: it uses this one).
     if (parsed.packs.length > 0) {
       const { addCarriedPacks } = await import("./carry");

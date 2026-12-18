@@ -45,6 +45,10 @@
         {
           "type": "trait",
           "id": "srd51:trait/tool-proficiency"
+        },
+        {
+          "type": "flag",
+          "id": "heavy-armor-speed"
         }
       ],
       "data": {
@@ -174,23 +178,7 @@
           "id": "human-language",
           "choose": 1,
           "grants": "language",
-          "from": [
-            "dwarvish",
-            "elvish",
-            "giant",
-            "gnomish",
-            "goblin",
-            "halfling",
-            "orc",
-            "abyssal",
-            "celestial",
-            "draconic",
-            "deep-speech",
-            "infernal",
-            "primordial",
-            "sylvan",
-            "undercommon"
-          ]
+          "from": []
         }
       ],
       "data": {
@@ -311,22 +299,7 @@
           "id": "half-elf-language",
           "choose": 1,
           "grants": "language",
-          "from": [
-            "dwarvish",
-            "giant",
-            "gnomish",
-            "goblin",
-            "halfling",
-            "orc",
-            "abyssal",
-            "celestial",
-            "draconic",
-            "deep-speech",
-            "infernal",
-            "primordial",
-            "sylvan",
-            "undercommon"
-          ]
+          "from": []
         },
         {
           "type": "trait",

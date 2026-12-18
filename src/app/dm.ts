@@ -52,7 +52,7 @@ import {
   saveBonus,
   saveHindrance,
 } from "../engine/environment";
-import { type ActionRolls, type DamagePart, attackHits, doubleDice } from "../engine/monsterRolls";
+import { type ActionRolls, type DamagePart, attackHits } from "../engine/monsterRolls";
 import { type UseDef, rollRecharge } from "../engine/monsterUses";
 import { currentHp } from "../engine/play";
 import { uuid } from "../engine/uuid";
@@ -78,7 +78,8 @@ import { damageName } from "../ui/damageName";
 import { loadDmEffects } from "./dmEffects";
 import { onlineSettings } from "./dmSettings";
 import { encountersChanged, refreshEncounterCount } from "./encounterCount";
-import { addLog, rollMode } from "./play";
+import { critMonsterDice, houseRules } from "./houseRules";
+import { addLog, d20Parts, fromParts, rollMode } from "./play";
 import { content } from "./store";
 import {
   askInitiative,
@@ -88,10 +89,12 @@ import {
   publishTracker,
   seatOnline,
   switchTable,
+  tableCode,
   tableOnline,
+  tableState,
   tableView,
 } from "./table";
-import { type UndoOffer, offerUndo, undoOffer } from "./undo";
+import { type UndoOffer, dismissUndo, offerUndo, undoOffer } from "./undo";
 
 /** All the encounters, the one changed last first (the open one is `encounter`). */
 export const encounters = signal<Encounter[]>([]);
@@ -121,8 +124,14 @@ export const effectFor = signal<string | undefined>(undefined);
 export const adding = signal(false);
 /** What the window added since it was opened, to show a running line ("3 Goblin"). */
 export const addedLog = signal<{ name: string; count: number }[]>([]);
-/** The characters connected from another device (a red dot in the table). Nobody is yet: the online part comes later. */
-export const liveIds = signal<ReadonlySet<string>>(new Set());
+/** The characters whose player is at the online table now (a dot in the table of the fight). */
+export const liveIds = computed<ReadonlySet<string>>(() => {
+  if (tableState.value !== "online") return new Set();
+  const players = tableView.value.players;
+  const here = new Set(players.filter((p) => p.online).map((p) => p.seat));
+  const seats = matchSeats(encounter.value?.combatants ?? [], players);
+  return new Set([...seats].flatMap(([id, seat]) => (here.has(seat) ? [id] : [])));
+});
 
 // A transfer file brought fights in while this page was open: read them again.
 effect(() => {
@@ -193,6 +202,8 @@ const defaultName = (list: readonly Encounter[]) => ui("dm.encounterName", { n: 
  */
 async function openCampaign(next: Campaign) {
   campaign.value = next;
+  // Before its fight is on screen: the players of the table of before are not to see it.
+  void switchTable(next.id);
   const mine = encounters.value.filter((e) => e.campaignId === next.id);
   const wanted = await getCurrentEncounterId();
   const open = mine.find((e) => e.id === wanted) ?? mine[0];
@@ -205,7 +216,6 @@ async function openCampaign(next: Campaign) {
   const shown = encounter.value;
   if (shown) await setCurrentEncounterId(shown.id);
   await setCurrentCampaignId(next.id);
-  void switchTable(next.id);
 }
 
 /**
@@ -277,7 +287,58 @@ export function changeHp(id: string, change: (c: Combatant) => Combatant) {
     }),
     () => editCombatant(id, (c) => ({ ...c, hp: start.hp, tempHp: start.tempHp })),
   );
+  const open = encounter.value;
+  const seat = open && onlineSeatOf(open, after);
+  const card = seat && tableView.value.players.find((p) => p.seat === seat)?.card;
+  if (card && damageOwed(after, card) > 0) askSoon(id);
   hpAnchor = { offer: undoOffer.value, id, hp: start.hp, tempHp: start.tempHp };
+}
+
+// ---- Damage the DM writes on a player ----
+// The hit points of a player are the ones of their sheet, which their device sends: a change written here alone
+// would be gone with the next card. So the damage is asked of them, as the damage of an area is: what is missing
+// from what their sheet last said (`sheetHp`), as soon as they are here to be asked.
+
+const total = (c: Pick<Combatant, "hp" | "tempHp">) => c.hp + c.tempHp;
+
+/** The damage written here that the player of this card has not been asked to take. */
+function damageOwed(c: Combatant, card: PlayerCard): number {
+  // A sheet that is as low as that already: the player wrote it down on their own.
+  if (c.sheetHp === undefined || total(card) <= total(c)) return 0;
+  return Math.max(0, c.sheetHp - total(c));
+}
+
+/**
+ * How long to wait before a player is asked: the DM finishes a run of quick steps, and a player who comes back
+ * sends the card of the character they have open now.
+ */
+const ASK_WAIT_MS = 1_500;
+const asking = new Map<string, ReturnType<typeof setTimeout>>();
+
+function askSoon(id: string) {
+  clearTimeout(asking.get(id));
+  asking.set(
+    id,
+    setTimeout(() => askOwed(id), ASK_WAIT_MS),
+  );
+}
+
+function askOwed(id: string) {
+  asking.delete(id);
+  const e = encounter.value;
+  const c = e?.combatants.find((x) => x.id === id);
+  // Away again, or another fight is open: it is still owed.
+  const seat = e && c && onlineSeatOf(e, c);
+  const card = seat && tableView.value.players.find((p) => p.seat === seat)?.card;
+  if (!c || !seat || !card) return;
+  const amount = damageOwed(c, card);
+  if (amount > 0) {
+    const label = ui("dm.prop.damage", { name: c.name, amount });
+    if (!propose(seat, { kind: "damage", amount }, label)) return;
+    // It is the player's to take now: there is nothing left to undo here.
+    if (hpAnchor?.id === id && undoOffer.value === hpAnchor.offer) dismissUndo();
+  }
+  takeCard(c, card);
 }
 
 /** The same fight from the start (see `resetFight`); it can be taken back for a few seconds. */
@@ -297,6 +358,8 @@ export async function selectEncounter(id: string) {
   encounter.value = next;
   infoFor.value = undefined;
   turnHistory.length = 0;
+  // The players at the table may have been hurt, or healed, in another fight meanwhile.
+  applyAllCards();
   await setCurrentEncounterId(id);
 }
 
@@ -427,7 +490,7 @@ export function giveEffect(id: string, effect: Omit<TrackedEffect, "id">) {
     },
     ui("dm.prop.effect", { name: c.name, effect: effect.name }),
     (accepted) => {
-      if (accepted) editCombatant(id, (x) => addEffect(x, effect));
+      if (accepted) editCombatant(id, (x) => addEffect(x, { ...effect, onSheet: true }));
     },
   );
 }
@@ -469,7 +532,7 @@ async function characterStats(characterId: string) {
   if (!c) return undefined;
   const character = await loadCharacter(characterId);
   if (!character) return undefined;
-  const sheet = deriveSheet(character, c.index);
+  const sheet = deriveSheet(character, c.index, houseRules.value);
   const max = sheet.hitPoints.max;
   return {
     name: character.name.trim() || ui("dm.unnamed"),
@@ -499,21 +562,30 @@ export function removeFromFight(id: string) {
   if (!before || !gone) return;
   const index = before.combatants.indexOf(gone);
   updateEncounter((e) => removeCombatant(e, id));
+  const left = encounter.value;
   if (infoFor.value === id) infoFor.value = undefined;
   if (areaPicks.value[id]) {
     const { [id]: _gone, ...rest } = areaPicks.value;
     areaPicks.value = rest;
   }
   if (environmentFlow.value?.lairId === id) leaveArea();
-  offerUndo(ui("dm.removedCombatant", { name: gone.name }), () => putBack(gone, index));
+  offerUndo(ui("dm.removedCombatant", { name: gone.name }), () =>
+    putBack(gone, index, before, left),
+  );
 }
 
-function putBack(gone: Combatant, index: number) {
+/** The turn and the round come back too, if the fight has not gone on since. */
+function putBack(gone: Combatant, index: number, before: Encounter, left: Encounter | undefined) {
   updateEncounter((e) => {
     if (e.combatants.some((c) => c.id === gone.id)) return e;
     const list = [...e.combatants];
     list.splice(Math.min(index, list.length), 0, gone);
-    return { ...e, combatants: list };
+    const still = e.id === left?.id && e.turn === left.turn && e.round === left.round;
+    return {
+      ...e,
+      combatants: list,
+      ...(still && before.turn === gone.id && { turn: before.turn, round: before.round }),
+    };
   });
 }
 
@@ -522,15 +594,47 @@ function putBack(gone: Combatant, index: number) {
 interface TurnStep {
   turn: string | undefined;
   round: number;
-  /** The creature whose turn ended, as it was: its conditions, effects and their rounds come back too. */
-  who:
-    | {
-        id: string;
-        conditions: string[];
-        rounds: Record<string, number>;
-        effects: TrackedEffect[];
-      }
-    | undefined;
+  /** The creature whose turn ended, as it was before and after: what ran out or went down with the turn comes back. */
+  who: { before: Combatant; after: Combatant } | undefined;
+}
+
+/** A creature as it is now, with what the end of its turn took from it put back; what the DM did since stays. */
+function withTurnBack(c: Combatant, { before, after }: { before: Combatant; after: Combatant }) {
+  const lost = before.conditions.filter(
+    (x) => !after.conditions.includes(x) && !c.conditions.includes(x),
+  );
+  const rounds = { ...c.rounds };
+  for (const [id, left] of Object.entries(before.rounds))
+    if (
+      lost.includes(id) ||
+      (after.conditions.includes(id) &&
+        c.conditions.includes(id) &&
+        c.rounds[id] === after.rounds[id])
+    )
+      rounds[id] = left;
+  // One concentration at a time: the one the DM gave since stays.
+  const concentrating = c.effects.some((x) => x.concentration);
+  const gone = before.effects.filter(
+    (x) =>
+      !(x.concentration && concentrating) &&
+      !after.effects.some((y) => y.id === x.id) &&
+      !c.effects.some((y) => y.id === x.id),
+  );
+  return {
+    ...c,
+    conditions: [...c.conditions, ...lost],
+    rounds,
+    effects: [
+      ...c.effects.map((now) => {
+        const was = before.effects.find((x) => x.id === now.id);
+        const then = after.effects.find((x) => x.id === now.id);
+        return was?.rounds !== undefined && then && now.rounds === then.rounds
+          ? { ...now, rounds: was.rounds }
+          : now;
+      }),
+      ...gone,
+    ],
+  };
 }
 
 const turnHistory: TurnStep[] = [];
@@ -542,20 +646,16 @@ export const lastTurn = signal<TurnReport["ended"] | undefined>(undefined);
 export function advanceTurn() {
   const before = encounter.value;
   if (!before || !isStarted(before)) return;
+  const report = nextTurn(before);
   const who = before.combatants.find((c) => c.id === before.turn);
+  const after = report.encounter.combatants.find((c) => c.id === before.turn);
   turnHistory.push({
     turn: before.turn,
     round: before.round,
-    who: who && {
-      id: who.id,
-      conditions: [...who.conditions],
-      rounds: { ...who.rounds },
-      effects: who.effects.map((x) => ({ ...x })),
-    },
+    who: who && after && { before: who, after },
   });
   if (turnHistory.length > MAX_HISTORY) turnHistory.shift();
   rechargeNote.value = undefined;
-  const report = nextTurn(before);
   lastTurn.value =
     report.ended.conditions.length + report.ended.effects.length > 0 ? report.ended : undefined;
   show(report.encounter);
@@ -575,20 +675,7 @@ export function previousTurn() {
     turn: e.combatants.some((c) => c.id === step.turn) ? step.turn : e.turn,
     round: step.round,
     combatants: e.combatants.map((c) =>
-      step.who && c.id === step.who.id
-        ? {
-            ...c,
-            conditions: step.who.conditions,
-            rounds: step.who.rounds,
-            // What the players see of an effect is as the DM has it now, not as it was then.
-            effects: step.who.effects.map((x) => {
-              const now = c.effects.find((y) => y.id === x.id)?.environment;
-              if (!x.environment || !now) return x;
-              const { shown: _was, ...rule } = x.environment;
-              return { ...x, environment: now.shown ? { ...rule, shown: true } : rule };
-            }),
-          }
-        : c,
+      step.who && c.id === step.who.before.id ? withTurnBack(c, step.who) : c,
     ),
   }));
 }
@@ -932,9 +1019,7 @@ function dealDamage(
 ): { id: string; dealt: number }[] {
   const e = encounter.value;
   if (!e || amount <= 0 || Object.keys(picks).length === 0) return [];
-  const before = new Map(
-    e.combatants.filter((c) => picks[c.id]).map((c) => [c.id, { hp: c.hp, tempHp: c.tempHp }]),
-  );
+  const before = new Map(e.combatants.filter((c) => picks[c.id]).map((c) => [c.id, c]));
   const out = areaDamage(e, picks, amount, kind, defensesFor);
   // A player who is at the table takes damage on their own sheet, and only if they accept: the character keeps
   // the hit points it had here, and the card the player sends brings the new ones.
@@ -965,12 +1050,17 @@ function dealDamage(
         ui("dm.prop.damage", { name, amount: dealt }) + (kind ? ` (${damageName(kind)})` : ""),
       );
   }
-  offerUndo(ui("dm.area.done", { n: out.taken.length }), () =>
+  // What a player was asked to take is theirs to answer: it is not taken back here.
+  for (const id of asked.keys()) before.delete(id);
+  if (before.size === 0) return out.taken;
+  const key = asked.size > 0 ? "dm.area.doneOthers" : "dm.area.done";
+  offerUndo(ui(key, { n: out.taken.length }), () =>
     updateEncounter((x) => ({
       ...x,
       combatants: x.combatants.map((c) => {
         const was = before.get(c.id);
-        return was ? { ...c, ...was } : c;
+        // A player who came back meanwhile and took it on their sheet: the sheet says it now.
+        return was && was.sheetHp === c.sheetHp ? { ...c, hp: was.hp, tempHp: was.tempHp } : c;
       }),
     })),
   );
@@ -1148,12 +1238,18 @@ export function rollFlowDamage(part: DamagePart, shown: (dice: string) => string
   const flow = rollFlow.value;
   const e = encounter.value;
   if (!flow || !e) return;
-  const dice = flow.attack?.critical ? doubleDice(part.dice) : part.dice;
+  const dice = flow.attack?.critical ? critMonsterDice(part.dice) : part.dice;
   const parsed = parseDice(dice);
   const rolled = parsed ? rollExpression(parsed) : undefined;
   const total = rolled?.total ?? 0;
   const picks = Object.fromEntries(flow.targets.map((id) => [id, "fail" as const]));
-  const taken = dealDamage(picks, total, part.type, flow.attackerName);
+  const attacker = e.combatants.find((c) => c.id === flow.attackerId);
+  // The players read who hit them: a name that is kept from them in the order is kept from them here too.
+  const from =
+    onlineSettings.value.hideNames && attacker?.kind !== "character" && !attacker?.lair
+      ? ui("table.unknownCreature")
+      : flow.attackerName;
+  const taken = dealDamage(picks, total, part.type, from);
   const names = new Map(e.combatants.map((c) => [c.id, c.name]));
   const faces = rolled
     ? ` [${rolled.rolls.map((g) => g.join(", ")).join(" + ")}]${signedText(rolled.modifier)}`
@@ -1343,10 +1439,20 @@ export function offerParty() {
 /** The seats the DM is waiting on for an initiative, while the fight is held back to hear them. */
 export const initiativeWait = signal<string[] | undefined>(undefined);
 let waitTimer: ReturnType<typeof setTimeout> | undefined;
+/** The fight each player was asked the initiative for. */
+const askedFor = new Map<string, string>();
 /** The fight that is being held back. */
 let waitFor: string | undefined;
 /** How long the start waits for the players' initiative before going on without it. */
 const WAIT_MS = 30_000;
+
+// Another fight was opened while the players were asked: its Start is not waiting for anybody.
+effect(() => {
+  const open = encounter.value?.id;
+  if (initiativeWait.peek() === undefined || open === waitFor) return;
+  clearTimeout(waitTimer);
+  initiativeWait.value = undefined;
+});
 
 /** Really starts the fight: the first turn goes to whoever is first in the order now. */
 export function startNow() {
@@ -1375,8 +1481,10 @@ function beginFight() {
   if (!e || seats.length === 0) return startNow();
   // The players at the table are asked by themselves; the fight starts when they have all answered, or after a while.
   askInitiative(seats);
-  initiativeWait.value = seats;
+  askedFor.clear();
+  for (const seat of seats) askedFor.set(seat, e.id);
   waitFor = e.id;
+  initiativeWait.value = seats;
   clearTimeout(waitTimer);
   waitTimer = setTimeout(() => {
     if (initiativeWait.value && encounter.value?.id === waitFor) startNow();
@@ -1391,13 +1499,63 @@ onInitiative((seat, value) => {
     ([, s]) => s === seat,
   )?.[0];
   if (!id) return;
-  editCombatant(id, (c) => ({ ...c, initiative: value }));
   const wait = initiativeWait.value;
+  const awaited = wait?.includes(seat) && waitFor === e.id;
+  // After the wait it only fills a place still empty: the DM may have written it, and the fight goes on with that.
+  const empty = e.combatants.find((c) => c.id === id)?.initiative === undefined;
+  if (!awaited && !(empty && askedFor.get(seat) === e.id)) return;
+  editCombatant(id, (c) => ({ ...c, initiative: value }));
   if (!wait?.includes(seat) || waitFor !== e.id) return;
   const rest = wait.filter((s) => s !== seat);
   if (rest.length === 0) startNow();
   else initiativeWait.value = rest;
 });
+
+/** The player of the party each seat of a table is, so that a name being typed or a player taken out is known again. */
+interface SeatMember {
+  /** The id in the party, which may be gone from it: the DM took the player out. */
+  member: string;
+  /** The name on the last card, in lower case. */
+  name: string;
+  /** The player was put in the party by their card, so a name still being written changes there too. */
+  made: boolean;
+  /** Names (in lower case) of who the DM took out of the party: their cards do not bring them back. */
+  out?: string[];
+}
+
+/** The names of a character that has none yet, in every language: they say nothing of who the player is. */
+export const DEFAULT_NAMES = ["player", "giocatore", "joueur", "spieler", "jugador"];
+
+/** How many tables are remembered (the last ones). */
+const MAX_TABLES = 5;
+const SEATS_KEY = "dmSeatMembers";
+
+/** The seats of each table, the last table first. */
+function seatTables(): { code: string; seats: Record<string, SeatMember> }[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SEATS_KEY) ?? "null");
+    if (Array.isArray(raw))
+      return raw.filter((t) => t?.code && t.seats && typeof t.seats === "object");
+  } catch {
+    // Nothing that can be read was kept.
+  }
+  return [];
+}
+
+const seatMembers = (): Record<string, SeatMember> =>
+  seatTables().find((t) => t.code === tableCode.peek())?.seats ?? {};
+
+function keepSeatMember(seat: string, entry: SeatMember) {
+  const code = tableCode.peek();
+  if (!code) return;
+  try {
+    const table = { code, seats: { ...seatMembers(), [seat]: entry } };
+    const others = seatTables().filter((t) => t.code !== code);
+    localStorage.setItem(SEATS_KEY, JSON.stringify([table, ...others].slice(0, MAX_TABLES)));
+  } catch {
+    // Without storage the name alone says who a player is.
+  }
+}
 
 /**
  * A player who comes to the table and is not in the party yet takes a place there, made from their own card (the
@@ -1408,19 +1566,44 @@ function ensureInParty(seat: string, card: PlayerCard) {
   const key = card.name.trim().toLocaleLowerCase();
   // Only someone who is here: a seat left behind by a player who went away makes nobody.
   if (!camp || !key || !tableView.value.players.some((p) => p.seat === seat && p.online)) return;
-  if (camp.party.some((m) => m.name.trim().toLocaleLowerCase() === key)) return;
-  updateCampaign((c) =>
-    addMember(
-      c,
-      newMember({
-        name: card.name.trim(),
-        maxHp: card.maxHp,
-        ac: card.ac,
-        ...(card.speed !== undefined && { speed: card.speed }),
-        initiativeBonus: card.initiativeBonus ?? 0,
-      }),
-    ),
-  );
+  if (DEFAULT_NAMES.includes(key)) return;
+  const nameOf = (m: { name: string }) => m.name.trim().toLocaleLowerCase();
+  const before = seatMembers()[seat];
+  if (before?.name === key) return;
+  const known = before && camp.party.find((m) => m.id === before.member);
+  const out = [...new Set([...(before?.out ?? []), ...(before && !known ? [before.name] : [])])];
+  const keep = (entry: SeatMember) =>
+    keepSeatMember(seat, { ...entry, ...(out.length > 0 && { out }) });
+  const same = camp.party.find((m) => nameOf(m) === key);
+  if (same) {
+    keep({ member: same.id, name: key, made: same.id === before?.member && before.made });
+    return;
+  }
+  if (before && out.includes(key)) {
+    keep({ ...before, name: key });
+    return;
+  }
+  // The name is being written (one is the start of the other): the same player, not another one.
+  const writing = before && (key.startsWith(before.name) || before.name.startsWith(key));
+  if (writing && known && before.made && nameOf(known) === before.name) {
+    keep({ ...before, name: key });
+    const name = card.name.trim();
+    changePlayer(known.id, (m) => ({ ...m, name }));
+    for (const c of encounter.value?.combatants ?? [])
+      if (c.kind === "character" && c.source === known.id && nameOf(c) === before.name)
+        editCombatant(c.id, (x) => ({ ...x, name }));
+    return;
+  }
+  const made = newMember({
+    name: card.name.trim(),
+    maxHp: card.maxHp,
+    ac: card.ac,
+    ...(card.speed !== undefined && { speed: card.speed }),
+    initiativeBonus: card.initiativeBonus ?? 0,
+  });
+  updateCampaign((c) => addMember(c, made));
+  if (campaign.value?.party.some((m) => m.id === made.id))
+    keep({ member: made.id, name: key, made: true });
 }
 
 // What a player's card says of their character's numbers goes into the order, so the DM sees them as they are.
@@ -1432,11 +1615,25 @@ function applyCard(seat: string, card: PlayerCard) {
   )?.[0];
   const c = e.combatants.find((x) => x.id === id);
   if (!c) return;
+  const here = seatOnline(seat);
+  // The card of someone who is away is an old one: what the DM wrote since is newer.
+  if (!here && c.sheetHp !== undefined) return;
+  if (here && damageOwed(c, card) > 0) {
+    if (!asking.has(c.id)) askSoon(c.id);
+    return;
+  }
+  takeCard(c, card);
+}
+
+/** Puts the numbers of a card on the character. */
+function takeCard(c: Combatant, card: PlayerCard) {
+  const sheetHp = total(card);
   const same =
     c.hp === card.hp &&
     c.maxHp === card.maxHp &&
     c.tempHp === card.tempHp &&
     c.ac === card.ac &&
+    c.sheetHp === sheetHp &&
     (card.speed === undefined || c.speed === card.speed);
   if (same) return;
   editCombatant(c.id, (x) => ({
@@ -1445,6 +1642,7 @@ function applyCard(seat: string, card: PlayerCard) {
     maxHp: card.maxHp,
     tempHp: card.tempHp,
     ac: card.ac,
+    sheetHp,
     ...(card.speed !== undefined && { speed: card.speed }),
   }));
 }
@@ -1500,7 +1698,8 @@ effect(() => {
   const e = encounter.value;
   const players = tableView.value.players;
   const hide = onlineSettings.value;
-  if (e)
+  // While another campaign opens, the fight of the one before is still here for a moment.
+  if (e && (!e.campaignId || e.campaignId === campaign.value?.id))
     publishTracker(
       trackerViewOf(e, players, {
         order: hide.hideOrder,
@@ -1537,14 +1736,6 @@ export function endFight() {
  * open on this device counts (its exhaustion, its Bless).
  */
 export function rollForCreature(label: string, bonus: number) {
-  const roll = rollD20(bonus, rollMode.value);
-  const faces = roll.dice.length > 1 ? `[${roll.dice.join(", ")}] → ${roll.used}` : `${roll.used}`;
-  const shown = bonus === 0 ? "" : bonus > 0 ? ` +${bonus}` : ` ${bonus}`;
-  addLog({
-    label,
-    detail: `d20 ${faces}${shown}`,
-    total: roll.total,
-    ...(roll.critical && { tone: "critical" as const }),
-    ...(roll.fumble && { tone: "fumble" as const }),
-  });
+  const parts = d20Parts(rollD20(bonus, rollMode.value));
+  addLog({ label, ...fromParts(parts), parts });
 }

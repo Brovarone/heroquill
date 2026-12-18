@@ -1,11 +1,10 @@
 import type { ComponentChildren } from "preact";
 import { rollCheck } from "../../app/play";
-import { character, content, sheet } from "../../app/store";
+import { content, sheet } from "../../app/store";
 import { signed, ui } from "../../i18n/ui";
 import { distance } from "../../i18n/units";
 import { ExplainButton } from "../Explain";
 import "../gv10.css";
-import { beastArmorClass } from "./beastArmorClass";
 import { BootIcon, EyeIcon, FocusIcon, MagicIcon, StarIcon, SwordIcon } from "./icons";
 import { Gv10Stats } from "../gv10/QuickStatsGv10";
 import { Stat } from "../gv10/Stat";
@@ -23,14 +22,11 @@ import { Stat } from "../gv10/Stat";
 export function QuickStats({ children }: { children?: ComponentChildren }) {
   const s = sheet.value;
   const c = content.value;
-  const play = character.value.play;
   if (!s || !c) return null;
-  // In the shape of a beast the armor class is the beast's.
-  const beastAc = beastArmorClass(c, play);
   const caster = s.spellcasters[0];
   const crest = (
     <>
-      <b>{beastAc ?? s.armorClass.value}</b>
+      <b>{s.armorClass.value}</b>
       <small>{ui("play.ac")}</small>
     </>
   );
@@ -38,15 +34,9 @@ export function QuickStats({ children }: { children?: ComponentChildren }) {
   return (
     <div class="play-quick">
       <div class="qs-group">
-        {beastAc !== undefined ? (
-          <span class="qs-crest" title={ui("sheet.armorClass")}>
-            {crest}
-          </span>
-        ) : (
-          <ExplainButton class="qs-crest" target={{ kind: "ac" }}>
-            {crest}
-          </ExplainButton>
-        )}
+        <ExplainButton class="qs-crest" target={{ kind: "ac" }}>
+          {crest}
+        </ExplainButton>
         <Stat
           icon={<FocusIcon />}
           short={ui("quick.initiative")}

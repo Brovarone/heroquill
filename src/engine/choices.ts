@@ -2,7 +2,7 @@ import type { Ability, CreatureSize, Effect, Entry, ProficiencyCategory } from "
 import type { PackIndex } from "./derive";
 import type { OptionNeed } from "./optionNeeds";
 import { evaluateRequirements } from "./requirements";
-import { inRuleset, localizeSpells } from "./rulesets";
+import { localizeSpells, offeredIn, writtenForOther } from "./rulesets";
 import { type Warning, warn } from "./warnings";
 
 type ChoiceEffect = Extract<Effect, { type: "choice" }>;
@@ -21,6 +21,8 @@ export interface PendingChoice {
   options: string[];
   /** A choice of spells to cast as rituals. */
   ritual?: boolean;
+  /** A choice of spells that are among those the class's table says it knows. */
+  countsAsKnown?: boolean;
   /** For a choice of features: what each option asks for, when it asks for something. */
   needs?: Record<string, OptionNeed>;
   /** Picks that are valid options, at most `choose` of them. */
@@ -54,6 +56,11 @@ interface Input {
   levelOf?: (source: string) => number;
   /** The character's edition: an open choice lists only the feats of that edition's SRD and of added packs. */
   ruleset?: string;
+  /**
+   * Proficiencies the character has outside the entries walked (`weapon:martial-weapons`): those of a class taken as
+   * a second one, which derive adds afterwards. A choice of weapon masteries counts them.
+   */
+  proficientIn?: readonly string[];
 }
 
 /** The id without the number that makes it unique within its pack. */
@@ -68,19 +75,60 @@ const withoutPack = (id: string) => withoutNumber(id.slice(id.indexOf(":") + 1))
  */
 function renumbered(picked: string, options: string[]): string | undefined {
   const same = options.filter((o) => withoutPack(o) === withoutPack(picked));
-  return same.length === 1 ? same[0] : undefined;
+  if (same.length === 1) return same[0];
+  // What older imports wrote in Aurora's way: `skill:animalhandling`, `tool:vehicles-land`,
+  // `tool:set-proficiency-dice-set`.
+  const [category, word = ""] = picked.replace(":set-proficiency-", ":").split(":");
+  const bare = (slug: string) => slug.replace(/-/g, "");
+  const turned = word.split("-").reverse().join("-");
+  if (category !== "skill" && category !== "tool") return undefined;
+  return options.find((o) => {
+    const [kind, slug = ""] = o.split(":");
+    return kind === category && (bare(slug) === bare(word) || slug === turned);
+  });
 }
 
 /**
  * The options of a choice: what it lists, or every feat when a feat choice lists none, or every
  * spell of the level it names when a spell choice has a `spellLevel` and lists none (the cantrips
- * of the Pact of the Tome come from the list of any class).
+ * of the Pact of the Tome come from the list of any class), or every language a person can learn
+ * when a language choice lists none.
  */
-function optionsOf(index: PackIndex, choice: ChoiceEffect, ruleset?: string): string[] {
-  if (choice.from.length > 0) return choice.from;
+function optionsOf(
+  index: PackIndex,
+  choice: ChoiceEffect,
+  ruleset?: string,
+  picks: readonly string[] = [],
+): string[] {
+  // Of what a book has in both editions, the version of the character's; one picked before stays. A list written
+  // out (the spells of a class that a 2024 feat of Aurora offers) loses only the other edition's version: its
+  // 2014 SRD spells are there for a 2024 character too, who gets their 2024 twins.
+  const otherEdition = (e: Entry | undefined) =>
+    ruleset !== undefined && writtenForOther(e, ruleset) && !picks.includes(e?.id ?? "");
+  const offered = (e: Entry) => !ruleset || offeredIn(e, ruleset) || picks.includes(e.id);
+  if (choice.from.length > 0) {
+    const listed = choice.from.filter((id) => !otherEdition(index.get(id)));
+    if (choice.grants !== "feat" || !choice.featCategory) return listed;
+    // The feats of the category that a pack adds (the styles of a book), after the ones the choice lists.
+    // A style the book prints and the SRD has too (Archery) is not offered twice.
+    const sameName = new Set(listed.map(withoutPack));
+    const more = [...index.values()]
+      .filter(
+        (e) =>
+          e.kind === "feat" &&
+          e.data.category === choice.featCategory &&
+          !e.data.variantOf &&
+          !listed.includes(e.id) &&
+          !sameName.has(withoutPack(e.id)) &&
+          offered(e),
+      )
+      .map((e) => e.id);
+    return [...listed, ...more];
+  }
+  // A version of a feat that something else gives (Magic Initiate (Wizard) of the Sage) is not offered on its own.
   if (choice.grants === "feat")
     return [...index.values()]
-      .filter((e) => e.kind === "feat" && (!ruleset || inRuleset(e.id, ruleset)))
+      .filter((e) => e.kind === "feat" && !e.data.variantOf && offered(e))
       .map((e) => e.id);
   if (
     choice.grants === "spell" &&
@@ -88,7 +136,7 @@ function optionsOf(index: PackIndex, choice: ChoiceEffect, ruleset?: string): st
   )
     return [...index.values()]
       .filter((e) => {
-        if (e.kind !== "spell" || (ruleset && !inRuleset(e.id, ruleset))) return false;
+        if (e.kind !== "spell" || !offered(e)) return false;
         const level = typeof e.data.level === "number" ? e.data.level : 0;
         if (choice.spellLevel !== undefined && level !== choice.spellLevel) return false;
         if (choice.spellUpTo !== undefined && level > choice.spellUpTo) return false;
@@ -100,8 +148,28 @@ function optionsOf(index: PackIndex, choice: ChoiceEffect, ruleset?: string): st
         return true;
       })
       .map((e) => e.id);
+  // A language "of your choice": every one a person can learn, of the app and of the packs loaded. The secret
+  // languages (Druidic, Thieves' Cant) and the monsters' ones of a book are not; a language without a type is.
+  if (choice.grants === "language")
+    return [
+      ...new Set(
+        [...index.values()]
+          .filter(
+            (e) =>
+              e.kind === "language" &&
+              offered(e) &&
+              !OUT_OF_REACH_LANGUAGES.has(String(e.data.type ?? "")),
+          )
+          // The slug a grant of the language names: a second language of one name in a pack is
+          // numbered (`minotaur-2`), the proficiency is the name's.
+          .map((e) => (e.id.split("/")[1] ?? e.id).replace(/-\d+$/, "")),
+      ),
+    ];
   return choice.from;
 }
+
+/** The types of language that a choice "of your choice" does not offer (see `optionsOf`). */
+const OUT_OF_REACH_LANGUAGES = new Set(["secret", "monster"]);
 
 /** The effect that picking `option` of a choice results in. */
 function grantEffect(choice: ChoiceEffect, option: string): Effect {
@@ -126,13 +194,19 @@ function grantEffect(choice: ChoiceEffect, option: string): Effect {
     case "feat":
       return { type: "trait", id: option };
     case "expertise":
-      return { type: "expertise", skill: option };
+      // The Studio writes the options of expertise as it does a proficiency's (`skill:stealth`).
+      return { type: "expertise", skill: bareSkill(option) };
     case "mastery":
       return { type: "weaponMastery", item: option };
     case "size":
       return { type: "size", size: option as CreatureSize };
+    case "spellAbility":
+      return { type: "spellAbility", ability: option as Ability };
   }
 }
+
+/** Walks without an end come only from requirements that contradict one another; a chain is settled long before. */
+const MAX_PASSES = 16;
 
 /**
  * Walks the effects of the given entries. Traits are followed into their own effects (each
@@ -150,7 +224,7 @@ export function collectEffects(entries: Entry[], input: Input, alsoHeld: string[
     const next = new Set([...alsoHeld, ...walk.seen]);
     const settled =
       !walk.gated ||
-      pass >= 4 ||
+      pass >= MAX_PASSES ||
       (next.size === held.size && [...next].every((id) => held.has(id)));
     if (settled) {
       input.warnings.push(...warnings);
@@ -162,7 +236,7 @@ export function collectEffects(entries: Entry[], input: Input, alsoHeld: string[
 
 function walkEffects(
   entries: Entry[],
-  { index, selections, warnings, levelOf, ruleset }: Input,
+  { index, selections, warnings, levelOf, ruleset, proficientIn }: Input,
   held: ReadonlySet<string>,
 ): Collected & { seen: Set<string>; gated: boolean } {
   const effects: Effect[] = [];
@@ -188,12 +262,48 @@ function walkEffects(
   // another" means another, so a later increase of the same entry cannot pick the same one.
   const taken = new Map<string, Set<string>>();
 
+  // A choice of weapon masteries or of expertise is resolved last, when every proficiency is known: the 2024 rules
+  // give the mastery of a kind of weapon the character is proficient with, and both editions double the bonus of
+  // a skill (or the rogue's thieves' tools) the character is proficient in. Neither grants a proficiency, so
+  // waiting changes nothing else. They keep their order, so a second expertise sees what the first took.
+  const deferred: [ChoiceEffect, string][] = [];
+  let late = false;
+
   const resolve = (choice: ChoiceEffect, source: string) => {
+    if ((choice.grants === "mastery" || choice.grants === "expertise") && !late) {
+      deferred.push([choice, source]);
+      return;
+    }
     const key = `${source}/${choice.id}`;
     const selected: string[] = [];
     const used = choice.grants === "abilityBonus" ? taken.get(source) : undefined;
-    const options = optionsOf(index, choice, ruleset).filter((o) => !used?.has(o));
-    for (const picked of selections[key] ?? []) {
+    const picks = selections[key] ?? [];
+    const all = optionsOf(index, choice, ruleset, picks).filter((o) => !used?.has(o));
+    // A language of your choice is not one the character already speaks (the human's Common): those
+    // are not offered, though a pick made before stays.
+    const spoken =
+      choice.grants === "language" && choice.from.length === 0
+        ? new Set(
+            effects.flatMap((e) =>
+              e.type === "proficiency" && e.category === "language" ? [e.target] : [],
+            ),
+          )
+        : undefined;
+    // A weapon the character is not proficient with is not offered for a mastery, though a pick made before stays.
+    const trained =
+      choice.grants === "mastery" ? weaponProficiencies(effects, proficientIn) : undefined;
+    // Expertise is offered only for a skill or tool the character is proficient in and has no expertise in yet.
+    const skilled =
+      choice.grants === "expertise" ? skillProficiencies(effects, proficientIn) : undefined;
+    const options = all.filter(
+      (o) =>
+        picks.includes(o) ||
+        ((!spoken || !spoken.has(o)) &&
+          (!trained || proficientWith(index.get(o), trained)) &&
+          (!skilled ||
+            (skilled.proficient.has(bareSkill(o)) && !skilled.expert.has(bareSkill(o))))),
+    );
+    for (const picked of picks) {
       // An entry that was numbered differently when the pack was imported again (`charisma-2`
       // became `charisma-11`) is the one option of the choice with the same name.
       const option = options.includes(picked) ? picked : renumbered(picked, options);
@@ -213,6 +323,7 @@ function walkEffects(
       choose: choice.choose,
       ...(choice.value !== undefined && { value: choice.value }),
       ...(choice.ritual && { ritual: true }),
+      ...(choice.countsAsKnown && { countsAsKnown: true }),
       options,
       selected,
       remaining: choice.choose - selected.length,
@@ -245,5 +356,52 @@ function walkEffects(
   };
 
   for (const entry of entries) for (const effect of entry.effects) apply(effect, entry.id);
+  late = true;
+  for (const [choice, source] of deferred) resolve(choice, source);
   return { effects, sourced, choices, seen, gated };
+}
+
+/** A skill or tool as expertise names it: `stealth`, also when written as a proficiency (`skill:stealth`). */
+const bareSkill = (option: string) => option.replace(/^(?:skill|tool):/, "");
+
+/**
+ * The skills and tools the character is proficient in, and those they already have expertise in. `more` are the
+ * proficiencies of a second class (`tool:thieves-tools` of a rogue taken by multiclassing).
+ */
+function skillProficiencies(
+  effects: readonly Effect[],
+  more: readonly string[] = [],
+): {
+  proficient: Set<string>;
+  expert: Set<string>;
+} {
+  const proficient = new Set<string>(more.filter((k) => /^(?:skill|tool):/.test(k)).map(bareSkill));
+  const expert = new Set<string>();
+  for (const e of effects) {
+    if (e.type === "proficiency" && (e.category === "skill" || e.category === "tool"))
+      proficient.add(e.target);
+    else if (e.type === "expertise") expert.add(e.skill);
+  }
+  return { proficient, expert };
+}
+
+/** The weapon proficiencies among some effects, as the keys items write (`weapon:martial-weapons`). */
+function weaponProficiencies(
+  effects: readonly Effect[],
+  more: readonly string[] = [],
+): Set<string> {
+  return new Set([
+    ...effects.flatMap((e) =>
+      e.type === "proficiency" && e.category === "weapon" ? [`weapon:${e.target}`] : [],
+    ),
+    ...more.filter((k) => k.startsWith("weapon:")),
+  ]);
+}
+
+/** Whether a weapon is one of a kind the character is proficient with; an item that names none is. */
+function proficientWith(entry: Entry | undefined, held: ReadonlySet<string>): boolean {
+  const keys = (entry?.data as { weapon?: { proficiency?: unknown } } | undefined)?.weapon
+    ?.proficiency;
+  if (!Array.isArray(keys) || keys.length === 0) return true;
+  return keys.some((k) => typeof k === "string" && held.has(k));
 }

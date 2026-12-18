@@ -64,7 +64,8 @@ export type ModifierTarget = (typeof MODIFIER_TARGETS)[number];
 /**
  * When a `modifier` applies, for what the character wears or wields:
  * `wearingArmor` (body armor, not a shield), `heavyArmor`, `unarmored` (no body armor), `noHeavyArmor`,
- * `unarmoredNoShield` (neither armor nor a shield),
+ * `lightOrNoArmor` (no medium or heavy armor),
+ * `unarmoredNoShield` (neither armor nor a shield), `noShield`,
  * `wearingShield`, `ranged` and `melee` (the weapon of an attack), and `dueling` (a melee weapon that is not
  * two-handed, with no other weapon).
  */
@@ -73,7 +74,9 @@ export const MODIFIER_CONDITIONS = [
   "heavyArmor",
   "unarmored",
   "noHeavyArmor",
+  "lightOrNoArmor",
   "unarmoredNoShield",
+  "noShield",
   "wearingShield",
   "ranged",
   "melee",
@@ -125,6 +128,12 @@ export const PlainEffectSchema = v.variant("type", [
    * being an entry of its own. Entries themselves are held by their id.
    */
   v.object({ type: v.literal("flag"), id: v.string() }),
+  /**
+   * The ability that the spells of this entry (its `grantSpell` effects and spell choices) are cast with, where
+   * no class of the character casts them: a feat or a species trait that says "Intelligence, Wisdom, or Charisma
+   * is your spellcasting ability for these spells" gives it through a `spellAbility` choice.
+   */
+  v.object({ type: v.literal("spellAbility"), ability: AbilitySchema }),
   v.object({
     type: v.literal("abilityBonus"),
     ability: AbilitySchema,
@@ -160,6 +169,7 @@ export const PlainEffectSchema = v.variant("type", [
       "feat",
       "mastery",
       "size",
+      "spellAbility",
     ]),
     from: v.array(v.string()),
     /** Bonus applied per pick when `grants` is `abilityBonus`. */
@@ -180,11 +190,18 @@ export const PlainEffectSchema = v.variant("type", [
     atWill: v.optional(v.boolean()),
     /** For a `free` spell choice: the rest that gives the cast back (the long rest when absent). */
     rest: v.optional(v.picklist(["short", "long"])),
+    /** For a `spell` choice of a class that knows its spells: the picks are among the number its table gives. */
+    countsAsKnown: v.optional(v.boolean()),
     /**
      * A key of the class table (`classSpecific`): the number of picks is that value at the
      * class level, and `choose` is only a placeholder. Invocations and metamagic grow this way.
      */
     chooseBy: v.optional(v.string()),
+    /**
+     * For a `feat` choice that lists some feats: every feat of this category (`fighting-style`, `epic-boon`) that a
+     * pack adds is offered too, so the Fighting Style of the 2024 Fighter shows the styles of an imported book.
+     */
+    featCategory: v.optional(v.string()),
   }),
   v.object({
     type: v.literal("grantSpell"),
@@ -202,6 +219,30 @@ export const PlainEffectSchema = v.variant("type", [
     atWill: v.optional(v.boolean()),
   }),
   /**
+   * Spells added to a spell list the character picks from (a patron's expanded list, Divine Magic):
+   * they are offered, never given. `classes` are the casting classes whose list grows (every class
+   * the character casts with when absent); `fromClasses` add every spell on the list of those classes.
+   */
+  v.object({
+    type: v.literal("spellList"),
+    spells: v.array(EntryIdSchema),
+    classes: v.optional(v.array(EntryIdSchema)),
+    fromClasses: v.optional(v.array(EntryIdSchema)),
+    /** The cantrips of what is added are not offered (the 2024 Magical Secrets). */
+    noCantrips: v.optional(v.boolean()),
+  }),
+  /**
+   * Spells of one school added to a spellbook for free (the Savants of the 2024 wizard schools): the book of the
+   * class that keeps one holds `count` more spells from class level `level` on (from the start when absent), and
+   * those must be of `school` (a slug: `divination`). They come from the class's list, of a level it has slots for.
+   */
+  v.object({
+    type: v.literal("spellbookSchool"),
+    school: v.string(),
+    count: v.number(),
+    level: v.optional(v.number()),
+  }),
+  /**
    * A natural weapon (claws, a bite, horns): the unarmed strike rolls this die and this kind of
    * damage in place of its 1 and bludgeoning, and is always there, even with a weapon in hand.
    */
@@ -209,6 +250,27 @@ export const PlainEffectSchema = v.variant("type", [
     type: v.literal("unarmedStrike"),
     dice: v.string(),
     damageType: v.string(),
+  }),
+  /**
+   * A weapon the feature itself gives, not an item (the Soulknife's Psychic Blades): an attack of its own,
+   * always there, named after the entry that gives it. It is a melee weapon the character is always
+   * proficient with, and it uses the better of Strength and Dexterity. `properties` are property entries
+   * (finesse, thrown), shown as those of the character's edition when it has them; `range` and `longRange`
+   * are feet when it can be thrown. `mastery` names a mastery property (`vex`: the 2024 SRD's
+   * `property/mastery-vex`) the character can use with it without counting it among the masteries.
+   * `bonusDice` is the damage die of a second attack made as a bonus action (the second blade's 1d4), with
+   * the same modifier.
+   */
+  v.object({
+    type: v.literal("featureWeapon"),
+    dice: v.string(),
+    damageType: v.string(),
+    properties: v.optional(v.array(EntryIdSchema)),
+    range: v.optional(v.number()),
+    longRange: v.optional(v.number()),
+    mastery: v.optional(v.string()),
+    magical: v.optional(v.boolean()),
+    bonusDice: v.optional(v.string()),
   }),
   /**
    * A bonus to the damage that spells roll: the modifier of an ability. It applies to the spell of
@@ -280,6 +342,16 @@ export const PlainEffectSchema = v.variant("type", [
   }),
   /** The number of items a character can be attuned to at once, when it is more than three (Artificer). */
   v.object({ type: v.literal("attunementMax"), value: v.pipe(v.number(), v.integer(), v.minValue(3)) }),
+  /** The carrying capacity is multiplied (Powerful Build counts as one size larger: twice). */
+  v.object({
+    type: v.literal("carryingCapacity"),
+    value: v.pipe(v.number(), v.integer(), v.minValue(2), v.maxValue(8)),
+  }),
+  /** A walking speed that takes the place of a lower one, before the bonuses (a wood elf's 35 feet). */
+  v.object({
+    type: v.literal("baseSpeed"),
+    value: v.pipe(v.number(), v.integer(), v.minValue(5), v.maxValue(200)),
+  }),
   /** Double proficiency bonus on a skill the character is proficient in. */
   v.object({ type: v.literal("expertise"), skill: v.string() }),
   /**
@@ -323,11 +395,15 @@ export const PlainEffectSchema = v.variant("type", [
     when: v.optional(v.picklist(["oneHanded", "magic"])),
     proficient: v.optional(v.boolean()),
   }),
-  /** Resistance, immunity or vulnerability to a type of damage (`fire`, `poison`...). */
+  /**
+   * Resistance, immunity or vulnerability to a type of damage (`fire`, `poison`...). `when` is what the
+   * character must wear for it (the Forge Domain's Saint of Forge and Fire: heavy armor).
+   */
   v.object({
     type: v.literal("defense"),
     kind: v.picklist(["resistance", "immunity", "vulnerability"]),
     damage: v.string(),
+    when: v.optional(v.picklist(MODIFIER_CONDITIONS)),
   }),
   /**
    * A flat amount taken off a hit (Heavy Armor Master: 3, or the proficiency bonus). `value` is the amount
@@ -346,12 +422,14 @@ export const PlainEffectSchema = v.variant("type", [
   }),
   /**
    * Half the proficiency bonus on ability checks that do not use it (Jack of All Trades,
-   * Remarkable Athlete): all abilities, or just those listed.
+   * Remarkable Athlete): all abilities, or just those listed. `skillsOnly` is the 2024 Jack of All Trades: only
+   * the checks that use a skill, so not initiative.
    */
   v.object({
     type: v.literal("halfProficiency"),
     round: v.picklist(["down", "up"]),
     abilities: v.optional(v.array(AbilitySchema)),
+    skillsOnly: v.optional(v.boolean()),
   }),
   /**
    * Armor class without body armor: `base` + Dexterity + the abilities in `add`. Barbarian and
@@ -427,7 +505,16 @@ export const PlainEffectSchema = v.variant("type", [
    * `spends` (Tactical Mind: 1d10, a use of Second Wind). If the check still fails the use is not spent: Play gives it
    * back when the person says so, as it does not know the DC.
    */
-  v.object({ type: v.literal("checkBoost"), dice: v.string(), spends: EntryIdSchema }),
+  v.object({
+    type: v.literal("checkBoost"),
+    dice: v.string(),
+    spends: EntryIdSchema,
+    /**
+     * The name of a value (`featureValue`) of the `spends` entry that is the size of the die: `1d6` is rolled as
+     * `1d8` when it is 8 (Psi-Bolstered Knack: a Psionic Energy Die, which grows with the level).
+     */
+    size: v.optional(v.string()),
+  }),
   /** The lowest die that is a critical hit with weapon attacks (Champion: 19, then 18). The lowest counts. */
   v.object({
     type: v.literal("critRange"),
@@ -453,6 +540,11 @@ export const PlainEffectSchema = v.variant("type", [
     term: FeatureTermSchema,
     recharge: v.picklist(["short", "long"]),
     minLevel: v.optional(v.number()),
+    /**
+     * The class (the slug of its id: `cleric`) whose level `minLevel` counts, instead of the class
+     * that gives the entry (Harness Divine Power, an optional feature: from the 6th cleric level).
+     */
+    levelIn: v.optional(v.string()),
     pool: v.optional(v.boolean()),
     /**
      * The name (a slug) of a reserve the pack declares ("psi", "mana"): the uses are points added to
@@ -461,6 +553,8 @@ export const PlainEffectSchema = v.variant("type", [
     reserve: v.optional(v.string()),
     /** The total is at least this many (a bonus of Charisma that cannot go below 1). */
     min: v.optional(v.number()),
+    /** With `recharge: "long"`, how many uses a short rest gives back too (the 2024 Second Wind: one); not for a reserve. */
+    shortRegain: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
   }),
   /**
    * A feature that takes points from a pool the class gives (ki, Channel Divinity, sorcery points,
@@ -473,7 +567,19 @@ export const PlainEffectSchema = v.variant("type", [
     pool: v.optional(v.picklist(SPEND_POOLS)),
     /** A reserve the pack declares (see `uses`), instead of one of the pools of a class. */
     reserve: v.optional(v.string()),
+    /**
+     * The entry whose own uses it takes, instead of a pool of a class (the powers of a Soulknife take
+     * a die from the counter of Psionic Power).
+     */
+    entry: v.optional(EntryIdSchema),
     cost: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(9))),
+    /**
+     * The feature's own uses (its `uses` counter) count too: `first` takes one of them while any is
+     * left and the cost only after (Psychic Whispers: the first time after a long rest is free);
+     * `too` takes one of them and the cost each time (Harness Divine Power: a use of its own and a
+     * Channel Divinity).
+     */
+    own: v.optional(v.picklist(["first", "too"])),
   }),
   v.object({
     type: v.literal("resource"),
@@ -593,6 +699,9 @@ export function brokenReferences(packs: Pack[]): { from: string; ref: string }[]
         if (effect.type === "trait") check(entry.id, effect.id);
         else if (effect.type === "grantSpell") check(entry.id, effect.spell);
         else if (effect.type === "spellDamage" && effect.spell) check(entry.id, effect.spell);
+        else if (effect.type === "spellList")
+          for (const ref of [...effect.spells, ...(effect.classes ?? []), ...(effect.fromClasses ?? [])])
+            check(entry.id, ref);
         else if (effect.type === "when") visit(effect.effects);
         else if (
           effect.type === "choice" &&

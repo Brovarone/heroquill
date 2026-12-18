@@ -46,6 +46,15 @@ describe("hit points", () => {
     expect(again.deathSaves.failures).toBe(1);
   });
 
+  it("makes who was stable dying again, with one failed save", () => {
+    const down = applyDamage(createPlayState(), MAX, 20);
+    const stable = setDeathSave(setDeathSave(down, "failures", 2), "successes", 3);
+    expect(deathStatus(stable, MAX)).toBe("stable");
+    const hit = applyDamage(stable, MAX, 3);
+    expect(hit.deathSaves).toEqual({ successes: 0, failures: 1 });
+    expect(deathStatus(hit, MAX)).toBe("dying");
+  });
+
   it("kills outright when the damage left over is at least the maximum", () => {
     const start = { ...createPlayState(), hp: 5 };
     expect(deathStatus(applyDamage(start, MAX, 5 + MAX), MAX)).toBe("dead");
@@ -113,6 +122,12 @@ describe("long rest", () => {
     expect(rested.tempHp).toBe(0);
     expect(rested.slotsUsed).toEqual(Array(9).fill(0));
     expect(rested.deathSaves).toEqual({ successes: 0, failures: 0 });
+  });
+
+  it("regains all of the hit dice in 2024", () => {
+    const used = { ...createPlayState(), hitDiceUsed: { d6: 2, d10: 6 } };
+    expect(longRest(used, { d6: 2, d10: 6 }, { allHitDice: true }).hitDiceUsed).toEqual({});
+    expect(longRest(used, { d6: 2, d10: 6 }).hitDiceUsed).toEqual({ d6: 2, d10: 2 });
   });
 
   it("regains half the hit dice, at least one, largest first", () => {

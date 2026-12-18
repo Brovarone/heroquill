@@ -4,7 +4,7 @@ import { DATA_FIELDS } from "../../homebrew/catalog";
 import { readTable, setTable, updateEntry } from "../../homebrew/entries";
 import { ui } from "../../i18n/ui";
 import type { UserPackRecord } from "../../storage/packs";
-import { entriesOfKind } from "../build/fields";
+import { studioEntriesOfKind } from "../build/fields";
 import { ClassCasting, SubclassCasting } from "./Casting";
 import { FieldControl, SelectBox, TextBox } from "./Controls";
 import { EffectList } from "./Effects";
@@ -14,7 +14,7 @@ import { SpellTable, ValuesTable } from "./LevelTables";
 import { OwnedList } from "./Owned";
 import { useEntryWrites } from "./entryWrites";
 import { fieldLabel } from "./labels";
-import { LAYOUTS } from "./layouts";
+import { LAYOUTS, RECORD_ONLY } from "./layouts";
 import { useEdit } from "./scope";
 
 /**
@@ -31,7 +31,8 @@ export function GenericForm({ record, entry }: { record: UserPackRecord; entry: 
   const shown = specs.filter((s) => guided.includes(s.key));
   // The level tables of a class or subclass have sections of their own: the raw list is not offered twice.
   const rest = specs.filter(
-    (s) => !guided.includes(s.key) && !(layout.casting && s.key === "levels"),
+    (s) =>
+      !guided.includes(s.key) && !RECORD_ONLY.has(s.key) && !(layout.casting && s.key === "levels"),
   );
   const casts =
     layout.casting === "class"
@@ -70,7 +71,7 @@ export function GenericForm({ record, entry }: { record: UserPackRecord; entry: 
         <SelectBox
           label={ui("studio.parent")}
           value={entry.parent}
-          options={entriesOfKind(layout.parent)}
+          options={studioEntriesOfKind(layout.parent)}
           blank={ui("form.none")}
           onChange={(v) =>
             applyChange(

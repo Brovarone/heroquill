@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import type { Entry } from "../data/schema";
+import { backgroundFeatAsEffect } from "../storage/packFormat";
 import { bothIndex } from "../test/srd52";
-import { createCharacter } from "./character";
+import { createCharacter, createPlayState } from "./character";
 import { deriveSheet } from "./derive";
+import { longRest, resourceLeft, setResourceUsed, shortRest } from "./play";
 
 const STYLE = "srd52:feature/fighter-fighting-style/fighting-style";
 const SECOND_STYLE = "srd52:subclass/champion"; // the Champion's own feature is below
@@ -38,6 +41,67 @@ describe("a 2024 Fighter", () => {
       "srd52:feat/great-weapon-fighting",
       "srd52:feat/two-weapon-fighting",
     ]);
+  });
+
+  it("also offers the Fighting Style feats that a pack adds", () => {
+    const index = new Map(bothIndex);
+    index.set("book:feat/blind-fighting", {
+      id: "book:feat/blind-fighting",
+      kind: "feat",
+      effects: [],
+      data: { category: "fighting-style" },
+    });
+    // A feat of another category, and one that is a version of another, are not styles to pick.
+    index.set("book:feat/lucky", {
+      id: "book:feat/lucky",
+      kind: "feat",
+      effects: [],
+      data: { category: "general" },
+    });
+    // The book's own Archery is the SRD's: not offered twice. A version of another feat is not a style to pick.
+    index.set("book:feat/archery", {
+      id: "book:feat/archery",
+      kind: "feat",
+      effects: [],
+      data: { category: "fighting-style" },
+    });
+    index.set("book:feat/variant-style", {
+      id: "book:feat/variant-style",
+      kind: "feat",
+      effects: [],
+      data: { category: "fighting-style", variantOf: "book:feat/blind-fighting" },
+    });
+    const pick = deriveSheet(fighter(1), index).choices.find((c) => c.key === STYLE);
+    expect(pick?.options).not.toContain("book:feat/archery");
+    expect(pick?.options).not.toContain("book:feat/variant-style");
+    expect(pick?.options).toContain("book:feat/blind-fighting");
+    expect(pick?.options).not.toContain("book:feat/lucky");
+    expect(pick?.options.length).toBe(5);
+  });
+
+  it("gives the feat that a background of the Studio named in its data, once the pack is read", () => {
+    const index = new Map(bothIndex);
+    index.set("mine:feat/tough-guy", {
+      id: "mine:feat/tough-guy",
+      kind: "feat",
+      effects: [{ type: "modifier", target: "initiative", value: 5 }],
+      data: {},
+    });
+    // The field of older packs becomes the effect when the pack is read (migratePackRecord).
+    const brawler: Entry = backgroundFeatAsEffect({
+      id: "mine:background/brawler",
+      kind: "background",
+      effects: [],
+      data: { feat: "mine:feat/tough-guy" },
+    });
+    expect(brawler.data.feat).toBeUndefined();
+    index.set(brawler.id, brawler);
+    const plain = deriveSheet(fighter(1), index).initiative;
+    const c = fighter(1);
+    c.choices.background = "mine:background/brawler";
+    const sheet = deriveSheet(c, index);
+    expect(sheet.initiative).toBe(plain + 5);
+    expect(sheet.feats).toContain("mine:feat/tough-guy");
   });
 
   it("gets +1 armor class from Defense only while wearing armor", () => {
@@ -85,6 +149,20 @@ describe("a 2024 Fighter", () => {
     expect(deriveSheet(fighter(18), bothIndex).choices.some((c) => c.key === BOON)).toBe(false);
     const boon = deriveSheet(fighter(19), bothIndex).choices.find((c) => c.key === BOON);
     expect(boon?.options.length).toBe(7);
+  });
+
+  it("gets one use of Second Wind back on a short rest, all of them on a long one", () => {
+    const wind = usesOf(5, "fighter-second-wind");
+    expect(wind).toMatchObject({ max: 3, recovery: "long", shortRegain: 1 });
+    const id = wind?.id as string;
+    const spent = setResourceUsed(createPlayState(), id, 3, 3);
+    const rested = shortRest(spent, "none", [], [{ id, count: wind?.shortRegain ?? 0 }]);
+    expect(resourceLeft(rested, id, 3)).toBe(1);
+    expect(resourceLeft(longRest(rested, {}), id, 3)).toBe(3);
+    // Action Surge still comes back whole on a short rest.
+    const surge = usesOf(5, "fighter-action-surge");
+    expect(surge?.recovery).toBe("short");
+    expect(surge?.shortRegain).toBeUndefined();
   });
 
   it("counts Second Wind, Action Surge and Indomitable by level", () => {

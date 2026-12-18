@@ -22,6 +22,13 @@ describe("a requirement", () => {
     expect(holding()("")).toBe(true);
   });
 
+  it("reads && as a comma", () => {
+    expect(holding("A", "C")("A&&C")).toBe(true);
+    expect(holding("A")("A && C")).toBe(false);
+    expect(holding("B", "C")("(A||B)&&!D,C")).toBe(true);
+    expect(holding("A")("A||B&&C")).toBe(true);
+  });
+
   it("takes a condition on the sheet as one word, which nothing holds yet", () => {
     expect(holding()("[str:13]")).toBe(false);
     expect(holding()("![str:13]")).toBe(true);
@@ -114,6 +121,27 @@ describe("effects behind a requirement", () => {
 
   it("see a flag set by a trait that is granted", () => {
     expect(bonuses(race, viaTrait)).toEqual(["int1"]);
+  });
+
+  it("follow a chain of requirements to its end", () => {
+    const links = Array.from(
+      { length: 8 },
+      (_, n): Effect => ({
+        type: "when",
+        requires: `LINK_${n}`,
+        effects: [{ type: "flag", id: `LINK_${n + 1}` }],
+      }),
+    );
+    const chain = entry("test:trait/chain", "trait", [
+      ...links,
+      { type: "flag", id: "LINK_0" },
+      {
+        type: "when",
+        requires: "LINK_8",
+        effects: [{ type: "abilityBonus", ability: "wis", value: 1 }],
+      },
+    ]);
+    expect(bonuses(chain)).toEqual(["wis1"]);
   });
 
   it("see the class of the character", () => {
