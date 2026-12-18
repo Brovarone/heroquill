@@ -272,6 +272,9 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               />
             </span>
           )}
+          {infervorato && c.text(id, "infervorato") && (
+            <span class="infervorato-row">{c.text(id, "infervorato")}</span>
+          )}
         </span>
       </div>
 
@@ -424,7 +427,7 @@ function PowerCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
               ability: c.name(`${character.value.ruleset}:ability/${rolls.save}`),
             })}
           </span>
-        )}      
+        )}
         {data.concentration === true && (
           <button
             type="button"

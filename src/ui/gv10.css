@@ -656,7 +656,13 @@
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: var(--gv-color-divine, #c92a2a);
+  /* gradiente fiamma: rosso in basso (#c92a2a) -> arancio chiaro in alto (#ffa94d).
+     valore precedente: color: var(--gv-color-divine, #c92a2a); */
+  color: transparent;
+  background: linear-gradient(0deg, #c92a2a, #ffa94d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .infervorato-row::before {
   content: "•";
