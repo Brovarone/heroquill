@@ -103,12 +103,12 @@
 }
 
 /* Badge compatto per la testata delle carte: più piccolo, icona visibile.
-   Non è cliccabile: niente cursore a manina. */
+   Non è cliccabile: niente cursore a manina. Forma stondata a pietra (non rettangolo). */
 .stone-badge--compact {
   font-size: 0.72rem;
   padding: 0.12rem 0.5rem;
   gap: 0.3em;
-  border-radius: var(--radius-sm);
+  border-radius: 0.5rem 0.6rem 0.45rem 0.55rem / 0.6rem 0.5rem 0.6rem 0.5rem;
   cursor: default;
 }
 .stone-badge--compact .stone-badge__icon {
