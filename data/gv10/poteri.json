@@ -47,8 +47,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "distanza 20"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -68,8 +67,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "distanza 20"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -90,7 +88,6 @@
         "minClassLevel": 1,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "1d4 punti ferita aggiuntivi",
         "healAtSlotLevel": {
           "1": "1d6+3"
         }
@@ -114,7 +111,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "-3 txc e danni",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -142,8 +138,7 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "recupero movimento"
+        "maintainAction": "minor"
       }
     },
     {
@@ -164,7 +159,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "+1 al danno",
         "damage": [
           {
             "damageType": {
@@ -204,8 +198,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "ottiene un bonus aggiuntivo determinato casualmente: 1 niente, 2-3 +1 al tiro per colpire, 4-5 +1 ai danni, 6 entrambi i precedenti"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -225,8 +218,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "il punteggio può essere variato di 1"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -246,8 +238,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "l’area può essere ridotta o aumentata di 1"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -308,7 +299,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "+2 tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -346,7 +336,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "rallentato 2",
         "damage": [
           {
             "damageType": {
@@ -405,8 +394,7 @@
         "minClassLevel": 1,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "recupero movimento"
+        "maintainAction": "minor"
       }
     },
     {
@@ -427,8 +415,7 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "standard",
-        "infervorato": "l’attaccante ha anche -2 ai danni"
+        "maintainAction": "standard"
       }
     },
     {
@@ -449,7 +436,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "emanazione ravvicinata 10",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -476,8 +462,7 @@
         ],
         "minClassLevel": 1,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "+1 ai tiri salvezza"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -498,7 +483,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "distanza 10",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -549,7 +533,6 @@
         "minClassLevel": 1,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "1 punto ferita temporaneo aggiuntivo",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -583,7 +566,6 @@
         "minClassLevel": 1,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "1d6 invece di 1d4",
         "dc": {
           "dcType": {
             "index": "con"
@@ -611,7 +593,6 @@
         "minClassLevel": 1,
         "castAction": "minor",
         "recoveryAction": "minor",
-        "infervorato": "stabilizza un personaggio morente",
         "tempHpAtSlotLevel": {
           "1": "2"
         }
@@ -634,8 +615,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "+2 al tiro salvezza"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -656,8 +636,7 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "+1 ai danni"
+        "maintainAction": "minor"
       }
     },
     {
@@ -678,7 +657,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "può selezionare entrambi gli effetti",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -706,7 +684,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "rallentato 2 per 1 round",
         "damage": [
           {
             "damageType": {
@@ -744,7 +721,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "massimo +20",
         "healAtSlotLevel": {
           "2": "1d4"
         }
@@ -767,8 +743,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "emanazione ravvicinata 5"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -788,8 +763,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -809,8 +783,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "se l’attacco manca può recuperare il potere come reazione immediata"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -831,7 +804,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "+1 al danno",
         "damage": [
           {
             "damageType": {
@@ -869,7 +841,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "distanza 10",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -897,7 +868,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "1d8 invece di 1d6",
         "damage": [
           {
             "damageType": {
@@ -935,8 +905,7 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "rallentato 3"
+        "maintainAction": "minor"
       }
     },
     {
@@ -957,7 +926,6 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "distanza 10",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -984,8 +952,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "il personaggio ottiene resistenza 10/totale contro l’attacco"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1007,7 +974,6 @@
         "castAction": "standard",
         "recoveryAction": "minor",
         "maintainAction": "minor",
-        "infervorato": "terreno difficile 1",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -1056,8 +1022,7 @@
         "minClassLevel": 2,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "-1 anche ai danni"
+        "maintainAction": "minor"
       }
     },
     {
@@ -1078,7 +1043,6 @@
         "minClassLevel": 2,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "2 punti ferita aggiuntivi",
         "healAtSlotLevel": {
           "2": "1d6"
         }
@@ -1101,8 +1065,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "la fonte finisce prona se può farlo"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1122,8 +1085,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "distanza 10"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1143,8 +1105,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "distanza 10"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1184,8 +1145,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "se è morente ottiene un bonus +4 al prossimo tiro morte"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -1205,8 +1165,7 @@
         ],
         "minClassLevel": 2,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "L'animale riceve 2 punti ferita temporanei"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -1226,8 +1185,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "distanza 10"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1269,7 +1227,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "+1 tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -1321,8 +1278,7 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "distanza 20"
+        "maintainAction": "minor"
       }
     },
     {
@@ -1343,7 +1299,6 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "distanza 10",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -1370,8 +1325,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "ottiene +2 velocità"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1391,8 +1345,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "+1 al tiro per colpire"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1414,7 +1367,6 @@
         "castAction": "minor",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "luce normale invece di fioca",
         "damage": [
           {
             "damageType": {
@@ -1452,7 +1404,6 @@
         "minClassLevel": 3,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "distanza 4 e tirato 3",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -1500,8 +1451,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "resistenza 10/totale"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1521,8 +1471,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "2 punti ferita temporanei"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1584,7 +1533,6 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "in aggiunta ai danni il bersaglio è scosso 1 un round",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -1631,8 +1579,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "l'incantatore non può scendere sotto 1 punto ferita per effetto del potere"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1652,8 +1599,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "bonus +1 alla difesa attaccata"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1674,7 +1620,6 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "propagazione ravvicinata 5",
         "damage": [
           {
             "damageType": {
@@ -1712,7 +1657,6 @@
         "minClassLevel": 3,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "propagazione ravv. 5",
         "damage": [
           {
             "damageType": {
@@ -1750,7 +1694,6 @@
         "minClassLevel": 3,
         "castAction": "minor",
         "recoveryAction": "minor",
-        "infervorato": "1d8 invece di 1d6",
         "damage": [
           {
             "damageType": {
@@ -1787,8 +1730,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "+3 velocità invece di +2"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -1808,8 +1750,7 @@
         ],
         "minClassLevel": 3,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "guadagna 3 punti ferita temporanei"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -1831,7 +1772,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "distanza 10",
         "damage": [
           {
             "damageType": {
@@ -1908,7 +1848,6 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "recupero movimento",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -1936,7 +1875,6 @@
         "minClassLevel": 4,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "1d6 punti ferita aggiuntivi",
         "healAtSlotLevel": {
           "4": "2d6+3"
         }
@@ -1961,7 +1899,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "standard",
-        "infervorato": "effettua un attacco nel momento in cui compare",
         "damage": [
           {
             "damageType": {
@@ -2000,7 +1937,6 @@
         "castAction": "standard",
         "recoveryAction": "minor",
         "maintainAction": "standard",
-        "infervorato": "ulteriore +1 txc e difese",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -2027,8 +1963,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -2048,8 +1983,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "il punteggio può essere variato di 1"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -2069,8 +2003,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "resistenza 6"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -2091,7 +2024,6 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "se colpisce effettua un attacco su di un bersaglio adiacente al primo",
         "dc": {
           "dcType": {
             "index": "con"
@@ -2119,7 +2051,6 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+2 al tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -2156,8 +2087,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "Propagazione ravv. 6"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -2177,8 +2107,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "+2 velocità"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -2218,8 +2147,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "+1 CA"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -2260,7 +2188,6 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "distanza 10",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -2293,8 +2220,7 @@
         ],
         "minClassLevel": 4,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "distanza 10"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -2315,7 +2241,6 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "3d6 + 4 punti ferita temporanei",
         "healAtSlotLevel": {
           "4": "2d6+4"
         },
@@ -2382,7 +2307,6 @@
         "minClassLevel": 4,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "scosso un round",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -2410,8 +2334,7 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "maintainAction": "standard",
-        "infervorato": "emanazione ravvicinata 5"
+        "maintainAction": "standard"
       }
     },
     {
@@ -2432,7 +2355,6 @@
         "minClassLevel": 4,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "infligge 3 danni aggiuntivi",
         "damage": [
           {
             "damageType": {
@@ -2470,8 +2392,7 @@
         "minClassLevel": 5,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "Il teletrasporto è a 2 quadretti"
+        "maintainAction": "minor"
       }
     },
     {
@@ -2492,7 +2413,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+1 a tiro per colpire e danni",
         "damage": [
           {
             "damageType": {
@@ -2525,7 +2445,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Esegue un attacco anche quando compare",
         "damage": [
           {
             "damageType": {
@@ -2583,7 +2502,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "-1 ai tiri salvezza del bersaglio",
         "dc": {
           "dcType": {
             "index": "con"
@@ -2631,7 +2549,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+2 al tiro per colpire",
         "attackType": "ranged"
       }
     },
@@ -2679,8 +2596,7 @@
         ],
         "minClassLevel": 5,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "I bersagli nell'area hanno -1 alle difese per un round"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -2702,7 +2618,6 @@
         "castAction": "minor",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "+1 al tiro per colpire",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -2733,7 +2648,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Area 3",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -2762,7 +2676,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "standard",
-        "infervorato": "1d12 danni invece di 1d10",
         "damage": [
           {
             "damageType": {
@@ -2824,7 +2737,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Distanza 15",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -2852,7 +2764,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "2 danni aggiuntivi",
         "damage": [
           {
             "damageType": {
@@ -2890,7 +2801,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "+1 al tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -2929,7 +2839,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Distanza 20",
         "damage": [
           {
             "damageType": {
@@ -2986,8 +2895,7 @@
         ],
         "minClassLevel": 5,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "Può lanciare il potere anche se non sanguina"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -3008,8 +2916,7 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "+1 e -1 ai tiri salvezza"
+        "maintainAction": "minor"
       }
     },
     {
@@ -3030,7 +2937,6 @@
         "minClassLevel": 5,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "+2 danni",
         "damage": [
           {
             "damageType": {
@@ -3061,7 +2967,6 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Distanza 15",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -3088,8 +2993,7 @@
         ],
         "minClassLevel": 5,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "emanazione ravvicinata 5"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -3110,8 +3014,7 @@
         "minClassLevel": 5,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "+5 alle prove di abilità"
+        "maintainAction": "minor"
       }
     },
     {
@@ -3133,7 +3036,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "1 punto ferita aggiuntivo",
         "healAtSlotLevel": {
           "6": "1d6+1"
         }
@@ -3157,7 +3059,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+2 al tiro per colpire",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -3257,7 +3158,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Emanazione ravvicinata 2",
         "dc": {
           "dcType": {
             "index": "con"
@@ -3286,7 +3186,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Distanza 20",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -3313,8 +3212,7 @@
         ],
         "minClassLevel": 6,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Il personaggio può riestrarre il nuovo bersaglio ignorando il primo risultato"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -3334,8 +3232,7 @@
         ],
         "minClassLevel": 6,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "Teleport di 4"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -3355,8 +3252,7 @@
         ],
         "minClassLevel": 6,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -3377,7 +3273,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "scosso 2 invece di scosso 1",
         "damage": [
           {
             "damageType": {
@@ -3415,7 +3310,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Terreno difficile 3",
         "damage": [
           {
             "damageType": {
@@ -3453,7 +3347,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Colpito secondario causa scosso 1 continuato (T)",
         "damage": [
           {
             "damageType": {
@@ -3499,7 +3392,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Distanza 20",
         "damage": [
           {
             "damageType": {
@@ -3537,7 +3429,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "7 danni continuati",
         "damage": [
           {
             "damageType": {
@@ -3616,7 +3507,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Scosso 3 e rallentato 3",
         "dc": {
           "dcType": {
             "index": "con"
@@ -3667,7 +3557,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "1d8 danni da forza aggiuntivi",
         "damage": [
           {
             "damageType": {
@@ -3712,8 +3601,7 @@
         ],
         "minClassLevel": 6,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "fino a tre bersagli"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -3734,7 +3622,6 @@
         "minClassLevel": 6,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "1d8 danni psichici",
         "damage": [
           {
             "damageType": {
@@ -3772,7 +3659,6 @@
         "minClassLevel": 6,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "+2 ai danni per un round",
         "tempHpAtSlotLevel": {
           "6": "5"
         }
@@ -3856,7 +3742,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "propagazione ravvicinata 4",
         "damage": [
           {
             "damageType": {
@@ -3895,7 +3780,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Distanza 30",
         "dc": {
           "dcType": {
             "index": "con"
@@ -3924,7 +3808,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "+2 al tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -3978,7 +3861,6 @@
         "castAction": "minor",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "+1 al tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -4017,7 +3899,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "emanazione ravvicinata 20",
         "damage": [
           {
             "damageType": {
@@ -4076,7 +3957,6 @@
         "minClassLevel": 7,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "1d8 punti ferita aggiuntivi",
         "healAtSlotLevel": {
           "7": "3d6+3"
         }
@@ -4099,8 +3979,7 @@
         ],
         "minClassLevel": 7,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Il personaggio recupera 5 punti di soglia divina"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4121,7 +4000,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+2 al tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -4159,8 +4037,7 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "+1 a velocità"
+        "maintainAction": "minor"
       }
     },
     {
@@ -4180,8 +4057,7 @@
         ],
         "minClassLevel": 7,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "Il bersaglio non perde eventuali punti ferita temporanei"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -4201,8 +4077,7 @@
         ],
         "minClassLevel": 7,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "resistenza 15/totale"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4223,7 +4098,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Emanazione ad area 2",
         "damage": [
           {
             "damageType": {
@@ -4261,7 +4135,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "emanazione ravvicinata 15",
         "attackType": "melee"
       }
     },
@@ -4283,8 +4156,7 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "Emanazione ravvicinata 20"
+        "maintainAction": "minor"
       }
     },
     {
@@ -4305,7 +4177,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Può modificare di 1 il risultato",
         "attackType": "melee"
       }
     },
@@ -4327,7 +4198,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "il bersaglio è scosso 1 un round",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -4355,7 +4225,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "infervorato": "2 punti ferita aggiuntivi",
         "healAtSlotLevel": {
           "7": "1d12"
         }
@@ -4379,7 +4248,6 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "-2 al tiro salvezza del bersaglio",
         "dc": {
           "dcType": {
             "index": "con"
@@ -4427,8 +4295,7 @@
         "minClassLevel": 7,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "Emanazione ravvicinata 5"
+        "maintainAction": "minor"
       }
     },
     {
@@ -4449,7 +4316,6 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Emanazione ad area 2",
         "dc": {
           "dcType": {
             "index": "con"
@@ -4476,8 +4342,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "+5 a tutte le difese"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -4497,8 +4362,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Il costo del potere è ridotto di 6 punti di soglia magica"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4518,8 +4382,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Non viene aumentato il numero di ricorrenze della condizione continuata"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4540,7 +4403,6 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Distanza 15",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -4568,7 +4430,6 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Può scegliere entrambi gli effetti per ogni bersaglio",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -4624,7 +4485,6 @@
         "minClassLevel": 8,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "2 danni aggiuntivi",
         "damage": [
           {
             "damageType": {
@@ -4662,7 +4522,6 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+3 danni",
         "damage": [
           {
             "damageType": {
@@ -4719,8 +4578,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "standard",
-        "recoveryAction": "standard",
-        "infervorato": "+2 ai danni"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4740,8 +4598,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -4763,7 +4620,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Scosso 2",
         "damage": [
           {
             "damageType": {
@@ -4800,8 +4656,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "Il bersaglio ritornerà a 2d6 punti ferita invece di 1"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -4822,7 +4677,6 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Distanza 30",
         "dc": {
           "dcType": {
             "index": "wis"
@@ -4850,8 +4704,7 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "distanza 20"
+        "maintainAction": "minor"
       }
     },
     {
@@ -4911,8 +4764,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "move",
-        "recoveryAction": "standard",
-        "infervorato": "Il bersaglio può essere anche una creatura morta"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4952,8 +4804,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "Il personaggio gode di VIC 2 verso il bersaglio"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -4973,8 +4824,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "I bersagli ottengono 2 pf temporanei"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -4994,8 +4844,7 @@
         ],
         "minClassLevel": 8,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "Massimo dei punti ferita"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5016,7 +4865,6 @@
         "minClassLevel": 8,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Emanazione ravvicinata 25",
         "dc": {
           "dcType": {
             "index": "con"
@@ -5044,8 +4892,7 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "Il personaggio può variare di 1 il tiro di dato per ogni bersaglio"
+        "maintainAction": "minor"
       }
     },
     {
@@ -5106,8 +4953,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "+1 a tiro per colpire"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5128,8 +4974,7 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "+2 anche ai tiri salvezza"
+        "maintainAction": "minor"
       }
     },
     {
@@ -5170,7 +5015,6 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "rallentato 4, rallentato 1 se mancato",
         "damage": [
           {
             "damageType": {
@@ -5207,8 +5051,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "+5 al tiro per colpire"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5228,8 +5071,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "+1 alle difese per un round"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5249,8 +5091,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "1d10 invece di 1d8"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5292,8 +5133,7 @@
         "minClassLevel": 9,
         "castAction": "move",
         "recoveryAction": "standard",
-        "maintainAction": "minor",
-        "infervorato": "+1 velocità"
+        "maintainAction": "minor"
       }
     },
     {
@@ -5314,7 +5154,6 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "1d6 danni aggiuntivi",
         "damage": [
           {
             "damageType": {
@@ -5353,7 +5192,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "distanza 50",
         "damage": [
           {
             "damageType": {
@@ -5391,7 +5229,6 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+2 ai tiri mantenimento",
         "attackType": "melee"
       }
     },
@@ -5414,7 +5251,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "standard",
-        "infervorato": "1d8 invece di 1d6",
         "damage": [
           {
             "damageType": {
@@ -5451,8 +5287,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Recupero movimento"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -5473,8 +5308,7 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "minor",
-        "maintainAction": "minor",
-        "infervorato": "Distanza 6"
+        "maintainAction": "minor"
       }
     },
     {
@@ -5494,8 +5328,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "Il bersaglio non è colto alla sprovvista e può agire a 20 quarantesimi dal risveglio."
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5536,7 +5369,6 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "Può scegliere di ritirare il danno",
         "damage": [
           {
             "damageType": {
@@ -5567,8 +5399,7 @@
         ],
         "minClassLevel": 9,
         "castAction": "minor",
-        "recoveryAction": "minor",
-        "infervorato": "Il bersaglio ignora tutti i danni subiti"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5589,7 +5420,6 @@
         "minClassLevel": 9,
         "castAction": "minor",
         "recoveryAction": "standard",
-        "infervorato": "1d4 aggiuntivo",
         "damage": [
           {
             "damageType": {
@@ -5627,7 +5457,6 @@
         "minClassLevel": 9,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "+1 al tiro per colpire",
         "dc": {
           "dcType": {
             "index": "con"
@@ -5654,8 +5483,7 @@
         ],
         "minClassLevel": 10,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Tre preghiere invece di due"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -5676,7 +5504,6 @@
         "minClassLevel": 10,
         "castAction": "standard",
         "recoveryAction": "standard",
-        "infervorato": "2 punti ferita aggiuntivi",
         "healAtSlotLevel": {
           "10": "3d8+2"
         }
@@ -5736,8 +5563,7 @@
         ],
         "minClassLevel": 10,
         "castAction": "standard",
-        "recoveryAction": "minor",
-        "infervorato": "l'animale ha +1 a tiro per colpire e danni"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -5778,8 +5604,7 @@
         ],
         "minClassLevel": 10,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Distanza 10"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -5801,7 +5626,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "Emanazione ravvicinata 30",
         "damage": [
           {
             "damageType": {
@@ -5848,7 +5672,6 @@
         "castAction": "standard",
         "recoveryAction": "minor",
         "maintainAction": "move",
-        "infervorato": "Nel mantenimento può spostare la zona di 8",
         "damage": [
           {
             "damageType": {
@@ -5881,7 +5704,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "3 a scelta se colpito",
         "dc": {
           "dcType": {
             "index": "con"
@@ -6010,7 +5832,6 @@
         "minClassLevel": 10,
         "castAction": "minor",
         "recoveryAction": "minor",
-        "infervorato": "Può scegliere il nemico su cui effettuare l'attacco",
         "attackType": "melee"
       }
     },
@@ -6053,7 +5874,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "6 danni da veleno",
         "dc": {
           "dcType": {
             "index": "dex"
@@ -6080,8 +5900,7 @@
         ],
         "minClassLevel": 10,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "Fino a livello 7"
+        "recoveryAction": "standard"
       }
     },
     {
@@ -6163,7 +5982,6 @@
         "castAction": "standard",
         "recoveryAction": "standard",
         "maintainAction": "minor",
-        "infervorato": "+2 al tiro per colpire",
         "damage": [
           {
             "damageType": {
@@ -6200,8 +6018,7 @@
         ],
         "minClassLevel": 10,
         "castAction": "move",
-        "recoveryAction": "minor",
-        "infervorato": "+2 velocità"
+        "recoveryAction": "minor"
       }
     },
     {
@@ -6221,8 +6038,7 @@
         ],
         "minClassLevel": 10,
         "castAction": "minor",
-        "recoveryAction": "standard",
-        "infervorato": "il bersaglio ottiene RD/5 per un round"
+        "recoveryAction": "standard"
       }
     }
   ]

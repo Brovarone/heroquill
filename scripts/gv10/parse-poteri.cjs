@@ -280,7 +280,6 @@ for (const panel of panels) {
       recoveryAction,
     };
     if (maintainAction) data.maintainAction = maintainAction;
-    if (infervoratoRaw) data.infervorato = infervoratoRaw;
 
     const override = manualOverrides[id];
     let effects = [];
