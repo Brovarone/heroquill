@@ -36,6 +36,8 @@
 - [x] - i btn dei danni devono attivarsi solo dopo il cast e riattivarsi solo con il recupero.
 - [x] - Infervorato 
 - [x] - Mobile, poteri non ci sono ??
+- [ ] - iconcine bastone in AM / AD
+- [x] - stones, hmtl di ref in docs
 
 ## Meccaniche
 
@@ -59,6 +61,7 @@
 - [x] - Armi
 - [x] - Armature
 - [ ] - benefici
+- [ ] - parser spell e riposi lunghi , day etc...
 
 ## Changelog
 
