@@ -5,8 +5,8 @@ import { ATTACKS, DEFENSES } from "../../data/gv10";
 import type { ExplainTarget } from "../../engine/explain";
 import { signed, ui } from "../../i18n/ui";
 import { useHoldRepeat } from "../useHoldRepeat";
-import { DoubleFaceMaskIcon, GladiusIcon,HolySymbolIcon } from "../play/icons";
-import { MagicIcon, SaveIcon } from "../play/icons";
+import { DoubleFaceMaskIcon, GladiusIcon, HolySymbolIcon, WizardStaffIcon, RodOfAsclepiusIcon } from "../play/icons";
+import { SaveIcon } from "../play/icons";
 import { Stat } from "./Stat";
 
 /** Vantaggio in combattimento: − | valore | +, come sulle monete e sulle difese/attacchi. */
@@ -118,8 +118,11 @@ export function Gv10Stats() {
         {ATTACKS.map((key) => {
           // Customize icons based on attack key
           let icon = <GladiusIcon />; // default icon for physical
-          if (key === "magical" || key === "divine") {
-            icon = <MagicIcon />;
+          if (key === "magical" ) {
+            icon = <WizardStaffIcon />;
+          }
+          if (key === "divine") {
+            icon = <RodOfAsclepiusIcon />;
           }
 
           return (
