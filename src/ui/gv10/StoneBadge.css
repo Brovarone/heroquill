@@ -75,6 +75,12 @@
   color: #2d343a;
 }
 
+/* Day: riposo lungo - marrone-ocra caldo, ben distinto su sfondo chiaro e scuro */
+.stone-badge--day {
+  --stone: linear-gradient(135deg, #d9a25e, #b87a3c 55%, #c98c4c);
+  color: #3e2a14;
+}
+
 /* ImmediateReaction: terracotta */
 .stone-badge--immediateReaction {
   --stone: linear-gradient(135deg, #d8a88c, #c08a6a 55%, #c8987c);

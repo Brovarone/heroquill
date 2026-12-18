@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge azioni GV10 — consultazione colori</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #e9dcc0;
+    color: #2a2016;
+    line-height: 1.5;
+    padding: 1.5rem;
+  }
+  h1 { font-size: 1.5rem; margin-top: 0; }
+  h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; border-bottom: 1px solid #bda57a; padding-bottom: 0.25rem; }
+  p.note { color: #6a5a43; font-size: 0.9rem; max-width: 42rem; }
+
+  /* ===== Palette colori tema (da palettes.css / gv10.css) ===== */
+  :root {
+    --gv-color-magical: #4a6fa5;
+    --gv-color-divine: #c9a227;
+    --radius-sm: 0.3rem;
+    --surface: #fbf4e2;
+    --surface-2: #f1e5c8;
+    --border: #bda57a;
+  }
+
+  /* ===== Stone-badge (grande, da RoundTracker) ===== */
+  .stone-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.6em 1.4em;
+    font: 800 1.1rem/1 system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    color: #2b2b2b;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.35), 0 -1px 0 rgba(0,0,0,0.4);
+    border-radius: 10px 14px 9px 13px / 12px 9px 14px 10px;
+    border: none;
+    box-shadow: inset 0 2px 3px rgba(255,255,255,0.4), inset 0 -3px 5px rgba(0,0,0,0.45), 0 4px 8px rgba(0,0,0,0.4);
+    overflow: hidden;
+    cursor: default;
+    user-select: none;
+    background: var(--stone);
+  }
+  .stone-badge__icon { display: inline-flex; line-height: 1; }
+
+  /* Sfumature pietra */
+  .stone-badge--standard { --stone: linear-gradient(135deg, #d4cfc4, #b9b3a8 55%, #c9c4ba); color: #2b2b2b; }
+  .stone-badge--move     { --stone: linear-gradient(135deg, #8d96a1, #6f767f 55%, #848c95); color: #1f2a33; }
+  .stone-badge--minor    { --stone: linear-gradient(135deg, #7f826e, #5e6051 55%, #707360); color: #2a2c21; }
+  .stone-badge--extended { --stone: linear-gradient(135deg, #c9c2b8, #a8a298 55%, #b8b0a6); color: #3a3530; }
+  .stone-badge--maxStandard { --stone: linear-gradient(135deg, #a89f94, #8a8278 55%, #9a9086); color: #3a332e; }
+  .stone-badge--fullRound  { --stone: linear-gradient(135deg, #8a7e70, #6e665c 55%, #7c7266); color: #352f2a; }
+  .stone-badge--free       { --stone: linear-gradient(135deg, #e4ded6, #d4cfc4 55%, #e4ded6); color: #4a443e; }
+  .stone-badge--turn       { --stone: linear-gradient(135deg, #b8c0c6, #9aa3a8 55%, #a8b0b6); color: #2d343a; }
+  .stone-badge--day        { --stone: linear-gradient(135deg, #d9a25e, #b87a3c 55%, #c98c4c); color: #3e2a14; }
+  .stone-badge--immediateReaction   { --stone: linear-gradient(135deg, #d8a88c, #c08a6a 55%, #c8987c); color: #4a3226; }
+  .stone-badge--immediateInterrupt  { --stone: linear-gradient(135deg, #c88a8a, #b06a6a 55%, #c07a7a); color: #4a2e2e; }
+
+  /* ===== Stone-badge compact (testata card) ===== */
+  .stone-badge--compact {
+    font-size: 0.72rem;
+    padding: 0.12rem 0.5rem;
+    gap: 0.3em;
+    border-radius: var(--radius-sm);
+    cursor: default;
+  }
+  .stone-badge--compact .stone-badge__icon {
+    width: 1rem; height: 1rem; display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+
+  /* ===== Icone standalone + linea azione ===== */
+  .stone-action-icon {
+    width: 1rem; height: 1rem; display: inline-flex;
+    align-items: center; justify-content: center; cursor: default;
+  }
+  .stone-action-line {
+    display: inline-flex; align-items: center; gap: 0.25rem; margin-top: 0.35rem;
+  }
+  .stone-gap { display: inline-block; width: 0.5rem; }
+
+  /* ===== Money-bag (costo PM/PD) ===== */
+  .money-bag {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 2.1rem; height: 2.35rem; margin-top: 0.15rem; color: #fff; font-weight: 800;
+    font-size: 0.95rem; line-height: 1;
+    border-radius: 45% 45% 50% 50% / 30% 30% 65% 65%;
+    box-shadow: inset -3px -4px 0 rgba(0,0,0,0.12); cursor: default;
+  }
+  .money-bag--pm { background: var(--gv-color-magical); }
+  .money-bag--pd { background: var(--gv-color-divine); }
+  .money-bag::before {
+    content: ""; position: absolute; top: -0.4rem; left: 50%; transform: translateX(-50%);
+    width: 1.2rem; height: 0.5rem; border-radius: 50% 50% 25% 25%;
+  }
+  .money-bag--pm::before { background: color-mix(in srgb, var(--gv-color-magical) 70%, #000); }
+  .money-bag--pd::before { background: color-mix(in srgb, var(--gv-color-divine) 70%, #000); }
+  .money-bag::after {
+    content: ""; position: absolute; top: -0.05rem; left: 50%; transform: translateX(-50%);
+    width: 1rem; height: 0.2rem; border-radius: 999px;
+  }
+  .money-bag--pm::after { background: color-mix(in srgb, var(--gv-color-magical) 50%, #000); }
+  .money-bag--pd::after { background: color-mix(in srgb, var(--gv-color-divine) 50%, #000); }
+
+  /* ===== Layout pagina ===== */
+  .card-demo {
+    --hue: #3d6fa8;
+    display: grid; grid-template-columns: 2.7rem minmax(0,1fr) auto;
+    align-items: center; gap: 0.1rem 0.8rem;
+    padding: 0.75rem 0.8rem; border: 1px solid #bda57a;
+    border-left: 4px solid var(--hue); border-radius: 0.5rem;
+    background: #fbf4e2; width: min(34rem, 100%); margin: 0.5rem 0;
+  }
+  .card-badge { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--hue); color: #fff; font-family: ui-serif, Georgia, serif; font-size: 1.2rem; font-weight: 700; line-height: 1; }
+  .card-head { display: grid; min-width: 0; }
+  .card-name { border: 0; background: none; color: inherit; font: inherit; font-size: 1.1rem; font-weight: 700; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer; padding: 0.1rem 0; }
+  .card-meta { overflow: hidden; color: #6a5a43; font-size: 0.9rem; text-overflow: ellipsis; white-space: nowrap; }
+
+  .grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+  .label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6a5a43; margin-top: 0.5rem; display: block; }
+  .bg-dark { background: #14100c; color: #ebdfc6; padding: 1rem; border-radius: 0.5rem; margin-top: 1rem; }
+  .bg-dark .card-demo { background: #211914; border-color: #54422f; border-left-color: var(--hue); }
+  .bg-dark .card-meta { color: #a8977a; }
+  .bg-dark .card-name { color: #ebdfc6; }
+  .bg-dark h2 { color: #ebdfc6; border-bottom-color: #54422f; }
+  .bg-dark p.note { color: #a8977a; }
+
+  .chip {
+    display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+    margin-right: 0.5rem; vertical-align: middle;
+  }
+  .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem; margin-left: 0.25rem; color: #fff;
+  }
+  .tag--standard { background: #4a6fa5; }
+  .tag--move     { background: #8d96a1; }
+  .tag--minor    { background: #7f826e; }
+  .tag--extended { background: #c9c2b8; }
+  .tag--maxStandard { background: #a89f94; }
+  .tag--fullRound   { background: #8a7e70; }
+  .tag--free        { background: #e4ded6; }
+  .tag--turn        { background: #b8c0c6; }
+  .tag--day         { background: #d9a25e; }
+  .tag--immediateReaction   { background: #d8a88c; }
+  .tag--immediateInterrupt  { background: #c88a8a; }
+</style>
+</head>
+<body>
+
+<h1>Badge azioni GV10 — consultazione colori</h1>
+<p class="note">Pagina di riferimento per i badge usati nelle <b>SpellCard</b> (magia) e <b>PowerCard</b> (divino) del regolamento GV10. Ogni badge mostra il nome, il colore di sfondo e il testo. Usa questa pagina per verificare leggibilità e armonia prima di applicare cambiamenti ai CSS.</p>
+
+<h2>1. Badge grandi (stone-badge — usati in RoundTracker)</h2>
+<div class="grid">
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--standard">Standard</span>
+    <span class="tag tag--standard">standard</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--move">Move</span>
+    <span class="tag tag--move">move</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--minor">Minore</span>
+    <span class="tag tag--minor">minor</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--extended">Estesa</span>
+    <span class="tag tag--extended">extended</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--maxStandard">Massima</span>
+    <span class="tag tag--maxStandard">maxStandard</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--fullRound">Round completo</span>
+    <span class="tag tag--fullRound">fullRound</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--free">Gratis</span>
+    <span class="tag tag--free">free</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--turn">Turno</span>
+    <span class="tag tag--turn">turn</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--day">Riposo lungo</span>
+    <span class="tag tag--day">day</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--immediateReaction">Reazione immediata</span>
+    <span class="tag tag--immediateReaction">immediateReaction</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--immediateInterrupt">Interruzione immediata</span>
+    <span class="tag tag--immediateInterrupt">immediateInterrupt</span>
+  </div>
+</div>
+
+<p class="note"><strong>⚠️ Attenzione:</strong> il badge <code>day</code> (riposo lungo) ora usa un marrone-ocra caldo (<code>#d9a25e → #b87a3c</code>) per essere leggibile sia su sfondo chiaro che scuro. Prima non aveva classe CSS dedicata e usava il grigio predefinito, illeggibile su sfondo chiaro.</p>
+
+<h2>2. Badge compatti (stone-badge--compact — testata delle card)</h2>
+<p class="note">Versione ridotta usata dentro la testata della card, affiancata a un'icona.</p>
+<div class="grid">
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--standard">Standard</span>
+    <span class="tag tag--standard">standard</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--move">Move</span>
+    <span class="tag tag--move">move</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--minor">Minore</span>
+    <span class="tag tag--minor">minor</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--extended">Estesa</span>
+    <span class="tag tag--extended">extended</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--maxStandard">Massima</span>
+    <span class="tag tag--maxStandard">maxStandard</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--fullRound">Round completo</span>
+    <span class="tag tag--fullRound">fullRound</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--free">Gratis</span>
+    <span class="tag tag--free">free</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--turn">Turno</span>
+    <span class="tag tag--turn">turn</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--day">Riposo lungo</span>
+    <span class="tag tag--day">day</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--immediateReaction">Reazione</span>
+    <span class="tag tag--immediateReaction">immediateReaction</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="stone-badge stone-badge--compact stone-badge--immediateInterrupt">Interruzione</span>
+    <span class="tag tag--immediateInterrupt">immediateInterrupt</span>
+  </div>
+</div>
+
+<h2>3. Esempi di composizione nella testata (ordine: cast → recovery → maintain)</h2>
+<div class="card-demo" style="--hue: #3d6fa8;">
+  <span class="card-badge">2</span>
+  <div class="card-head">
+    <button class="card-name">Palla di Fuoco</button>
+    <span class="card-meta">
+      <span class="stone-action-line">
+        <span class="stone-action-icon" style="background:#4a6fa5;border-radius:50%">W</span>
+        <span class="stone-badge stone-badge--compact stone-badge--standard">Standard</span>
+      </span>
+      <span class="stone-gap"></span>
+      <span class="stone-action-line">
+        <span class="stone-action-icon" style="background:#4a7c59;border-radius:50%">↗</span>
+        <span class="stone-badge stone-badge--compact stone-badge--minor">Minore</span>
+      </span>
+      <span class="stone-gap"></span>
+      <span class="stone-action-line">
+        <span class="stone-action-icon" style="background:#7a1f1f;border-radius:50%">⟳</span>
+        <span class="stone-badge stone-badge--compact stone-badge--day">Day</span>
+      </span>
+    </span>
+  </div>
+  <span class="money-bag money-bag--pm">3</span>
+</div>
+<div class="card-demo" style="--hue: #c9a227;">
+  <span class="card-badge">✦</span>
+  <div class="card-head">
+    <button class="card-name">Cura Ferite</button>
+    <span class="card-meta">
+      <span class="stone-action-line">
+        <span class="stone-action-icon" style="background:#c9a227;border-radius:50%">R</span>
+        <span class="stone-badge stone-badge--compact stone-badge--standard">Standard</span>
+      </span>
+      <span class="stone-gap"></span>
+      <span class="stone-action-line">
+        <span class="stone-action-icon" style="background:#4a7c59;border-radius:50%">↗</span>
+        <span class="stone-badge stone-badge--compact stone-badge--minor">Minore</span>
+      </span>
+    </span>
+  </div>
+  <span class="money-bag money-bag--pd">3</span>
+</div>
+
+<h2>4. Sfondo scuro (verifica contrasto)</h2>
+<div class="bg-dark">
+  <h2>Badge su sfondo scuro</h2>
+  <div class="grid">
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span class="stone-badge stone-badge--standard">Standard</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span class="stone-badge stone-badge--move">Move</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span class="stone-badge stone-badge--minor">Minore</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span class="stone-badge stone-badge--day">Riposo lungo</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:0.5rem;">
+      <span class="stone-badge stone-badge--immediateInterrupt">Interruzione</span>
+    </div>
+  </div>
+  <p class="note" style="margin-top:1rem;">I badge pietra (grigi) si leggono bene sullo scuro. Il badge <code>day</code> (marrone-ocra) si legge bene anche su chiaro.</p>
+</div>
+
+<h2>5. Money-bag (costo PM/PD)</h2>
+<div class="grid">
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="money-bag money-bag--pm">3</span>
+    <span class="tag tag--standard">PM — magia (#4a6fa5)</span>
+  </div>
+  <div style="display:flex; align-items:center; gap:0.5rem;">
+    <span class="money-bag money-bag--pd">3</span>
+    <span class="tag tag--minor">PD — divino (#c9a227)</span>
+  </div>
+</div>
+
+<p class="note" style="margin-top:2rem;">File sorgente CSS: <code>src/ui/gv10/StoneBadge.css</code> · Componente: <code>src/ui/gv10/StoneBadge.tsx</code> · Uso: <code>src/ui/play/SpellList.tsx</code> e <code>src/ui/gv10/playPowerList.tsx</code>.</p>
+
+</body>
+</html>
