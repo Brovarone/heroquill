@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import en from "../../../locales/en/ui.json";
+import { giversOf } from "../../app/givers";
 import { tintOf } from "../../app/playStates";
 import { describeOrigins } from "../../app/searchGroups";
 import { content } from "../../app/store";
-import { selectedEntry, studioLanguage } from "../../app/studio";
+import { selectedEntry, studioLanguage, workingPack } from "../../app/studio";
+import { withoutAbilityWays } from "../../homebrew/abilityWays";
 import type { FieldSpec, FieldType } from "../../homebrew/catalog";
 import { packColumns } from "../../homebrew/levelTables";
 import { addWord } from "../../homebrew/words";
@@ -19,6 +21,7 @@ import { moved, useReorder } from "./Reorder";
 import { LONG_LIST, SearchSelect } from "./SearchSelect";
 import { fieldLabel, humanize, optionLabel } from "./labels";
 import { useEdit, useMetric, usePack } from "./scope";
+import { tellApart } from "./tellApart";
 import { wordOptions } from "./wordOptions";
 
 export { humanize };
@@ -254,6 +257,13 @@ export function ManyBox({
   onChange: (value: string[]) => void;
 }) {
   const picked = new Set(value);
+  // What is already ticked but not on the list (a 2014 class on a spell of 2024) stays, and a change does not drop it.
+  const known = new Set(options.map((o) => o.id));
+  const unknown = value.filter((id) => !known.has(id));
+  const shown = [
+    ...options,
+    ...unknown.map((id) => ({ id, label: content.value?.name(id) ?? id })),
+  ];
   return (
     <fieldset class="studio-many">
       <legend>
@@ -262,7 +272,7 @@ export function ManyBox({
       </legend>
       <NoHelp>
         <div class="studio-checks">
-          {options.map((o) => (
+          {shown.map((o) => (
             <CheckBox
               key={o.id}
               label={o.label}
@@ -272,7 +282,7 @@ export function ManyBox({
                 if (on) next.add(o.id);
                 else next.delete(o.id);
                 // Keep the order of the options, not the order of the clicks.
-                onChange(options.map((x) => x.id).filter((id) => next.has(id)));
+                onChange(shown.map((x) => x.id).filter((id) => next.has(id)));
               }}
             />
           ))}
@@ -563,7 +573,7 @@ function ColumnPick({
 /** The options of a menu, with the value already written kept in it when the list does not know it. */
 export function withCurrent(options: Option[], value: unknown): Option[] {
   return typeof value === "string" && value !== "" && !options.some((o) => o.id === value)
-    ? [...options, { id: value, label: value }]
+    ? [...options, { id: value, label: content.value?.name(value) ?? value }]
     : options;
 }
 
@@ -571,11 +581,12 @@ export function withCurrent(options: Option[], value: unknown): Option[] {
 function refOptions(kinds: readonly string[] | undefined, mastery?: boolean): Option[] {
   // A pack is written for any table: what it points at is offered from both editions.
   // The kinds together in one order of names (traits, features and feats of "Gives a trait/feat"), not one after another.
-  const all = (kinds ?? [])
+  const index = content.value?.index;
+  const every = (kinds ?? [])
     .flatMap((kind) => entriesOfKindAnyEdition(kind))
     .sort((a, b) => a.label.localeCompare(b.label));
+  const all = index ? withoutAbilityWays(every, index, workingPack()?.id) : every;
   if (mastery === undefined) return all;
-  const index = content.value?.index;
   const isMastery = (id: string) => index?.get(id)?.data.mastery === true;
   // The masteries are a rule of 2024: they are offered whatever the edition of the open sheet.
   if (mastery)
@@ -584,6 +595,17 @@ function refOptions(kinds: readonly string[] | undefined, mastery?: boolean): Op
       .map((e) => ({ id: e.id, label: content.value?.name(e.id) ?? e.id }))
       .sort((a, b) => a.label.localeCompare(b.label));
   return all.filter((o) => !isMastery(o.id));
+}
+
+/** The options of a menu that lists every entry by itself: those with the same name say what tells them apart. */
+export function apart(options: Option[]): Option[] {
+  const c = content.value;
+  if (!c) return options;
+  return tellApart(options, {
+    owners: (id) => giversOf(c.index, id).map((owner) => c.name(owner)),
+    source: sourceOf,
+    text: (id) => c.text(id, "desc") ?? "",
+  });
 }
 
 /** What a variant of a name is, as the Rules page says it: what it applies to, and where it is from. */
@@ -661,7 +683,8 @@ export function ChipPicker({
   options: Option[];
   onChange: (value: string[]) => void;
 }) {
-  const name = (id: string) => options.find((o) => o.id === id)?.label ?? id;
+  const name = (id: string) =>
+    options.find((o) => o.id === id)?.label ?? content.value?.name(id) ?? id;
   return (
     <fieldset class="studio-many">
       <legend>
@@ -810,10 +833,13 @@ function PlainFieldControl({
             label={label}
             value={typeof value === "string" && value !== "" ? value : undefined}
             options={withCurrent(
-              type.options.map((id) => ({ id, label: optionLabel(id) })),
+              type.options.map((id) => ({ id, label: optionLabel(id, type.words) })),
               value,
             )}
-            blank={optional ? ui("form.none") : undefined}
+            // One that must be there but is not yet says so: the first of the menu would look like picked.
+            blank={
+              optional || typeof value !== "string" || value === "" ? ui("form.none") : undefined
+            }
             onChange={(v) => onChange(v === undefined || v === "" ? undefined : v)}
           />
         );
@@ -900,7 +926,21 @@ function PlainFieldControl({
     }
     case "list":
       return <ListControl label={label} of={type.of} value={value} onChange={onChange} />;
-    case "object":
+    case "object": {
+      // The rules write some words as `{ index: "wis" }`: one menu, not a box with a menu in it.
+      const [only] = type.fields;
+      if (only?.key === "index" && type.fields.length === 1)
+        return (
+          <PlainFieldControl
+            label={label}
+            type={only.type}
+            value={isObject(value) ? value.index : undefined}
+            optional={optional}
+            onChange={(next) =>
+              onChange(next === undefined || next === "" ? undefined : { index: next })
+            }
+          />
+        );
       return (
         <ObjectControl
           label={label}
@@ -911,6 +951,7 @@ function PlainFieldControl({
           onRemove={onRemove}
         />
       );
+    }
     case "record":
       return <RecordControl label={label} type={type} value={value} onChange={onChange} />;
     case "union": {
@@ -975,7 +1016,7 @@ function ListControl({
       <ChipPicker
         label={label}
         value={items.filter((x): x is string => typeof x === "string")}
-        options={refOptions(of.kinds, of.mastery)}
+        options={apart(refOptions(of.kinds, of.mastery))}
         onChange={set}
       />
     );

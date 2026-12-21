@@ -4,7 +4,9 @@ import { character, content, sheet, updateCharacter } from "../app/store";
 import type { Content } from "../content/browser";
 import type { ClassSpells } from "../engine/character";
 import type { SpellcastingResult } from "../engine/derive";
+import { spellFor2024 } from "../engine/rulesets";
 import type { SpellPick } from "../engine/spells";
+import { heldOutsideList } from "../engine/spellsHeld";
 import { ui } from "../i18n/ui";
 import { SpellInfoButton } from "./spells/SpellInfo";
 
@@ -46,13 +48,19 @@ export function SpellList({ classId, list, title, pick, preparation, levelLimits
   // Limited to some schools: only a few picks may come from the others.
   const limit = pick.restriction;
   const schoolOf = (id: string) => String(c.index.get(id)?.data.school ?? "");
-  const outsideLeft = limit
-    ? limit.free - pick.chosen.filter((id) => !limit.schools.includes(schoolOf(id))).length
-    : 0;
+  const outsideLeft = pick.freeLeft ?? 0;
   const barred = (id: string) =>
     Boolean(limit && outsideLeft <= 0 && !limit.schools.includes(schoolOf(id)));
 
+  // A spell the character has from a feat, the species or another class would be a wasted pick.
+  const elsewhere = sheet.value
+    ? heldOutsideList(sheet.value, c.index, classId, list)
+    : new Set<string>();
+
   const toggle = (spell: string, on: boolean) => {
+    // A 2014 spell that a 2024 character picked before is shown as the 2024 one, and goes with it.
+    const others = (ids: string[]) =>
+      ids.filter((s) => s !== spell && spellFor2024(s, c.index) !== spell);
     updateCharacter((d) => {
       const entry = d.spells[classId] ?? { cantrips: [], known: [], prepared: [] };
       d.spells[classId] = entry;
@@ -73,9 +81,9 @@ export function SpellList({ classId, list, title, pick, preparation, levelLimits
           entry.prepared = entry.prepared.filter((s) => s !== spell);
         }
       } else {
-        entry[list] = on ? [...entry[list], spell] : entry[list].filter((s) => s !== spell);
+        entry[list] = on ? [...entry[list], spell] : others(entry[list]);
         // Dropping a spell from the spellbook also un-prepares it.
-        if (list === "known" && !on) entry.prepared = entry.prepared.filter((s) => s !== spell);
+        if (list === "known" && !on) entry.prepared = others(entry.prepared);
       }
     });
   };
@@ -119,7 +127,8 @@ export function SpellList({ classId, list, title, pick, preparation, levelLimits
           <ul class="options">
             {levelSpells.map((id) => {
               const checked = pick.chosen.includes(id);
-              const blocked = !checked && (full || fullFor(level) || barred(id));
+              const held = !checked && elsewhere.has(id);
+              const blocked = held || (!checked && (full || fullFor(level) || barred(id)));
               return (
                 <li key={id}>
                   <label class={blocked ? "disabled" : ""}>
@@ -129,7 +138,10 @@ export function SpellList({ classId, list, title, pick, preparation, levelLimits
                       disabled={blocked}
                       onChange={(e) => toggle(id, e.currentTarget.checked)}
                     />
-                    {c.name(id)}
+                      <span>
+                      {c.name(id)}
+                        {held && <span class="muted"> ({ui("choice.alreadyHave")})</span>}
+                      </span>
                   </label>
                   <SpellInfoButton id={id} />
                 </li>

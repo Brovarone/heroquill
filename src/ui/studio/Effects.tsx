@@ -1,7 +1,9 @@
 import type { ComponentChildren } from "preact";
 import en from "../../../locales/en/ui.json";
 import { content } from "../../app/store";
+import { workingPack } from "../../app/studio";
 import { ABILITIES, type Effect } from "../../data/schema";
+import { withoutAbilityWays } from "../../homebrew/abilityWays";
 import { blankEffect } from "../../homebrew/blanks";
 import {
   EFFECT_META,
@@ -17,6 +19,7 @@ import {
   FieldControl,
   type Option,
   SelectBox,
+  apart,
   focusNewItem,
   withCurrent,
 } from "./Controls";
@@ -128,7 +131,9 @@ function choiceOptions(grants: string): { id: string; label: string }[] | undefi
     case "spell":
       return studioEntriesOfKind("spell");
     case "trait":
-      return studioEntriesOfKind("trait");
+      return apart(
+        withoutAbilityWays(entriesOfKindAnyEdition("trait"), c.index, workingPack()?.id),
+      );
     case "abilityBonus":
     case "spellAbility":
       return ABILITIES.map((id) => ({ id, label: optionLabel(id) }));
@@ -321,6 +326,9 @@ function EffectCard({
         {fields.filter((f) => isMain(f) && f.type.type !== "boolean").map(control)}
       </div>
       <Flags specs={fields.filter((f) => isMain(f) && f.type.type === "boolean")} />
+      {effect.type === "abilityIncrease" && effect.abilities.length < 3 && (
+        <p class="note">{ui("studio.increaseFew")}</p>
+      )}
       {optional.length > 0 && (
         <details class="studio-more" open>
           <summary>{ui("studio.moreOptions")}</summary>

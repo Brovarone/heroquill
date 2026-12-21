@@ -46,8 +46,9 @@ import { type Movement, deriveMovement, deriveSenses } from "./movement";
 import { markOptionNeeds } from "./optionNeeds";
 import { originLanguagesEntry } from "./originLanguages";
 import { OVERRIDE, forcedNumber, numberOverride } from "./overrides";
+import { activeSpellsOf } from "./play";
 import type { ClassFact, ClassResource, ExtraDamage } from "./resources";
-import { inRuleset, ownedBy } from "./rulesets";
+import { inRuleset, ownedBy, spellFor2024 } from "./rulesets";
 import { type FeatureSource, featureSources } from "./sources";
 import type { SpellBonus, SpellHealing } from "./spellRolls";
 import type { SpellLists } from "./spells";
@@ -238,6 +239,11 @@ export interface DerivedSheet extends EquipmentResult, ChecksResult {
   /** Spells granted outright or by a choice (e.g. a High Elf cantrip). */
   grantedSpells: string[];
   /**
+   * The granted spells of 2024 that the character's slots cast too, so picking them again in a class would be
+   * wasted: not those cast at will. None in 2014, where a spell given so is mostly cast once a day.
+   */
+  lastingSpells: string[];
+  /**
    * The ability, save DC and attack bonus of granted spells whose entry names their ability (`spellAbility`: the
    * one picked for Magic Initiate or an elven lineage), one for each spell; the bonuses to spell attacks and DCs
    * of items and features are in.
@@ -426,7 +432,7 @@ function deriveForm(
       }),
     );
   // A spell the person has turned on adds its effects while it lasts (Mage Armor's armor class).
-  const activeSpells = (character.play.activeSpells ?? []).flatMap((id) => {
+  const activeSpells = activeSpellsOf(character, index).flatMap((id) => {
     const entry = index.get(id);
     return entry && entry.effects.length > 0 ? [entry] : [];
   });
@@ -729,7 +735,10 @@ function deriveForm(
     ...traits,
     ...character.classes.flatMap((cl) => [cl.classId, cl.subclassId ?? ""]),
     ...Object.values(character.choices),
-    ...Object.values(character.spells).flatMap((l) => [...l.cantrips, ...l.known, ...l.prepared]),
+    ...Object.values(character.spells)
+      .flatMap((l) => [...l.cantrips, ...l.known, ...l.prepared])
+      // A 2014 spell picked by a 2024 character is the 2024 one too.
+      .flatMap((id) => (character.ruleset === "srd52" ? [id, spellFor2024(id, index)] : [id])),
     ...alwaysPrepared,
     ...sourced.flatMap(({ effect }) => (effect.type === "grantSpell" ? [effect.spell] : [])),
   ]);

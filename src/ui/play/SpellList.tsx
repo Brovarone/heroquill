@@ -6,6 +6,7 @@ import {
   changePlay,
   concentrationAlert,
   rollCheck,
+  rollDamage,
   rollDiceText,
   vitals,
 } from "../../app/play";
@@ -38,10 +39,13 @@ import { armorConcentrationCd } from "../../engine/gv10/weapons";
 import {
   applyHealing,
   endConcentration,
+  isConcentratingOn,
+  isSpellActive,
   setSpellActive,
   slotsLeft,
   startConcentration,
 } from "../../engine/play";
+import { ownedBy } from "../../engine/rulesets";
 import { type SpellRollData, spellRolls } from "../../engine/spellRolls";
 import type { SpellLists } from "../../engine/spells";
 import { signed, ui } from "../../i18n/ui";
@@ -165,7 +169,7 @@ function classHas(lists: SpellLists, id: string): boolean {
 
 /** The class a spell is cast with: one that has it among its own (the bard's Magical Secrets), else one whose list it is on. */
 export function casterOf(s: DerivedSheet, id: string, classes: readonly string[]) {
-  const onList = s.spellcasters.filter((x) => classes.includes(x.classId));
+  const onList = s.spellcasters.filter((x) => classes.some((k) => ownedBy(k, x.classId)));
   const has = (x: (typeof onList)[number]) => classHas(x.lists, id);
   return onList.find(has) ?? s.spellcasters.find(has) ?? onList[0] ?? s.spellcasters[0];
 }
@@ -241,7 +245,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
   const rolls = rollsAt(slotLevel);
   const choosing = rolls.scalesBySlot && slotLevels.length > 1;
 
-  const concentrating = play.concentration === id;
+  const concentrating = isConcentratingOn(character.value, id, c.index);
   const critical = criticalSpell.value === id;
   const school = data.school ? c.name(`${character.value.ruleset}:school/${data.school}`) : "";
   // "1 reaction, which you take when..." is long: the first words say how long it takes.
@@ -249,7 +253,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
 
   // A spell that changes a number of the sheet (Mage Armor) can be turned on while it lasts.
   const hasEffects = (c.index.get(id)?.effects.length ?? 0) > 0;
-  const active = (play.activeSpells ?? []).includes(id);
+  const active = isSpellActive(character.value, id, c.index);
   const hasActions =
     hasEffects ||
     level > 0 ||
@@ -643,7 +647,7 @@ function SpellCard({ row, s }: { row: SpellRow; s: DerivedSheet }) {
                 data-damage={part.type}
                 disabled={damageDisabled}
                 onClick={() => {
-                  rollDiceText(`${name} (${damageLabel(part, dice)})`, dice);
+                  rollDamage(`${name} (${damageLabel(part, dice)})`, dice);
                   criticalSpell.value = undefined;
                   if (isGv10) damageUsedSignal(id).value = true;
                 }}

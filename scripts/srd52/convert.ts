@@ -466,6 +466,8 @@ function convertSpecies(raw: RawSource, table: Map<string, string>): [Converted,
           choose: 1,
           grants: "feat",
           from: featIdsOf(raw, "origin"),
+          // A pack's origin feat (Musician, which the SRD leaves out) is offered after the SRD ones.
+          featCategory: "origin",
         });
       }
       const how = TRAIT_ACTIVATION[trait.index];
@@ -1421,6 +1423,10 @@ function startingChoices(rawSets: Raw[] | undefined): Record<string, unknown>[] 
       case "multiple":
         return (o.items as Raw[]).flatMap(parts);
       case "counted_reference":
+        // The Cleric, the Paladin and the Acolyte start with "a Holy Symbol": the source names the category, not an
+        // item, so it is a pick from that category (an amulet, an emblem or a reliquary), never an item of its own.
+        if (String(o.of.url).includes("/equipment-categories/"))
+          return [{ category: o.of.index, count: o.count }];
         return [{ item: id("item", o.of.index), quantity: o.count }];
       case "money":
         if (o.unit !== "gp") throw new Error(`Starting money in ${o.unit}`);

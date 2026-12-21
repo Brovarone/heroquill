@@ -2,7 +2,14 @@ import type { Ability, CreatureSize, Effect, Entry, ProficiencyCategory } from "
 import type { PackIndex } from "./derive";
 import type { OptionNeed } from "./optionNeeds";
 import { evaluateRequirements } from "./requirements";
-import { localizeSpells, offeredIn, writtenForOther } from "./rulesets";
+import {
+  inEdition,
+  localizeSpells,
+  offeredIn,
+  onSpellList,
+  repeatsSrd52Spell,
+  writtenForOther,
+} from "./rulesets";
 import { type Warning, warn } from "./warnings";
 
 type ChoiceEffect = Extract<Effect, { type: "choice" }>;
@@ -16,6 +23,8 @@ export interface PendingChoice {
   id: string;
   grants: ChoiceGrant;
   choose: number;
+  /** For an `increaseWay` choice: the abilities the increase is among. */
+  among?: Ability[];
   /** Ability bonus per pick, for `abilityBonus` choices. */
   value?: number;
   options: string[];
@@ -23,6 +32,11 @@ export interface PendingChoice {
   ritual?: boolean;
   /** A choice of spells that are among those the class's table says it knows. */
   countsAsKnown?: boolean;
+  /**
+   * A choice of spells that only adds a way to cast them (at will, once without a slot, as a ritual), so a spell the
+   * character has already is a fair pick: Spell Mastery, Signature Spells, the 2014 Magic Initiate.
+   */
+  addsCasting?: boolean;
   /** For a choice of features: what each option asks for, when it asks for something. */
   needs?: Record<string, OptionNeed>;
   /** Picks that are valid options, at most `choose` of them. */
@@ -30,7 +44,11 @@ export interface PendingChoice {
   remaining: number;
 }
 
-export type ChoiceGrant = ChoiceEffect["grants"];
+/** What a choice gives; `increaseWay` is the way of taking an `abilityIncrease`, which no pack writes as a choice. */
+export type ChoiceGrant = ChoiceEffect["grants"] | "increaseWay";
+
+/** The ways of taking an `abilityIncrease`: +2 and +1, or +1 to three abilities. They are kept in the selections. */
+export const INCREASE_WAYS = ["2-1", "1-1-1"] as const;
 
 /** An effect with the entry it comes from, so the sheet can say where a number comes from. */
 export interface SourcedEffect {
@@ -133,21 +151,23 @@ function optionsOf(
   if (
     choice.grants === "spell" &&
     (choice.spellLevel !== undefined || choice.spellUpTo !== undefined)
-  )
-    return [...index.values()]
-      .filter((e) => {
-        if (e.kind !== "spell" || !offered(e)) return false;
-        const level = typeof e.data.level === "number" ? e.data.level : 0;
-        if (choice.spellLevel !== undefined && level !== choice.spellLevel) return false;
-        if (choice.spellUpTo !== undefined && level > choice.spellUpTo) return false;
-        if (choice.ritual && e.data.ritual !== true) return false;
-        if (choice.spellClass) {
-          const classes = e.data.classes;
-          if (!Array.isArray(classes) || !classes.includes(choice.spellClass)) return false;
-        }
-        return true;
-      })
-      .map((e) => e.id);
+  ) {
+    // A feature of a book names the 2014 class: a 2024 character picks from the 2024 one's list.
+    const spellClass =
+      choice.spellClass && ruleset === "srd52"
+        ? inEdition(choice.spellClass, ruleset, index)
+        : choice.spellClass;
+    const found = [...index.values()].filter((e) => {
+      if (e.kind !== "spell" || !offered(e)) return false;
+      const level = typeof e.data.level === "number" ? e.data.level : 0;
+      if (choice.spellLevel !== undefined && level !== choice.spellLevel) return false;
+      if (choice.spellUpTo !== undefined && level > choice.spellUpTo) return false;
+      if (choice.ritual && e.data.ritual !== true) return false;
+      return !spellClass || onSpellList(e, spellClass, index, picks.includes(e.id));
+    });
+    const ids = new Set(found.map((e) => e.id));
+    return found.filter((e) => picks.includes(e.id) || !repeatsSrd52Spell(e, ids)).map((e) => e.id);
+  }
   // A language "of your choice": every one a person can learn, of the app and of the packs loaded. The secret
   // languages (Druidic, Thieves' Cant) and the monsters' ones of a book are not; a language without a type is.
   if (choice.grants === "language")
@@ -203,6 +223,17 @@ function grantEffect(choice: ChoiceEffect, option: string): Effect {
     case "spellAbility":
       return { type: "spellAbility", ability: option as Ability };
   }
+}
+
+/**
+ * Whether a choice of spells only adds a way to cast them (see `PendingChoice.addsCasting`). Signature Spells is the
+ * one that gives the cast back on a short rest. In 2024 a spell that a feat or a book gives is always prepared, and
+ * the slots cast it too; in 2014 it is mostly cast once a day, or as a ritual, unless it is among the spells known.
+ */
+function addsCasting(choice: ChoiceEffect, ruleset: string | undefined): boolean {
+  if (choice.grants !== "spell") return false;
+  if (choice.atWill || choice.rest === "short") return true;
+  return ruleset !== "srd52" && !choice.countsAsKnown;
 }
 
 /** Walks without an end come only from requirements that contradict one another; a chain is settled long before. */
@@ -269,14 +300,15 @@ function walkEffects(
   const deferred: [ChoiceEffect, string][] = [];
   let late = false;
 
-  const resolve = (choice: ChoiceEffect, source: string) => {
+  // `group` says which increases exclude each other: those of one entry, or the picks of one `abilityIncrease`.
+  const resolve = (choice: ChoiceEffect, source: string, group = source) => {
     if ((choice.grants === "mastery" || choice.grants === "expertise") && !late) {
       deferred.push([choice, source]);
       return;
     }
     const key = `${source}/${choice.id}`;
     const selected: string[] = [];
-    const used = choice.grants === "abilityBonus" ? taken.get(source) : undefined;
+    const used = choice.grants === "abilityBonus" ? taken.get(group) : undefined;
     const picks = selections[key] ?? [];
     const all = optionsOf(index, choice, ruleset, picks).filter((o) => !used?.has(o));
     // A language of your choice is not one the character already speaks (the human's Common): those
@@ -324,19 +356,87 @@ function walkEffects(
       ...(choice.value !== undefined && { value: choice.value }),
       ...(choice.ritual && { ritual: true }),
       ...(choice.countsAsKnown && { countsAsKnown: true }),
+      ...(addsCasting(choice, ruleset) && { addsCasting: true }),
       options,
       selected,
       remaining: choice.choose - selected.length,
     });
-    if (choice.grants === "abilityBonus")
-      taken.set(source, new Set([...(used ?? []), ...selected]));
+    if (choice.grants === "abilityBonus") taken.set(group, new Set([...(used ?? []), ...selected]));
     for (const option of selected) apply(grantEffect(choice, option), source);
+  };
+
+  // How many ability increases each entry has had so far, so that a second one has picks of its own. Those that do
+  // not apply (a requirement not met, too few abilities) count too: the picks of the others must not move.
+  const increases = new Map<string, number>();
+  const countIncrease = (source: string): number => {
+    const n = (increases.get(source) ?? 0) + 1;
+    increases.set(source, n);
+    return n;
+  };
+  const countUnmet = (list: readonly Effect[], source: string) => {
+    for (const e of list) {
+      if (e.type === "abilityIncrease") countIncrease(source);
+      else if (e.type === "when") countUnmet(e.effects, source);
+    }
+  };
+
+  /** The choice of how to take an ability increase, then the picks that way asks for. */
+  const increase = (written: readonly Ability[], source: string) => {
+    const among = [...new Set(written)];
+    const n = countIncrease(source);
+    if (among.length < 3) return;
+    // Not `ability-increase`: the 2024 SRD backgrounds, and the copies of them, have a choice of that name.
+    const id = n === 1 ? "increase-way" : `increase-way-${n}`;
+    const key = `${source}/${id}`;
+    const options: string[] = [...INCREASE_WAYS];
+    const picks = selections[key] ?? [];
+    for (const option of picks)
+      if (!options.includes(option)) warn(warnings, "invalidChoice", { source, option });
+    const way = picks.find((p) => options.includes(p));
+    choices.push({
+      key,
+      source,
+      id,
+      grants: "increaseWay",
+      choose: 1,
+      among,
+      options,
+      selected: way ? [way] : [],
+      remaining: way ? 0 : 1,
+    });
+    const pick = (name: string, choose: number, value: number) =>
+      resolve(
+        {
+          type: "choice",
+          id: `${id}-${name}`,
+          choose,
+          grants: "abilityBonus",
+          from: among,
+          value,
+        },
+        source,
+        key,
+      );
+    if (way === "2-1") {
+      pick("plus-2", 1, 2);
+      pick("plus-1", 1, 1);
+    } else if (way === "1-1-1") {
+      // Three abilities leave nothing to pick.
+      if (among.length === 3)
+        for (const ability of among) apply({ type: "abilityBonus", ability, value: 1 }, source);
+      else pick("plus-1-each", 3, 1);
+    }
   };
 
   const apply = (written: Effect, source: string) => {
     // A book wrote the spells of the 2014 SRD: a 2024 character takes the 2024 spell of the same name.
     const effect = ruleset === "srd52" ? localizeSpells(written, index) : written;
     if (effect.type === "choice") return resolve(effect, source);
+    if (effect.type === "abilityIncrease") {
+      // A rule of 2024: in 2014 the species raises the abilities, and a background never does.
+      if (ruleset !== "srd51") increase(effect.abilities, source);
+      return;
+    }
     if (effect.type === "flag") {
       seen.add(effect.id);
       return;
@@ -345,6 +445,7 @@ function walkEffects(
       gated = true;
       if (evaluateRequirements(effect.requires, (word) => held.has(word)))
         for (const inner of effect.effects) apply(inner, source);
+      else countUnmet(effect.effects, source);
       return;
     }
     // A trait that comes at a level is not there before it (Fey Step of the season, at the 3rd).

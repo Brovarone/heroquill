@@ -631,7 +631,8 @@ features of the subclass count only once the character has reached their level.
 A `background` has `desc`, the background feature (`featureName` and `featureDesc`), the tables of
 personality traits, ideals, bonds and flaws, and effects for the skill and tool proficiencies,
 languages and starting equipment (`data.startingEquipment`, `data.startingChoices`). A 2024
-background lists its three abilities in `data.abilityScores` and gives its feat with an effect,
+background raises its three abilities with an effect, `{ "type": "abilityIncrease", "abilities": ["int", "wis",
+"cha"] }` (`data.abilityScores` only lists them: it changes nothing on the sheet), and gives its feat with one,
 `{ "type": "trait", "id": "pack:feat/..." }`. A `data.feat` of an older pack becomes that effect when the pack
 is read, unless the background already gives a feat by an effect.
 
@@ -652,8 +653,12 @@ picker shows. The sheet warns about a feat taken without the scores it asks for.
 `data.level` is 0 for a cantrip. `data.school` is the slug of a `school` entry. `data.components` is
 a list of `V`, `S`, `M` and the `code` of any `component` entry. `data.classes` lists the
 classes whose spell list the spell is on (ids of `class` entries; the Wizard is
-`srd51:class/wizard`). A spell with an empty `classes` is on no list and cannot be picked by a
-class, though it can still be granted.
+`srd51:class/wizard`). A 2014 class stands for the 2024 class of the same name too, so a spell for
+`srd51:class/wizard` is also offered to a 2024 Wizard, unless the 2024 SRD has a spell with the same
+slug on that class's list: then the SRD's is offered alone. `srd52:class/wizard` is the 2024 class
+only. A 2014 class named by a casting subclass (`list`) or by `fromClasses` is read in the same way:
+a 2024 class gets the 2024 list. A spell with an empty `classes` is on no list and cannot be picked by a class, though it can
+still be granted.
 
 A spell may have `effects` (a `modifier` of the armor class or the speed, an `unarmoredDefense`, a `defense`...): in Play a button on the spell, "In effect", turns them on as if the character held them, until a long rest, until it is turned off, or until the concentration on that spell ends. Mage Armor, Shield of Faith, Shield, Barkskin (an `armorClassFloor`), Longstrider, Haste (a `speedMultiplier`), Aid, Bless and Guidance (a `rollDie`) of the SRD have them.
 
@@ -808,7 +813,7 @@ A class that casts with **points** instead of slots (psionics, mana, the Spell P
 - `limit` is a column of the table: the most points one spell can take at that level.
 
 Which spells a class can pick comes from the spells themselves: a spell is on the class list when
-its `data.classes` contains the class id.
+its `data.classes` contains the class id, or that of the 2014 class for a 2024 one (see [Spells](#spells)).
 
 ## Resources, points and reserves
 
@@ -1246,14 +1251,14 @@ it by hand. Run `npm run docs:pack` to update it.
 | `damage[].damageAtCharacterLevel` | record of dice (`1d8`, `2d6+3`) by character level (1-20) | no |  |
 | `dc` | object { dcType, dcSuccess?, desc? } | no |  |
 | `dc.dcType` | object { index } | **yes** |  |
-| `dc.dcType.index` | text | **yes** |  |
-| `dc.dcSuccess` | text | no |  |
+| `dc.dcType.index` | `str` or `dex` or `con` or `int` or `wis` or `cha` (a menu) | **yes** |  |
+| `dc.dcSuccess` | `none` or `half` or `other` (a menu) | no |  |
 | `dc.desc` | text | no |  |
 | `healAtSlotLevel` | record of dice (`1d8`, `2d6+3`) by spell slot level (1-9) | no |  |
 | `tempHpAtSlotLevel` | record of text by key | no | gv10: punti ferita temporanei per livello di incantesimo. |
 | `infervorato` | text | no | gv10: testo dell'effetto infervorato di un incantesimo. |
 | `areaOfEffect` | object { type?, size? } | no |  |
-| `areaOfEffect.type` | text | no |  |
+| `areaOfEffect.type` | `cone` or `cube` or `cylinder` or `emanation` or `line` or `sphere` (a menu) | no |  |
 | `areaOfEffect.size` | number | no |  |
 | `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
@@ -1564,7 +1569,7 @@ it by hand. Run `npm run docs:pack` to update it.
 
 ### Effects
 
-43 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
+44 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
 
 #### `flag`
 
@@ -1591,6 +1596,14 @@ Raises an ability score by `value`. With `max` the bonus never takes the score p
 | `ability` | `str` or `dex` or `con` or `int` or `wis` or `cha` | **yes** |  |
 | `value` | number | **yes** |  |
 | `max` | number | no |  |
+
+#### `abilityIncrease`
+
+The ability increase of a 2024 background, among the `abilities` listed (three for a background; all six for an increase that goes anywhere): the person takes +2 to one and +1 to another, or +1 to three of them. With exactly three abilities the second way leaves nothing to pick. Fewer than three give nothing. It is a rule of 2024: a 2014 character gets nothing from it, so a background can serve both editions. An entry may have more than one, each with picks of its own: two can raise the same ability. Their picks are kept by the order the effects are written in, so do not reorder them in a pack that is in use.
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `abilities` | list of `str` or `dex` or `con` or `int` or `wis` or `cha` | **yes** |  |
 
 #### `proficiency`
 
