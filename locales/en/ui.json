@@ -3127,6 +3127,13 @@
   "house.modernExhaustion.body": "The 2014 characters use the exhaustion of the 2024 rules: each level takes 2 from every d20 test and 5 feet from the speed. The 2024 characters already have it.",
   "house.modernExhaustion.book": "Six levels, each with its own effect: disadvantage on checks, half speed, and so on.",
   "house.modernExhaustion.with": "Level 2: −4 to every d20 test and 10 feet less speed.",
+  "house.rollPanelTimeout.title": "Roll panel timeout",
+
+  "house.rollPanelTimeout.body": "Automatically close the roll panel after {n} seconds (0 = disabled).",
+
+  "house.rollPanelTimeout.book": "The roll panel disappears after the specified time.",
+
+  "house.rollPanelTimeout.with": "The roll panel closes automatically after {n} seconds.",
   "equip.discard": "Remove",
   "print.pdfMissing": "The PDF has been downloaded, but its fonts cannot write some letters of the sheet ({letters}), so they are left out. For those, use \"Print or save as PDF\".",
   "print.group.output": "How you want it",

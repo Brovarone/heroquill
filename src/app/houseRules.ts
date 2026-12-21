@@ -34,8 +34,13 @@ effect(() => {
 
 export function setHouseRule(rule: HouseRule, on: boolean) {
   const next = { ...houseRules.value };
-  if (on) next[rule] = true;
-  else delete next[rule];
+  if (rule === "rollPanelTimeout") {
+    if (on) next.rollPanelTimeout = 30; // default 30 seconds
+    else delete next.rollPanelTimeout;
+  } else {
+    if (on) next[rule] = true;
+    else delete next[rule];
+  }
   houseRules.value = next;
 }
 

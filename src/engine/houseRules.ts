@@ -22,6 +22,8 @@ export interface HouseRules {
   freeMulticlass?: boolean;
   /** Gaining a level also takes a long rest. */
   restOnLevelUp?: boolean;
+  /** Auto-close the roll/damage panel after N seconds (0 = disabled). */
+  rollPanelTimeout?: number;
 }
 
 export type HouseRule = keyof HouseRules;
@@ -36,6 +38,7 @@ export const HOUSE_RULES: HouseRule[] = [
   "maxHitPoints",
   "freeMulticlass",
   "modernExhaustion",
+  "rollPanelTimeout",
 ];
 
 /** No house rule: the book as written. */
@@ -46,7 +49,10 @@ export function cleanHouseRules(raw: unknown): HouseRules {
   if (!raw || typeof raw !== "object") return {};
   const source = raw as Record<string, unknown>;
   return Object.fromEntries(
-    HOUSE_RULES.filter((rule) => source[rule] === true).map((rule) => [rule, true]),
+    HOUSE_RULES.filter((rule) => {
+      if (rule === "rollPanelTimeout") return typeof source[rule] === "number";
+      return source[rule] === true;
+    }).map((rule) => [rule, rule === "rollPanelTimeout" ? (source[rule] as number) : true]),
   );
 }
 

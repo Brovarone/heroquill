@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { houseRules } from "../../app/houseRules";
 import { view } from "../../app/navigation";
 import {
   type LogEntry,
@@ -156,6 +157,12 @@ export function RollToast() {
     for (const k of keysOf(parts)) seen.current.add(k);
     const from = carriesOn ? (shownTotal ?? 0) : 0;
     const timers: ReturnType<typeof setTimeout>[] = [];
+    // Auto-close the roll toast after the configured timeout (seconds, 0 = disabled)
+    const timeoutSec = houseRules.value.rollPanelTimeout ?? 0;
+    const autoCloseMs = timeoutSec > 0 ? timeoutSec * 1000 : 0;
+    if (autoCloseMs > 0) {
+      timers.push(setTimeout(() => setHidden(true), autoCloseMs));
+    }
     let frame = 0;
     const countUp = () => {
       if (reducedMotion() || from === target) {

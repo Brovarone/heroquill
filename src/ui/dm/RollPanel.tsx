@@ -1,4 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
+import { houseRules } from "../../app/houseRules";
 import {
   closeRoll,
   rollFlow,
@@ -33,9 +34,19 @@ export function RollPanel() {
     }
     setRolling(true);
     const spin = setInterval(() => setFace(1 + Math.floor(Math.random() * top)), 55);
+    const timeoutSec = houseRules.value.rollPanelTimeout ?? 0;
+    const autoCloseMs = timeoutSec > 0 ? timeoutSec * 1000 : 0;
+    // First stop the rolling after ROLLING_MS, then auto-close after the configured timeout
     const stop = setTimeout(() => {
       clearInterval(spin);
       setRolling(false);
+      // Auto-close the roll panel after the configured timeout (after the dice have settled)
+      if (autoCloseMs > 0) {
+        // Wait additional autoCloseMs milliseconds before closing
+        setTimeout(() => {
+          closeRoll();
+        }, autoCloseMs);
+      }
     }, ROLLING_MS);
     return () => {
       clearInterval(spin);
