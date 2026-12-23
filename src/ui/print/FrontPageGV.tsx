@@ -36,7 +36,7 @@ export function FrontPageGV() {
   const totalLevel = s.level ?? 0;
   const classDetail = ch.classes
     .map((cl) => `${entryName(cl.classId)} ${cl.level}`)
-    .join(" / ");
+    .join("\n");
 
   // Training (proficiencies) from the sheet
   const allProficiencies = Object.values(s.proficiencies ?? {}).flat();
@@ -163,9 +163,9 @@ export function FrontPageGV() {
           <tr>
             <td colSpan={3} class="t-lbl-10 b-top b-bot b-left">Nome</td>
             <td colSpan={11} class="t-val-10 b-top b-bot b-right t-left">{ch.name ?? ""}</td>
-            <td colSpan={2} class="b-top" />
+            <td colSpan={2} class="b-none" />
             <td colSpan={5} class="gv-hdr-light">LIVELLO</td>
-            <td colSpan={1} class="b-top" />
+            <td colSpan={1} class="b-none" />
             <td colSpan={10} class="gv-hdr-light">STILI / SCUOLE / DOMINI</td>
           </tr>
 
@@ -173,13 +173,12 @@ export function FrontPageGV() {
           <tr>
             <td colSpan={3} class="t-lbl-10 b-top b-bot b-left">Razza</td>
             <td colSpan={11} class="t-val-10 b-top b-bot b-right t-left">{ entryName(ch.choices.species) }</td>
-            <td colSpan={2} />
+            <td colSpan={2} class="b-none" />
             <td colSpan={3} class="t-lbl b-bot b-left" style={{ textAlign: "center" }}>Totale</td>
             <td colSpan={2} class="t-val-b b-bot b-right t-left">
               <div>{totalLevel}</div>
-              <div style={{ fontSize: "6pt" }}>{classDetail}</div>
             </td>
-            <td colSpan={1} />
+            <td colSpan={1} class="b-none" />
             <td colSpan={10} rowSpan={5} class="t-val b-all" style={{ verticalAlign: "top", textAlign: "left" }}>
               {sDef.styles ?? sDef.schools ?? sDef.domains ?? ""}
             </td>
@@ -187,9 +186,11 @@ export function FrontPageGV() {
 
           {/* ROW 3: spacer + empty level box */}
           <tr>
-            <td colSpan={16} class="b-left" />
-            <td colSpan={5} rowSpan={4} class="b-all" />
-            <td colSpan={1} />
+            <td colSpan={16} class="b-none" />
+            <td colSpan={5} rowSpan={4} class="b-all" style={{ whiteSpace: 'pre-line' }}>
+              <div>{classDetail}</div>
+            </td>
+            <td colSpan={1} class="b-none" />
           </tr>
 
           {/* ROW 4: MOVIMENTO header */}
@@ -199,8 +200,8 @@ export function FrontPageGV() {
             <td colSpan={2} class="t-sub b-top">Razza</td>
             <td colSpan={2} class="t-sub b-top">Altro</td>
             <td colSpan={2} class="t-sub b-top b-right">Altro</td>
-            <td colSpan={2} />
-            <td colSpan={1} />
+            <td colSpan={2} class="b-none" />
+            <td colSpan={1} class="b-none" />
           </tr>
 
           {/* ROW 5: Velocità */}
@@ -211,8 +212,8 @@ export function FrontPageGV() {
             <td colSpan={2} class="t-val-10 b-top b-bot">{sDef.speedRace ?? ""}</td>
             <td colSpan={2} class="t-val-10 b-top b-bot">{sDef.speedOther1 ?? ""}</td>
             <td colSpan={2} class="t-val-10 b-all">{sDef.speedOther2 ?? ""}</td>
-            <td colSpan={2} />
-            <td colSpan={1} />
+            <td colSpan={2} class="b-none" />
+            <td colSpan={1} class="b-none" />
           </tr>
 
           {/* ROW 6: Ingaggio */}
@@ -223,13 +224,13 @@ export function FrontPageGV() {
             <td colSpan={2} class="t-val-10 b-top b-bot" />
             <td colSpan={2} class="t-val-10 b-top b-bot" />
             <td colSpan={2} class="t-val-10 b-all" />
-            <td colSpan={2} />
-            <td colSpan={1} />
+            <td colSpan={2} class="b-none" />
+            <td colSpan={1} class="b-none" />
           </tr>
 
           {/* ROW 7: spacer */}
           <tr>
-            <td colSpan={32} class="b-left b-right" style={{ height: "6pt" }} />
+            <td colSpan={32} class="b-none" style={{ height: "6pt" }} />
           </tr>
 
           {/* ROW 8: DIFESE banner */}
@@ -360,7 +361,7 @@ export function FrontPageGV() {
 
           {/* ROW 18: spacer */}
           <tr>
-            <td colSpan={32} class="b-left b-right" style={{ height: "6pt" }} />
+            <td colSpan={32} class="b-none" style={{ height: "6pt" }} />
           </tr>
 
           {/* ROW 19: ATTACCHI banner */}
@@ -424,7 +425,7 @@ export function FrontPageGV() {
 
           {/* ROW 27: spacer */}
           <tr>
-            <td colSpan={32} class="b-left b-right" style={{ height: "6pt" }} />
+            <td colSpan={32} class="b-none" style={{ height: "6pt" }} />
           </tr>
 
           {/* ROW 28: PUNTI FERITA E SOGLIA | ADDESTRAMENTO */}
@@ -436,17 +437,17 @@ export function FrontPageGV() {
           {/* ROWS 29-30: PF */}
           <tr>
             <td colSpan={2} rowSpan={2} class="t-val b-top b-left">PF</td>
-            <td colSpan={2} rowSpan={2} class="t-val-b b-all">{sDef.hp}</td>
+            <td colSpan={2} rowSpan={2} class="t-val-b b-top-2 b-left-2 b-right-2">{sDef.hp}</td>
             <td colSpan={2} class="t-sub b-all b-left-2" style={{ textAlign: "center" }}>Sang.</td>
             <td colSpan={12} class="t-sub b-all" style={{ textAlign: "center" }}>Attuale</td>
-            <td colSpan={2} class="t-sub b-all b-right-2" style={{ textAlign: "center" }}>Temp</td>
+            <td colSpan={2} class="t-sub b-all b-right" style={{ textAlign: "center" }}>Temp</td>
             <td colSpan={6} class="t-val b-all">{allProficiencies[0] ?? ""}</td>
             <td colSpan={6} class="t-val b-all">{allProficiencies[1] ?? ""}</td>
           </tr>
           <tr class="h-mid">
             <td colSpan={2} class="t-sub b-all b-left-2" style={{ textAlign: "center" }}>{sDef.bloodied}</td>
             <td colSpan={12} class="t-sub b-all" />
-            <td colSpan={2} class="t-sub b-all b-right-2" />
+            <td colSpan={2} class="t-sub b-all b-right" />
             <td colSpan={6} class="t-val b-all">{allProficiencies[2] ?? ""}</td>
             <td colSpan={6} class="t-val b-all">{allProficiencies[3] ?? ""}</td>
           </tr>
@@ -457,7 +458,7 @@ export function FrontPageGV() {
             <td colSpan={2} rowSpan={2} class="t-val-b b-top-2 b-left-2 b-right-2">{sDef.pools?.pm ?? 0}</td>
             <td colSpan={2} rowSpan={2} class="t-sub b-all b-left-2" />
             <td colSpan={12} rowSpan={2} class="t-sub b-all" />
-            <td colSpan={2} rowSpan={2} class="t-sub b-all b-right-2" />
+            <td colSpan={2} rowSpan={2} class="t-sub b-all b-right" />
             <td colSpan={6} class="t-val b-all">{allProficiencies[4] ?? ""}</td>
             <td colSpan={6} class="t-val b-all">{allProficiencies[5] ?? ""}</td>
           </tr>
@@ -472,7 +473,7 @@ export function FrontPageGV() {
             <td colSpan={2} rowSpan={2} class="t-val-b b-bot-2 b-left-2 b-right-2">{sDef.pools?.pd ?? 0}</td>
             <td colSpan={2} rowSpan={2} class="t-sub b-all b-left-2" />
             <td colSpan={12} rowSpan={2} class="t-sub b-all" />
-            <td colSpan={2} rowSpan={2} class="t-sub b-all b-right-2" />
+            <td colSpan={2} rowSpan={2} class="t-sub b-all b-right" />
             <td colSpan={6} class="t-val b-all">{allProficiencies[8] ?? ""}</td>
             <td colSpan={6} class="t-val b-all">{allProficiencies[9] ?? ""}</td>
           </tr>
@@ -501,12 +502,12 @@ export function FrontPageGV() {
             <td colSpan={2} class="t-sub b-all">Altro</td>
             <td colSpan={2} class="t-sub b-all">Tot</td>
             <td colSpan={6} class="t-sub b-all">Benefici</td>
-            <td colSpan={6} class="t-lbl b-top b-bot b-left-2" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
+            <td colSpan={6} class="t-lbl b-all" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                 {benefitCol2[0] && <span>{benefitCol2[0]}</span>}
               </div>
             </td>
-            <td colSpan={6} class="t-lbl b-top b-bot b-left-2" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
+            <td colSpan={6} class="t-lbl b-all" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                 {benefitCol3[0] && <span>{benefitCol3[0]}</span>}
               </div>
@@ -526,17 +527,17 @@ export function FrontPageGV() {
                 <td colSpan={2} class="t-val b-all">{fmtMod((ab.data as any).levelBonus)}</td>
                 <td colSpan={2} class="t-val b-all b-right-2">{fmtMod((ab.data as any).otherBonus)}</td>
                 <td colSpan={2} class="t-val-b b-all-2">{fmtMod(ab.data.modifier + ((ab.data as any).levelBonus ?? 0) + ((ab.data as any).otherBonus ?? 0))}</td>
-                <td colSpan={6} class="t-lbl b-top b-bot b-left-2" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
+                <td colSpan={6} class="t-lbl b-all" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                     {selectedBenefitNames.length > 0 && <span>{selectedBenefitNames.join(' · ')}</span>}
                   </div>
                 </td>
-                <td colSpan={6} class="t-lbl b-top b-bot b-left-2" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
+                <td colSpan={6} class="t-lbl b-all" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                     {benefitCol2[i + 1] && <span>{benefitCol2[i + 1]}</span>}
                   </div>
                 </td>
-                <td colSpan={6} class="t-lbl b-top b-bot b-left-2" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
+                <td colSpan={6} class="t-lbl b-all" style={{ fontSize: '6pt', verticalAlign: 'top', textAlign: 'left', paddingRight: '2px' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                     {benefitCol3[i + 1] && <span>{benefitCol3[i + 1]}</span>}
                   </div>
