@@ -9,6 +9,8 @@ export interface FlowBlock {
   node: VNode;
   /** A title: it stays with the block that follows it. */
   keep?: boolean;
+  /** Start the block at the top of a new grid row (column 0). */
+  breakRow?: boolean;
   /** The pieces the block is cut into when it is taller than a whole column. */
   parts?: { key: string; node: VNode }[];
 }
@@ -50,6 +52,7 @@ export function FlowPages({
         key: b.key,
         height: height(b.key),
         ...(b.keep ? { keep: true } : {}),
+        ...(b.breakRow ? { breakRow: true } : {}),
         ...(b.parts ? { parts: b.parts.map((p) => ({ key: p.key, height: height(p.key) })) } : {}),
       }));
       const next = planFlow(items, columns, body - top - colHead, body - colHead);

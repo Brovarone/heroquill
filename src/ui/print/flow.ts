@@ -10,6 +10,8 @@ export interface FlowUnit {
   height: number;
   /** A title: it stays with the unit that follows it. */
   keep?: boolean;
+  /** Start this unit at the top of a new grid row (column 0). Leaves the rest of the current row empty. */
+  breakRow?: boolean;
 }
 
 export interface FlowItem extends FlowUnit {
@@ -50,6 +52,10 @@ export function planFlow(
   units.forEach((unit, i) => {
     const next = units[i + 1];
     const need = unit.height + (unit.keep && next ? next.height : 0);
+    // `breakRow`: inizia su una nuova riga della griglia (colonna 0).
+    // Se siamo già a colonna 0 non serve nulla; altrimenti chiude la pagina
+    // corrente così la cella destra della riga resta vuota.
+    if (unit.breakRow && index % columns !== 0) close();
     if (column.length > 0 && need > room) close();
     column.push(unit.key);
     room -= unit.height;

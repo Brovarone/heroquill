@@ -106,7 +106,9 @@
   "gv10.defenseVsAttack": "Difesa contro attacchi",
   "gv10.savingThrow": "Tiro salvezza",
   "gv10.attackBonus": "Bonus attacco",
-  "gv10.sheet.title": "Scheda del personaggio GV",
+  "gv10.print.sheet.title": "Scheda del personaggio GV",
+  "gv10.print.featureText.title": "Talenti GV",
+  "gv10.print.page.features": "Talenti - Benefici - Stili - Discipline", 
   "gv10.slotsFree": "{used} of {total} slots in use",
   "gv10.print.credit": "Contiene materiale del GV system (Graja Version 1.0).",
   "gv10.print.madeWith": "Made with Heroquill · heroquill.app"

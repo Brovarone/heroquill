@@ -16,6 +16,7 @@ import { type UiKey, ui } from "../../i18n/ui";
 import { collectSpellRows } from "../spellRows";
 import { Cards } from "./CardsGroup";
 import { FeatureText } from "./FeatureText";
+import { FeatureTextGV } from "./FeatureTextGV";
 import { FrontMore } from "./FrontMore";
 import { FrontPage } from "./FrontPage";
 import { FrontPage2024 } from "./FrontPage2024";
@@ -330,13 +331,13 @@ export function PrintView() {
             <ul class="print-options">
               <Option
                 flag="includeSheet"
-                label={printedCharacter.value.system === "gv10" ? ("gv10.sheet.title" as UiKey) : "print.sheet"}
+                label={printedCharacter.value.system === "gv10" ? ("gv10.print.sheet.title" as UiKey) : "print.sheet"}
                 pages={count("sheet")}
               />
               <Option flag="includeStory" label="print.story" pages={count("story")} />
               <Option
                 flag="includeFeatureText"
-                label="print.featureText"
+				label={printedCharacter.value.system === "gv10" ? ("gv10.print.featureText.title" as UiKey) : "print.featureText"}                
                 pages={count("features")}
               />
               {!settings.blank && (
@@ -468,7 +469,8 @@ export function PrintView() {
               {settings.includeStory && <StoryPage />}
             </PagePart.Provider>
             <PagePart.Provider value="features">
-              {settings.includeFeatureText && <FeatureText />}
+              {settings.includeFeatureText && 
+			  (printedCharacter.value.system === "gv10" ? <FeatureTextGV /> : <FeatureText />)}
             </PagePart.Provider>
             <PagePart.Provider value="spells">
               <SpellPages />
