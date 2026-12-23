@@ -77,7 +77,7 @@ export function ExplainButton({
   );
 }
 
-function lineLabel(line: ExplainLine): string {
+export function lineLabel(line: ExplainLine): string {
   if (line.label) return line.label;
   const c = content.value;
   if (!c) return "";
