@@ -19,7 +19,7 @@ const TEXTS: Record<string, Record<string, string>> = {
 
 /** Interface text in the chosen language. Reading it in a component re-renders on language change. */
 export function ui(key: string, params: Record<string, string | number> = {}): string {
-  const text = TEXTS[language.value]?.[key] || TEXTS.en[key];
+  const text = TEXTS[language.value]?.[key] || TEXTS.en![key];
   if (!text) return key;
   return text.replace(/\{(\w+)\}/g, (_, name: string) => String(params[name] ?? `{${name}}`));
 }

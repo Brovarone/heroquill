@@ -1153,7 +1153,6 @@ it by hand. Run `npm run docs:pack` to update it.
 | `startingWealth` | object { dice, multiplier } | no |  |
 | `startingWealth.dice` | dice (`1d8`, `2d6+3`) | **yes** |  |
 | `startingWealth.multiplier` | number | **yes** |  |
-| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 | `proficiency` | object { weaponGroups?, weaponSingles?, armorSingles?, tools?, allSimpleWeapons?, weaponOrTool? } | no | gv10: weapon and armor proficiencies of a point-buy class. |
 | `proficiency.weaponGroups` | number | no |  |
 | `proficiency.weaponSingles` | number | no |  |
@@ -1163,6 +1162,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `proficiency.weaponOrTool` | number | no |  |
 | `prestige` | boolean | no | gv10: a prestige class, open only after levels in its base classes. |
 | `baseClasses` | list of entry id (class) | no | gv10: the base classes a prestige class asks levels in. |
+| `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
 
 #### `subclass`
 
@@ -1255,9 +1255,7 @@ it by hand. Run `npm run docs:pack` to update it.
 | `dc.dcSuccess` | `none` or `half` or `other` (a menu) | no |  |
 | `dc.desc` | text | no |  |
 | `healAtSlotLevel` | record of dice (`1d8`, `2d6+3`) by spell slot level (1-9) | no |  |
-| `tempHpAtSlotLevel` | record of text by key | no | gv10: punti ferita temporanei per livello di incantesimo. |
-| `infervorato` | text | no | gv10: testo dell'effetto infervorato di un incantesimo. |
-| `areaOfEffect` | object { type?, size? } | no |  |
+| `areaOfEffect` | object { type?, size? } | no | gv10: punti ferita temporanei per livello di incantesimo. |
 | `areaOfEffect.type` | `cone` or `cube` or `cylinder` or `emanation` or `line` or `sphere` (a menu) | no |  |
 | `areaOfEffect.size` | number | no |  |
 | `ruleset` | `srd51` or `srd52` | no | The edition the entry is written for, when a book has it in both (the Sage of 2014 and of 2024): only a character of that edition is offered it. Without it, an entry of a pack is offered in both. |
@@ -1421,6 +1419,8 @@ it by hand. Run `npm run docs:pack` to update it.
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `color` | text (picked: color) | no | The glow at the edges of the play screen while the condition lasts: a colour name or #rrggbb. |
+| `countdown` | boolean | no | gv10: whether the condition ticks down round by round. |
+| `icon` | text | no | gv10: the icon shown next to the condition. |
 | `x` | object { conditionId?, fixedValue?, target?, value? } | no | gv10: la condizione a cui si lega e i valori che modifica. |
 | `x.conditionId` | text | no |  |
 | `x.fixedValue` | number | no |  |
@@ -1569,7 +1569,7 @@ it by hand. Run `npm run docs:pack` to update it.
 
 ### Effects
 
-44 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
+45 types. Every effect is an object with a `type` and the fields listed; the optional fields can be left out.
 
 #### `flag`
 

@@ -22,7 +22,7 @@ it("unticks a 2014 spell that a 2024 character picked, shown as the 2024 one", a
   const pick = { allowed: 6, chosen: [shield], pool: [shield] };
   const host = document.createElement("div");
   document.body.appendChild(host);
-  render(h(SpellList, { classId, list: "known", title: "", pick, filter: "", c }), host);
+  render(h(SpellList, { classId, list: "known", title: "", pick, filter: "", c, preparation: "known" }), host);
   host.querySelector<HTMLInputElement>("input[type=checkbox]")?.click();
   expect(character.value.spells[classId]).toEqual({
     cantrips: [],

@@ -328,7 +328,11 @@ export function PrintView() {
           <section class="print-section">
             <h3>{ui("print.group.pages")}</h3>
             <ul class="print-options">
-              <Option flag="includeSheet" label="print.sheet" pages={count("sheet")} />
+              <Option
+                flag="includeSheet"
+                label={printedCharacter.value.system === "gv10" ? ("gv10.sheet.title" as UiKey) : "print.sheet"}
+                pages={count("sheet")}
+              />
               <Option flag="includeStory" label="print.story" pages={count("story")} />
               <Option
                 flag="includeFeatureText"

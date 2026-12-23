@@ -75,7 +75,8 @@ describe("the built-in pack of the point-buy system", () => {
       const keys = Object.keys(texts);
       expect([...slugs].filter((slug) => !(`${slug}.name` in texts))).toEqual([]);
       expect(keys.filter((k) => !slugs.has(k.slice(0, k.indexOf("."))))).toEqual([]);
-      expect(keys.filter((k) => !texts[k]?.trim())).toEqual([]);
+      // un potere può non avere descrizione scenica: la riga .desc esiste comunque, vuota
+      expect(keys.filter((k) => !k.endsWith(".desc") && !texts[k]?.trim())).toEqual([]);
     }
     expect(HOMEBREW_STRINGS).toContain("gv10");
   });

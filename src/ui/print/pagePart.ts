@@ -9,7 +9,8 @@ export type PagePartKey =
   | "spells"
   | "available"
   | "spellCards"
-  | "featureCards";
+  | "featureCards"
+  | "gv";
 
 /** Given by the print screen around each group of pages, so that every page can say whose it is. */
 export const PagePart = createContext<PagePartKey | undefined>(undefined);

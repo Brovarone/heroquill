@@ -678,13 +678,13 @@ const OWN_FIELDS: Record<EntryKind, FieldSpec[]> = {
         }),
         field("size", number),
       ),
+    ),
     field(
       "tempHpAtSlotLevel",
       { type: "record", of: text },
       { doc: "gv10: punti ferita temporanei per livello di incantesimo." },
     ),
-    field("infervorato", text, { doc: "gv10: testo dell'effetto infervorato di un incantesimo." }),    
-    ),
+    field("infervorato", text),
   ],
   item: ITEM,
   property: [field("mastery", bool, { doc: "A weapon mastery property of the 2024 rules." })],
@@ -706,6 +706,8 @@ const OWN_FIELDS: Record<EntryKind, FieldSpec[]> = {
         doc: "The glow at the edges of the play screen while the condition lasts: a colour name or #rrggbb.",
       },
     ),
+    field("countdown", bool, { doc: "gv10: whether the condition ticks down round by round." }),
+    field("icon", text, { doc: "gv10: the icon shown next to the condition." }),
     field(
       "x",
       object(
