@@ -871,7 +871,7 @@ function deriveForm(
     ...skillMods,
     ...saveMods,
   ]);
-  const seen = new Set<string>();
+  const seen = new Set(bonuses.map((m) => `${m.target}|${m.source}|${m.value}`));
   const note = (m: AppliedModifier) => {
     const key = `${m.target}|${m.source}|${m.value}`;
     if (seen.has(key)) return;
