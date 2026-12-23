@@ -3310,23 +3310,6 @@
   "picker.onlyPure": "Common items only (no weapons or armor)",
   "build.hint.proficiency": "How many weapon and armor groups the character knows: chosen by class.",
   "build.hint.abilityBenefits": "Choose benefits tied to your abilities: one per bonus point of each ability.",
-  "build.abilityBenefitNone": "No benefits available for {ability} (bonus +0).",
-  "gv10.holySymbol": "Holy symbol",
-  "gv10.holySymbolName": "Priest's holy symbol bonuses",
-  "gv10.holySymbolHint": "e.g. +2 defense vs divine attacks (10 squares)",
-  "gv10.noMatches": "No matches.",
-  "gv10.chooseAbility": "Choose ability",
-  "gv10.domainHint": "Each domain level costs 3 PL for the first, 5 for the second, 7 for the third, and so on (+2 PL). To raise a domain you must already have the previous level.",
-  "gv10.domainLevel": "Level {n}",
-  "gv10.domainAdd": "Add a level of the domain {n}",
-  "gv10.domainRemove": "Remove a level of the domain {n}",
-  "gv10.change": "Change",
-  "gv10.showUpTo": "Show spells up to level",
-  "gv10.levelMax": "Max level",
-  "gv10.infervorato": "Infervorate: divine threshold at half or less.",
-  "gv10.infervorato.label": "Infervorate",
-  "gv10.defenseVsAttack": "Defense vs attacks",
-  "gv10.savingThrow": "Saving throw",
-  "gv10.attackBonus": "Attack bonus"
+  "build.abilityBenefitNone": "No benefits available for {ability} (bonus +0)."
 }
 

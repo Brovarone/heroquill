@@ -19,6 +19,7 @@ export const PART_LABEL: Record<PagePartKey, UiKey> = {
   available: "print.availableTitle",
   spellCards: "print.spellCards",
   featureCards: "print.featureCards",
+  gv: "gv10.sheet.title",
 };
 
 const pagesOf = (paper: HTMLElement): PrintedPage[] =>

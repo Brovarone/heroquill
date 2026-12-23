@@ -107,20 +107,6 @@
   "gv10.defenseVsAttack": "Defense vs attacks",
   "gv10.savingThrow": "Saving throw",
   "gv10.attackBonus": "Attack bonus",
-  "gv10.print.credit": "Contiene material del sistema GV (Grigio Vecchi 1.0).",
+  "gv10.print.credit": "Contiene material del sistema GV (Graja version 1.0).",
   "gv10.print.madeWith": "Made with Heroquill · heroquill.app"
-,
-"f.wSimple": "Armas sencillas",
-"f.wOrTool": "1 arma simple o 1 herramienta",
-"f.wGroups": "{n} grupos de armas",
-"f.wSingles": "{n} armas singulières",
-"f.wAnd": " y ",
-"f.wNone": "ninguna",
-"f.aN": "{n} armaduras",
-"f.aNone": "ninguna",
-"f.tN": "{n} herramientas",
-"f.tNone": "ninguna",
-"pmFmt": "{value} puntos mágicos",
-"pdFmt": "{value} puntos divinos"
-
 }

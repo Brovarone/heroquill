@@ -19,6 +19,7 @@ import { FeatureText } from "./FeatureText";
 import { FrontMore } from "./FrontMore";
 import { FrontPage } from "./FrontPage";
 import { FrontPage2024 } from "./FrontPage2024";
+import { FrontPageGV } from "./FrontPageGV";
 import { PrintButton, PrintMessages, usePrintAction } from "./PrintAction";
 import { PrintPreview, pagesText, usePrintedPages } from "./PrintPreview";
 import { SpellPages } from "./SpellPages";
@@ -455,7 +456,8 @@ export function PrintView() {
             {pages.length === 0 && <p class="no-print print-nothing">{ui("print.nothing")}</p>}
             <PagePart.Provider value="sheet">
               {settings.includeSheet &&
-                (printedCharacter.value.ruleset === "srd52" ? <FrontPage2024 /> : <FrontPage />)}
+                (printedCharacter.value.system === "gv10" ? <FrontPageGV /> :
+                 printedCharacter.value.ruleset === "srd52" ? <FrontPage2024 /> : <FrontPage />)}
               {settings.includeSheet && <FrontMore />}
             </PagePart.Provider>
             <PagePart.Provider value="story">

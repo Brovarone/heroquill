@@ -36,7 +36,7 @@
 - [x] - i btn dei danni devono attivarsi solo dopo il cast e riattivarsi solo con il recupero.
 - [x] - Infervorato 
 - [x] - Mobile, poteri non ci sono ??
-- [ ] - iconcine bastone in AM / AD
+- [x] - iconcine bastone in AM / AD
 - [x] - stones, hmtl di ref in docs
 
 ## Meccaniche
@@ -52,6 +52,10 @@
 - [x] - VIC
 - [x] - classi di prestigio
 - [ ] - MERGE !!!!
+		offeredIn, invece di inSystem,, conditions.tsx
+		ItemPickerDialog
+		
+		play tab vedere perche' round e' diverso
 - [ ] - stili
 - [ ] - discipline
 
