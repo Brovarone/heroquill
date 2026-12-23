@@ -234,27 +234,27 @@ export function FrontPageGV() {
         .gv-sheet * { box-sizing: border-box; }
         .gv-header-one {
           display: grid;
-          grid-template-columns: 1.6fr 1.4fr 1fr 1.4fr 1fr;
-          gap: 10px;
-          margin-bottom: 14px;
-          padding-bottom: 10px;
+          grid-template-columns: 1fr 1fr 1fr;
+          gap: 14px;
+          margin-bottom: 16px;
+          padding-bottom: 12px;
           border-bottom: 3px double #8b6b4f;
         }
-        .gv-cell-one { display: flex; flex-direction: column; gap: 3px; }
+        .gv-cell-one { display: flex; flex-direction: column; gap: 4px; }
         .gv-label-one {
-          font-size: 6.5pt;
+          font-size: 7pt;
           text-transform: uppercase;
           letter-spacing: 0.08em;
           color: var(--gv-muted);
           font-weight: 700;
         }
         .gv-value-one {
-          font-size: 11pt;
+          font-size: 12pt;
           font-weight: 800;
           color: var(--gv-dark);
           font-family: 'Cinzel', 'EB Garamond', serif;
         }
-        .gv-value-one.big { font-size: 17pt; line-height: 1; }
+        .gv-value-one.big { font-size: 20pt; line-height: 1; }
         .gv-sub-one {
           font-size: 6.5pt;
           color: var(--gv-muted);
@@ -412,34 +412,38 @@ export function FrontPageGV() {
       `}</style>
 
       <div class="gv-sheet">
-        {/* ── HEADER UNA RIGA ── */}
+        {/* ── HEADER 3 COLONNE (stile SRD) ── */}
         <header class="gv-header-one">
           <div class="gv-cell-one">
-            <span class="gv-label-one">Nome</span>
-            <span class="gv-value-one">{ch.name ?? ""}</span>
-          </div>
-          <div class="gv-cell-one">
-            <span class="gv-label-one">Classe / Livello</span>
-            <span class="gv-value-one big">{totalLevel}</span>
-            <span class="gv-sub-one">{classDetail}</span>
-          </div>
-          <div class="gv-cell-one">
-            <span class="gv-label-one">Razza</span>
-            <span class="gv-value-one">{entryName(ch.choices.species)}</span>
-          </div>
-          <div class="gv-cell-one gv-speed-cell">
-            <span class="gv-label-one">Velocità</span>
-            <span class="gv-value-one big">{speedTotal}</span>
-            <div class="gv-dev-one">
-              <span class="lbl">Base {speedBase}</span>
-              {speedBonuses.map((b) => ` + ${c.name(b.source) ?? b.source} ${fmtMod(b.value)}`)}
-              {speedRest !== 0 ? ` + Altro ${fmtMod(speedRest)}` : ""}
-              <b> = {speedTotal}</b>
+            <div class="gv-card" style={{ padding: "8px", border: "none", boxShadow: "none", background: "transparent" }}>
+              <span class="gv-label-one">Nome</span>
+              <span class="gv-value-one big">{ch.name ?? ""}</span>
+              <span class="gv-label-one" style={{ marginTop: "6px" }}>Razza</span>
+              <span class="gv-value-one">{entryName(ch.choices.species)}</span>
             </div>
           </div>
           <div class="gv-cell-one">
-            <span class="gv-label-one">Ingaggio</span>
-            <span class="gv-value-one">{sDef.engagement ?? 1}</span>
+            <div class="gv-card" style={{ padding: "8px", border: "none", boxShadow: "none", background: "transparent" }}>
+              <span class="gv-label-one">Classe / Livello</span>
+              <span class="gv-value-one big">{totalLevel}</span>
+              <span class="gv-sub-one">{classDetail}</span>
+              <span class="gv-label-one" style={{ marginTop: "8px" }}>Velocità</span>
+              <span class="gv-value-one big">{speedTotal}</span>
+              <div class="gv-dev-one">
+                <span class="lbl">Base {speedBase}</span>
+                {speedBonuses.map((b) => ` + ${c.name(b.source) ?? b.source} ${fmtMod(b.value)}`)}
+                {speedRest !== 0 ? ` + Altro ${fmtMod(speedRest)}` : ""}
+                <b> = {speedTotal}</b>
+              </div>
+            </div>
+          </div>
+          <div class="gv-cell-one">
+            <div class="gv-card" style={{ padding: "8px", border: "none", boxShadow: "none", background: "transparent" }}>
+              <span class="gv-label-one">Stili / Scuole / Domini</span>
+              <span class="gv-value-one">{sDef.styles ?? sDef.schools ?? sDef.domains ?? ""}</span>
+              <span class="gv-label-one" style={{ marginTop: "8px" }}>Ingaggio</span>
+              <span class="gv-value-one">{sDef.engagement ?? 1}</span>
+            </div>
           </div>
         </header>
 
