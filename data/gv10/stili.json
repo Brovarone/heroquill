@@ -1,0 +1,1029 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:feat/colpo-basso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/contrattacco",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Azioni immediate",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/critico-potente-stile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Critico",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/critico-scattante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Critico",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/finta-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-immediato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Azioni immediate",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-critico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Critico",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-vantaggio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-nel-tiro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Distanza",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/mira-precisa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Distanza",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preparare-il-critico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Critico",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/schivare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Azioni immediate",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-il-tiro",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Distanza",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-la-caduta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Azioni immediate",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-mirato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Distanza",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/vantaggio-difensivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 1,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/critico-infervorante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Critico",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/critico-sbilanciante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Critico",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/estrazione-improvvisa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 4,
+        "prerequisites": [
+          "Estrazione rapida"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/fuga-astuta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-immediato-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Azioni immediate",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-critico-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Critico",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-vantaggio-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-nel-tiro-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Distanza",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/furtivo-nel-tiro"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/impossibile-da-fermare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Azioni immediate",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/mira-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Distanza",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preparare-l-attacco",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Azioni immediate",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/salvare-la-pelle",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Azioni immediate",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/scelta-azzardata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Critico",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/sgambetto-stile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-in-movimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Distanza",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-mirato-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 3,
+        "gruppo": "Distanza",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/tiro-mirato"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/critico-difensivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Critico",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/critico-indebolente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Critico",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/critico-sul-sopraffatto",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Critico",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/evitare-critici",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Azioni immediate",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-continuato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-immediato-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Azioni immediate",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-critico-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Critico",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-vantaggio-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-nel-tiro-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Distanza",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/furtivo-nel-tiro"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/negare-la-fuga",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Azioni immediate",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/reazione-improvvisa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Azioni immediate",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/serie-di-finte",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-di-rimbalzo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Distanza",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-mirato-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Distanza",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/tiro-mirato-migliorato"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-ritardato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Distanza",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/vantaggio-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 5,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-basso-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/colpo-basso"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/contrattacco-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Azioni immediate",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/contrattacco"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/critico-frastornante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Critico",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/critico-incalzante-stile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Critico",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-immediato-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Azioni immediate",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-critico-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Critico",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-vantaggio-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-nel-tiro-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Distanza",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/furtivo-nel-tiro"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/perforare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Distanza",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/preparare-il-critico-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Critico",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/preparare-il-critico"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/schivare-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Azioni immediate",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/schivare"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/seconda-possibilita-stile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Azioni immediate",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-l-ingaggio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-doppio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Distanza",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-mirato-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Distanza",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/tiro-mirato-superiore"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/vantaggio-difensivo-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 7,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/vantaggio-difensivo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/arte-del-critico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Critico",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-immediato-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Azioni immediate",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-critico-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Critico",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-in-vantaggio-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/furtivo-nel-tiro-divino",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Distanza",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/furtivo-nel-tiro"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/impossibile-fuggire",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Azioni immediate",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-nel-critico",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Critico",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/reagire-alla-condizione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Azioni immediate",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/schivare-supremo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Azioni immediate",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/schivare-migliorato"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/sfruttare-il-tiro-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Distanza",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/sfruttare-il-tiro",
+          "gv10:feat/tiro-doppio"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/sgambetto-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/sgambetto-stile"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiratore-circense",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Distanza",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-mirato-specializzato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Distanza",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/tiro-mirato"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/vantaggio-consistente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 4
+      }
+    },
+    {
+      "id": "gv10:feat/vantaggio-migliorato-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Vantaggio in combattimento",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/vantaggio-migliorato"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/vivere-l-azzardo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "style",
+        "class": "gv10:class/rogue",
+        "minClassLevel": 9,
+        "gruppo": "Critico",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/scelta-azzardata"
+        ]
+      }
+    }
+  ]
+}

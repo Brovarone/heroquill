@@ -1,0 +1,17 @@
+{
+  // Esempio di override manuale per gli stili (vagabondo/ladro/rogue).
+  // Chiave = id completo dell'entry (es. gv10:feat/schivare).
+  // - effects: effetti strutturati che sostituiscono il parsing automatico
+  // - desc: descrizione che sostituisce il testo estratto dall'HTML
+  //
+  // Esempio:
+  // "gv10:feat/schivare": {
+  //   "effects": [
+  //     { "type": "modifier", "target": "ac", "value": 4 }
+  //   ],
+  //   "desc": "+4 a CA come interruzione immediata ad un attacco (da dichiarare prima dell'attacco)"
+  // }
+  "gv10:feat/schivare": {"effects": [] },
+  "gv10:feat/critico-infervorante": {"effects": [] }
+  
+}

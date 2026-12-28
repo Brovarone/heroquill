@@ -174,6 +174,8 @@ export function PointBuyStep() {
   const featLevel = (entry: Entry): number => {
     const d = entry.data as Record<string, unknown>;
     if (d.category === "class" && typeof d.minClassLevel === "number") return d.minClassLevel;
+    if ((d.category === "style" || d.category === "discipline") && typeof d.minClassLevel === "number")
+      return d.minClassLevel;
     if (typeof d.minLevel === "number") return d.minLevel;
     return 1;
   };
@@ -192,6 +194,12 @@ export function PointBuyStep() {
       const min = typeof d.minClassLevel === "number" ? d.minClassLevel : 1;
       const cl = classId ? classById.get(classId) : undefined;
       return cl !== undefined && cl >= min;
+    }
+    // Stili (rogue) e Discipline (warrior): disponibili in base al livello nella classe di tipo.
+    if (cat === "style" || cat === "discipline") {
+      const classType = d.category === "style" ? "rogue" : "warrior";
+      const min = typeof d.minClassLevel === "number" ? d.minClassLevel : 1;
+      return levelInType(classes, classType) >= min;
     }
     const min = typeof d.minLevel === "number" ? d.minLevel : 1;
     return totalLevel >= min;
@@ -359,25 +367,89 @@ export function PointBuyStep() {
 		return (
           <details class="gv-section" key={category}>
             <summary>{ui(`gv10.cat.${category}`)}</summary>
-            <ul class="gv-list">
-              {feats.map((entry) => {
-                const offer = featOffer(entry, ch.feats, classes, g.remaining);
-                if (!offer) return null;
-                // I benefici sono sempre disponibili al livello 1: non mostrare il livello.
-                const showLevel = category !== "benefit";
-                return (
-                  <OfferRow
-                    key={entry.id}
-                    name={c.name(entry.id)}
-                    level={showLevel ? featLevel(entry) : undefined}
-                    detail={c.text(entry.id, "desc")}
-                    offer={offer}
-                    onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
-                    onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
-                  />
-                );
-              })}
-            </ul>
+            {category === "style" || category === "discipline" ? (
+              <>
+                {(() => {
+                  const byGruppo = new Map<string, Entry[]>();
+                  for (const entry of feats) {
+                    const gruppo = (entry.data.gruppo as string | undefined) ?? "Senza gruppo";
+                    const list = byGruppo.get(gruppo) ?? [];
+                    list.push(entry);
+                    byGruppo.set(gruppo, list);
+                  }
+                  return [...byGruppo.entries()].map(([gruppo, gruppoFeats]) => {
+                    const byAlbero = new Map<number, Entry[]>();
+                    for (const entry of gruppoFeats) {
+                      const albero = (entry.data.albero as number | undefined) ?? 1;
+                      const list = byAlbero.get(albero) ?? [];
+                      list.push(entry);
+                      byAlbero.set(albero, list);
+                    }
+                    return (
+                      <details key={gruppo} class="gv-style-group" open>
+                        <summary>{gruppo}</summary>
+                        {[...byAlbero.entries()]
+                          .sort(([a], [b]) => a - b)
+                          .map(([albero, alberoFeats]) => (
+                            <details key={albero} class="gv-albero-group" open>
+                              <summary>{ui("gv10.albero", { n: albero })}</summary>
+                              <ul class="gv-list">
+                                {alberoFeats.map((entry) => {
+                                  const offer = featOffer(
+                                    entry,
+                                    ch.feats,
+                                    classes,
+                                    g.remaining
+                                  );
+                                  if (!offer) return null;
+                                  return (
+                                    <OfferRow
+                                      key={entry.id}
+                                      name={c.name(entry.id)}
+                                      level={featLevel(entry)}
+                                      detail={c.text(entry.id, "desc")}
+                                      offer={offer}
+                                      onBuy={() =>
+                                        updateCharacter((d) =>
+                                          buyFeat(d, entry.id)
+                                        )
+                                      }
+                                      onRefund={() =>
+                                        updateCharacter((d) =>
+                                          refundFeat(d, entry.id)
+                                        )
+                                      }
+                                    />
+                                  );
+                                })}
+                              </ul>
+                            </details>
+                          ))}
+                      </details>
+                    );
+                  });
+                })()}
+              </>
+            ) : (
+              <ul class="gv-list">
+                {feats.map((entry) => {
+                  const offer = featOffer(entry, ch.feats, classes, g.remaining);
+                  if (!offer) return null;
+                  const showLevel = category !== "benefit";
+                  return (
+                    <OfferRow
+                      key={entry.id}
+                      name={c.name(entry.id)}
+                      level={showLevel ? featLevel(entry) : undefined}
+                      detail={c.text(entry.id, "desc")}
+                      offer={offer}
+                      onBuy={() => updateCharacter((d) => buyFeat(d, entry.id))}
+                      onRefund={() => updateCharacter((d) => refundFeat(d, entry.id))}
+                    />
+                  );
+                })}
+              </ul>
+            )}
           </details>
         );
       })}

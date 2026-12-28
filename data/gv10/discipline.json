@@ -1,0 +1,1475 @@
+{
+  "manifest": {
+    "id": "gv10",
+    "ruleset": "custom",
+    "version": "1",
+    "license": "Contenuto homebrew scritto dall'autore",
+    "attribution": "GV Project / Sistema homebrew d20 a punti"
+  },
+  "entries": [
+    {
+      "id": "gv10:feat/addestramento-con-lo-scudo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Con lo scudo",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/afferrare-in-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A una mano",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/ambidestria",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A due armi",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/arma-difensiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A due armi",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-aggressivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A due mani",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/botta-violenta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A due mani",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-con-lo-scudo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Con lo scudo",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/equilibrio-in-combattimento",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 3
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A una mano",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/finta-d-attacco",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A due armi",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-attento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Lancio",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-in-mischia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Lancio",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-potente",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "damage",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Lancio",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/lotta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Senza armi",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/manovra-difensiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A una mano",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/pugno-montante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Senza armi",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/raffica-di-attacchi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Senza armi",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/scudo-difensivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Con lo scudo",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/spinta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "A due mani",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-potente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Tiro",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-preciso",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Tiro",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-rapido",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 1,
+        "gruppo": "Tiro",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/aggressione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A due mani",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/botta-con-lo-scudo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Con lo scudo",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/colpo-con-lo-scudo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/botta-potente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A due mani",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/cambiare-la-presa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Senza armi",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/colpire-parti-vitali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A una mano",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/equilibrio-in-combattimento"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/competenza-a-due-armi",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A due armi",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/contromossa-difensiva",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A una mano",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/critico-in-finta",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A due armi",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/finta-d-attacco"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-possente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Lancio",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-preciso",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Lancio",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/muovere-in-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A una mano",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/parata-con-mano-secondaria",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A due armi",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/proteggere-alleati",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Con lo scudo",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/addestramento-con-lo-scudo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/protezione-a-distanza",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Con lo scudo",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/pugno-frastornante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Senza armi",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/raffica-di-attacchi-migliorata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Senza armi",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/raffica-di-attacchi"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/rimbalzo-in-mischia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Lancio",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lancio-in-mischia"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/slancio-aggressivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "A due mani",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-concentrato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Tiro",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-possente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Tiro",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-rapido-preciso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 3,
+        "gruppo": "Tiro",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/affondo-improvviso",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A due armi",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/finta-d-attacco"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/aumentare-la-precisione",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A una mano",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/equilibrio-in-combattimento"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/botta-suprema",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A due mani",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-aggressivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A due mani",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/attacco-aggressivo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-con-lo-scudo-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Con lo scudo",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/colpo-con-lo-scudo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/dai-e-lancia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Lancio",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/lancio-attento"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/doppia-difesa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A due armi",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/doppio-attacco",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A due armi",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-ad-area",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Lancio",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lancio-in-mischia"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/lotta-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Senza armi",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lotta"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-del-lancio",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Lancio",
+        "albero": 1,
+        "prerequisites": [
+          "Lancio preciso o lancio potente"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/manovra-tattica",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A una mano",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/proteggere-zone-vitali",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Con lo scudo",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/pugno-continuato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Senza armi",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/raffica-di-attacchi-potenziata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Senza armi",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/raffica-di-attacchi-migliorata"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/sbilanciare-in-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A una mano",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/sopraffare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "A due mani",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/specializzazione-con-lo-scudo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Con lo scudo",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-potente-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Tiro",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-ragionato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Tiro",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-rapido-veloce",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 5,
+        "gruppo": "Tiro",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/arte-nel-lancio",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Lancio",
+        "albero": 1,
+        "prerequisites": [
+          "Lancio potente o lancio preciso"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/botta-mortale",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A due mani",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/equilibrio-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A una mano",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/equilibrio-in-combattimento"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/finta-in-movimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A due armi",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/finta-d-attacco"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/frastornare-discipline",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A due mani",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-alle-gambe",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Lancio",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-in-mischia-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Lancio",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lancio-in-mischia"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-a-due-armi",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A due armi",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/manovra-agile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A una mano",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/proteggere-alleati-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Con lo scudo",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/specializzazione-con-lo-scudo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/protezione-multipla",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A due armi",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/pugno-disorientante",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Senza armi",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/raffica-di-attacchi-superiore",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Senza armi",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/raffica-di-attacchi-potenziata"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/reagire-con-lo-scudo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Con lo scudo",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/colpo-con-lo-scudo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/ricevere-l-attacco",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Con lo scudo",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/slancio-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A due mani",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/slancio-aggressivo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/stretta-del-pitone",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Senza armi",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lotta"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-possente-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Tiro",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/tiro-possente"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-rapido-migliorato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Tiro",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/tiro-rapido"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-sofisticato",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "damage",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "Tiro",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/tiro-ragionato"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/trucidare-in-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 7,
+        "gruppo": "A una mano",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/arte-del-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A una mano",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/equilibrio-in-combattimento"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-incrociato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A due armi",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/attacco-preparatorio",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A due armi",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/finta-d-attacco"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/barriera-impenetrabile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Con lo scudo",
+        "albero": 3,
+        "prerequisites": [
+          "Ricevere l'attacco"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/botta-divina",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A due mani",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/colpo-con-lo-scudo-potenziato",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Con lo scudo",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/colpo-con-lo-scudo"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/devastare",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A due mani",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/gestire-il-combattimento",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A una mano",
+        "albero": 2
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-divino",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Lancio",
+        "albero": 1,
+        "prerequisites": [
+          "Lancio preciso o lancio potente"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/lancio-selettivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Lancio",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lancio-ad-area"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/maestria-con-lo-scudo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Con lo scudo",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/manovra-mobile",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A una mano",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/parata-assicurata",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A due armi",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/parata-con-mano-secondaria"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/picchia-e-lancia",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Lancio",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/dai-e-lancia"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/pugno-stordente",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Senza armi",
+        "albero": 3
+      }
+    },
+    {
+      "id": "gv10:feat/raffica-di-attacchi-suprema",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Senza armi",
+        "albero": 1,
+        "prerequisites": [
+          "gv10:feat/raffica-di-attacchi-superiore"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/stretta-del-boa",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Senza armi",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/lotta"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-potente-e-possente",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "damage",
+          "value": 1
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Tiro",
+        "albero": 1
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-preciso-migliorato",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Tiro",
+        "albero": 2,
+        "prerequisites": [
+          "gv10:feat/tiro-preciso"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/tiro-rapido-preciso-migliorato",
+      "kind": "feat",
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "attack",
+          "value": 2
+        }
+      ],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "Tiro",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/tiro-rapido"
+        ]
+      }
+    },
+    {
+      "id": "gv10:feat/turbine-aggressivo",
+      "kind": "feat",
+      "effects": [],
+      "data": {
+        "category": "discipline",
+        "class": "gv10:class/fighter",
+        "minClassLevel": 9,
+        "gruppo": "A due mani",
+        "albero": 3,
+        "prerequisites": [
+          "gv10:feat/slancio-migliorato"
+        ]
+      }
+    }
+  ]
+}
