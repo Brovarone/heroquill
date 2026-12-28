@@ -107,6 +107,9 @@
   "gv10.defenseVsAttack": "Defense vs attacks",
   "gv10.savingThrow": "Saving throw",
   "gv10.attackBonus": "Attack bonus",
+  "gv10.print.spells.title": "Conjuros/Poderes GV",
+  "spells.effect": "Efecto",
+  "spells.hit": "Impacto",
   "gv10.print.credit": "Contiene material del sistema GV (Graja version 1.0).",
   "gv10.print.madeWith": "Made with Heroquill · heroquill.app"
 }

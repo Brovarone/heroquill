@@ -24,6 +24,7 @@ import { FrontPageGV } from "./FrontPageGV";
 import { PrintButton, PrintMessages, usePrintAction } from "./PrintAction";
 import { PrintPreview, pagesText, usePrintedPages } from "./PrintPreview";
 import { SpellPages } from "./SpellPages";
+import { SpellPagesGV } from "./SpellPagesGV";
 import { StoryPage } from "./StoryPage";
 import { PagePart, type PagePartKey } from "./pagePart";
 import { SCRIPT_MB, scriptsIn } from "./pdf/scripts";
@@ -229,6 +230,7 @@ export function PrintView() {
   const isCaster = Boolean(s?.spellcasting);
   const hasSpells = Boolean(c && s && collectSpellRows(c, s).length > 0);
   const count = (part: PagePartKey) => pages.filter((page) => page.part === part).length;
+  const spellLabel = ui(printedCharacter.value.system === "gv10" ? "gv10.print.spells.title" : "print.spellsChosen");
 
   // The languages the sheet is written in that need a font of their own in the PDF.
   const [needed, setNeeded] = useState<PdfScript[]>([]);
@@ -370,14 +372,14 @@ export function PrintView() {
                               })
                             }
                           />
-                          <span>{ui("print.spellsChosen")}</span>
+                          <span>{spellLabel}</span>
                           {settings.spellMode !== "none" && count("spells") > 0 && (
                             <span class="print-count">{count("spells")}</span>
                           )}
                         </label>
                         {settings.spellMode !== "none" && (
                           <Segmented
-                            label={ui("print.spellsChosen")}
+                            label={spellLabel}
                             value={settings.spellMode === "compact" ? "compact" : "details"}
                             options={[
                               { value: "details", text: ui("print.spellsStyleDetails") },
@@ -388,7 +390,7 @@ export function PrintView() {
                         )}
                       </li>
                     )}
-                    {isCaster && (
+                    {isCaster && printedCharacter.value.system !== "gv10" && (
                       <Option
                         flag="includeAvailable"
                         label="print.available"
@@ -473,7 +475,7 @@ export function PrintView() {
 			  (printedCharacter.value.system === "gv10" ? <FeatureTextGV /> : <FeatureText />)}
             </PagePart.Provider>
             <PagePart.Provider value="spells">
-              <SpellPages />
+              {printedCharacter.value.system === "gv10" ? <SpellPagesGV /> : <SpellPages />}
             </PagePart.Provider>
             <Cards />
           </div>

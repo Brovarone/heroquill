@@ -107,6 +107,9 @@
   "gv10.defenseVsAttack": "Defense vs attacks",
   "gv10.savingThrow": "Saving throw",
   "gv10.attackBonus": "Attack bonus",
+  "gv10.print.spells.title": "Sorts/Pouvoirs GV",
+  "spells.effect": "Effet",
+  "spells.hit": "Impact",
   "gv10.print.credit": "Contient du matériel du système GV (Graja Version 1.0).",
   "gv10.print.madeWith": "Made with Heroquill · heroquill.app"
 }
