@@ -172,7 +172,10 @@ while (true) {
 const overridesPath = path.join(__dirname, 'poteri-manual-overrides.json');
 let manualOverrides = {};
 if (fs.existsSync(overridesPath)) {
-  manualOverrides = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
+  try {
+    const raw = fs.readFileSync(overridesPath, 'utf8');
+    manualOverrides = JSON.parse(raw.replace(/\/\/[^\n]*/g, ''));
+  } catch {}
 }
 
 // ── 4. Poteri extra (stesso formato di poteri-extra.json) ──

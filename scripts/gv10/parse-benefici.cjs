@@ -278,6 +278,22 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
+  // Nota: a differenza della SRD (dove resistenza dimezza il danno), qui "resistenza N/tipo"
+  // è una riduzione danno flat (value N) gestita dall'engine come damageReduction.
+  // "resistenza 2/sacro" → riduzione danno 2 contro quel tipo di danno
+  const mResType = d.match(/resistenza\s+(\d+)\s*\/\s*(fuoco|freddo|sacro|necrotico|radioso|acido|fulmine|tuono|veleno|psichico|forza|contundente|perforante|tagliente)\b/i);
+  if (mResType) {
+    const v = parseInt(mResType[1], 10);
+    const typeMap = {
+      fuoco: 'fire', freddo: 'cold', sacro: 'radiant', necrotico: 'necrotic',
+      radioso: 'radiant', acido: 'acid', fulmine: 'lightning', tuono: 'thunder',
+      veleno: 'poison', psichico: 'psychic', forza: 'force',
+      contundente: 'bludgeoning', perforante: 'piercing', tagliente: 'slashing'
+    };
+    effects.push({ type: 'damageReduction', value: v, damage: [typeMap[mResType[2].toLowerCase()]] });
+    return effects;
+  }
+
   return [];
 }
 
@@ -299,7 +315,10 @@ function recordNoEffect(slug, reason) {
 const overridesPath = path.join(__dirname, 'feats-manual-overrides.json');
 let manualOverrides = {};
 if (fs.existsSync(overridesPath)) {
-  manualOverrides = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
+  try {
+    const raw = fs.readFileSync(overridesPath, 'utf8');
+    manualOverrides = JSON.parse(raw.replace(/\/\/[^\n]*/g, ''));
+  } catch {}
 }
 
 for (const b of allBenefits) {

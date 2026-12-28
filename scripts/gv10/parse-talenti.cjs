@@ -51,7 +51,10 @@ if (fs.existsSync(extraFeatsPath)) {
 const overridesPath = path.join(__dirname, 'feats-manual-overrides.json');
 let manualOverrides = {};
 if (fs.existsSync(overridesPath)) {
-  manualOverrides = JSON.parse(fs.readFileSync(overridesPath, 'utf8'));
+  try {
+    const raw = fs.readFileSync(overridesPath, 'utf8');
+    manualOverrides = JSON.parse(raw.replace(/\/\/[^\n]*/g, ''));
+  } catch {}
 }
 
 // ── Trovo i tab pane ──────────────────────────────────────────────────────
