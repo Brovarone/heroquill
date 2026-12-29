@@ -116,7 +116,7 @@ export function ProficiencyStep() {
       <fieldset class="proficiency-step">
       <legend>{ui("build.proficiency")}</legend>
       {initialClassId && (
-        <h3 class="cls-title">{c.name(initialClassId) ?? initialClassId}</h3>
+        <h3>{c.name(initialClassId) ?? initialClassId}</h3>
       )}
 
       {/* Armi per gruppo (guerriero: 3 gruppi a scelta) */}
@@ -335,7 +335,7 @@ export function ProficiencyStep() {
 
     <fieldset class="proficiency-step proficiency-step-benefits">
       <legend>Competenze dai talenti (feat)</legend>
-      <h3 class="cls-title" style={{ paddingTop: "8px" }}>Competenze da talenti e benefici</h3>
+      <h3 style={{ paddingTop: "8px" }}>Competenze da talenti e benefici</h3>
 
       {/* Beneficio addestramento in un'arma: 1 arma non esotica a scelta */}
       {wpBenefitN > 0 && (

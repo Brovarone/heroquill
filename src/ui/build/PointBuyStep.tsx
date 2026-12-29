@@ -382,7 +382,7 @@ export function PointBuyStep() {
               <>
                 {selectedGroup ? (
                   <>
-                    <h5 className="cls-title">{selectedGroup}</h5>
+                    <h5 class="cls-title">{selectedGroup}</h5>
                     <div class="gv-style-group">
                       {(() => {
                         const byAlbero = new Map<number, Entry[]>();

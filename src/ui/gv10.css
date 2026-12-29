@@ -907,3 +907,11 @@
 .warnings li:last-child {
   margin-bottom: 0;
 }
+
+/* Titolo di gruppo scelto nella crea/classe GV10: evidenzia come gli altri titoli gv10. */
+.cls-title {
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gv-color-divine);
+  margin: 0.5rem 0 0.25rem;
+}
