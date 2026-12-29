@@ -7,6 +7,8 @@ import { printedCharacter, printedSheet } from "./printSource";
 import { explain, type Explained } from "../../engine/explain";
 import { lineLabel } from "../Explain";
 import { signed } from "../../i18n/ui";
+import { damageTitle } from "../damageName";
+import { reductionLabel } from "../damageReduction";
 
 type Gv10DefenseData = {
   base?: { total?: number };
@@ -107,6 +109,17 @@ export function FrontPageGV() {
     magical: "#4a6fa5",
     divine: "#c9a227",
   } as const;
+
+  // Righe della card Difese: riduzioni danno + resistenze / immunità / vulnerabilità
+  const defenseRows: string[] = [];
+  for (const r of s.damageReductions) defenseRows.push(reductionLabel(r));
+  if (s.defenses.resistance.length > 0)
+    defenseRows.push(`Resistenza: ${s.defenses.resistance.map(damageTitle).join(", ")}`);
+  if (s.defenses.immunity.length > 0)
+    defenseRows.push(`Immunità: ${s.defenses.immunity.map(damageTitle).join(", ")}`);
+  if (s.defenses.vulnerability.length > 0)
+    defenseRows.push(`Vulnerabilità: ${s.defenses.vulnerability.map(damageTitle).join(", ")}`);
+  const defenseText = defenseRows.join(" · ");
 
   const DefenseCard = ({
     id,
@@ -443,9 +456,9 @@ export function FrontPageGV() {
           </div>
         </header>
 
-        {/* ── DIFESE E SALVATAGGI ── */}
+        {/* ── DIFESE E TIRI SALVEZZA ── */}
         <div class="gv-section">
-          <div class="gv-section-title">Difese e Salvataggi</div>
+          <div class="gv-section-title">Difese e Tiri Salvezza</div>
           <div class="gv-grid-3">
             <DefenseCard
               id="reflex"
@@ -483,10 +496,12 @@ export function FrontPageGV() {
               </div>
             </div>
             <div class="gv-card gv-immun-card">
-              <div class="gv-label" style={{ display: "block", marginBottom: "3px" }}>
-                Immunità / Resistenze / Vulnerabilità
+              <div class="gv-stat-head">
+                <span class="gv-label">Immunità / Resistenze / Vulnerabilità</span>
               </div>
-              <span class="gv-value-one">{sDef.immunities ?? ""}</span>
+              {defenseText ? (
+                <div class="gv-dev" style={{ whiteSpace: "pre-wrap" }}>{defenseText}</div>
+              ) : null}
             </div>
           </div>
         </div>
