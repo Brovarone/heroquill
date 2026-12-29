@@ -580,7 +580,15 @@
     {
       "id": "gv10:feat/resistenza-al-freddo",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "cold"
+          ]
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
@@ -590,7 +598,15 @@
     {
       "id": "gv10:feat/resistenza-al-fulmine",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "lightning"
+          ]
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
@@ -600,7 +616,15 @@
     {
       "id": "gv10:feat/resistenza-al-fuoco",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "fire"
+          ]
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
@@ -610,7 +634,15 @@
     {
       "id": "gv10:feat/resistenza-al-necrotico",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "necrotic"
+          ]
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
@@ -620,7 +652,15 @@
     {
       "id": "gv10:feat/resistenza-al-sacro",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "radiant"
+          ]
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
@@ -630,7 +670,15 @@
     {
       "id": "gv10:feat/resistenza-all-acido",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damageReduction",
+          "value": 2,
+          "damage": [
+            "acid"
+          ]
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
@@ -822,13 +870,7 @@
     {
       "id": "gv10:feat/volonta-ferrea",
       "kind": "feat",
-      "effects": [
-        {
-          "type": "modifier",
-          "target": "saveWill",
-          "value": 1
-        }
-      ],
+      "effects": [],
       "data": {
         "category": "benefit",
         "minLevel": 1,
