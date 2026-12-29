@@ -7,6 +7,7 @@ import { Choices } from "../Choices";
 import { CardSelect, classFact } from "./CardSelect";
 import { ClassInfo } from "./EntryInfo";
 import "../gv10.css";
+import { Gv10ClassChoice } from "./Gv10ClassChoice";
 import { HpRolls } from "./HpRolls";
 import { Select, entriesOfKind, parseWhole } from "./fields";
 
@@ -119,10 +120,10 @@ export function ClassStep() {
                   />
                 )}
               {(() => {
-                // gv10 non usa i dadi ferita: niente riquadro hp-rolls.
-                if (gv) return null;
                 const entry = index?.get(cl.classId);
-                return entry ? (
+                if (!entry) return null;
+                if (gv) return <Gv10ClassChoice classId={cl.classId} />;
+                return (
                   <HpRolls
                     row={i}
                     hitDie={classData(entry).hitDie}
@@ -130,7 +131,7 @@ export function ClassStep() {
                     level={cl.level}
                     rolls={cl.hpRolls}
                   />
-                ) : null;
+                );
               })()}
               {i > 0 && (
                 <button
@@ -174,7 +175,7 @@ export function ClassStep() {
             </ul>
           )}
           <Choices only="class" />
-		  <p class="muted">{ui("class.total", { level: total })}</p>
+          <p class="muted">{ui("class.total", { level: total })}</p>
           {available.length > 0 && total < MAX_LEVEL && (
             <label class="field">
               <span>{ui("class.add")}</span>

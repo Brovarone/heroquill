@@ -120,7 +120,7 @@ const ABILITY_SHORT: Record<string, string> = {
 };
 
 /** I domini sacerdotali. Ogni dominio ha livelli da 1 a 10. */
-const DOMAINS = [
+export const DOMAINS = [
   { id: "fato", name: "Fato" },
   { id: "guerra", name: "Guerra" },
   { id: "luce", name: "Luce" },
