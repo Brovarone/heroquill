@@ -224,10 +224,11 @@ export function PointBuyStep() {
         const feats = featsOf(category);
         // Stili (rogue) e discipline (warrior): mostra solo il gruppo scelto nella crea/classe
         let featsToShow = feats;
+        let selectedGroup: string | undefined;
         if (category === "style" || category === "discipline") {
           const classType = category === "style" ? "rogue" : "warrior";
           const typedClass = classes.find((cl) => cl.classType === classType);
-          const selectedGroup = typedClass ? (ch.selections?.[typedClass.classId] ?? [])[0] : undefined;
+          selectedGroup = typedClass ? (ch.selections?.[typedClass.classId] ?? [])[0] : undefined;
           if (selectedGroup) {
             featsToShow = feats.filter((e) => ((e.data.gruppo as string | undefined) ?? "Senza gruppo") === selectedGroup);
           }
@@ -379,26 +380,19 @@ export function PointBuyStep() {
             <summary>{ui(`gv10.cat.${category}`)}</summary>
             {category === "style" || category === "discipline" ? (
               <>
-                {(() => {
-                  const byGruppo = new Map<string, Entry[]>();
-                  for (const entry of featsToShow) {
-                    const gruppo = (entry.data.gruppo as string | undefined) ?? "Senza gruppo";
-                    const list = byGruppo.get(gruppo) ?? [];
-                    list.push(entry);
-                    byGruppo.set(gruppo, list);
-                  }
-                  return [...byGruppo.entries()].map(([gruppo, gruppoFeats]) => {
-                    const byAlbero = new Map<number, Entry[]>();
-                    for (const entry of gruppoFeats) {
-                      const albero = (entry.data.albero as number | undefined) ?? 1;
-                      const list = byAlbero.get(albero) ?? [];
-                      list.push(entry);
-                      byAlbero.set(albero, list);
-                    }
-                    return (
-                      <details key={gruppo} class="gv-style-group" open>
-                        <summary>{gruppo}</summary>
-                        {[...byAlbero.entries()]
+                {selectedGroup ? (
+                  <>
+                    <h5 className="cls-title">{selectedGroup}</h5>
+                    <div class="gv-style-group">
+                      {(() => {
+                        const byAlbero = new Map<number, Entry[]>();
+                        for (const entry of featsToShow) {
+                          const albero = (entry.data.albero as number | undefined) ?? 1;
+                          const list = byAlbero.get(albero) ?? [];
+                          list.push(entry);
+                          byAlbero.set(albero, list);
+                        }
+                        return [...byAlbero.entries()]
                           .sort(([a], [b]) => a - b)
                           .map(([albero, alberoFeats]) => (
                             <details key={albero} class="gv-albero-group" open>
@@ -434,11 +428,74 @@ export function PointBuyStep() {
                                 })}
                               </ul>
                             </details>
-                          ))}
-                      </details>
-                    );
-                  });
-                })()}
+                          ));
+                      })()}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {(() => {
+                      const byGruppo = new Map<string, Entry[]>();
+                      for (const entry of featsToShow) {
+                        const gruppo = (entry.data.gruppo as string | undefined) ?? "Senza gruppo";
+                        const list = byGruppo.get(gruppo) ?? [];
+                        list.push(entry);
+                        byGruppo.set(gruppo, list);
+                      }
+                      return [...byGruppo.entries()].map(([gruppo, gruppoFeats]) => (
+                        <details key={gruppo} class="gv-style-group" open>
+                          <summary>{gruppo}</summary>
+                          {(() => {
+                            const byAlbero = new Map<number, Entry[]>();
+                            for (const entry of gruppoFeats) {
+                              const albero = (entry.data.albero as number | undefined) ?? 1;
+                              const list = byAlbero.get(albero) ?? [];
+                              list.push(entry);
+                              byAlbero.set(albero, list);
+                            }
+                            return [...byAlbero.entries()]
+                              .sort(([a], [b]) => a - b)
+                              .map(([albero, alberoFeats]) => (
+                                <details key={albero} class="gv-albero-group" open>
+                                  <summary>{ui("gv10.albero", { n: albero })}</summary>
+                                  <ul class="gv-list">
+                                    {alberoFeats.map((entry) => {
+                                      const offer = featOffer(
+                                        entry,
+                                        ch.feats,
+                                        classes,
+                                        g.remaining
+                                      );
+                                      if (!offer) return null;
+                                      return (
+                                        <OfferRow
+                                          key={entry.id}
+                                          name={c.name(entry.id)}
+                                          level={featLevel(entry)}
+                                          detail={c.text(entry.id, "desc")}
+                                          offer={offer}
+                                          onBuy={() =>
+                                            updateCharacter((d) =>
+                                              buyFeat(d, entry.id)
+                                            )
+                                          }
+                                          onRefund={() =>
+                                            updateCharacter((d) =>
+                                              refundFeat(d, entry.id)
+                                            )
+                                          }
+                                        />
+                                      );
+                                    })}
+                                  </ul>
+                                </details>
+                              ));
+                          })()}
+                        </details>
+                      ));
+                    })()}
+                  </>
+                )}
               </>
             ) : (
               <ul class="gv-list">
