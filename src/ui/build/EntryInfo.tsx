@@ -300,7 +300,7 @@ export function ClassInfo({
         <Facts
           rows={[
             gv ? [ui("hb.o.hpPerLevel"), String(data.hpPerLevel)] : undefined,
-            [
+            gv ? undefined : [
               ui("sheet.spellcasting"),
               data.spellcasting ? abilityName(data.spellcasting.ability) : undefined,
             ],
