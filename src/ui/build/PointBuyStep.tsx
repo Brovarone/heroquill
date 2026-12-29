@@ -222,7 +222,17 @@ export function PointBuyStep() {
 
       {PURCHASE_CATEGORIES.map((category) => {
         const feats = featsOf(category);
-        if (feats.length === 0) return null;
+        // Stili (rogue) e discipline (warrior): mostra solo il gruppo scelto nella crea/classe
+        let featsToShow = feats;
+        if (category === "style" || category === "discipline") {
+          const classType = category === "style" ? "rogue" : "warrior";
+          const typedClass = classes.find((cl) => cl.classType === classType);
+          const selectedGroup = typedClass ? (ch.selections?.[typedClass.classId] ?? [])[0] : undefined;
+          if (selectedGroup) {
+            featsToShow = feats.filter((e) => ((e.data.gruppo as string | undefined) ?? "Senza gruppo") === selectedGroup);
+          }
+        }
+        if (featsToShow.length === 0) return null;
 
         // I feat di razza si raggruppano per singola razza (data.race).
         if (category === "feat_race") {
@@ -371,7 +381,7 @@ export function PointBuyStep() {
               <>
                 {(() => {
                   const byGruppo = new Map<string, Entry[]>();
-                  for (const entry of feats) {
+                  for (const entry of featsToShow) {
                     const gruppo = (entry.data.gruppo as string | undefined) ?? "Senza gruppo";
                     const list = byGruppo.get(gruppo) ?? [];
                     list.push(entry);
