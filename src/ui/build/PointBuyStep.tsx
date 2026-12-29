@@ -246,7 +246,7 @@ export function PointBuyStep() {
           }
           return (
           <details class="gv-section" key={category}>
-              <summary>{ui(`gv10.cat.${category}`)}</summary>
+              <summary class="section-title">{ui(`gv10.cat.${category}`)}</summary>
               {[...byRace.entries()].map(([raceId, raceFeats]) => {
                 const raceSlug = raceId.split("/").pop() ?? raceId;
                 const raceName = raceSlug.charAt(0).toUpperCase() + raceSlug.slice(1);
@@ -288,12 +288,12 @@ export function PointBuyStep() {
           }
           return (
           <details class="gv-section" key={category}>
-              <summary>{ui(`gv10.cat.${category}`)}</summary>
+              <summary class="section-title">{ui(`gv10.cat.${category}`)}</summary>
               {[...byClass.entries()].map(([classId, classFeats]) => {
                 const className = c.name(classId) ?? classId;
                 return (
                   <details key={classId} class="gv-class-group" open>
-                    <summary>{className}</summary>
+                    <summary class="subtitle">{className}</summary>
                     <ul class="gv-list">
                       {classFeats.map((entry) => {
                         const offer = featOffer(entry, ch.feats, classes, g.remaining);
@@ -329,10 +329,10 @@ export function PointBuyStep() {
           }
           return (
           <details class="gv-section" key={category}>
-              <summary>{ui(`gv10.cat.${category}`)}</summary>
+              <summary class="section-title">{ui(`gv10.cat.${category}`)}</summary>
               {[...byPanel.entries()].map(([panelName, panelFeats]) => (
                 <details key={panelName} class="gv-benefit-group" open>
-                  <summary>{panelName}</summary>
+                  <summary class="subtitle">{panelName}</summary>
                   <ul class="gv-list">
                     {panelFeats.map((entry) => {
                       const offer = featOffer(entry, ch.feats, classes, g.remaining);
@@ -377,12 +377,12 @@ export function PointBuyStep() {
 
 		return (
           <details class="gv-section" key={category}>
-            <summary>{ui(`gv10.cat.${category}`)}</summary>
+            <summary class="section-title">{ui(`gv10.cat.${category}`)}</summary>
             {category === "style" || category === "discipline" ? (
               <>
                 {selectedGroup ? (
                   <>
-                    <h5 class="cls-title">{selectedGroup}</h5>
+                    <h5>{selectedGroup}</h5>
                     <div class="gv-style-group">
                       {(() => {
                         const byAlbero = new Map<number, Entry[]>();
@@ -444,7 +444,7 @@ export function PointBuyStep() {
                       }
                       return [...byGruppo.entries()].map(([gruppo, gruppoFeats]) => (
                         <details key={gruppo} class="gv-style-group" open>
-                          <summary>{gruppo}</summary>
+                          <summary class="subtitle">{gruppo}</summary>
                           {(() => {
                             const byAlbero = new Map<number, Entry[]>();
                             for (const entry of gruppoFeats) {
@@ -526,7 +526,7 @@ export function PointBuyStep() {
 
       {mages.length > 0 && (
         <details class="gv-section">
-          <summary>{ui("gv10.magic")}</summary>
+          <summary class="section-title">{ui("gv10.magic")}</summary>
           {mages.map((mage) => {
             const maxLevel = maxSlotLevel(mageLevel);
             // bookSpellsPerLevel è solo ciò che la persona ha comprato in Punti Livello:
@@ -542,7 +542,7 @@ export function PointBuyStep() {
             return (
               <div key={mage.classId}>
                 <details key="book" open>
-                  <summary>{ui("gv10.book")}</summary>
+                  <summary class="subtitle">{ui("gv10.book")}</summary>
                   <p class="gv-note">{ui("gv10.bookHint")}</p>
                   <div class="gv-book-levels">
                     {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
@@ -589,7 +589,7 @@ export function PointBuyStep() {
                   </div>
                 </details>
                 <details key="slot" open>
-                  <summary>{ui("gv10.slots")}</summary>
+                  <summary class="subtitle">{ui("gv10.slots")}</summary>
                   <p class="gv-note">{ui("gv10.slotsHint")}</p>
                   <div class="gv-slot-levels">
                     {Array.from({ length: 9 }, (_, i) => i + 1).map((level) => {
@@ -649,7 +649,7 @@ export function PointBuyStep() {
 
       {priests.length > 0 && (
         <details class="gv-section">
-          <summary>{ui("gv10.cat.domain")}</summary>
+          <summary class="section-title">{ui("gv10.cat.domain")}</summary>
           <p class="gv-note">{ui("gv10.domainHint")}</p>
           <div class="gv-domain-grid">
             {DOMAINS.map((domain) => {
