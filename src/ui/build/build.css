@@ -281,8 +281,6 @@ details.gv-benefit-group {
 details.gv-benefit-group > summary {
   cursor: pointer;
   padding: 0.4rem 0;
-  font-weight: 600;
-  color: var(--foreground);
   list-style: none;
 }
 details.gv-benefit-group > summary::-webkit-details-marker {
@@ -302,8 +300,6 @@ details.gv-class-group {
 details.gv-class-group > summary {
   cursor: pointer;
   padding: 0.4rem 0;
-  font-weight: 600;
-  color: var(--foreground);
   list-style: none;
 }
 details.gv-class-group > summary::-webkit-details-marker {

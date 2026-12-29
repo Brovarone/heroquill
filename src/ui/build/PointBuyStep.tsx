@@ -252,7 +252,7 @@ export function PointBuyStep() {
                 const raceName = raceSlug.charAt(0).toUpperCase() + raceSlug.slice(1);
                 return (
                   <section key={raceId} class="gv-race-group">
-                    <h5>{raceName}</h5>
+                    <h5 class="subtitle">{raceName}</h5>
                     <ul class="gv-list">
                       {raceFeats.map((entry) => {
                         const offer = featOffer(entry, ch.feats, classes, g.remaining);
@@ -382,7 +382,7 @@ export function PointBuyStep() {
               <>
                 {selectedGroup ? (
                   <>
-                    <h5>{selectedGroup}</h5>
+                    <h5 class="subtitle">{selectedGroup}</h5>
                     <div class="gv-style-group">
                       {(() => {
                         const byAlbero = new Map<number, Entry[]>();
