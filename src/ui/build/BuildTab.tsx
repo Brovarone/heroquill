@@ -29,7 +29,7 @@ import { FeaturesStep } from "./FeaturesStep";
 import { FreeEditStep } from "./FreeEditStep";
 import { LevelUpButton } from "./LevelUp";
 import { PointBuyStep } from "./PointBuyStep";
-import { ProficiencyStep } from "./ProficiencyStep";
+import { ProficiencyStep } from "./ProficiencyStepGV";
 import { AbilityBenefitStep } from "./AbilityBenefitStep";
 import { GvSummary } from "../sheet/GvSummary";
 import { RulesStep, pickedRules } from "./RulesStep";

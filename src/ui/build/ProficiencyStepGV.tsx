@@ -7,8 +7,10 @@ export function ProficiencyStep() {
   const c = content.value;
   if (!c || !ch || ch.system !== "gv10") return null;
 
-  const clsId = ch.classes[0]?.classId;
-  const entry = clsId ? c.index.get(clsId) : undefined;
+  // Solo la classe iniziale: la prima scelta fatta nel passo "Class" precedente.
+  // Le classi aggiunte dopo (multiclasse/level-up) non aggiungono competenze qui.
+  const initialClassId = ch.classes[0]?.classId;
+  const entry = initialClassId ? c.index.get(initialClassId) : undefined;
   const prof = (entry?.data as { proficiency?: ProficiencyRule } | undefined)?.proficiency;
   const wpGroups = prof?.weaponGroups ?? 0;
   const wpSingles = prof?.weaponSingles ?? 0;
@@ -92,17 +94,30 @@ export function ProficiencyStep() {
       canExoticArmor ||
       apSel.has(e.id),
   );
-  // I benefici di addestramento scelgono tra armi/armature non esotiche.
-  const benefitWeaponEntries = weaponEntries.filter(
-    (e) => (e.data as { weapon?: { exotic?: boolean } }).weapon?.exotic !== true,
-  );
+  // I benefici di addestramento scelgono tra armi/armature non esotiche
+  // e non già possedute come competenza di classe (non si raddoppia).
+  // Per le armi si escludono anche le armi singole di un gruppo già scelto (es. "Asce").
+  const benefitWeaponEntries = weaponEntries.filter((e) => {
+    const w = (e.data as { weapon?: { exotic?: boolean; group?: string } }).weapon;
+    if (w?.exotic === true) return false;
+    if (wpSel.has(e.id)) return false;
+    if (w?.group && wpSel.has(w.group)) return false;
+    return true;
+  });
   const benefitArmorEntries = armorEntries.filter(
-    (e) => (e.data as { armor?: { exotic?: boolean } }).armor?.exotic !== true,
+    (e) =>
+      (e.data as { armor?: { exotic?: boolean } }).armor?.exotic !== true &&
+      !apSel.has(e.id),
   );
+  const benefitToolEntries = toolEntries.filter((e) => !toolSel.has(e.id));
 
   return (
-    <fieldset class="proficiency-step">
+    <>
+      <fieldset class="proficiency-step">
       <legend>{ui("build.proficiency")}</legend>
+      {initialClassId && (
+        <h3 class="cls-title">{c.name(initialClassId) ?? initialClassId}</h3>
+      )}
 
       {/* Armi per gruppo (guerriero: 3 gruppi a scelta) */}
       {wpGroups > 0 && (
@@ -316,6 +331,11 @@ export function ProficiencyStep() {
           </table></div>
         </section>
       )}
+    </fieldset>
+
+    <fieldset class="proficiency-step proficiency-step-benefits">
+      <legend>Competenze dai talenti (feat)</legend>
+      <h3 class="cls-title" style={{ paddingTop: "8px" }}>Competenze da talenti e benefici</h3>
 
       {/* Beneficio addestramento in un'arma: 1 arma non esotica a scelta */}
       {wpBenefitN > 0 && (
@@ -455,7 +475,7 @@ export function ProficiencyStep() {
               </tr>
             </thead>
             <tbody>
-              {toolEntries.map((e) => {
+              {benefitToolEntries.map((e) => {
                 const on = benefitToolSel.has(e.id);
                 return (
                   <tr key={e.id}>
@@ -483,6 +503,7 @@ export function ProficiencyStep() {
         </section>
       )}
     </fieldset>
+    </>
   );
 }
 
