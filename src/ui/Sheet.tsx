@@ -7,7 +7,8 @@ import { AbilityTiles, Skills } from "./sheet/AbilityBlocks";
 import { ClassFeatures } from "./sheet/ClassFeatures";
 import { Attacks } from "./sheet/CoreStats";
 import { CustomFeaturesPanel } from "./sheet/CustomFeaturesPanel";
-import { DefensesAttacksPanel } from "./sheet/DefensesAttacksPanel";
+import { Gv10Features } from "./sheet/Gv10Features";
+import { DefensesAttacksPanelGVSheet } from "./sheet/DefensesAttacksPanelGVSheet";
 import { Defenses, Feats, Inventory, Notes, Proficiencies, SpeciesTraits } from "./sheet/Details";
 import { FormToggle } from "./sheet/FormToggle";
 import { SheetHeader } from "./sheet/SheetHeader";
@@ -94,7 +95,7 @@ export function Sheet() {
         </div>
         <div class="sheet-col col-center">
           <Part group="combat" order={1}>
-            <DefensesAttacksPanel />
+            <DefensesAttacksPanelGVSheet />
           </Part>
           <Part group="combat" order={2}>
             <Attacks />
@@ -113,18 +114,26 @@ export function Sheet() {
           </Part>
         </div>
         <div class="sheet-col col-right">
-          <Part group="features" order={1}>
-            <SpeciesTraits />
-          </Part>
-          <Part group="features" order={2}>
-            <Feats />
-          </Part>
-          <Part group="features" order={3}>
-            <ClassFeatures />
-          </Part>
-          <Part group="features" order={4}>
-            <CustomFeaturesPanel />
-          </Part>
+          {character.value?.system === "gv10" ? (
+            <Part group="features" order={1}>
+              <Gv10Features />
+            </Part>
+          ) : (
+            <>
+              <Part group="features" order={1}>
+                <SpeciesTraits />
+              </Part>
+              <Part group="features" order={2}>
+                <Feats />
+              </Part>
+              <Part group="features" order={3}>
+                <ClassFeatures />
+              </Part>
+              <Part group="features" order={4}>
+                <CustomFeaturesPanel />
+              </Part>
+            </>
+          )}
           <Part group="profile" order={5}>
             <StoryPanel />
           </Part>
