@@ -68,6 +68,7 @@
   "gv10.chooseAbility": "Choose ability",
   "gv10.empty": "Nothing to take here in the packs that are loaded.",
   "gv10.magic": "Magic",
+  "gv10.group": "Group",
   "gv10.book": "Spellbook",
   "gv10.bookHint": "Each spell in the book costs 1 PL. Only a spell the class has reached can be taken.",
   "gv10.noMage": "Take a level of a mage class to buy spells and slots.",

@@ -1,14 +1,16 @@
 import { signal } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
+import { rulesChoiceOf } from "../../app/edition";
 import { isHomebrewId } from "../../app/homebrew";
-import type { SearchKind } from "../../app/search";
-import { content } from "../../app/store";
+import { rulesEdition } from "../../app/rulesView";
+import { character, content } from "../../app/store";
 import { itemData } from "../../data/items";
-import { type UiKey, ui } from "../../i18n/ui";
+import { ui } from "../../i18n/ui";
 import { ItemTag, itemFacts } from "../ItemTag";
 import { Paragraphs } from "../sheet/parts";
 import { SpellInfoBody } from "../spells/SpellInfo";
 import { MonsterBlock } from "./MonsterBlock";
+import { entryKindLabelKey } from "./entryKindLabel";
 
 /** The entry whose rules are open in the dialog, if any. */
 export const ruleDetail = signal<string | undefined>(undefined);
@@ -47,14 +49,34 @@ export function EntryDetail({ id }: { id: string }) {
   if (entry.kind === "spell") return <SpellInfoBody id={id} />;
   if (entry.kind === "monster") return <MonsterBlock id={id} />;
   const facts = entry.kind === "item" ? itemFacts(id) : undefined;
+  const ruleset = rulesEdition.value ?? rulesChoiceOf(character.value);
+  const data = entry.data as {
+    category?: string;
+    classes?: string[];
+    gruppo?: string;
+    albero?: number;
+  };
+  const styleOrDiscipline =
+    ruleset === "gv10" &&
+    entry.kind === "feat" &&
+    data &&
+    (data.category === "style" || data.category === "discipline");
   return (
     <div class="rule-detail">
       <h3>{c.name(id)}</h3>
       <p class="muted">
-        {ui(`search.kind.${entry.kind as SearchKind}` as UiKey)}
+        {ui(entryKindLabelKey(entry.kind, data, ruleset))}
         {entry.kind === "item" && <ItemTag id={id} />}
         {isHomebrewId(id) && <span class="card-tag">{ui("tag.homebrew")}</span>}
       </p>
+      {styleOrDiscipline &&
+        data &&
+        typeof data.gruppo === "string" &&
+        typeof data.albero === "number" && (
+          <p class="muted">
+            {ui("gv10.group")}: {data.gruppo} &middot; {ui("gv10.albero", { n: data.albero })}
+          </p>
+        )}
       {facts && <p class="inv-facts">{facts}</p>}
       <Paragraphs text={c.text(id, "desc")} />
       {entry.kind === "item" && <Properties id={id} />}

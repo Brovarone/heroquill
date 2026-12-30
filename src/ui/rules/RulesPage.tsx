@@ -15,6 +15,7 @@ import { character, content, editionsAvailable, gv10Available } from "../../app/
 import { type UiKey, ui } from "../../i18n/ui";
 import { EntryDetail } from "./EntryDetail";
 import { VariantsDetail } from "./Variants";
+import { entryKindLabelKey } from "./entryKindLabel";
 
 const STEP = 150;
 
@@ -30,16 +31,26 @@ function listed(query: string, ruleset: string): { hits: SearchHit[]; searching:
   } else {
     hits = kind ? browse(c, kind, ruleset) : [];
   }
-  const catOf = (id: string) => (c.index.get(id)?.data as { category?: string }).category;
+  const entryOf = (id: string) =>
+    c.index.get(id)?.data as { category?: string; classes?: string[] } | undefined;
   if (sub) {
-    hits = hits.filter((h) => catOf(h.id) === sub);
+    hits = hits.filter((h) => {
+      const e = entryOf(h.id);
+      // gv10: le magie si dividono per classe (mago / sacerdote), non per categoria.
+      if (kind === "spell") return e?.classes?.includes(sub);
+      return e?.category === sub;
+    });
   } else if (kind === "feat") {
-    // Il chip "Talento" esclude i benefici: hanno voce a sé.
-    hits = hits.filter((h) => catOf(h.id) !== "benefit");
+    // Il chip "Talento" esclude i benefici; per gv10 esclude anche stili e discipline: hanno voce a sé.
+    const exclude = ruleset === "gv10" ? ["benefit", "style", "discipline"] : ["benefit"];
+    hits = hits.filter((h) => {
+      const e = entryOf(h.id);
+      return e ? !exclude.some((x) => x === e.category) : true;
+    });
   } else if (kind === "item") {
     // Il chip "Oggetto" esclude armi e armature: hanno voce a sé.
     hits = hits.filter((h) => {
-      const cat = catOf(h.id);
+      const cat = entryOf(h.id)?.category;
       return cat !== "weapon" && cat !== "armor";
     });
   }
@@ -71,8 +82,13 @@ export function RulesPage() {
   const kinds = present.includes("monster") ? present : [...present, "monster" as const];
   const loading = rulesKind.value === "monster" && !c.monsters;
   const index = c.index;
-  /** One chip per readable slice: feats split into benefit and talent, items into weapon, armor and item. */
-  const kindChips = (): Array<{ label: UiKey; kind: SearchKind | undefined; sub: string | undefined }> => {
+  /** One chip per readable slice: feats split into benefit/talent (and style/discipline for gv10),
+   *  items into weapon/armor/item, gv10 spells into incantesimi (mage) and poteri (priest). */
+  const kindChips = (): Array<{
+    label: UiKey;
+    kind: SearchKind | undefined;
+    sub: string | undefined;
+  }> => {
     const chips: Array<{ label: UiKey; kind: SearchKind | undefined; sub: string | undefined }> = [
       { label: "rules.all", kind: undefined, sub: undefined },
     ];
@@ -80,11 +96,37 @@ export function RulesPage() {
       [...new Set([...index.values()]
         .filter((e) => e.kind === entryKind && typeof e.data.category === "string")
         .map((e) => e.data.category))];
+    // gv10: quali classi hanno incantesimi, per dividere la magia per classe (mago / sacerdote).
+    const spellClasses = new Set<string>();
+    if (ruleset === "gv10")
+      for (const e of index.values())
+        if (e.kind === "spell") {
+          const classes = (e.data as { classes?: string[] }).classes;
+          if (Array.isArray(classes)) for (const cl of classes) spellClasses.add(cl);
+        }
     for (const k of kinds) {
+      if (k === "spell" && ruleset === "gv10") {
+        // Le magie del mago (incantesimi) e del sacerdote (poteri) stanno divise per classe.
+        if (spellClasses.has("gv10:class/mage"))
+          chips.push({ label: "search.kind.spell", kind: "spell", sub: "gv10:class/mage" });
+        if (spellClasses.has("gv10:class/priest"))
+          chips.push({ label: "search.kind.potere", kind: "spell", sub: "gv10:class/priest" });
+        continue;
+      }
       if (k === "feat") {
         const cats = categoriesOf("feat");
         if (cats.includes("benefit")) chips.push({ label: "search.kind.benefit", kind: "feat", sub: "benefit" });
-        if (cats.some((c) => c !== "benefit")) chips.push({ label: "search.kind.feat", kind: "feat", sub: undefined });
+        if (ruleset === "gv10") {
+          if (cats.includes("style"))
+            chips.push({ label: "search.kind.stile", kind: "feat", sub: "style" });
+          if (cats.includes("discipline"))
+            chips.push({ label: "search.kind.disciplina", kind: "feat", sub: "discipline" });
+          // Il resto sono i talenti propriamente detti (generali, di classe, di razza): hanno voce a sé.
+          if (cats.some((c) => c !== "benefit" && c !== "style" && c !== "discipline"))
+            chips.push({ label: "search.kind.feat", kind: "feat", sub: undefined });
+        } else if (cats.some((c) => c !== "benefit")) {
+          chips.push({ label: "search.kind.feat", kind: "feat", sub: undefined });
+        }
       } else if (k === "item") {
         const cats = categoriesOf("item");
         if (cats.includes("weapon")) chips.push({ label: "search.kind.weapon", kind: "item", sub: "weapon" });
@@ -196,7 +238,18 @@ export function RulesPage() {
                           <small class="card-tag">{ui("tag.homebrew")}</small>
                         )}
                         {!rulesKind.value && (
-                          <small class="muted">{ui(`search.kind.${hit.kind}` as UiKey)}</small>
+                          <small class="muted">
+                            {ui(
+                              entryKindLabelKey(
+                                hit.kind,
+                                c.index.get(hit.id)?.data as {
+                                  category?: string;
+                                  classes?: string[];
+                                },
+                                ruleset,
+                              ),
+                            )}
+                          </small>
                         )}
                         {several && (
                           <small class="muted search-variants">
