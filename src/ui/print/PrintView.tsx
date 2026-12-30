@@ -352,6 +352,22 @@ export function PrintView() {
             </ul>
           </section>
 
+          {printedCharacter.value.system === "gv10" && (
+            <section class="print-section">
+              <h3>{ui("gv10.print.sort.label" as UiKey)}</h3>
+              <Segmented
+                label={ui("gv10.print.sort.label" as UiKey)}
+                value={settings.featSort}
+                options={[
+                  { value: "levelClass", text: ui("gv10.print.sort.levelClass" as UiKey) },
+                  { value: "classLevel", text: ui("gv10.print.sort.classLevel" as UiKey) },
+                  { value: "alpha", text: ui("gv10.print.sort.alpha" as UiKey) },
+                ]}
+                onPick={(value) => updatePrintSettings({ featSort: value })}
+              />
+            </section>
+          )}
+
           {(settings.blank || isCaster || hasSpells) && (
             <section class="print-section">
               <h3>{ui("print.group.spells")}</h3>
@@ -471,8 +487,10 @@ export function PrintView() {
               {settings.includeStory && <StoryPage />}
             </PagePart.Provider>
             <PagePart.Provider value="features">
-              {settings.includeFeatureText && 
-			  (printedCharacter.value.system === "gv10" ? <FeatureTextGV /> : <FeatureText />)}
+              {settings.includeFeatureText &&
+                (printedCharacter.value.system === "gv10"
+                  ? <FeatureTextGV sort={settings.featSort} />
+                  : <FeatureText />)}
             </PagePart.Provider>
             <PagePart.Provider value="spells">
               {printedCharacter.value.system === "gv10" ? <SpellPagesGV /> : <SpellPages />}

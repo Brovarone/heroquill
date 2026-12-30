@@ -7,6 +7,7 @@ export type {
   PrintOutput,
   PrintSettings,
   SpellMode,
+  FeatSort,
 } from "./printSettings.logic";
 
 const STORAGE_KEY = "print-settings";

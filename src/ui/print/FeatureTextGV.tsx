@@ -1,5 +1,6 @@
 import type { VNode } from "preact";
 import { content } from "../../app/store";
+import { type FeatSort } from "../../app/printSettings";
 import { activationOf, breathWeaponOf } from "../../engine/actions";
 import { resourcesByEntry } from "../../engine/resources";
 import { type UiKey, ui } from "../../i18n/ui";
@@ -55,7 +56,7 @@ function pairBlocks(prefix: string, items: { key: string; node: VNode }[]): Flow
 }
 
 /** The full text of species traits and class features, flowing over as many pages as needed. */
-export function FeatureTextGV() {
+export function FeatureTextGV({ sort }: { sort: FeatSort }) {
   const c = content.value;
   const s = printedSheet.value;
   if (blank.value) return <BlankFeatures />;
@@ -173,6 +174,55 @@ export function FeatureTextGV() {
     };
   };
 
+  /** Chiave di ordinamento di un talento: livello, classe e nome. */
+  const sortKey = (id: string) => {
+    const entry = c.index.get(id);
+    const kind = entry?.data?.category ?? "";
+    const lvl =
+      (entry?.data?.minLevel ??
+        entry?.data?.level ??
+        entry?.data?.minClassLevel ??
+        0) as number;
+    let classKey = "";
+    if (kind === "class") {
+      const classId = entry?.data?.class as string | undefined;
+      if (classId) classKey = c.name(classId);
+    }
+    return { lvl, classKey, name: c.name(id) };
+  };
+
+  /** Ordina i talenti: livello-classe, classe-livello o alfabetico. */
+  const sortTalents = (ids: string[]): string[] =>
+    [...ids].sort((a, b) => {
+      const ka = sortKey(a);
+      const kb = sortKey(b);
+      if (sort === "alpha") return ka.name.localeCompare(kb.name);
+      if (sort === "classLevel") {
+        if (ka.classKey !== kb.classKey) return ka.classKey.localeCompare(kb.classKey);
+        if (ka.lvl !== kb.lvl) return ka.lvl - kb.lvl;
+      } else {
+        // levelClass: livello, poi classe, poi nome
+        if (ka.lvl !== kb.lvl) return ka.lvl - kb.lvl;
+        if (ka.classKey !== kb.classKey) return ka.classKey.localeCompare(kb.classKey);
+      }
+      return ka.name.localeCompare(kb.name);
+    });
+
+  /** Un beneficio è "di caratteristica" se l'entry ha il campo `caratteristiche`. */
+  const isAbilityBenefit = (id: string) => {
+    const caratteristiche = c.index.get(id)?.data?.caratteristiche;
+    return Array.isArray(caratteristiche) && caratteristiche.length > 0;
+  };
+
+  /** Ordina i benefici in modo fisso: generali, poi di caratteristica, poi alfabetico. */
+  const sortBenefits = (ids: string[]): string[] =>
+    [...ids].sort((a, b) => {
+      const aa = isAbilityBenefit(a) ? 1 : 0;
+      const bb = isAbilityBenefit(b) ? 1 : 0;
+      if (aa !== bb) return aa - bb;
+      return c.name(a).localeCompare(c.name(b));
+    });
+
   const blocks: FlowBlock[] = [];
   const groupLabel: Record<string, string> = {
     talenti: ui("choice.kind.feat"),
@@ -182,8 +232,13 @@ export function FeatureTextGV() {
   };
 
   for (const g of groups) {
-    const groupIds = byGroup.get(g)!;
+    let groupIds = byGroup.get(g)!;
     if (groupIds.length === 0) continue;
+
+    // I talenti seguono la scelta dell'utente (livello-classe, classe-livello, alfabetico);
+    // i benefici sono ordinati in modo fisso: generali, poi di caratteristica, poi alfabetico.
+    if (g === "talenti") groupIds = sortTalents(groupIds);
+    else if (g === "benefici") groupIds = sortBenefits(groupIds);
 
     // Intestazione di gruppo: occupa la cella sinistra, destra vuota (nuova riga garantita)
     blocks.push({

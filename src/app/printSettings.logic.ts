@@ -1,5 +1,7 @@
 export type Paper = "a4" | "letter";
 export type SpellMode = "none" | "details" | "compact";
+/** Come ordinare i talenti nella stampa "Talenti GV". */
+export type FeatSort = "levelClass" | "classLevel" | "alpha";
 /** What the print button makes: the browser's print window, or the PDF with fields. */
 export type PrintOutput = "print" | "pdf";
 /** The languages whose fonts the fillable PDF can add, each a font of its own. */
@@ -33,6 +35,10 @@ export interface PrintSettings {
    * needs are added anyway.
    */
   pdfScripts: PdfScript[];
+  /**
+   * Come ordinare i talenti nella stampa "Talenti GV": livello-classe, classe-livello o alfabetico.
+   */
+  featSort: FeatSort;
 }
 
 export const DEFAULT_PRINT_SETTINGS: PrintSettings = {
@@ -49,6 +55,7 @@ export const DEFAULT_PRINT_SETTINGS: PrintSettings = {
   blankSpells: true,
   output: "print",
   pdfScripts: [],
+  featSort: "levelClass",
 };
 
 // `blank` is left out on purpose: a blank sheet chosen once must not come back the next time the
@@ -80,6 +87,12 @@ export function parsePrintSettings(raw: string | null): PrintSettings {
         ? saved.spellMode
         : DEFAULT_PRINT_SETTINGS.spellMode,
     output: saved.output === "pdf" ? "pdf" : "print",
+    featSort:
+      saved.featSort === "levelClass" ||
+      saved.featSort === "classLevel" ||
+      saved.featSort === "alpha"
+        ? saved.featSort
+        : DEFAULT_PRINT_SETTINGS.featSort,
     pdfScripts: Array.isArray(saved.pdfScripts)
       ? PDF_SCRIPTS.filter((script) => (saved.pdfScripts as unknown[]).includes(script))
       : [],
