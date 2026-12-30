@@ -143,7 +143,7 @@ function parseSimpleEffects(desc) {
   }
 
   // +N a Riflessi / Tempra / Volontà (difesa base)
-  const mDef = d.match(/\s*\+(\d+)\s+a\s+(Riflessi|Tempra|Volontà)\b/i);
+  const mDef = d.match(/\s*\+(\d+)\s+a\s+(Riflessi|Tempra|Volontà)\b/iu);
   if (mDef) {
     const v = parseInt(mDef[1], 10);
     const target = { Riflessi: 'baseReflex', Tempra: 'baseFortitude', Volontà: 'baseWill' }[mDef[2]];
@@ -152,7 +152,7 @@ function parseSimpleEffects(desc) {
   }
 
   // +N al tiro salvezza di Riflessi / Tempra / Volontà (specifico)
-  const mSaveKey = d.match(/\s*\+(\d+)\s+al\s+tiro\s+salvezza\s+di\s+(Riflessi|Tempra|Volontà)\b/i);
+  const mSaveKey = d.match(/\s*\+(\d+)\s+al\s+tiro\s+salvezza\s+di\s+(Riflessi|Tempra|Volontà)\b/iu);
   if (mSaveKey) {
     const v = parseInt(mSaveKey[1], 10);
     const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveKey[2]];
@@ -161,7 +161,7 @@ function parseSimpleEffects(desc) {
   }
 
   // +N a Salvezza Riflessi / Salvezza Tempra / Salvezza Volontà (TSR/TST/TSV)
-  const mSaveNome = d.match(/\s*\+(\d+)\s+a\s+Salvezza\s+(Riflessi|Tempra|Volontà)\b/i);
+  const mSaveNome = d.match(/\s*\+(\d+)\s+a\s+Salvezza\s+(Riflessi|Tempra|Volontà)\b/iu);
   if (mSaveNome) {
     const v = parseInt(mSaveNome[1], 10);
     const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveNome[2]];
@@ -247,7 +247,7 @@ function parseSimpleEffects(desc) {
   }
 
   // +N alla velocità
-  const mSpeed = d.match(/\s*\+(\d+)\s+alla\s+velocità\b/i);
+  const mSpeed = d.match(/\s*\+(\d+)\s+alla\s+velocità\b/iu);
   if (mSpeed) {
     const v = parseInt(mSpeed[1], 10);
     effects.push({ type: 'modifier', target: 'speed', value: v });
@@ -263,7 +263,7 @@ function parseSimpleEffects(desc) {
   }
 
   // +N ai tiri salvezza su Riflessi / Tempra / Volontà (forma usata nei benefici)
-  const mSaveSu = d.match(/\s*\+(\d+)\s+ai\s+tiri\s+salvezza\s+su\s+(Riflessi|Tempra|Volontà)\b/i);
+  const mSaveSu = d.match(/\s*\+(\d+)\s+ai\s+tiri\s+salvezza\s+su\s+(Riflessi|Tempra|Volontà)\b/iu);
   if (mSaveSu) {
     const v = parseInt(mSaveSu[1], 10);
     const target = { Riflessi: 'saveReflex', Tempra: 'saveFortitude', Volontà: 'saveWill' }[mSaveSu[2]];
