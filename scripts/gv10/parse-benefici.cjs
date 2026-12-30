@@ -133,6 +133,16 @@ function parseSimpleEffects(desc) {
     return effects;
   }
 
+  // +N a tutte le caratteristiche (str, dex, con, int, wis, cha)
+  const mAllAb = d.match(/\s*\+(\d+)\s+a\s+tutte\s+le\s+caratteristiche\b/i);
+  if (mAllAb) {
+    const v = parseInt(mAllAb[1], 10);
+    for (const ab of ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
+      effects.push({ type: 'abilityBonus', ability: ab, value: v });
+    }
+    return effects;
+  }
+
   // +N a Difesa Riflessi / Difesa Tempra / Difesa Volontà (contro attacchi: DR/DT/DV)
   const mDefD = d.match(/\s*\+(\d+)\s+a\s+(?:difesa\s+)?(Riflessi|Tempra|Volontà)\s*(?:contro|$)/i);
   if (mDefD && /difesa/i.test(d)) {
@@ -317,7 +327,8 @@ let manualOverrides = {};
 if (fs.existsSync(overridesPath)) {
   try {
     const raw = fs.readFileSync(overridesPath, 'utf8');
-    manualOverrides = JSON.parse(raw.replace(/\/\/[^\n]*/g, ''));
+    manualOverrides = JSON.parse(raw);
+    delete manualOverrides['//']; // chiave di commento, non un feat
   } catch {}
 }
 

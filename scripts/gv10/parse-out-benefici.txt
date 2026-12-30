@@ -3,14 +3,20 @@ Entries generate: 70
 Stringhe generate: 140
 Duplicati (slug risolti con suffisso numerico): 0
 Per pannello: {"Generali":47,"Caratteristiche":23}
-Effetti semplici compilati automaticamente: 12
-Effetti da override manuale: 0
-Semplici ma effetto non mappato (effects: []): 58
+Effetti semplici compilati automaticamente: 13
+Effetti da override manuale: 1
+Semplici ma effetto non mappato (effects: []): 56
+
+Effetti da override manuale (preservati, non ricalcolati):
+  - gv10:feat/colpo-potente → [{"type":"modifier","target":"damage","value":1}]
+  - gv10:feat/colpo-preciso → [{"type":"modifier","target":"attack","value":1}]
+  - gv10:feat/strumento-arma → undefined
+  - gv10:feat/combattere-alla-cieca → []
+  - gv10:feat/volonta-ferrea → [{"type":"modifier","target":"saveWill","value":1}]
 
 === RIESUMO MOTIVI EFFETTI NON COMPILATI ===
-Totale feat senza effetti: 58
-  - senza effetto semplice riconoscibile: 52
+Totale feat senza effetti: 56
+  - senza effetto semplice riconoscibile: 51
   - meccanica non mappata: soglia magica / divina: 2
   - meccanica non mappata: mantenimento: 2
-  - meccanica: tiro salvezza (non mappabile automaticamente): 1
   - meccanica non mappata: quadretti / movimento forzato: 1

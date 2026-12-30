@@ -1,5 +1,6 @@
 import { classData } from "../data/progression";
 import {
+  ABILITIES,
   type Ability,
   type Effect,
   type Entry,
@@ -78,6 +79,8 @@ export interface AbilityResult {
   score: number;
   modifier: number;
   overridden: boolean;
+  /** Where each ability bonus comes from, so the explain can name each source (feat, species…). */
+  bonusSources?: { source: string; value: number }[];
 }
 
 export interface SpellcastingResult {
@@ -618,7 +621,13 @@ function deriveForm(
 
   // Abilities: the improvements of the class levels (feats take theirs first), then the scores.
   const asi = applyScoreImprovements(character, classEntries, featIds, effects, warnings);
-  const abilities = deriveAbilities(character, effects, warnings);
+  // Where each ability bonus comes from, so the explain can name each source (feat, species…).
+  const bonusSources: Record<Ability, { source: string; value: number }[]> = Object.fromEntries(
+    ABILITIES.map((a) => [a, [] as { source: string; value: number }[]]),
+  ) as Record<Ability, { source: string; value: number }[]>;
+  for (const { effect, source } of sourced)
+    if (effect.type === "abilityBonus") bonusSources[effect.ability].push({ source, value: effect.value });
+  const abilities = deriveAbilities(character, effects, warnings, bonusSources);
   warnFeatPrerequisites(chosen, abilities, heldIds, warnings);
 
   // A character can attune to three items at once, more with some features.
@@ -835,16 +844,46 @@ function deriveForm(
     will: {},
     fortitude: {},
   };
+  const baseBonusBySource: Record<DefenseKey, Record<string, number>> = {
+    reflex: {},
+    will: {},
+    fortitude: {},
+  };
+  const saveBonusBySource: Record<DefenseKey, Record<string, number>> = {
+    reflex: {},
+    will: {},
+    fortitude: {},
+  };
   const defenseTarget: Record<DefenseKey, ModifierTarget> = {
     reflex: "defenseReflex",
     will: "defenseWill",
     fortitude: "defenseFortitude",
   };
+  const baseTarget: Record<DefenseKey, ModifierTarget> = {
+    reflex: "baseReflex",
+    will: "baseWill",
+    fortitude: "baseFortitude",
+  };
+  const saveTarget: Record<DefenseKey, ModifierTarget> = {
+    reflex: "saveReflex",
+    will: "saveWill",
+    fortitude: "saveFortitude",
+  };
   for (const k of DEFENSES) {
-    const bySource: Record<string, number> = {};
+    const bySourceDef: Record<string, number> = {};
     for (const m of appliedModifiers(sourced, defenseTarget[k], state))
-      bySource[m.source] = (bySource[m.source] ?? 0) + m.value;
-    defenseBonusBySource[k] = bySource;
+      bySourceDef[m.source] = (bySourceDef[m.source] ?? 0) + m.value;
+    defenseBonusBySource[k] = bySourceDef;
+
+    const bySourceBase: Record<string, number> = {};
+    for (const m of appliedModifiers(sourced, baseTarget[k], state))
+      bySourceBase[m.source] = (bySourceBase[m.source] ?? 0) + m.value;
+    baseBonusBySource[k] = bySourceBase;
+
+    const bySourceSave: Record<string, number> = {};
+    for (const m of appliedModifiers(sourced, saveTarget[k], state))
+      bySourceSave[m.source] = (bySourceSave[m.source] ?? 0) + m.value;
+    saveBonusBySource[k] = bySourceSave;
   }
 
   // gv10 (homebrew point-buy): the numbers that replace the 5e ones. The 5e sheet is worked out as
@@ -871,6 +910,8 @@ function deriveForm(
               hpExtra: hpBonus + total(hpFlat),
               armorClass: equipment.armorClass,
               defenseBonusBySource,
+              baseBonusBySource,
+              saveBonusBySource,
           })
         : undefined;
 

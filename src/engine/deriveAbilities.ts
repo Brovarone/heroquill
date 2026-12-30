@@ -45,6 +45,8 @@ export function deriveAbilities(
   character: Character,
   effects: readonly Effect[],
   warnings: Warning[],
+  /** Where each ability bonus comes from, keyed by ability (feat, species, background…). */
+  bonusSources?: Record<Ability, { source: string; value: number }[]>,
 ): Record<Ability, AbilityResult> {
   const abilities = {} as Record<Ability, AbilityResult>;
   for (const ability of ABILITIES) {
@@ -83,6 +85,7 @@ export function deriveAbilities(
       score,
       modifier: abilityModifier(score),
       overridden,
+      ...(bonusSources?.[ability] && { bonusSources: bonusSources[ability] }),
     };
   }
   return abilities;

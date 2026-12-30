@@ -10,7 +10,38 @@
     {
       "id": "gv10:feat/abile",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "abilityBonus",
+          "ability": "str",
+          "value": 1
+        },
+        {
+          "type": "abilityBonus",
+          "ability": "dex",
+          "value": 1
+        },
+        {
+          "type": "abilityBonus",
+          "ability": "con",
+          "value": 1
+        },
+        {
+          "type": "abilityBonus",
+          "ability": "int",
+          "value": 1
+        },
+        {
+          "type": "abilityBonus",
+          "ability": "wis",
+          "value": 1
+        },
+        {
+          "type": "abilityBonus",
+          "ability": "cha",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,

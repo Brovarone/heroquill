@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { ABILITIES } from "../data/schema";
 import { homebrewPacks } from "../test/gv10";
 import { srd51Packs } from "../test/srd51";
 import { type Character, createCharacter } from "./character";
 import { deriveSheet, indexPacks } from "./derive";
+import { type ExplainTarget, explain } from "./explain";
 
 const index = indexPacks(...srd51Packs, ...homebrewPacks);
 
@@ -152,6 +154,18 @@ describe("gv10 benefits: saving-throw bonuses apply when the character has them"
     expect(withFeat("gv10:feat/volonta-ferrea").gv10?.defenses.will.save).toBe(1);
   });
 
+  it("Riflessi elfici gives +1 to base Reflex, tracked by source", () => {
+    const s = withFeat("gv10:feat/riflessi-elfici").gv10!;
+    expect(s.defenses.reflex.base.bonus).toBe(1);
+    expect(s.defenses.reflex.baseBonusBySource["gv10:feat/riflessi-elfici"]).toBe(1);
+  });
+
+  it("Riflessi agili gives +1 to Reflex save, tracked by source", () => {
+    const s = withFeat("gv10:feat/riflessi-agili").gv10!;
+    expect(s.defenses.reflex.save).toBe(1);
+    expect(s.defenses.reflex.saveBonusBySource["gv10:feat/riflessi-agili"]).toBe(1);
+  });
+
   it("without the benefit the save is unchanged (0)", () => {
     const c = gv10([{ classId: FIGHTER, level: 1 }]);
     c.pointBuy = {
@@ -214,5 +228,47 @@ describe("gv10 defense bonus per fonte (per l'explain)", () => {
   it("un'arma non aggiunge fonti al bonus difesa", () => {
     const sheet = withItem("gv10:item/spada-corta");
     expect(sheet.gv10?.defenses.reflex.defenseBonusBySource).toEqual({});
+  });
+});
+
+describe("gv10 feat abile: +1 a tutte le caratteristiche, tracciato nell'explain", () => {
+  const withAbile = () => {
+    const c = gv10([{ classId: FIGHTER, level: 1 }]);
+    c.abilityBase = { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
+    c.feats = ["gv10:feat/abile"];
+    c.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    };
+    return deriveSheet(c, index);
+  };
+
+  it("dà +1 a ciascuna caratteristica", () => {
+    const sheet = withAbile();
+    for (const ability of ABILITIES) {
+      expect(sheet.abilities[ability].base).toBe(10);
+      expect(sheet.abilities[ability].bonus).toBe(1);
+      expect(sheet.abilities[ability].score).toBe(11);
+    }
+  });
+
+  it("traccia il +1 nell'explain di ogni caratteristica", () => {
+    const character = gv10([{ classId: FIGHTER, level: 1 }]);
+    character.abilityBase = { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
+    character.feats = ["gv10:feat/abile"];
+    character.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    };
+    const sheet = deriveSheet(character, index);
+    for (const ability of ABILITIES) {
+      const explained = explain({ kind: "ability", ability } as ExplainTarget, sheet, character, index);
+      expect(explained, ability).toBeDefined();
+      const feature = explained?.lines.find((l) => l.part === "feature" && l.ref === "gv10:feat/abile");
+      expect(feature?.value).toBe(1);
+      expect(explained?.lines.reduce((sum, l) => sum + l.value, 0)).toBe(explained?.total);
+    }
   });
 });
