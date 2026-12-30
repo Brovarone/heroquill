@@ -15,5 +15,10 @@
   },
   "gv10:feat/combattere-alla-cieca": {
     "effects": []
+  },
+  "gv10:feat/volonta-ferrea": {
+    "effects": [
+      { "type": "modifier", "target": "saveWill", "value": 1 }
+    ]
   }
 }
