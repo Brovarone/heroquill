@@ -1,4 +1,4 @@
-# Report stili - conversione da CLAUDE/Sito/Stili.html
+# Report stili - conversione da docs/Sito/Stili.html
 
 Generato: 2026-12-28T16:35:54.014Z
 

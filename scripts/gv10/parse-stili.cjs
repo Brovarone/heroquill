@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join('CLAUDE', 'Sito', 'Stili.html');
+const htmlPath = path.join('docs', 'Sito', 'Stili.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const decode = (s) => s
@@ -313,7 +313,7 @@ fs.writeFileSync(path.join('locales', 'it', 'gv10', 'stili.json'), JSON.stringif
 
 // ── Report ──
 const now = new Date().toISOString();
-let out = `# Report stili - conversione da CLAUDE/Sito/Stili.html\n\n`;
+let out = `# Report stili - conversione da docs/Sito/Stili.html\n\n`;
 out += `Generato: ${now}\n\n`;
 out += `## Riepilogo\n\n`;
 out += `- Stili trovati: ${entries.length}\n`;

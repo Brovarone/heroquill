@@ -1,4 +1,4 @@
-# Report incantesimi complessi - conversione da CLAUDE/Sito/incantesimi.htm
+# Report incantesimi complessi - conversione da docs/Sito/incantesimi.htm
 
 Generato: 2026-12-18T10:06:59.705Z
 

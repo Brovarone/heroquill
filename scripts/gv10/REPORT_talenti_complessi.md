@@ -1,4 +1,4 @@
-# Report talenti complessi - conversione da CLAUDE/Sito/Talenti.html
+# Report talenti complessi - conversione da docs/Sito/Talenti.html
 
 Generato: 2026-12-01T16:20:04.230Z
 

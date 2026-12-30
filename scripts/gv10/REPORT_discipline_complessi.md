@@ -1,4 +1,4 @@
-# Report discipline - conversione da CLAUDE/Sito/Discipline.html
+# Report discipline - conversione da docs/Sito/Discipline.html
 
 Generato: 2026-12-28T16:36:02.344Z
 

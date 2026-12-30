@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join('CLAUDE', 'Sito', 'Talenti.html');
+const htmlPath = path.join('docs', 'Sito', 'Talenti.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const decode = (s) => s
@@ -212,7 +212,7 @@ function slugifyName(name) {
 }
 
 let out = '';
-out += `# Report talenti complessi - conversione da CLAUDE/Sito/Talenti.html\n\n`;
+out += `# Report talenti complessi - conversione da docs/Sito/Talenti.html\n\n`;
 out += `Generato: ${new Date().toISOString()}\n\n`;
 out += `## Riepilogo\n\n`;
 out += `- Totale talenti trovati: ${allTalents.length}\n`;

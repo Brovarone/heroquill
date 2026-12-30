@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join('CLAUDE', 'Sito', 'incantesimi.htm');
+const htmlPath = path.join('docs', 'Sito', 'incantesimi.htm');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const decode = (s) => s
@@ -393,7 +393,7 @@ fs.writeFileSync(path.join('locales', 'it', 'gv10', 'spells.json'), JSON.stringi
 
 // ── 6. Report ──
 const now = new Date().toISOString();
-let out = `# Report incantesimi complessi - conversione da CLAUDE/Sito/incantesimi.htm\n\n`;
+let out = `# Report incantesimi complessi - conversione da docs/Sito/incantesimi.htm\n\n`;
 out += `Generato: ${now}\n\n`;
 out += `## Riepilogo\n\n`;
 out += `- Totale incantesimi trovati: ${panels.length} pannelli scuola\n`;

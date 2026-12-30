@@ -1,5 +1,5 @@
 const fs=require('fs');
-const html=fs.readFileSync('CLAUDE/Sito/Talenti.html','utf8');
+const html=fs.readFileSync('docs/Sito/Talenti.html','utf8');
 const titles=[];
 const re=/id="hctab\d+"[^>]*>\s*<h1[^>]*class="text-center title"[^>]*>([^<]+)<\/h1>/g;
 let m;

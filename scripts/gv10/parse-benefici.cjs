@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join('CLAUDE', 'Sito', 'Benefici.html');
+const htmlPath = path.join('docs', 'Sito', 'Benefici.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const decode = (s) => s

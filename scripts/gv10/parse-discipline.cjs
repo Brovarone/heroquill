@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join('CLAUDE', 'Sito', 'Discipline.html');
+const htmlPath = path.join('docs', 'Sito', 'Discipline.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const decode = (s) => s
@@ -312,7 +312,7 @@ fs.writeFileSync(path.join('locales', 'it', 'gv10', 'discipline.json'), JSON.str
 
 // ── Report ──
 const now = new Date().toISOString();
-let out = `# Report discipline - conversione da CLAUDE/Sito/Discipline.html\n\n`;
+let out = `# Report discipline - conversione da docs/Sito/Discipline.html\n\n`;
 out += `Generato: ${now}\n\n`;
 out += `## Riepilogo\n\n`;
 out += `- Discipline trovate: ${entries.length}\n`;

@@ -1,4 +1,4 @@
-# Report poteri complessi - conversione da CLAUDE/Sito/poteri.htm
+# Report poteri complessi - conversione da docs/Sito/poteri.htm
 
 Generato: 2026-12-18T10:06:51.730Z
 

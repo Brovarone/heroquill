@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const htmlPath = path.join('CLAUDE', 'Sito', 'Talenti.html');
+const htmlPath = path.join('docs', 'Sito', 'Talenti.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const decode = (s) => s
@@ -202,6 +202,15 @@ function parseSimpleEffects(desc) {
   if (mDef) {
     const v = parseInt(mDef[1], 10);
     const target = { Riflessi: 'baseReflex', Tempra: 'baseFortitude', Volontà: 'baseWill' }[mDef[2]];
+    effects.push({ type: 'modifier', target, value: v });
+    return effects;
+  }
+
+  // +N Riflessi / Tempra / Volontà (difesa base, senza preposizione)
+  const mDefNoA = d.match(/^\s*\+(\d+)\s+(Riflessi|Tempra|Volontà)\b/i);
+  if (mDefNoA) {
+    const v = parseInt(mDefNoA[1], 10);
+    const target = { Riflessi: 'baseReflex', Tempra: 'baseFortitude', Volontà: 'baseWill' }[mDefNoA[2]];
     effects.push({ type: 'modifier', target, value: v });
     return effects;
   }
