@@ -870,7 +870,13 @@
     {
       "id": "gv10:feat/volonta-ferrea",
       "kind": "feat",
-      "effects": [],
+      "effects": [
+        {
+          "type": "modifier",
+          "target": "saveWill",
+          "value": 1
+        }
+      ],
       "data": {
         "category": "benefit",
         "minLevel": 1,
