@@ -81,6 +81,30 @@ describe("explaining a number", () => {
     expect(explained?.lines.filter((l) => l.part === "base")).toHaveLength(1);
     expect(sum(explained?.lines ?? [])).toBe(explained?.total);
   });
+
+  it("nomina l'armatura che abbassa la difesa invece del generico privilegio", () => {
+    const character = createCharacter("srd51", "gv10");
+    character.classes = [{ classId: "gv10:class/fighter", level: 1 }];
+    character.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    };
+    character.inventory = [{ itemId: "gv10:item/armatura-a-strisce", quantity: 1, equipped: true }];
+    const gv10Index = indexPacks(...srd51Packs, ...homebrewPacks);
+    const sheet = deriveSheet(character, gv10Index);
+    const explained = explain(
+      { kind: "gv10Defense", defense: "reflex" },
+      sheet,
+      character,
+      gv10Index,
+    );
+    expect(explained?.lines).toEqual([
+      { part: "base", value: 0 },
+      { part: "armor", value: -2, ref: "gv10:item/armatura-a-strisce" },
+    ]);
+    expect(explained?.total).toBe(-2);
+  });
 });
 
 describe("explaining the speed", () => {

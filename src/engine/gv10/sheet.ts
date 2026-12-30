@@ -147,6 +147,8 @@ export interface Gv10Defense {
   defense: number;
   /** The saving throw (TSR, TST or TSV): the base one plus half the base Will plus what features add. */
   save: number;
+  /** The defense bonus split by source entry, so the explain can name each source (armor, feature…). */
+  defenseBonusBySource: Record<string, number>;
 }
 
 export interface Gv10Sheet {
@@ -188,6 +190,8 @@ export interface Gv10Input {
   /** Hit points that features add to the base. */
   hpExtra: number;
   armorClass: Parameters<typeof calculateArmorClass>[0];
+  /** Per ogni difesa, il bonus alla difesa (DR/DV/DT) suddiviso per fonte entry. */
+  defenseBonusBySource?: Record<DefenseKey, Record<string, number>>;
 }
 
 const SUM = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
@@ -258,6 +262,7 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
         base: base[k],
         defense: base[k].total + defenseBonus[k],
         save: base[k].total + halfWill + saveBonus[k],
+        defenseBonusBySource: input.defenseBonusBySource?.[k] ?? {},
       },
     ]),
   ) as Record<DefenseKey, Gv10Defense>;

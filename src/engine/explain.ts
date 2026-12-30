@@ -384,8 +384,17 @@ export function explain(
       if (!gv) return undefined;
       const d = gv.defenses[target.defense];
       const lines: ExplainLine[] = [{ part: "base", value: d.base.total }];
-      const rest = d.defense - d.base.total;
-      if (rest !== 0) lines.push({ part: "feature", value: rest });
+      // Ogni fonte del bonus (armatura, talento…) ha la sua riga, così l'armatura si chiama
+      // "armatura" e non il generico "privilegio".
+      for (const [source, value] of Object.entries(d.defenseBonusBySource ?? {})) {
+        if (value === 0) continue;
+        const entry = index.get(source);
+        lines.push({
+          part: entry?.data?.category === "armor" ? ("armor" as const) : ("feature" as const),
+          value,
+          ref: source,
+        });
+      }
       return { total: d.defense, forced: false, lines: withRest(d.defense, lines) };
     }
 

@@ -195,3 +195,24 @@ describe("GV weapon damage per level (spada corta)", () => {
     expect(sheet.attacks[0]?.damage?.type).toBe("fisico");
   });
 });
+
+describe("gv10 defense bonus per fonte (per l'explain)", () => {
+  const withItem = (itemId: string) => {
+    const c = gv10([{ classId: FIGHTER, level: 1 }]);
+    c.inventory = [{ itemId, quantity: 1, equipped: true }];
+    return deriveSheet(c, index);
+  };
+
+  it("l'armatura a strisce dà -2 a Riflessi, con la fonte armatura", () => {
+    const sheet = withItem("gv10:item/armatura-a-strisce");
+    expect(sheet.gv10?.defenses.reflex.defenseBonusBySource).toEqual({
+      "gv10:item/armatura-a-strisce": -2,
+    });
+    expect(sheet.gv10?.defenses.reflex.defense).toBe(-2);
+  });
+
+  it("un'arma non aggiunge fonti al bonus difesa", () => {
+    const sheet = withItem("gv10:item/spada-corta");
+    expect(sheet.gv10?.defenses.reflex.defenseBonusBySource).toEqual({});
+  });
+});

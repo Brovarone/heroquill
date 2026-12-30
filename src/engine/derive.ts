@@ -9,6 +9,7 @@ import {
   type Sense,
   type ModifierTarget,
 } from "../data/schema";
+import { DEFENSES, type DefenseKey } from "../data/gv10";
 import { type BeastBase, beastBase, inBeastShape, withBeastChecks } from "./beastForm";
 import type { Character, ExtraDefense } from "./character";
 import { type ChecksResult, deriveChecks, halfBonus } from "./checks";
@@ -827,6 +828,25 @@ function deriveForm(
   // A feature of a class counts that class's levels; a trait of the species counts all of them.
   const hpBonus = hpMods.reduce((sum, m) => sum + m.value * levelOf(m.source), 0);
 
+  // gv10 (homebrew point-buy): per ogni difesa, il bonus suddiviso per fonte (armoria, talenti…)
+  // così l'explain sa dire "armatura" invece del generico "privilegio".
+  const defenseBonusBySource: Record<DefenseKey, Record<string, number>> = {
+    reflex: {},
+    will: {},
+    fortitude: {},
+  };
+  const defenseTarget: Record<DefenseKey, ModifierTarget> = {
+    reflex: "defenseReflex",
+    will: "defenseWill",
+    fortitude: "defenseFortitude",
+  };
+  for (const k of DEFENSES) {
+    const bySource: Record<string, number> = {};
+    for (const m of appliedModifiers(sourced, defenseTarget[k], state))
+      bySource[m.source] = (bySource[m.source] ?? 0) + m.value;
+    defenseBonusBySource[k] = bySource;
+  }
+
   // gv10 (homebrew point-buy): the numbers that replace the 5e ones. The 5e sheet is worked out as
   // always; these are put over it.
   const gv10 =
@@ -850,6 +870,7 @@ function deriveForm(
               },
               hpExtra: hpBonus + total(hpFlat),
               armorClass: equipment.armorClass,
+              defenseBonusBySource,
           })
         : undefined;
 
