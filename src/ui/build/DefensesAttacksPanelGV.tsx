@@ -3,12 +3,10 @@ import { ATTACKS, type AttackKey, DEFENSES, type DefenseKey } from "../../data/g
 import { adjustPoint } from "../../engine/gv10/allocation";
 import { emptyPointBuy } from "../../engine/gv10/pointBuy";
 import type { Gv10Number } from "../../engine/gv10/sheet";
-import { signed, ui } from "../../i18n/ui";
+import { ui } from "../../i18n/ui";
 import "../gv10.css";
 import { useHoldRepeat } from "../useHoldRepeat";
-import { ExplainButton } from "../Explain";
-import type { ExplainTarget } from "../../engine/explain";
-import { Panel } from "./parts";
+import { Panel } from "../sheet/parts";
 
 /** One defense or attack: what it is worth and the two buttons that move a free point in or out of it. */
 function PointRow({
@@ -18,7 +16,6 @@ function PointRow({
   canGive,
   onGive,
   onTake,
-  target,
 }: {
   name: string;
   value: Gv10Number;
@@ -26,22 +23,13 @@ function PointRow({
   canGive: boolean;
   onGive: () => void;
   onTake: () => void;
-  /** Tap the name to see how the number adds up. */
-  target?: ExplainTarget;
 }) {
   const hold = useHoldRepeat();
-  const nameEl = target ? (
-    <ExplainButton class="gv-name" target={target}>
-      {name}
-    </ExplainButton>
-  ) : (
-    <span class="gv-name">{name}</span>
-  );
+  const nameEl = <span class="gv-name">{name}</span>;
   return (
     <li class={`gv-item gv-${kind} gv-da-item`}>
       <span class="gv-da-head">
         {nameEl}
-        {value.bonus !== 0 && <span class="gv-meta">{signed(value.bonus)}</span>}
       </span>
       <span class="gv-actions gv-da-actions">
         <button
@@ -54,7 +42,7 @@ function PointRow({
         >
           −
         </button>
-        <b class="gv-counter">{value.total}</b>
+        <b class="gv-counter">{value.allocated}</b>
         <button
           type="button"
           class="hold"
@@ -71,7 +59,7 @@ function PointRow({
 
 /** The free points of a point-buy (gv10) character: two defense points and one attack point
  * per level, given as the person likes. All six (three defenses, three attacks) sit in one 2×3 grid. */
-export function DefensesAttacksPanel() {
+export function DefensesAttacksPanelGV() {
   const g = sheet.value?.gv10;
   if (!g) return null;
 
@@ -125,7 +113,6 @@ export function DefensesAttacksPanel() {
               canGive={g.free.defense.left > 0}
               onGive={() => moveDefense(key, 1)}
               onTake={() => moveDefense(key, -1)}
-              target={{ kind: "gv10Defense", defense: key }}
             />
           );
         })}
@@ -144,7 +131,6 @@ export function DefensesAttacksPanel() {
               canGive={g.free.attack.left > 0}
               onGive={() => moveAttack(key, 1)}
               onTake={() => moveAttack(key, -1)}
-              target={{ kind: "gv10Attack", attack: key }}
             />
           );
         })}

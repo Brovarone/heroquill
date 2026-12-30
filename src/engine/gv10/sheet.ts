@@ -149,6 +149,10 @@ export interface Gv10Defense {
   save: number;
   /** The defense bonus split by source entry, so the explain can name each source (armor, feature…). */
   defenseBonusBySource: Record<string, number>;
+  /** The base-score bonus split by source entry. */
+  baseBonusBySource: Record<string, number>;
+  /** The saving-throw bonus split by source entry. */
+  saveBonusBySource: Record<string, number>;
 }
 
 export interface Gv10Sheet {
@@ -192,6 +196,10 @@ export interface Gv10Input {
   armorClass: Parameters<typeof calculateArmorClass>[0];
   /** Per ogni difesa, il bonus alla difesa (DR/DV/DT) suddiviso per fonte entry. */
   defenseBonusBySource?: Record<DefenseKey, Record<string, number>>;
+  /** Per ogni difesa, il bonus al punteggio base suddiviso per fonte entry. */
+  baseBonusBySource?: Record<DefenseKey, Record<string, number>>;
+  /** Per ogni difesa, il bonus al tiro salvezza suddiviso per fonte entry. */
+  saveBonusBySource?: Record<DefenseKey, Record<string, number>>;
 }
 
 const SUM = (values: readonly number[]) => values.reduce((a, b) => a + b, 0);
@@ -263,6 +271,8 @@ export function deriveGv10(input: Gv10Input): Gv10Sheet {
         defense: base[k].total + defenseBonus[k],
         save: base[k].total + halfWill + saveBonus[k],
         defenseBonusBySource: input.defenseBonusBySource?.[k] ?? {},
+        baseBonusBySource: input.baseBonusBySource?.[k] ?? {},
+        saveBonusBySource: input.saveBonusBySource?.[k] ?? {},
       },
     ]),
   ) as Record<DefenseKey, Gv10Defense>;

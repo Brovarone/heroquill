@@ -721,6 +721,7 @@
 .gv-domain-name { font-weight: 600; }
 .gv-domain-divider { color: var(--muted); font-size: 0.85em; line-height: 1; }
 .gv-domain-level { color: var(--muted); font-size: 0.9em; font-variant-numeric: tabular-nums; }
+.gv-domain-tag { font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gv-color-divine); }
 .gv-cost-badge { margin-left: auto; flex: none; }
 
 .gv-domain-group .gv-domain-controls {

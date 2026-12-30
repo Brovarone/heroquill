@@ -82,6 +82,26 @@ describe("explaining a number", () => {
     expect(sum(explained?.lines ?? [])).toBe(explained?.total);
   });
 
+  it("nomina il talento che dà +1 al punteggio base Riflessi nel tiro salvezza", () => {
+    const character = createCharacter("srd51", "gv10");
+    character.classes = [{ classId: "gv10:class/fighter", level: 1 }];
+    character.pointBuy = {
+      defense: { reflex: 0, will: 0, fortitude: 0 },
+      attack: { physical: 0, magical: 0, divine: 0 },
+      spellSlots: [],
+    };
+    character.feats = ["gv10:feat/riflessi-elfici"];
+    const gv10Index = indexPacks(...srd51Packs, ...homebrewPacks);
+    const sheet = deriveSheet(character, gv10Index);
+    const explained = explain({ kind: "gv10Save", defense: "reflex" }, sheet, character, gv10Index);
+    expect(explained?.lines).toContainEqual({
+      part: "feature",
+      value: 1,
+      ref: "gv10:feat/riflessi-elfici",
+    });
+    expect(sum(explained?.lines ?? [])).toBe(explained?.total);
+  });
+
   it("nomina l'armatura che abbassa la difesa invece del generico privilegio", () => {
     const character = createCharacter("srd51", "gv10");
     character.classes = [{ classId: "gv10:class/fighter", level: 1 }];
